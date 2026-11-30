@@ -75,9 +75,15 @@
      "H",
      "I",
      "J",
-     "K"
+     "K",
+     "L",
+     "M",
+     "N",
+     "O",
+     "P",
+     "Q"
     ],
-    "description": "A creative direction, B design and prototyping, C frontend and creative coding, D illustration and animation, E core 3D, F video, G AI-assisted 3D (source C), H supplementary, I motion films, explainers and engines (source D), J game development (source E), K expressive motion (source F)"
+    "description": "A creative direction, B design and prototyping, C frontend and creative coding, D illustration and animation, E core 3D, F video, G AI-assisted 3D, H supplementary, I motion films, explainers and engines, J game development, K expressive motion, L visual direction and spatial production, M optional software analysis (opt-in module only, never in the core registry), N character performance and filmmaking, O Blender technical artistry, P code-driven cinema, Q illustration, paper and delivery"
    },
    "source_group": {
     "enum": [
@@ -88,6 +94,16 @@
      "D",
      "E",
      "F",
+     "G",
+     "H",
+     "I",
+     "J",
+     "K",
+     "L",
+     "M",
+     "N",
+     "O",
+     "P",
      "supplementary"
     ],
     "description": "The collection that first introduced the reference."
@@ -466,7 +482,7 @@
    "num": {
     "type": "integer",
     "minimum": 1,
-    "description": "Stable numeric ID from the V7 manual (01-75)."
+    "description": "Stable numeric ID: 01-75 from the V7 manual, 76 onwards in order of addition."
    },
    "source_associations": {
     "type": "array",
@@ -478,6 +494,16 @@
       "D",
       "E",
       "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
       "supplementary"
      ]
     },

@@ -21,7 +21,7 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <path d="M1018 434 V496" class="line" marker-end="url(#end)"/>
 <rect x="272" y="201" width="26" height="20" rx="5" class="lab"/><text x="278" y="215" font-size="12.5" font-weight="560" class="sub">UI</text>
 <rect x="648" y="201" width="69" height="20" rx="5" class="lab"/><text x="654" y="215" font-size="12.5" font-weight="560" class="sub">sequence</text>
-<rect x="1024" y="185" width="76" height="20" rx="5" class="lab"/><text x="1030" y="199" font-size="12.5" font-weight="560" class="sub">keyframes</text>
+<rect x="1024" y="200" width="76" height="20" rx="5" class="lab"/><text x="1030" y="214" font-size="12.5" font-weight="560" class="sub">keyframes</text>
 <rect x="1400" y="201" width="69" height="20" rx="5" class="lab"/><text x="1406" y="215" font-size="12.5" font-weight="560" class="sub">gameplay</text>
 <rect x="1776" y="201" width="48" height="20" rx="5" class="lab"/><text x="1782" y="215" font-size="12.5" font-weight="560" class="sub">video</text>
 <rect x="868" y="108" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M884 126 L893 135 L884 144 L875 135Z" fill="#596b84"/>
@@ -39,5 +39,5 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="868" y="362" width="300" height="72" rx="13" class="panel"/><rect x="880" y="386" width="7" height="24" rx="3.5" fill="#198047"/>
 <text x="896" y="394" font-size="16.5" font-weight="720">Explicit property owner</text><text x="896" y="414" font-size="13" font-weight="450" class="sub">one per property</text>
 <rect x="868" y="498" width="300" height="54" rx="13" class="panel"/><rect x="880" y="513" width="7" height="24" rx="3.5" fill="#198047"/>
-<text x="896" y="531" font-size="17" font-weight="720">Preview, seek, replay, validate</text>
+<text x="896" y="531" font-size="15.3" font-weight="720">Preview, seek, replay, validate</text>
 </svg>

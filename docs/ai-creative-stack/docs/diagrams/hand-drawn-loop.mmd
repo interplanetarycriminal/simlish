@@ -1,0 +1,31 @@
+%% render: auto
+%% title: Hand-drawn loop
+%% desc: One approved hand and one frame table make a loop; the seam and seek samples gate the render.
+flowchart TD
+    A["Brief and style card • palette, seed, size"]:::purple
+    B["One sample still • approve the hand"]:::amber
+    C["Program and seed • versioned source"]:::amber
+    D["Frame table • 0 to N-1, rational fps"]:::blue
+    E["Seam and seek samples • random order"]:::teal
+    F{"Seam and hand pass?"}:::slate
+    H["Render deliveries • MP4, GIF, alpha"]:::teal
+    G["Fix the source • period or easing"]:::rose
+    I["Probe the files • count, alpha, play"]:::green
+    J["Still fallback • poster frame"]:::green
+    A --> B
+    B -->|approved hand| C
+    C --> D
+    D -->|clock| E
+    E --> F
+    F -->|yes| H
+    F -->|no| G
+    G -.->|rerun samples| C
+    H -->|files| I
+    I --> J
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

@@ -1,0 +1,13 @@
+{
+  "asset_id": "open-box",
+  "profile": "open",
+  "bounds_m": [
+    0.02,
+    0.02,
+    0.02
+  ],
+  "tolerance_abs_m": 1e-06,
+  "expected_components": 1,
+  "min_wall_m": null,
+  "metres_per_unit": 1.0
+}

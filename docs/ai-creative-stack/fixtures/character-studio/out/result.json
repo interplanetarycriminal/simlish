@@ -1,0 +1,1186 @@
+{
+ "tool": "character-studio",
+ "pass": true,
+ "counts": {
+  "pass": 51,
+  "fail": 0,
+  "unknown": 0,
+  "planted": 17
+ },
+ "tolerances": {
+  "socket_m": 0.001,
+  "thrust_dot": 0.9999,
+  "bone_m": 0.001,
+  "loop_pos_m": 0.0001,
+  "loop_vel_mps": 0.2,
+  "contact_m": 0.004,
+  "slide_m": 0.002,
+  "clearance_m": 0.004
+ },
+ "checks": [
+  {
+   "name": "packages: plan is valid and serialized",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "problems": [],
+    "waves": [
+     [
+      "MODEL"
+     ],
+     [
+      "RIG"
+     ],
+     [
+      "ANIM"
+     ],
+     [
+      "EXPORT"
+     ],
+     [
+      "VFX"
+     ],
+     [
+      "BIND"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "packages: all six run inside their write scope and pass their gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "status": {
+     "MODEL": "done",
+     "RIG": "done",
+     "ANIM": "done",
+     "EXPORT": "done",
+     "VFX": "done",
+     "BIND": "done"
+    },
+    "stats": {
+     "attempts": 6,
+     "command_seconds": 21.124,
+     "stopped_early": 0,
+     "scope_deviations": 0,
+     "blocked": 0,
+     "wall_seconds": 22.141
+    },
+    "err": ""
+   }
+  },
+  {
+   "name": "packages: rebuilt GLB is byte-identical to the previous build",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "previous": "7952a8ef79ac",
+    "now": "7952a8ef79ac"
+   }
+  },
+  {
+   "name": "planted: animator writing the modeler scope is stopped (clean copy runs)",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "clean": {
+     "MODEL": "done",
+     "RIG": "done",
+     "ANIM": "done",
+     "EXPORT": "done",
+     "VFX": "done",
+     "BIND": "done"
+    },
+    "rogue": {
+     "MODEL": "done",
+     "RIG": "done",
+     "ANIM": "scope_deviation",
+     "EXPORT": "blocked",
+     "VFX": "blocked",
+     "BIND": "blocked"
+    }
+   }
+  },
+  {
+   "name": "planted: a changed model.blend no longer matches its handoff",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "before": 0,
+    "after": 1
+   }
+  },
+  {
+   "name": "contracts: event manifest, packages and ledger match the registry schemas",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "vfx": [],
+    "packages": [],
+    "ledger": [],
+    "entries": 6,
+    "planted": 1
+   }
+  },
+  {
+   "name": "planted: an unknown lifecycle breaks the event schema",
+   "status": "PASS",
+   "pass": true,
+   "detail": 1
+  },
+  {
+   "name": "blender: GLB re-imports with the same bones, parents, actions, durations and sockets",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "checks": {
+     "one_armature": true,
+     "same_bones": true,
+     "same_parents": true,
+     "same_actions": true,
+     "same_durations": true,
+     "sockets_present": true,
+     "sockets_within_1mm": true
+    },
+    "durations": {
+     "hover": 4,
+     "landing": 3,
+     "liftoff": 3
+    },
+    "bones": 38,
+    "worst_socket_m": 0.000003,
+    "triangles": 56168,
+    "pass": true
+   }
+  },
+  {
+   "name": "planted: a renamed clip and bone fail the re-import check",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "one_armature": true,
+    "same_bones": false,
+    "same_parents": false,
+    "same_actions": false,
+    "same_durations": false,
+    "sockets_present": true
+   }
+  },
+  {
+   "name": "armor: no interpenetration beyond 4 mm in bind, test poses and every fourth frame",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "max": 0.00187,
+    "over": []
+   }
+  },
+  {
+   "name": "armor: depth measure is right on boxes with a known 10 mm overlap and a known gap",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "overlap_10mm_measured": 0.01003,
+    "gap_measured": 0
+   }
+  },
+  {
+   "name": "planted: a shoulder bell moved 3 cm into the chest is caught",
+   "status": "PASS",
+   "pass": true,
+   "detail": [
+    {
+     "pair": "chest_tower|shoulder_bell_L",
+     "depth_m": 0.02825,
+     "pose": "crouch"
+    }
+   ]
+  },
+  {
+   "name": "machine: every state and input does what the contract table says",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "bad": [],
+    "cases": 21
+   }
+  },
+  {
+   "name": "machine: a played session reaches every state and rejects every invalid input",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "reaches_every_state": true,
+    "path": "grounded>liftoff liftoff>hover hover>landing landing>grounded",
+    "expected_path": true,
+    "rejected": [
+     "grounded+land",
+     "grounded+move",
+     "liftoff+lift",
+     "liftoff+land",
+     "liftoff+move",
+     "hover+lift",
+     "hover+land",
+     "landing+lift",
+     "landing+move",
+     "grounded+land"
+    ],
+    "rejects_invalid": true,
+    "off_pad_reason": true,
+    "session_events": 34,
+    "events_exactly_once": true,
+    "replay_same": true,
+    "seek_same": true,
+    "seek_back_to_end": true,
+    "fuzz": {
+     "sessions": 60,
+     "presses": 3761,
+     "bad": 0
+    },
+    "fuzz_ok": true,
+    "pass": true
+   }
+  },
+  {
+   "name": "machine: 60 random sessions never leave the legal transitions",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "sessions": 60,
+    "presses": 3761,
+    "bad": 0
+   }
+  },
+  {
+   "name": "machine: replay and out-of-order seek rebuild the same state from the input log",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "replay": true,
+    "seek": true,
+    "back": true
+   }
+  },
+  {
+   "name": "events: each fires exactly once per action (per cycle in the loop) under 138 clock cuts",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "bad": [],
+    "failures": 0,
+    "runs": 138,
+    "session": true
+   }
+  },
+  {
+   "name": "planted: machine allows land during liftoff is caught",
+   "status": "PASS",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "planted: machine ignores ground is caught",
+   "status": "PASS",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "planted: schedule fires twice on boundaries is caught",
+   "status": "PASS",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "planted: schedule forgets loops is caught",
+   "status": "PASS",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "three: GLB loads and all three clips play with the animator's durations",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "hover": {
+     "duration": 4,
+     "tracks": 40,
+     "moved_m": 0.362372
+    },
+    "landing": {
+     "duration": 3,
+     "tracks": 40,
+     "moved_m": 3.002514
+    },
+    "liftoff": {
+     "duration": 3,
+     "tracks": 40,
+     "moved_m": 2.899966
+    }
+   }
+  },
+  {
+   "name": "three: socket and bone world positions match Blender within 1 mm at every sampled pose",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "poses": 42,
+    "worst_m": 0.000002,
+    "worst_at": "hover@32 socket_contact_R",
+    "min_thrust_dot": 0.999999,
+    "worst_bone_m": 0.000008
+   }
+  },
+  {
+   "name": "three: hover loop closes in position and velocity",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "duration": 4,
+    "worst_position_m": 0,
+    "worst_velocity_mps": 0.022021,
+    "worst_velocity_bone": "foot_R"
+   }
+  },
+  {
+   "name": "three: landing soles rest on the ground within 4 mm from touchdown to the end",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "lowest_m": -0.003,
+    "highest_lowest_m": 0,
+    "slide_m": 0.000628,
+    "before_touch_m": 0.184528
+   }
+  },
+  {
+   "name": "three: landing feet do not slide (2 mm)",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "lowest_m": -0.003,
+    "highest_lowest_m": 0,
+    "slide_m": 0.000628
+   }
+  },
+  {
+   "name": "three: lift-off feet stay planted until the heels roll",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "lowest_m": -0.000673,
+    "highest_lowest_m": 0,
+    "slide_m": 0.000117
+   }
+  },
+  {
+   "name": "effects: plume is off before ignite, starts, peaks at launch, loops in hover and ends after cutoff",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "before": {
+     "plume": 0,
+     "ember": 0
+    },
+    "ignited": {
+     "plume": 0.339999,
+     "ember": 0.156
+    },
+    "launch": {
+     "plume": 1,
+     "ember": 0.983333
+    },
+    "hover": {
+     "plume": 0.54,
+     "ember": 0.6
+    },
+    "cut": {
+     "plume": 0,
+     "ember": 0.339167
+    },
+    "end": {
+     "plume": 0,
+     "ember": 0
+    },
+    "dust": {
+     "before": 14,
+     "after": 135,
+     "gone": 0
+    },
+    "peak": 287
+   }
+  },
+  {
+   "name": "effects: touchdown plays dust and everything has died away later",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "before": 14,
+    "after": 135,
+    "gone": 0
+   }
+  },
+  {
+   "name": "effects: particles stay inside the budget through a full flight",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "peak": 287,
+    "budget": 420
+   }
+  },
+  {
+   "name": "budget: triangles, draw calls, textures and GLB bytes (renderer.info)",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "character": {
+     "calls": 111,
+     "triangles": 56088
+    },
+    "scene_peak": {
+     "draw_calls_with_shadows": 213,
+     "triangles_with_shadows": 112158,
+     "textures": 22,
+     "particles": 281
+    },
+    "glb_bytes": 1681932,
+    "texture_bytes": 134816,
+    "budget": {
+     "triangles_max": 60000,
+     "materials_max": 12,
+     "texture_bytes_max": 700000,
+     "texture_edge_max": 512,
+     "draw_calls_character_max": 120,
+     "bones_max": 48,
+     "glb_bytes_max": 1800000,
+     "scene_triangles_max": 120000,
+     "scene_draw_calls_max": 260
+    }
+   }
+  },
+  {
+   "name": "planted: the same measurement fails a budget cut in half",
+   "status": "PASS",
+   "pass": true,
+   "detail": "half budget"
+  },
+  {
+   "name": "planted: the same GLB fails when its draw budget is one below the measurement",
+   "status": "PASS",
+   "pass": true,
+   "detail": 111
+  },
+  {
+   "name": "film: frames are byte-identical in order and out of order",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "differ": []
+   }
+  },
+  {
+   "name": "film: frames are byte-identical in a fresh browser",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "differ": []
+   }
+  },
+  {
+   "name": "film: a #t= link opens on the same state digest",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "link": "4.96000|liftoff:1.58000:1.00000|0.48592,1.40087,-0.64260|-0.50733,0.85178,-0.255"
+   }
+  },
+  {
+   "name": "planted: 2 mm of unseeded actor jitter changes the digest",
+   "status": "PASS",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "three: no page errors",
+   "status": "PASS",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "planted: a thruster socket moved 4 mm is caught",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "poses": 42,
+    "worst_m": 0.004,
+    "worst_at": "liftoff@40 socket_thruster_LR",
+    "min_thrust_dot": 0.999999,
+    "worst_bone_m": 0.000008
+   }
+  },
+  {
+   "name": "planted: a hover loop that ends 1 cm high is caught",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "duration": 4,
+    "worst_position_m": 0.01,
+    "worst_velocity_mps": 0.253998,
+    "worst_velocity_bone": "fingers_L"
+   }
+  },
+  {
+   "name": "planted: a landing that floats 12 mm is caught",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "lowest_m": 0.009,
+    "highest_lowest_m": 0.012,
+    "slide_m": 0.000628
+   }
+  },
+  {
+   "name": "planted: feet that drift 3 cm after touchdown are caught",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "lowest_m": -0.003,
+    "highest_lowest_m": 0,
+    "slide_m": 0.0325
+   }
+  },
+  {
+   "name": "play: keyboard lifts off, hovers, lights three beacons, refuses to land on water, returns and lands",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "start": {
+     "state": "grounded",
+     "act": "Lift off",
+     "off": false,
+     "msg": "",
+     "lights": "0 of 3 beacons lit",
+     "hud": "On the rock"
+    },
+    "lift": {
+     "state": "liftoff",
+     "act": "Lift off",
+     "off": true,
+     "msg": "",
+     "lights": "0 of 3 beacons lit",
+     "hud": "Lifting off"
+    },
+    "press during lift-off": {
+     "state": "liftoff",
+     "act": "Lift off",
+     "off": true,
+     "msg": "Wait for the move to finish.",
+     "lights": "0 of 3 beacons lit",
+     "hud": "Lifting off"
+    },
+    "hover": {
+     "state": "hover",
+     "act": "Land",
+     "off": false,
+     "msg": "Wait for the move to finish.",
+     "lights": "0 of 3 beacons lit",
+     "hud": "Hovering"
+    },
+    "beacon 1": {
+     "state": "hover",
+     "act": "Land",
+     "off": false,
+     "msg": "Wait for the move to finish.",
+     "lights": "1 of 3 beacons lit",
+     "hud": "Hovering"
+    },
+    "land over water": {
+     "state": "hover",
+     "act": "Land",
+     "off": false,
+     "msg": "No ground below. Fly back to the landing disc.",
+     "lights": "1 of 3 beacons lit",
+     "hud": "Hovering"
+    },
+    "beacon 3": {
+     "state": "hover",
+     "act": "Land",
+     "off": false,
+     "msg": "No ground below. Fly back to the landing disc.",
+     "lights": "The Ninth Light is burning",
+     "hud": "Hovering"
+    },
+    "land": {
+     "state": "landing",
+     "act": "Lift off",
+     "off": true,
+     "msg": "No ground below. Fly back to the landing disc.",
+     "lights": "The Ninth Light is burning",
+     "hud": "Landing"
+    },
+    "down": {
+     "state": "grounded",
+     "act": "Lift off",
+     "off": false,
+     "msg": "No ground below. Fly back to the landing disc.",
+     "lights": "The Ninth Light is burning",
+     "hud": "On the rock"
+    }
+   }
+  },
+  {
+   "name": "play: no page errors",
+   "status": "PASS",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "teaser: 1280x720, 24 fps, 15 to 20 s, with sound, under 2.5 MB",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "frames": 432,
+    "size": [
+     1280,
+     720
+    ],
+    "fps": "24/1",
+    "seconds": 18.005,
+    "bytes": 1842638,
+    "audio": "aac",
+    "sound": {
+     "pass": true,
+     "cues": [
+      {
+       "cue": "launch",
+       "t": 4.7133,
+       "ratio": 10.07,
+       "off_before": 1.2,
+       "off_after": 0.76,
+       "strongest_onset_ms": 8,
+       "pass": true
+      },
+      {
+       "cue": "touchdown",
+       "t": 13.375,
+       "ratio": 4.13,
+       "off_before": 0.87,
+       "off_after": 0.5,
+       "strongest_onset_ms": -13,
+       "pass": true
+      },
+      {
+       "cue": "answer-1",
+       "t": 8.45,
+       "ratio": 2.02,
+       "off_before": 1.14,
+       "off_after": 0.89,
+       "strongest_onset_ms": 19,
+       "pass": true
+      },
+      {
+       "cue": "answer-2",
+       "t": 9.45,
+       "ratio": 1.81,
+       "off_before": 0.87,
+       "off_after": 0.81,
+       "strongest_onset_ms": 40,
+       "pass": true
+      },
+      {
+       "cue": "answer-3",
+       "t": 10.45,
+       "ratio": 1.8,
+       "off_before": 0.91,
+       "off_after": 0.86,
+       "strongest_onset_ms": 29,
+       "pass": true
+      },
+      {
+       "cue": "tower",
+       "t": 16,
+       "ratio": 6.05,
+       "off_before": 1.13,
+       "off_after": 0.84,
+       "strongest_onset_ms": 8,
+       "pass": true
+      }
+     ],
+     "planted_half_second_late_passes": 0
+    },
+    "psnr_against_page_db": [
+     32.123847,
+     34.844974,
+     33.475894
+    ]
+   }
+  },
+  {
+   "name": "teaser: manifest hashes match the files",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "teaser": "dda22ac6ff09"
+   }
+  },
+  {
+   "name": "teaser: shots cover the film with no gap or overlap",
+   "status": "PASS",
+   "pass": true,
+   "detail": [
+    [
+     "S1",
+     0,
+     72
+    ],
+    [
+     "S2",
+     72,
+     96
+    ],
+    [
+     "S3",
+     96,
+     134
+    ],
+    [
+     "S4",
+     134,
+     185
+    ],
+    [
+     "S5",
+     185,
+     266
+    ],
+    [
+     "S6",
+     266,
+     298
+    ],
+    [
+     "S7",
+     298,
+     354
+    ],
+    [
+     "S8",
+     354,
+     432
+    ]
+   ]
+  },
+  {
+   "name": "contracts: film manifest and every shot match the registry schema",
+   "status": "PASS",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "teaser: sound starts at the launch, touchdown, beacon and tower cues",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "cues": [
+     {
+      "cue": "launch",
+      "t": 4.7133,
+      "ratio": 10.07,
+      "off_before": 1.2,
+      "off_after": 0.76,
+      "strongest_onset_ms": 8,
+      "pass": true
+     },
+     {
+      "cue": "touchdown",
+      "t": 13.375,
+      "ratio": 4.13,
+      "off_before": 0.87,
+      "off_after": 0.5,
+      "strongest_onset_ms": -13,
+      "pass": true
+     },
+     {
+      "cue": "answer-1",
+      "t": 8.45,
+      "ratio": 2.02,
+      "off_before": 1.14,
+      "off_after": 0.89,
+      "strongest_onset_ms": 19,
+      "pass": true
+     },
+     {
+      "cue": "answer-2",
+      "t": 9.45,
+      "ratio": 1.81,
+      "off_before": 0.87,
+      "off_after": 0.81,
+      "strongest_onset_ms": 40,
+      "pass": true
+     },
+     {
+      "cue": "answer-3",
+      "t": 10.45,
+      "ratio": 1.8,
+      "off_before": 0.91,
+      "off_after": 0.86,
+      "strongest_onset_ms": 29,
+      "pass": true
+     },
+     {
+      "cue": "tower",
+      "t": 16,
+      "ratio": 6.05,
+      "off_before": 1.13,
+      "off_after": 0.84,
+      "strongest_onset_ms": 8,
+      "pass": true
+     }
+    ],
+    "planted_half_second_late_passes": 0
+   }
+  },
+  {
+   "name": "planted: cues shifted half a second late find no onset",
+   "status": "PASS",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "teaser: three decoded frames match the live film page (30 dB or better)",
+   "status": "PASS",
+   "pass": true,
+   "detail": [
+    32.123847,
+    34.844974,
+    33.475894
+   ]
+  }
+ ],
+ "measured": {
+  "reimport": {
+   "checks": {
+    "one_armature": true,
+    "same_bones": true,
+    "same_parents": true,
+    "same_actions": true,
+    "same_durations": true,
+    "sockets_present": true,
+    "sockets_within_1mm": true
+   },
+   "durations": {
+    "hover": 4,
+    "landing": 3,
+    "liftoff": 3
+   },
+   "bones": 38,
+   "worst_socket_m": 0.000003,
+   "triangles": 56168,
+   "pass": true
+  },
+  "clearance": {
+   "max_depth_m": 0.00187,
+   "pairs": 803,
+   "poses": 67,
+   "named_poses_m": {
+    "bind": 0,
+    "idle": 0,
+    "crouch": 0,
+    "launch": 0,
+    "hover": 0,
+    "touchdown": 0,
+    "absorb": 0,
+    "stow": 0
+   },
+   "touching_within_tolerance": [
+    {
+     "pair": "tasset_side|cuisse_L",
+     "depth_m": 0.00187,
+     "pose": "liftoff@56"
+    }
+   ],
+   "calibration": {
+    "overlap_10mm_measured": 0.01003,
+    "gap_measured": 0
+   }
+  },
+  "session": {
+   "path": "grounded>liftoff liftoff>hover hover>landing landing>grounded",
+   "rejected": [
+    "grounded+land",
+    "grounded+move",
+    "liftoff+lift",
+    "liftoff+land",
+    "liftoff+move",
+    "hover+lift",
+    "hover+land",
+    "landing+lift",
+    "landing+move",
+    "grounded+land"
+   ],
+   "events": 34,
+   "fuzz": {
+    "sessions": 60,
+    "presses": 3761,
+    "bad": 0
+   }
+  },
+  "runtime": {
+   "sockets": {
+    "poses": 42,
+    "worst_m": 0.000002,
+    "worst_at": "hover@32 socket_contact_R",
+    "min_thrust_dot": 0.999999,
+    "worst_bone_m": 0.000008
+   },
+   "clips": {
+    "hover": {
+     "duration": 4,
+     "tracks": 40,
+     "moved_m": 0.362372
+    },
+    "landing": {
+     "duration": 3,
+     "tracks": 40,
+     "moved_m": 3.002514
+    },
+    "liftoff": {
+     "duration": 3,
+     "tracks": 40,
+     "moved_m": 2.899966
+    }
+   },
+   "loop": {
+    "duration": 4,
+    "worst_position_m": 0,
+    "worst_velocity_mps": 0.022021,
+    "worst_velocity_bone": "foot_R"
+   },
+   "landing": {
+    "lowest_m": -0.003,
+    "highest_lowest_m": 0,
+    "slide_m": 0.000628
+   },
+   "liftoff": {
+    "lowest_m": -0.000673,
+    "highest_lowest_m": 0,
+    "slide_m": 0.000117
+   },
+   "before_touch_m": 0.184528
+  },
+  "effects": {
+   "before": {
+    "plume": 0,
+    "ember": 0
+   },
+   "ignited": {
+    "plume": 0.339999,
+    "ember": 0.156
+   },
+   "launch": {
+    "plume": 1,
+    "ember": 0.983333
+   },
+   "hover": {
+    "plume": 0.54,
+    "ember": 0.6
+   },
+   "cut": {
+    "plume": 0,
+    "ember": 0.339167
+   },
+   "end": {
+    "plume": 0,
+    "ember": 0
+   },
+   "dust": {
+    "before": 14,
+    "after": 135,
+    "gone": 0
+   },
+   "peak": 287
+  },
+  "budget": {
+   "character": {
+    "calls": 111,
+    "triangles": 56088
+   },
+   "scene_peak": {
+    "draw_calls_with_shadows": 213,
+    "triangles_with_shadows": 112158,
+    "textures": 22,
+    "particles": 281
+   },
+   "glb_bytes": 1681932,
+   "texture_bytes": 134816,
+   "budget": {
+    "triangles_max": 60000,
+    "materials_max": 12,
+    "texture_bytes_max": 700000,
+    "texture_edge_max": 512,
+    "draw_calls_character_max": 120,
+    "bones_max": 48,
+    "glb_bytes_max": 1800000,
+    "scene_triangles_max": 120000,
+    "scene_draw_calls_max": 260
+   }
+  },
+  "cues": {
+   "events": 31
+  },
+  "play": {
+   "start": {
+    "state": "grounded",
+    "act": "Lift off",
+    "off": false,
+    "msg": "",
+    "lights": "0 of 3 beacons lit",
+    "hud": "On the rock"
+   },
+   "lift": {
+    "state": "liftoff",
+    "act": "Lift off",
+    "off": true,
+    "msg": "",
+    "lights": "0 of 3 beacons lit",
+    "hud": "Lifting off"
+   },
+   "press during lift-off": {
+    "state": "liftoff",
+    "act": "Lift off",
+    "off": true,
+    "msg": "Wait for the move to finish.",
+    "lights": "0 of 3 beacons lit",
+    "hud": "Lifting off"
+   },
+   "hover": {
+    "state": "hover",
+    "act": "Land",
+    "off": false,
+    "msg": "Wait for the move to finish.",
+    "lights": "0 of 3 beacons lit",
+    "hud": "Hovering"
+   },
+   "beacon 1": {
+    "state": "hover",
+    "act": "Land",
+    "off": false,
+    "msg": "Wait for the move to finish.",
+    "lights": "1 of 3 beacons lit",
+    "hud": "Hovering"
+   },
+   "land over water": {
+    "state": "hover",
+    "act": "Land",
+    "off": false,
+    "msg": "No ground below. Fly back to the landing disc.",
+    "lights": "1 of 3 beacons lit",
+    "hud": "Hovering"
+   },
+   "beacon 3": {
+    "state": "hover",
+    "act": "Land",
+    "off": false,
+    "msg": "No ground below. Fly back to the landing disc.",
+    "lights": "The Ninth Light is burning",
+    "hud": "Hovering"
+   },
+   "land": {
+    "state": "landing",
+    "act": "Lift off",
+    "off": true,
+    "msg": "No ground below. Fly back to the landing disc.",
+    "lights": "The Ninth Light is burning",
+    "hud": "Landing"
+   },
+   "down": {
+    "state": "grounded",
+    "act": "Lift off",
+    "off": false,
+    "msg": "No ground below. Fly back to the landing disc.",
+    "lights": "The Ninth Light is burning",
+    "hud": "On the rock"
+   }
+  },
+  "teaser": {
+   "frames": 432,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": "24/1",
+   "seconds": 18.005,
+   "bytes": 1842638,
+   "audio": "aac",
+   "sound": {
+    "pass": true,
+    "cues": [
+     {
+      "cue": "launch",
+      "t": 4.7133,
+      "ratio": 10.07,
+      "off_before": 1.2,
+      "off_after": 0.76,
+      "strongest_onset_ms": 8,
+      "pass": true
+     },
+     {
+      "cue": "touchdown",
+      "t": 13.375,
+      "ratio": 4.13,
+      "off_before": 0.87,
+      "off_after": 0.5,
+      "strongest_onset_ms": -13,
+      "pass": true
+     },
+     {
+      "cue": "answer-1",
+      "t": 8.45,
+      "ratio": 2.02,
+      "off_before": 1.14,
+      "off_after": 0.89,
+      "strongest_onset_ms": 19,
+      "pass": true
+     },
+     {
+      "cue": "answer-2",
+      "t": 9.45,
+      "ratio": 1.81,
+      "off_before": 0.87,
+      "off_after": 0.81,
+      "strongest_onset_ms": 40,
+      "pass": true
+     },
+     {
+      "cue": "answer-3",
+      "t": 10.45,
+      "ratio": 1.8,
+      "off_before": 0.91,
+      "off_after": 0.86,
+      "strongest_onset_ms": 29,
+      "pass": true
+     },
+     {
+      "cue": "tower",
+      "t": 16,
+      "ratio": 6.05,
+      "off_before": 1.13,
+      "off_after": 0.84,
+      "strongest_onset_ms": 8,
+      "pass": true
+     }
+    ],
+    "planted_half_second_late_passes": 0
+   },
+   "psnr_against_page_db": [
+    32.123847,
+    34.844974,
+    33.475894
+   ]
+  }
+ }
+}

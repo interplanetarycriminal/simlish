@@ -1,4 +1,4 @@
-# Interactive 3D experience
+# Workflow 3: Interactive 3D experience
 
 Ship a responsive browser scene with usable controls and a fallback.
 

@@ -1,0 +1,144 @@
+{
+  "asset": "lamplighter",
+  "platform": "browser, integrated GPU",
+  "limits": {
+    "file_mb": 2.0,
+    "triangles": 10000,
+    "vertices": 6000,
+    "source_reduction_min": 0.6,
+    "degenerate_triangles": 0,
+    "unreferenced_vertices": 0,
+    "primitives": 8,
+    "draw_calls_main_estimate": 8,
+    "material_slots": 7,
+    "textures": 24,
+    "texture_max_size": 512,
+    "joints_total": 64,
+    "joints_deform": 60,
+    "joints_per_primitive": 48,
+    "influences_per_vertex": 4,
+    "keyframes": 5000
+  },
+  "dimensions_m": {
+    "size": [
+      1.09,
+      1.86,
+      0.58
+    ],
+    "tolerance": 0.02
+  },
+  "alpha_modes_allowed": [
+    "OPAQUE",
+    "MASK",
+    "BLEND"
+  ],
+  "texture_memory": {
+    "format": "RGBA8",
+    "max_mib": 12
+  },
+  "uv": {
+    "allow_out_of_range": [
+      "tunic"
+    ],
+    "allow_overlap": [
+      "bronze"
+    ],
+    "overlap_max_fraction": 0.005
+  },
+  "texel_density": {
+    "min": 150,
+    "max": 1200,
+    "spread_max": 10
+  },
+  "weights": {
+    "sum_tolerance": 0.001
+  },
+  "root_joint": "root",
+  "clips": {
+    "fps": 30,
+    "loop_tolerance_deg": 0.5,
+    "loop_tolerance_m": 0.002,
+    "required": [
+      {
+        "name": "idle",
+        "min_s": 1.9,
+        "max_s": 2.1,
+        "loop": true,
+        "root_motion": "none"
+      },
+      {
+        "name": "walk",
+        "min_s": 0.9,
+        "max_s": 1.1,
+        "loop": true,
+        "root_motion": "none"
+      },
+      {
+        "name": "walk_rm",
+        "loop": true,
+        "root_motion": "present"
+      },
+      {
+        "name": "run_stop",
+        "root_motion": "present"
+      },
+      {
+        "name": "turn",
+        "root_motion": "present"
+      },
+      {
+        "name": "lift_off",
+        "root_motion": "present"
+      }
+    ]
+  },
+  "sockets": [
+    {
+      "name": "socket_lantern",
+      "parent": "hand_R",
+      "translation": [
+        -0.014,
+        -0.085,
+        0.045
+      ],
+      "tolerance_m": 0.002
+    },
+    {
+      "name": "socket_back",
+      "parent": "chest",
+      "translation": [
+        0.0,
+        0.02,
+        -0.16
+      ],
+      "tolerance_m": 0.002
+    },
+    {
+      "name": "socket_thruster_L",
+      "parent": "foot_L",
+      "translation": [
+        0.0,
+        -0.085,
+        -0.05
+      ],
+      "tolerance_m": 0.002
+    },
+    {
+      "name": "socket_thruster_R",
+      "parent": "foot_R",
+      "translation": [
+        0.0,
+        -0.085,
+        -0.05
+      ],
+      "tolerance_m": 0.002
+    }
+  ],
+  "events": {
+    "required": [
+      "thruster_glow",
+      "lantern_flare",
+      "footstep"
+    ]
+  }
+}

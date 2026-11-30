@@ -6,15 +6,15 @@
   "broken": 2
  },
  "catalogue": {
-  "nodes": 1810,
-  "edges": 3656,
+  "nodes": 6694,
+  "edges": 11186,
   "broken": 0,
   "edge_types": {
-   "contains": 1459,
-   "embeds": 71,
-   "imports": 112,
-   "links_to": 1553,
-   "mentions": 461
+   "contains": 5731,
+   "embeds": 143,
+   "imports": 477,
+   "links_to": 3336,
+   "mentions": 1499
   },
   "gaussian_top3": [
    "docs/3d-pipeline/gaussian-splatting.md#gaussian-splatting",
@@ -181,7 +181,7 @@
   {
    "check": "text query within budget",
    "pass": true,
-   "detail": "1486 chars"
+   "detail": "1467 chars"
   }
  ],
  "pass": true

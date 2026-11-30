@@ -34,11 +34,11 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="304" y="480" width="300" height="72" rx="13" class="panel"/><rect x="316" y="504" width="7" height="24" rx="3.5" fill="#087d73"/>
 <text x="332" y="512" font-size="16.5" font-weight="720">Motion owner</text><text x="332" y="532" font-size="13" font-weight="450" class="sub">Motion, GSAP or Theatre.js</text>
 <rect x="680" y="480" width="300" height="72" rx="13" class="panel"/><rect x="692" y="504" width="7" height="24" rx="3.5" fill="#087d73"/>
-<text x="708" y="522" font-size="17" font-weight="720">Sprite atlas or engine playback</text>
+<text x="708" y="522" font-size="15.3" font-weight="720">Sprite atlas or engine playback</text>
 <rect x="492" y="616" width="300" height="72" rx="13" class="panel"/><rect x="504" y="640" width="7" height="24" rx="3.5" fill="#087d73"/>
 <text x="520" y="648" font-size="16.5" font-weight="720">Optional accents</text><text x="520" y="668" font-size="13" font-weight="450" class="sub">Sakuga VFX</text>
 <rect x="492" y="752" width="300" height="54" rx="13" class="panel"/><rect x="504" y="767" width="7" height="24" rx="3.5" fill="#198047"/>
-<text x="520" y="785" font-size="17" font-weight="720">Play or render, then inspect</text>
+<text x="520" y="785" font-size="16.9" font-weight="720">Play or render, then inspect</text>
 <rect x="492" y="870" width="300" height="72" rx="13" class="panel"/><rect x="504" y="894" width="7" height="24" rx="3.5" fill="#198047"/>
-<text x="520" y="902" font-size="16.5" font-weight="720">Critique</text><text x="520" y="922" font-size="13" font-weight="450" class="sub">motionmaxxing or Hallmark; fix the owner, re-run</text>
+<text x="520" y="902" font-size="16.5" font-weight="720">Critique</text><text x="520" y="922" font-size="10.5" font-weight="450" class="sub">motionmaxxing or Hallmark; fix the owner, re-run</text>
 </svg>

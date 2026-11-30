@@ -1,0 +1,75 @@
+{
+ "schema_version": "1.0",
+ "performance_id": "walk-01",
+ "character_id": "example-lantern-keeper",
+ "character_version": 1,
+ "motion_source": {
+  "kind": "procedural",
+  "tool": "synthetic",
+  "version": "1",
+  "prompt": null,
+  "seed": 7,
+  "raw_file": "raw/walk.bvh",
+  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+ },
+ "consent": {
+  "subject": "none, synthetic motion",
+  "scope": "unrestricted",
+  "record": null
+ },
+ "clip_range": {
+  "start": 0,
+  "end": 2,
+  "source_fps": {
+   "num": 20,
+   "den": 1
+  },
+  "target_fps": {
+   "num": 24,
+   "den": 1
+  },
+  "frame_count": 48
+ },
+ "skeleton_map": {
+  "source": "bvh-22",
+  "target": "lantern-keeper-v1",
+  "bone_map_file": "maps/walk.json",
+  "rotation_order": "ZXY",
+  "units": "cm to m",
+  "up_axis": "Y"
+ },
+ "root_transform": {
+  "authority": "source",
+  "scale": 0.42,
+  "offset": [
+   0,
+   0,
+   0
+  ],
+  "locked_axes": []
+ },
+ "contacts": [
+  {
+   "foot": "left",
+   "start_frame": 0,
+   "end_frame": 11
+  }
+ ],
+ "facial_channel_map": null,
+ "voice_reference": null,
+ "tests": [
+  {
+   "name": "foot_slide",
+   "result": "PASS",
+   "evidence": "0.4 cm"
+  }
+ ],
+ "baked_action": {
+  "name": "walk",
+  "version": 1,
+  "frame_range": [
+   0,
+   47
+  ]
+ }
+}

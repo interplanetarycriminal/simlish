@@ -42,7 +42,7 @@ npx skills add alchaincyf/huashu-motion
 | Primary | Video composition, Animation, Creative direction |
 | Supporting | Shot planning, Media processing, Design critique |
 
-Skip when the film needs real people or live-action footage generated for you; every frame is drawn in code and real footage must be your own. Consider [hyperframes](hyperframes.md), [remotion](remotion.md), [onetake](onetake.md), [lemo-opuscar](lemo-opuscar.md), [anything2explainer](anything2explainer.md), [motion-canvas](motion-canvas.md), [motionmaxxing](motionmaxxing.md). Complementary tools include [gsap](gsap.md), [three-js](three-js.md), [ffmpeg](ffmpeg.md), [openscreen](openscreen.md).
+Skip when the film needs real people or live-action footage generated for you; every frame is drawn in code and real footage must be your own. Consider [hyperframes](hyperframes.md), [remotion](remotion.md), [onetake](onetake.md), [lemo-opuscar](lemo-opuscar.md), [anything2explainer](anything2explainer.md), [motion-canvas](motion-canvas.md), [motionmaxxing](motionmaxxing.md), [cinetic](cinetic.md), [cinecode](cinecode.md), [every-frame-is-code](every-frame-is-code.md). Complementary tools include [gsap](gsap.md), [three-js](three-js.md), [ffmpeg](ffmpeg.md), [openscreen](openscreen.md).
 
 Its own renderer driving local Chrome; uses GSAP, Canvas, three.js and SVG in one index.html.
 

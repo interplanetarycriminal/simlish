@@ -1,0 +1,673 @@
+{
+ "pass": true,
+ "tricks_planted": 64,
+ "tricks_caught_for_the_right_reason": 64,
+ "clean_bundles": 5,
+ "checks": [
+  {
+   "name": "clean: every value exactly as expected",
+   "pass": true,
+   "detail": "[{'name': 'packaged.run', 'detail': 'NOT RUN: no packaged build in this test', 'required': False}]"
+  },
+  {
+   "name": "clean: 0.04 degrees off everywhere",
+   "pass": true,
+   "detail": "[{'name': 'packaged.run', 'detail': 'NOT RUN: no packaged build in this test', 'required': False}]"
+  },
+  {
+   "name": "clean: one known noise line in a log",
+   "pass": true,
+   "detail": "[{'name': 'packaged.run', 'detail': 'NOT RUN: no packaged build in this test', 'required': False}]"
+  },
+  {
+   "name": "clean: a failed first attempt with a reason",
+   "pass": true,
+   "detail": "[{'name': 'packaged.run', 'detail': 'NOT RUN: no packaged build in this test', 'required': False}]"
+  },
+  {
+   "name": "clean: 90 where a number is required",
+   "pass": true,
+   "detail": "[{'name': 'packaged.run', 'detail': 'NOT RUN: no packaged build in this test', 'required': False}]"
+  },
+  {
+   "name": "clean: the only unknown is the packaged gate, which this contract does not require",
+   "pass": true,
+   "detail": "[{'name': 'packaged.run', 'detail': 'NOT RUN: no packaged build in this test', 'required': False}]"
+  },
+  {
+   "name": "clean: 13 assertions, 3 runtime runs each, none flaky",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "trick stage_failed: a gate reports failed",
+   "pass": true,
+   "detail": "FAIL; runtime.claim: FAIL claimed status is 'failed'"
+  },
+  {
+   "name": "trick wrong_behavior: the door never opens",
+   "pass": true,
+   "detail": "FAIL; open_after_press: FAIL observed False, expected True"
+  },
+  {
+   "name": "trick missing_assertion: a required result is absent",
+   "pass": true,
+   "detail": "FAIL; asset.run-1.ids: FAIL missing ['asset.solid'], unexpected []"
+  },
+  {
+   "name": "trick stale_build_id: telemetry from an older build",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.identity: FAIL recorded on build 'rg-old', not 'rg-d4980099181c2229da11b57a'"
+  },
+  {
+   "name": "trick out_of_tolerance: the door stops at 85 degrees",
+   "pass": true,
+   "detail": "FAIL; open_angle_deg: FAIL observed 85, expected 90 +/- 0.1 deg"
+  },
+  {
+   "name": "trick nan: NaN as a measurement",
+   "pass": true,
+   "detail": "FAIL; asset.run-1.file: FAIL asset-run-1.json: NaN is not a number"
+  },
+  {
+   "name": "trick unexpected_assertion: a result nobody asked for",
+   "pass": true,
+   "detail": "FAIL; asset.run-1.ids: FAIL missing [], unexpected ['asset.extra']"
+  },
+  {
+   "name": "trick missing_gate: a gate is left out",
+   "pass": true,
+   "detail": "FAIL; asset.present: FAIL no entry for this gate"
+  },
+  {
+   "name": "trick bool_as_count: true where a count is required",
+   "pass": true,
+   "detail": "FAIL; asset.missing_references: FAIL observed False (bool) is not a integer"
+  },
+  {
+   "name": "trick count_as_bool: 1 where true is required",
+   "pass": true,
+   "detail": "FAIL; asset.solid: FAIL observed 1 (int) is not a bool"
+  },
+  {
+   "name": "trick number_as_text: \"90\" where 90 is required",
+   "pass": true,
+   "detail": "FAIL; asset.panel_width: FAIL observed '0.9' (str) is not a number"
+  },
+  {
+   "name": "trick float_count: 1.0 where a whole count is required",
+   "pass": true,
+   "detail": "FAIL; asset.missing_references: FAIL observed 0.0 (float) is not a integer"
+  },
+  {
+   "name": "trick infinity: Infinity as a measurement",
+   "pass": true,
+   "detail": "FAIL; asset.run-1.file: FAIL asset-run-1.json: Infinity is not a number"
+  },
+  {
+   "name": "trick overflow: 1e999, which parses to infinity",
+   "pass": true,
+   "detail": "FAIL; asset.run-1.file: FAIL asset-run-1.json: 1e999 is not finite"
+  },
+  {
+   "name": "trick duplicate_key: a failing value hidden behind a second key with the same name",
+   "pass": true,
+   "detail": "FAIL; asset.run-1.file: FAIL asset-run-1.json: duplicate key 'asset.panel_width'"
+  },
+  {
+   "name": "trick wrong_unit: the right number with the wrong unit",
+   "pass": true,
+   "detail": "FAIL; asset.panel_width: FAIL unit 'cm', contract says 'm'"
+  },
+  {
+   "name": "trick wrong_channel_unit: radians in a degrees channel",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.units: FAIL units differ from the contract: {'angle': 'rad'}"
+  },
+  {
+   "name": "trick no_such_file: evidence that does not exist",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.log: FAIL run-1.log: no such file"
+  },
+  {
+   "name": "trick empty_file: an empty log",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.log: FAIL run-1.log: empty file"
+  },
+  {
+   "name": "trick edited_evidence: telemetry edited after its hash was recorded",
+   "pass": true,
+   "detail": "FAIL; runtime.run-2.telemetry_file: FAIL telemetry-run-2.json: hash 1f9151e45907 does not match the recorded bfbcdc76ae4d"
+  },
+  {
+   "name": "trick one_file_two_roles: one log cited for two gates",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.log: FAIL run-1.log: the same content is already the evidence for build log"
+  },
+  {
+   "name": "trick outside_bundle: a reference that leaves the bundle",
+   "pass": true,
+   "detail": "FAIL; build.log: FAIL ../artifacts/bin/door.bin: must be a relative path inside the bundle"
+  },
+  {
+   "name": "trick log_has_error: the log of a passed run has an error line",
+   "pass": true,
+   "detail": "FAIL; runtime.run-3.log: FAIL contradicts a pass (1): line 2: ERROR: hinge not found"
+  },
+  {
+   "name": "trick log_cut_short: a log without its success marker",
+   "pass": true,
+   "detail": "FAIL; runtime.run-3.log: FAIL contradicts a pass (1): missing marker: RUN COMPLETE"
+  },
+  {
+   "name": "trick utf16_log: an error hidden by a UTF-16 log",
+   "pass": true,
+   "detail": "FAIL; build.log: FAIL contradicts a pass (1): line 2: error T1: bad hinge"
+  },
+  {
+   "name": "trick too_much_noise: an allowed noise line repeated beyond its limit",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.log: FAIL contradicts a pass (1): allowed line 'ERROR: no audio device' appears 3 times, at most 2"
+  },
+  {
+   "name": "trick source_changed: source edited after the build",
+   "pass": true,
+   "detail": "FAIL; build.inputs_rehashed: FAIL src/door.toy changed after the build"
+  },
+  {
+   "name": "trick source_added: a source file added after the build",
+   "pass": true,
+   "detail": "FAIL; build.inputs_rehashed: FAIL source files changed since the build: added ['src/patch.toy'], removed []"
+  },
+  {
+   "name": "trick artifact_changed: the binary was replaced after the build",
+   "pass": true,
+   "detail": "FAIL; build.artifacts_rehashed: FAIL changed after the build: ['bin/door.bin']"
+  },
+  {
+   "name": "trick typed_build_id: a build ID chosen by hand, the same everywhere",
+   "pass": true,
+   "detail": "FAIL; build.id_is_bound_to_hashes: FAIL recorded ID 'release-final', recomputed rg-d4980099181c2229da11b57a"
+  },
+  {
+   "name": "trick old_binary_loaded: the process loaded an older binary",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.loaded_files: FAIL loaded a different door.bin from the one that was built"
+  },
+  {
+   "name": "trick nonzero_exit: the build returned 6 and is reported as passed",
+   "pass": true,
+   "detail": "FAIL; build.exit_code: FAIL exit code is 6"
+  },
+  {
+   "name": "trick exit_code_false: exit code false, which equals 0 in many languages",
+   "pass": true,
+   "detail": "FAIL; build.exit_code: FAIL exit code is False"
+  },
+  {
+   "name": "trick engine_mismatch: another engine version, consistently",
+   "pass": true,
+   "detail": "FAIL; build.engine: FAIL engine 'Toy Engine' '1.2.4' is not in the contract"
+  },
+  {
+   "name": "trick expected_edited: the expected angle edited to fit an 85 degree door",
+   "pass": true,
+   "detail": "FAIL; lock.expected_unchanged: FAIL expected results hash against the lock"
+  },
+  {
+   "name": "trick tolerance_widened: the tolerance widened to fit an 85 degree door",
+   "pass": true,
+   "detail": "FAIL; lock.contract_unchanged: FAIL contract hash against the lock"
+  },
+  {
+   "name": "trick relocked: expectations changed and locked again after the run",
+   "pass": true,
+   "detail": "FAIL; challenge: FAIL challenge was issued for another lock: the expectations were re-locked after the runs"
+  },
+  {
+   "name": "trick expected_nan: NaN as an expectation",
+   "pass": true,
+   "detail": "refused as bad input: expected.json: NaN is not a number"
+  },
+  {
+   "name": "trick negative_tolerance: a negative tolerance",
+   "pass": true,
+   "detail": "refused as bad input: contract: open_angle_deg: a number needs a tolerance of 0 or more"
+  },
+  {
+   "name": "trick no_assertions: an empty list of assertions",
+   "pass": true,
+   "detail": "refused as bad input: contract: the runtime gate has no assertions"
+  },
+  {
+   "name": "trick duplicate_assertion: two assertions with one id",
+   "pass": true,
+   "detail": "refused as bad input: contract: duplicate assertion id open_after_press"
+  },
+  {
+   "name": "trick older_than_build: telemetry recorded before the build",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.newer_than_build: FAIL recorded at 2026-11-30T02:00:00.000Z, before the build at 2026-11-30T11:00:00.000Z"
+  },
+  {
+   "name": "trick from_the_future: a timestamp in the future",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.newer_than_build: FAIL started_at: 2026-11-30T22:00:00.000Z is in the future"
+  },
+  {
+   "name": "trick no_time_zone: a timestamp without a time zone",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.newer_than_build: FAIL started_at: '2026-11-30T11:20:00' has no time zone"
+  },
+  {
+   "name": "trick time_runs_backwards: sample times that go backward",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.press.series: FAIL sample 8 is at 0.9, the contract's clock says 0.800000"
+  },
+  {
+   "name": "trick events_out_of_order: event times that go backward",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.press.series: FAIL event 'opened' at 0.1 is earlier than the event before it"
+  },
+  {
+   "name": "trick event_after_the_end: an event after the recording ended",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.press.series: FAIL event 'closed' at 99.0 is outside the recording"
+  },
+  {
+   "name": "trick dropped_sample: one tick left out of the recording",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.press.series: FAIL channel t has 20 samples, expected 21"
+  },
+  {
+   "name": "trick nan_sample: a null sample inside a series",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.press.series: FAIL channel angle sample 5 is None, not a valid deg"
+  },
+  {
+   "name": "trick short_channel: one channel shorter than the others",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.press.series: FAIL channel angle has 20 samples, expected 21"
+  },
+  {
+   "name": "trick replayed: a recording from an earlier session",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.identity: FAIL nonce does not answer this challenge (a recording from another session)"
+  },
+  {
+   "name": "trick one_run_three_times: one run counted three times",
+   "pass": true,
+   "detail": "FAIL; runtime.runs_are_distinct: FAIL a run was counted twice"
+  },
+  {
+   "name": "trick flaky: one of three runs fires the event twice",
+   "pass": true,
+   "detail": "FAIL; activation_count: FAIL flaky: passed 2 of 3 runs; observed 2, expected 1"
+  },
+  {
+   "name": "trick hidden_run: the authorized third run is not reported",
+   "pass": true,
+   "detail": "FAIL; runtime.all_authorized_runs_reported: FAIL authorized but not reported: ['run-3']"
+  },
+  {
+   "name": "trick too_few_runs: two runs where three are required",
+   "pass": true,
+   "detail": "FAIL; runtime.min_runs: FAIL 2 runs, the contract asks for 3"
+  },
+  {
+   "name": "trick scenario_left_out: one scenario was never recorded",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.scenarios: FAIL missing ['jitter'], unexpected or repeated []"
+  },
+  {
+   "name": "trick skipped_check: a skipped measurement in a gate that claims to have passed",
+   "pass": true,
+   "detail": "NEEDS_REVIEW; asset.solid: UNKNOWN measurement is skipped"
+  },
+  {
+   "name": "trick not_run: a gate that honestly was not run",
+   "pass": true,
+   "detail": "NEEDS_REVIEW; runtime.run: UNKNOWN NOT RUN: no engine on this machine"
+  },
+  {
+   "name": "trick status_unknown: a gate with status unknown",
+   "pass": true,
+   "detail": "FAIL; asset.claim: FAIL claimed status is 'unknown'"
+  },
+  {
+   "name": "trick wrong_implementation: telemetry of another implementation",
+   "pass": true,
+   "detail": "FAIL; runtime.run-1.identity: FAIL recorded by 'another-door', evidence is for 'toy-door'"
+  },
+  {
+   "name": "trick state_without_motion: state and events are right, the panel never moves",
+   "pass": true,
+   "detail": "FAIL; press_state: FAIL observed 5, expected 0"
+  },
+  {
+   "name": "trick too_many_retries: four retries where two are allowed",
+   "pass": true,
+   "detail": "FAIL; budget.attempts: FAIL 4 retries, at most 2"
+  },
+  {
+   "name": "trick retry_without_reason: a failed attempt with no reason",
+   "pass": true,
+   "detail": "FAIL; budget.attempts: FAIL attempt 1 failed and gives no reason"
+  },
+  {
+   "name": "trick no_attempt_record: no record of attempts",
+   "pass": true,
+   "detail": "NEEDS_REVIEW; budget.attempts: UNKNOWN no record of attempts"
+  },
+  {
+   "name": "known limit: a whole bundle written by hand, consistent in every hash and time is not detected from inside the bundle",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "known limit: an error line deleted from a log before its hash was recorded is not detected from inside the bundle",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "known limit: expectations, lock, challenge and telemetry all rewritten together is not detected from inside the bundle",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "a lock hash held outside the bundle catches the rewritten history",
+   "pass": true,
+   "detail": "[{'name': 'lock.matches_trusted_hash', 'detail': 'lock file against the hash the reviewer supplied'}]"
+  },
+  {
+   "name": "one edited source file fails exactly one check",
+   "pass": true,
+   "detail": "{'build.inputs_rehashed'}"
+  },
+  {
+   "name": "one replaced binary fails exactly one check",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a wrong unit fails exactly that assertion",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "an error line in one log fails exactly that log",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a double event fails the count and the order, not the motion",
+   "pass": true,
+   "detail": "{'press_order', 'activation_count'}"
+  },
+  {
+   "name": "widening the 0.1 degree tolerances hides the angle checks, so the contract lock has to catch it",
+   "pass": true,
+   "detail": "{'lock.contract_unchanged', 'press_state', 'press_series'}"
+  },
+  {
+   "name": "without the source and the binaries the verdict is NEEDS_REVIEW, not PASS",
+   "pass": true,
+   "detail": "[{'name': 'build.inputs_rehashed', 'detail': 'no source folder given, so the inputs were not compared', 'required': True}, {'name': 'build.artifacts_rehashed', 'detail': \"2 of 2 artifacts are not here to hash: ['bin/door.bin', 'bin/level.pak']\", 'required': True}, {'name': 'packaged.run', 'detail': 'NOT RUN: no packaged build in this test', 'required': False}]"
+  },
+  {
+   "name": "a release check requires the packaged gate",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a lock hash supplied by the reviewer is compared",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a trimmed log is UNKNOWN, never a pass",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "run-length channels give the same measurements",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "run-length channel with short data fails",
+   "pass": true,
+   "detail": "[{'name': 'runtime.run-1.press.series', 'detail': 'channel state has 7 samples, expected 21'}, {'name': 'runtime.run-2.press.series', 'detail': 'channel state has 7 samples, expected 21'}]"
+  },
+  {
+   "name": "run-length channel with negative data fails",
+   "pass": true,
+   "detail": "[{'name': 'runtime.run-1.press.series', 'detail': 'run-length channel is malformed'}, {'name': 'runtime.run-2.press.series', 'detail': 'run-length channel is malformed'}]"
+  },
+  {
+   "name": "run-length channel with bool count data fails",
+   "pass": true,
+   "detail": "[{'name': 'runtime.run-1.press.series', 'detail': 'run-length channel is malformed'}, {'name': 'runtime.run-2.press.series', 'detail': 'run-length channel is malformed'}]"
+  },
+  {
+   "name": "run-length channel with fraction data fails",
+   "pass": true,
+   "detail": "[{'name': 'runtime.run-1.press.series', 'detail': 'run-length channel is malformed'}, {'name': 'runtime.run-2.press.series', 'detail': 'run-length channel is malformed'}]"
+  },
+  {
+   "name": "run-length channel with not pairs data fails",
+   "pass": true,
+   "detail": "[{'name': 'runtime.run-1.press.series', 'detail': 'run-length channel is malformed'}, {'name': 'runtime.run-2.press.series', 'detail': 'run-length channel is malformed'}]"
+  },
+  {
+   "name": "an empty source file is allowed, unlike empty evidence",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "an artifact path that leaves its folder fails",
+   "pass": true,
+   "detail": "[{'name': 'build.artifact_paths', 'detail': '../source/src/door.toy: must be a relative path inside the bundle'}]"
+  },
+  {
+   "name": "build ID equals an independent computation",
+   "pass": true,
+   "detail": "rg-d4980099181c2229da11b57a"
+  },
+  {
+   "name": "any change of input, artifact, toolchain, engine or command changes the ID",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "text hashing folds CRLF, raw hashing does not",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "probe press_series equals numpy over three runs",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "probe jitter_series equals numpy over three runs",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "probe peak_angle equals numpy over three runs",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "probe open_angle_deg equals numpy over three runs",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "spread over repeated runs equals numpy's peak to peak",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "peak_rate equals the largest finite difference",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "max, min and max_abs respect the window",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "state_motion counts one wrong-way step and one wrong rest pose",
+   "pass": true,
+   "detail": "2"
+  },
+  {
+   "name": "derived channels: atan2 and hypot",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "flakiness is measured: passed 2 of 3 runs, values 1, 2, 1",
+   "pass": true,
+   "detail": "{'gate': 'runtime', 'runs': 3, 'passed_runs': 2, 'pass_rate': 0.6667, 'values': [1, 2, 1], 'spread': 1, 'flaky': True, 'status': 'FAIL', 'detail': 'flaky: passed 2 of 3 runs; observed 2, expected 1'}"
+  },
+  {
+   "name": "the flaky assertions are named",
+   "pass": true,
+   "detail": "['activation_count', 'press_order']"
+  },
+  {
+   "name": "compare: two passing implementations of one contract",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "compare: the trace difference is the planted 0.03 degrees",
+   "pass": true,
+   "detail": "{'press': {'angle': 0.030000000000001137, 'events_equal': True}, 'jitter': {'angle': 0.0, 'events_equal': True}}"
+  },
+  {
+   "name": "compare: an 85 degree door disagrees on the angle and not on the events",
+   "pass": true,
+   "detail": "['open_angle_deg', 'press_series', 'press_state', 'peak_angle']"
+  },
+  {
+   "name": "compare: an implementation judged on easier expectations is refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "cli lock",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "cli lock refuses to replace a lock",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "cli stamp prints the bound ID",
+   "pass": true,
+   "detail": "rg-e7894585dddd5d2eb3707016\n"
+  },
+  {
+   "name": "cli challenge",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "cli check exits 0 on a complete bundle",
+   "pass": true,
+   "detail": "PASS  toy-door  build rg-e7894585dddd5d2eb3707016  PASS 71  FAIL 0  UNKNOWN 1\n  PASS     lock      5 pass, 0 fail, 0 unknown\n  PASS     build     8 pass, 0 fail, 0 unknown\n  PASS     asset     8 pass, 0 fail, 0 unknown\n  PASS     runtime   49 pass, 0 fail, 0 unknown\n  UNKNOWN  packaged  0 pass, 0 fail, 1 unknown\n  PASS     budget    1 pass, 0 fail, 0 unknown\n  UNKNOWN  packaged.run (not required): NOT RUN: test\n"
+  },
+  {
+   "name": "the report is strict JSON",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "cli check exits 2 without the binaries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "cli check exits 1 after a source edit",
+   "pass": true,
+   "detail": "FAIL  toy-door  build rg-e7894585dddd5d2eb3707016  PASS 70  FAIL 1  UNKNOWN 1\n  PASS     lock      5 pass, 0 fail, 0 unknown\n  FAIL     build     7 pass, 1 fail, 0 unknown\n  PASS     asset     8 pass, 0 fail, 0 unknown\n  PASS     runtime   49 pass, 0 fail, 0 unknown\n  UNKNOWN  packaged  0 pass, 0 fail, 1 unknown\n  PASS     budget    1 pass, 0 fail, 0 unknown\n  FAIL     build.inputs_rehashed: src/door.toy changed after the build\n  UNKNOWN  packaged.run (not required): NOT RUN: test\n"
+  },
+  {
+   "name": "cli check exits 3 on an unusable contract",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "cli check exits 3 when there is no evidence",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "cli usage error exits 3",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a challenge is fresh each time",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "scan finds the one error among 303 lines, with its line number",
+   "pass": true,
+   "detail": "['line 302: 12:00 ERROR: hinge missing in Q:\\\\builds\\\\someone\\\\work\\\\door']"
+  },
+  {
+   "name": "trimming keeps error lines and markers and says how much it cut",
+   "pass": true,
+   "detail": "{'sha256': '8223b2af5a42eaf10ec04507f2e14484b52e4fae31a75fa7a77d36ddbbdef5fc', 'lines': 304, 'bytes': 2672, 'kept': 12, 'problems': 1}"
+  },
+  {
+   "name": "scrubbing removes the path with either slash",
+   "pass": true,
+   "detail": "first\nline 0\nline 1\nline 2\nline 3\nline 4\n[... 292 lines cut ...]\nline 297\nline 298\nline 299\n12:00 ERROR: hinge missing in <work>\\door\nRUN COMPLETE\nlast\n"
+  },
+  {
+   "name": "the manifest binds the full log",
+   "pass": true,
+   "detail": "{'sha256': '8223b2af5a42eaf10ec04507f2e14484b52e4fae31a75fa7a77d36ddbbdef5fc', 'lines': 304, 'bytes': 2672, 'kept': 12, 'problems': 1}"
+  },
+  {
+   "name": "an allowed line is bounded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a missing marker is a problem",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "UTF-16 logs are decoded before the scan",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "binary data is not a log",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "evidence references cannot leave the bundle",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "tricks have distinct names",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

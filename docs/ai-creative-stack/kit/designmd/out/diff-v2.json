@@ -1,0 +1,80 @@
+{
+  "tokens": {
+    "colors": {
+      "added": [
+        "info"
+      ],
+      "removed": [],
+      "modified": []
+    },
+    "typography": {
+      "added": [],
+      "removed": [],
+      "modified": []
+    },
+    "rounded": {
+      "added": [],
+      "removed": [
+        "full"
+      ],
+      "modified": []
+    },
+    "spacing": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "2xl"
+      ]
+    },
+    "motion": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "standard"
+      ]
+    },
+    "components": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "card",
+        "chip"
+      ]
+    },
+    "materials": {
+      "added": [],
+      "removed": [],
+      "modified": []
+    },
+    "lighting": {
+      "added": [],
+      "removed": [],
+      "modified": []
+    }
+  },
+  "meta": [],
+  "prose": {
+    "added": [],
+    "removed": [],
+    "changed": [
+      "Overview"
+    ]
+  },
+  "findings": {
+    "before": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 6
+    },
+    "after": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 7
+    },
+    "delta": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "regression": false
+}

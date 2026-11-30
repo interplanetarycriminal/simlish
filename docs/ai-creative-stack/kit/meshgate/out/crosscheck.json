@@ -1,0 +1,1030 @@
+{
+  "starter": {
+    "path": "augur/data/v12/verification/mesh_gate.py",
+    "sha256": "474a58320fcffa6da5e4ddd3cbd2ce05a7eed10d24776ed2ed2b3547cd042fd2",
+    "note": "imported and called unmodified; its CLI never returns PASS (exit 2 at best)"
+  },
+  "meshgate_version": "1.0.0",
+  "summary": {
+    "fixtures": 15,
+    "defect_fixtures": 6,
+    "starter_caught": 1,
+    "meshgate_caught": 6,
+    "clean_fixtures": 9,
+    "starter_false_fail": 3,
+    "meshgate_false_fail": 0,
+    "starter_refused": 2,
+    "starter_overall_pass_possible": false,
+    "meshgate_overall_pass": 7
+  },
+  "rows": [
+    {
+      "fixture": "cube20",
+      "truth": "clean 20 mm cube",
+      "defect_gate": null,
+      "starter": {
+        "overall": "NEEDS_REVIEW",
+        "checks": {
+          "numeric_hygiene": "PASS",
+          "bounds": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "UNKNOWN",
+          "closed_volume": "PASS",
+          "self_intersection": "UNKNOWN",
+          "wall_thickness_and_clearance": "UNKNOWN",
+          "rig_and_deformation": "UNKNOWN",
+          "target_import_and_playback": "UNKNOWN"
+        },
+        "evidence": {
+          "bounds": {
+            "actual_m": [
+              0.01999999955,
+              0.01999999955,
+              0.01999999955
+            ],
+            "expected_m": [
+              0.02,
+              0.02,
+              0.02
+            ],
+            "absolute_error_m": [
+              4.470348362e-10,
+              4.470348362e-10,
+              4.470348362e-10
+            ],
+            "tolerance_m": 1e-05
+          },
+          "edge_incidence": {
+            "boundary": 0,
+            "overconnected": 0,
+            "profile": "closed"
+          }
+        }
+      },
+      "meshgate": {
+        "overall": "PASS",
+        "gates": {
+          "runtime": "UNKNOWN",
+          "numeric_hygiene": "PASS",
+          "dimensions": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "PASS",
+          "self_intersection": "PASS",
+          "thickness_clearance": "PASS",
+          "solid": "PASS",
+          "delivery": "PASS"
+        },
+        "key_numbers": {
+          "edge_raw_boundary": 0,
+          "edge_welded_boundary": 0,
+          "crossing_pairs": 0,
+          "contact_pairs": 0,
+          "wall_min_mm": 20.0
+        }
+      },
+      "starter_false_fail": false,
+      "meshgate_false_fail": false
+    },
+    {
+      "fixture": "cube20_split_stl",
+      "truth": "clean cube, STL in mm with split vertices",
+      "defect_gate": null,
+      "starter": {
+        "overall": "FAIL",
+        "checks": {
+          "numeric_hygiene": "PASS",
+          "bounds": "PASS",
+          "edge_incidence": "FAIL",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "UNKNOWN",
+          "closed_volume": "FAIL",
+          "self_intersection": "UNKNOWN",
+          "wall_thickness_and_clearance": "UNKNOWN",
+          "rig_and_deformation": "UNKNOWN",
+          "target_import_and_playback": "UNKNOWN"
+        },
+        "evidence": {
+          "bounds": {
+            "actual_m": [
+              0.02,
+              0.02,
+              0.02
+            ],
+            "expected_m": [
+              0.02,
+              0.02,
+              0.02
+            ],
+            "absolute_error_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tolerance_m": 1e-05
+          },
+          "edge_incidence": {
+            "boundary": 36,
+            "overconnected": 0,
+            "profile": "closed"
+          }
+        }
+      },
+      "meshgate": {
+        "overall": "PASS",
+        "gates": {
+          "runtime": "UNKNOWN",
+          "numeric_hygiene": "PASS",
+          "dimensions": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "PASS",
+          "self_intersection": "PASS",
+          "thickness_clearance": "PASS",
+          "solid": "PASS",
+          "delivery": "PASS"
+        },
+        "key_numbers": {
+          "edge_raw_boundary": 36,
+          "edge_welded_boundary": 0,
+          "crossing_pairs": 0,
+          "contact_pairs": 0,
+          "wall_min_mm": 20.0
+        }
+      },
+      "starter_false_fail": true,
+      "meshgate_false_fail": false
+    },
+    {
+      "fixture": "open_box",
+      "truth": "intentional open box (open profile)",
+      "defect_gate": null,
+      "starter": {
+        "overall": "NEEDS_REVIEW",
+        "checks": {
+          "numeric_hygiene": "PASS",
+          "bounds": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "UNKNOWN",
+          "closed_volume": "N/A",
+          "self_intersection": "UNKNOWN",
+          "wall_thickness_and_clearance": "UNKNOWN",
+          "rig_and_deformation": "UNKNOWN",
+          "target_import_and_playback": "UNKNOWN"
+        },
+        "evidence": {
+          "bounds": {
+            "actual_m": [
+              0.01999999955,
+              0.01999999955,
+              0.01999999955
+            ],
+            "expected_m": [
+              0.02,
+              0.02,
+              0.02
+            ],
+            "absolute_error_m": [
+              4.470348362e-10,
+              4.470348362e-10,
+              4.470348362e-10
+            ],
+            "tolerance_m": 1e-05
+          },
+          "edge_incidence": {
+            "boundary": 4,
+            "overconnected": 0,
+            "profile": "open"
+          }
+        }
+      },
+      "meshgate": {
+        "overall": "PASS",
+        "gates": {
+          "runtime": "UNKNOWN",
+          "numeric_hygiene": "PASS",
+          "dimensions": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "PASS",
+          "self_intersection": "PASS",
+          "thickness_clearance": "N/A",
+          "solid": "N/A",
+          "delivery": "PASS"
+        },
+        "key_numbers": {
+          "edge_raw_boundary": 4,
+          "edge_welded_boundary": 4,
+          "crossing_pairs": 0,
+          "contact_pairs": 0
+        }
+      },
+      "starter_false_fail": false,
+      "meshgate_false_fail": false
+    },
+    {
+      "fixture": "cube_reversed_face",
+      "truth": "one face reversed",
+      "defect_gate": "winding",
+      "starter": {
+        "overall": "FAIL",
+        "checks": {
+          "numeric_hygiene": "PASS",
+          "bounds": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "FAIL",
+          "degeneracy": "PASS",
+          "connectivity": "UNKNOWN",
+          "closed_volume": "FAIL",
+          "self_intersection": "UNKNOWN",
+          "wall_thickness_and_clearance": "UNKNOWN",
+          "rig_and_deformation": "UNKNOWN",
+          "target_import_and_playback": "UNKNOWN"
+        },
+        "evidence": {
+          "bounds": {
+            "actual_m": [
+              0.01999999955,
+              0.01999999955,
+              0.01999999955
+            ],
+            "expected_m": [
+              0.02,
+              0.02,
+              0.02
+            ],
+            "absolute_error_m": [
+              4.470348362e-10,
+              4.470348362e-10,
+              4.470348362e-10
+            ],
+            "tolerance_m": 1e-05
+          },
+          "edge_incidence": {
+            "boundary": 0,
+            "overconnected": 0,
+            "profile": "closed"
+          }
+        }
+      },
+      "meshgate": {
+        "overall": "FAIL",
+        "gates": {
+          "runtime": "UNKNOWN",
+          "numeric_hygiene": "PASS",
+          "dimensions": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "FAIL",
+          "degeneracy": "PASS",
+          "connectivity": "PASS",
+          "self_intersection": "PASS",
+          "thickness_clearance": "UNKNOWN",
+          "solid": "FAIL",
+          "delivery": "PASS"
+        },
+        "key_numbers": {
+          "edge_raw_boundary": 0,
+          "edge_welded_boundary": 0,
+          "crossing_pairs": 0,
+          "contact_pairs": 0,
+          "wall_min_mm": 20.0
+        }
+      },
+      "starter_on_defect": "FAIL",
+      "meshgate_on_defect": "FAIL",
+      "starter_caught": true,
+      "meshgate_caught": true
+    },
+    {
+      "fixture": "overlap_boxes",
+      "truth": "two boxes overlapping in one mesh",
+      "defect_gate": "self_intersection",
+      "starter": {
+        "overall": "NEEDS_REVIEW",
+        "checks": {
+          "numeric_hygiene": "PASS",
+          "bounds": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "UNKNOWN",
+          "closed_volume": "PASS",
+          "self_intersection": "UNKNOWN",
+          "wall_thickness_and_clearance": "UNKNOWN",
+          "rig_and_deformation": "UNKNOWN",
+          "target_import_and_playback": "UNKNOWN"
+        },
+        "evidence": {
+          "bounds": {
+            "actual_m": [
+              0.02999999933,
+              0.02499999944,
+              0.02499999944
+            ],
+            "expected_m": [
+              0.03,
+              0.025,
+              0.025
+            ],
+            "absolute_error_m": [
+              6.705522526e-10,
+              5.587935462e-10,
+              5.587935462e-10
+            ],
+            "tolerance_m": 1e-05
+          },
+          "edge_incidence": {
+            "boundary": 0,
+            "overconnected": 0,
+            "profile": "closed"
+          }
+        }
+      },
+      "meshgate": {
+        "overall": "FAIL",
+        "gates": {
+          "runtime": "UNKNOWN",
+          "numeric_hygiene": "PASS",
+          "dimensions": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "PASS",
+          "self_intersection": "FAIL",
+          "thickness_clearance": "N/A",
+          "solid": "PASS",
+          "delivery": "PASS"
+        },
+        "key_numbers": {
+          "edge_raw_boundary": 0,
+          "edge_welded_boundary": 0,
+          "crossing_pairs": 12,
+          "contact_pairs": 6,
+          "wall_min_mm": 5.0
+        }
+      },
+      "starter_on_defect": "UNKNOWN",
+      "meshgate_on_defect": "FAIL",
+      "starter_caught": false,
+      "meshgate_caught": true
+    },
+    {
+      "fixture": "pushed_through",
+      "truth": "top face pushed through the bottom wall",
+      "defect_gate": "self_intersection",
+      "starter": {
+        "overall": "NEEDS_REVIEW",
+        "checks": {
+          "numeric_hygiene": "PASS",
+          "bounds": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "UNKNOWN",
+          "closed_volume": "PASS",
+          "self_intersection": "UNKNOWN",
+          "wall_thickness_and_clearance": "UNKNOWN",
+          "rig_and_deformation": "UNKNOWN",
+          "target_import_and_playback": "UNKNOWN"
+        },
+        "evidence": {
+          "bounds": {
+            "actual_m": [
+              0.01999999955,
+              0.01999999955,
+              0.02499999944
+            ],
+            "expected_m": [
+              0.02,
+              0.02,
+              0.025
+            ],
+            "absolute_error_m": [
+              4.470348362e-10,
+              4.470348362e-10,
+              5.587935462e-10
+            ],
+            "tolerance_m": 1e-05
+          },
+          "edge_incidence": {
+            "boundary": 0,
+            "overconnected": 0,
+            "profile": "closed"
+          }
+        }
+      },
+      "meshgate": {
+        "overall": "FAIL",
+        "gates": {
+          "runtime": "UNKNOWN",
+          "numeric_hygiene": "PASS",
+          "dimensions": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "PASS",
+          "self_intersection": "FAIL",
+          "thickness_clearance": "N/A",
+          "solid": "PASS",
+          "delivery": "PASS"
+        },
+        "key_numbers": {
+          "edge_raw_boundary": 0,
+          "edge_welded_boundary": 0,
+          "crossing_pairs": 32,
+          "contact_pairs": 24,
+          "wall_min_mm": 0.002459
+        }
+      },
+      "starter_on_defect": "UNKNOWN",
+      "meshgate_on_defect": "FAIL",
+      "starter_caught": false,
+      "meshgate_caught": true
+    },
+    {
+      "fixture": "touching_one_mesh",
+      "truth": "two cubes touching face to face (contact, no crossing)",
+      "defect_gate": null,
+      "starter": {
+        "overall": "NEEDS_REVIEW",
+        "checks": {
+          "numeric_hygiene": "PASS",
+          "bounds": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "UNKNOWN",
+          "closed_volume": "PASS",
+          "self_intersection": "UNKNOWN",
+          "wall_thickness_and_clearance": "UNKNOWN",
+          "rig_and_deformation": "UNKNOWN",
+          "target_import_and_playback": "UNKNOWN"
+        },
+        "evidence": {
+          "bounds": {
+            "actual_m": [
+              0.02999999933,
+              0.01999999955,
+              0.01999999955
+            ],
+            "expected_m": [
+              0.03,
+              0.02,
+              0.02
+            ],
+            "absolute_error_m": [
+              6.705522526e-10,
+              4.470348362e-10,
+              4.470348362e-10
+            ],
+            "tolerance_m": 1e-05
+          },
+          "edge_incidence": {
+            "boundary": 0,
+            "overconnected": 0,
+            "profile": "closed"
+          }
+        }
+      },
+      "meshgate": {
+        "overall": "NEEDS_REVIEW",
+        "gates": {
+          "runtime": "UNKNOWN",
+          "numeric_hygiene": "PASS",
+          "dimensions": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "PASS",
+          "self_intersection": "UNKNOWN",
+          "thickness_clearance": "N/A",
+          "solid": "PASS",
+          "delivery": "PASS"
+        },
+        "key_numbers": {
+          "edge_raw_boundary": 0,
+          "edge_welded_boundary": 0,
+          "crossing_pairs": 0,
+          "contact_pairs": 20,
+          "wall_min_mm": 10.0
+        }
+      },
+      "starter_false_fail": false,
+      "meshgate_false_fail": false
+    },
+    {
+      "fixture": "sphere",
+      "truth": "clean sphere",
+      "defect_gate": null,
+      "starter": {
+        "overall": "NEEDS_REVIEW",
+        "checks": {
+          "numeric_hygiene": "PASS",
+          "bounds": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "UNKNOWN",
+          "closed_volume": "PASS",
+          "self_intersection": "UNKNOWN",
+          "wall_thickness_and_clearance": "UNKNOWN",
+          "rig_and_deformation": "UNKNOWN",
+          "target_import_and_playback": "UNKNOWN"
+        },
+        "evidence": {
+          "bounds": {
+            "actual_m": [
+              0.01999999955,
+              0.01999999955,
+              0.01999999955
+            ],
+            "expected_m": [
+              0.02,
+              0.02,
+              0.02
+            ],
+            "absolute_error_m": [
+              4.470348362e-10,
+              4.470348362e-10,
+              4.470348362e-10
+            ],
+            "tolerance_m": 1e-05
+          },
+          "edge_incidence": {
+            "boundary": 0,
+            "overconnected": 0,
+            "profile": "closed"
+          }
+        }
+      },
+      "meshgate": {
+        "overall": "PASS",
+        "gates": {
+          "runtime": "UNKNOWN",
+          "numeric_hygiene": "PASS",
+          "dimensions": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "PASS",
+          "self_intersection": "PASS",
+          "thickness_clearance": "PASS",
+          "solid": "PASS",
+          "delivery": "PASS"
+        },
+        "key_numbers": {
+          "edge_raw_boundary": 0,
+          "edge_welded_boundary": 0,
+          "crossing_pairs": 0,
+          "contact_pairs": 0,
+          "wall_min_mm": 19.868335
+        }
+      },
+      "starter_false_fail": false,
+      "meshgate_false_fail": false
+    },
+    {
+      "fixture": "torus",
+      "truth": "clean torus",
+      "defect_gate": null,
+      "starter": {
+        "overall": "NEEDS_REVIEW",
+        "checks": {
+          "numeric_hygiene": "PASS",
+          "bounds": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "UNKNOWN",
+          "closed_volume": "PASS",
+          "self_intersection": "UNKNOWN",
+          "wall_thickness_and_clearance": "UNKNOWN",
+          "rig_and_deformation": "UNKNOWN",
+          "target_import_and_playback": "UNKNOWN"
+        },
+        "evidence": {
+          "bounds": {
+            "actual_m": [
+              0.02600000054,
+              0.02600000054,
+              0.006000000052
+            ],
+            "expected_m": [
+              0.026,
+              0.026,
+              0.006
+            ],
+            "absolute_error_m": [
+              5.364418042e-10,
+              5.364418042e-10,
+              5.215406405e-11
+            ],
+            "tolerance_m": 1e-05
+          },
+          "edge_incidence": {
+            "boundary": 0,
+            "overconnected": 0,
+            "profile": "closed"
+          }
+        }
+      },
+      "meshgate": {
+        "overall": "NEEDS_REVIEW",
+        "gates": {
+          "runtime": "UNKNOWN",
+          "numeric_hygiene": "PASS",
+          "dimensions": "UNKNOWN",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "PASS",
+          "self_intersection": "PASS",
+          "thickness_clearance": "PASS",
+          "solid": "PASS",
+          "delivery": "PASS"
+        },
+        "key_numbers": {
+          "edge_raw_boundary": 0,
+          "edge_welded_boundary": 0,
+          "crossing_pairs": 0,
+          "contact_pairs": 0,
+          "wall_min_mm": 5.935324
+        }
+      },
+      "starter_false_fail": false,
+      "meshgate_false_fail": false
+    },
+    {
+      "fixture": "hollow_thin_wall",
+      "truth": "hollow box, 0.4 mm wall vs 1 mm minimum",
+      "defect_gate": "thickness_clearance",
+      "starter": {
+        "overall": "NEEDS_REVIEW",
+        "checks": {
+          "numeric_hygiene": "PASS",
+          "bounds": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "UNKNOWN",
+          "closed_volume": "PASS",
+          "self_intersection": "UNKNOWN",
+          "wall_thickness_and_clearance": "UNKNOWN",
+          "rig_and_deformation": "UNKNOWN",
+          "target_import_and_playback": "UNKNOWN"
+        },
+        "evidence": {
+          "bounds": {
+            "actual_m": [
+              0.01999999955,
+              0.01999999955,
+              0.01999999955
+            ],
+            "expected_m": [
+              0.02,
+              0.02,
+              0.02
+            ],
+            "absolute_error_m": [
+              4.470348362e-10,
+              4.470348362e-10,
+              4.470348362e-10
+            ],
+            "tolerance_m": 1e-05
+          },
+          "edge_incidence": {
+            "boundary": 0,
+            "overconnected": 0,
+            "profile": "closed"
+          }
+        }
+      },
+      "meshgate": {
+        "overall": "FAIL",
+        "gates": {
+          "runtime": "UNKNOWN",
+          "numeric_hygiene": "PASS",
+          "dimensions": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "PASS",
+          "self_intersection": "PASS",
+          "thickness_clearance": "FAIL",
+          "solid": "PASS",
+          "delivery": "PASS"
+        },
+        "key_numbers": {
+          "edge_raw_boundary": 0,
+          "edge_welded_boundary": 0,
+          "crossing_pairs": 0,
+          "contact_pairs": 0,
+          "wall_min_mm": 0.399999
+        }
+      },
+      "starter_on_defect": "UNKNOWN",
+      "meshgate_on_defect": "FAIL",
+      "starter_caught": false,
+      "meshgate_caught": true
+    },
+    {
+      "fixture": "assembly_gap",
+      "truth": "two parts, 0.2 mm gap vs 0.5 mm clearance",
+      "defect_gate": "thickness_clearance",
+      "starter": {
+        "overall": "REFUSED",
+        "error": "ValueError: Only one mesh instance supported; inspect assemblies per part",
+        "checks": {}
+      },
+      "meshgate": {
+        "overall": "FAIL",
+        "gates": {
+          "runtime": "UNKNOWN",
+          "numeric_hygiene": "PASS",
+          "dimensions": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "PASS",
+          "self_intersection": "PASS",
+          "thickness_clearance": "FAIL",
+          "solid": "PASS",
+          "delivery": "PASS"
+        },
+        "key_numbers": {
+          "edge_raw_boundary": 0,
+          "edge_welded_boundary": 0,
+          "crossing_pairs": 0,
+          "contact_pairs": 0,
+          "wall_min_mm": 20.0,
+          "clearance_mm": 0.2
+        }
+      },
+      "starter_on_defect": "REFUSED",
+      "meshgate_on_defect": "FAIL",
+      "starter_caught": false,
+      "meshgate_caught": true
+    },
+    {
+      "fixture": "assembly_touch_allowed",
+      "truth": "two parts touching, contact allowed",
+      "defect_gate": null,
+      "starter": {
+        "overall": "REFUSED",
+        "error": "ValueError: Only one mesh instance supported; inspect assemblies per part",
+        "checks": {}
+      },
+      "meshgate": {
+        "overall": "PASS",
+        "gates": {
+          "runtime": "UNKNOWN",
+          "numeric_hygiene": "PASS",
+          "dimensions": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "PASS",
+          "self_intersection": "PASS",
+          "thickness_clearance": "PASS",
+          "solid": "PASS",
+          "delivery": "PASS"
+        },
+        "key_numbers": {
+          "edge_raw_boundary": 0,
+          "edge_welded_boundary": 0,
+          "crossing_pairs": 0,
+          "contact_pairs": 0,
+          "wall_min_mm": 10.0,
+          "clearance_mm": 0.0
+        }
+      },
+      "starter_false_fail": false,
+      "meshgate_false_fail": false
+    },
+    {
+      "fixture": "rotated_block_oriented",
+      "truth": "30 x 20 x 10 mm block rotated 30 degrees",
+      "defect_gate": null,
+      "starter": {
+        "overall": "FAIL",
+        "checks": {
+          "numeric_hygiene": "PASS",
+          "bounds": "FAIL",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "UNKNOWN",
+          "closed_volume": "PASS",
+          "self_intersection": "UNKNOWN",
+          "wall_thickness_and_clearance": "UNKNOWN",
+          "rig_and_deformation": "UNKNOWN",
+          "target_import_and_playback": "UNKNOWN"
+        },
+        "evidence": {
+          "bounds": {
+            "actual_m": [
+              0.03098076142,
+              0.01999999955,
+              0.02366025351
+            ],
+            "expected_m": [
+              0.02,
+              0.02,
+              0.02
+            ],
+            "absolute_error_m": [
+              0.01098076142,
+              4.470348362e-10,
+              0.003660253509
+            ],
+            "tolerance_m": 1e-05
+          },
+          "edge_incidence": {
+            "boundary": 0,
+            "overconnected": 0,
+            "profile": "closed"
+          }
+        }
+      },
+      "meshgate": {
+        "overall": "PASS",
+        "gates": {
+          "runtime": "UNKNOWN",
+          "numeric_hygiene": "PASS",
+          "dimensions": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "PASS",
+          "self_intersection": "PASS",
+          "thickness_clearance": "N/A",
+          "solid": "PASS",
+          "delivery": "PASS"
+        },
+        "key_numbers": {
+          "edge_raw_boundary": 0,
+          "edge_welded_boundary": 0,
+          "crossing_pairs": 0,
+          "contact_pairs": 0,
+          "wall_min_mm": 10.0
+        }
+      },
+      "starter_false_fail": true,
+      "meshgate_false_fail": false
+    },
+    {
+      "fixture": "skinned_ok",
+      "truth": "skinned column, valid weights",
+      "defect_gate": null,
+      "starter": {
+        "overall": "FAIL",
+        "checks": {
+          "numeric_hygiene": "PASS",
+          "bounds": "PASS",
+          "edge_incidence": "FAIL",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "UNKNOWN",
+          "closed_volume": "FAIL",
+          "self_intersection": "UNKNOWN",
+          "wall_thickness_and_clearance": "UNKNOWN",
+          "rig_and_deformation": "UNKNOWN",
+          "target_import_and_playback": "UNKNOWN"
+        },
+        "evidence": {
+          "bounds": {
+            "actual_m": [
+              0.01999999955,
+              0.07999999821,
+              0.01999999955
+            ],
+            "expected_m": [
+              0.02,
+              0.08,
+              0.02
+            ],
+            "absolute_error_m": [
+              4.470348362e-10,
+              1.788139345e-09,
+              4.470348362e-10
+            ],
+            "tolerance_m": 1e-05
+          },
+          "edge_incidence": {
+            "boundary": 48,
+            "overconnected": 0,
+            "profile": "closed"
+          }
+        }
+      },
+      "meshgate": {
+        "overall": "PASS",
+        "gates": {
+          "runtime": "UNKNOWN",
+          "numeric_hygiene": "PASS",
+          "dimensions": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "PASS",
+          "self_intersection": "PASS",
+          "thickness_clearance": "N/A",
+          "solid": "N/A",
+          "delivery": "PASS"
+        },
+        "key_numbers": {
+          "edge_raw_boundary": 48,
+          "edge_welded_boundary": 0,
+          "crossing_pairs": 0,
+          "contact_pairs": 0,
+          "bad_weight_sums": 0,
+          "zero_influence": 0
+        }
+      },
+      "starter_false_fail": true,
+      "meshgate_false_fail": false
+    },
+    {
+      "fixture": "skinned_bad_weights",
+      "truth": "skinned column, 4 bad weight sums, 1 zero-influence vertex",
+      "defect_gate": "delivery",
+      "starter": {
+        "overall": "FAIL",
+        "checks": {
+          "numeric_hygiene": "PASS",
+          "bounds": "PASS",
+          "edge_incidence": "FAIL",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "UNKNOWN",
+          "closed_volume": "FAIL",
+          "self_intersection": "UNKNOWN",
+          "wall_thickness_and_clearance": "UNKNOWN",
+          "rig_and_deformation": "UNKNOWN",
+          "target_import_and_playback": "UNKNOWN"
+        },
+        "evidence": {
+          "bounds": {
+            "actual_m": [
+              0.01999999955,
+              0.07999999821,
+              0.01999999955
+            ],
+            "expected_m": [
+              0.02,
+              0.08,
+              0.02
+            ],
+            "absolute_error_m": [
+              4.470348362e-10,
+              1.788139345e-09,
+              4.470348362e-10
+            ],
+            "tolerance_m": 1e-05
+          },
+          "edge_incidence": {
+            "boundary": 48,
+            "overconnected": 0,
+            "profile": "closed"
+          }
+        }
+      },
+      "meshgate": {
+        "overall": "FAIL",
+        "gates": {
+          "runtime": "UNKNOWN",
+          "numeric_hygiene": "PASS",
+          "dimensions": "PASS",
+          "edge_incidence": "PASS",
+          "winding": "PASS",
+          "degeneracy": "PASS",
+          "connectivity": "PASS",
+          "self_intersection": "PASS",
+          "thickness_clearance": "N/A",
+          "solid": "N/A",
+          "delivery": "FAIL"
+        },
+        "key_numbers": {
+          "edge_raw_boundary": 48,
+          "edge_welded_boundary": 0,
+          "crossing_pairs": 0,
+          "contact_pairs": 0,
+          "bad_weight_sums": 4,
+          "zero_influence": 1
+        }
+      },
+      "starter_on_defect": "UNKNOWN",
+      "meshgate_on_defect": "FAIL",
+      "starter_caught": false,
+      "meshgate_caught": true
+    }
+  ]
+}

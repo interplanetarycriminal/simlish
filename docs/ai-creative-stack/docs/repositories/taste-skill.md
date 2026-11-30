@@ -39,7 +39,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-fro
 | Primary | Creative direction |
 | Supporting | Design critique, Frontend implementation |
 
-Skip when a mature design direction already exists. Consider [anthropic-frontend](anthropic-frontend.md), [hallmark](hallmark.md), [ui-ux-pro-max](ui-ux-pro-max.md), [mengto-skills](mengto-skills.md). Complementary tools include [impeccable](impeccable.md).
+Skip when a mature design direction already exists. Consider [anthropic-frontend](anthropic-frontend.md), [hallmark](hallmark.md), [ui-ux-pro-max](ui-ux-pro-max.md), [mengto-skills](mengto-skills.md), [unslop](unslop.md). Complementary tools include [impeccable](impeccable.md).
 
 No native integration with catalogue peers is asserted. Examples using another tool are proposed handoffs.
 

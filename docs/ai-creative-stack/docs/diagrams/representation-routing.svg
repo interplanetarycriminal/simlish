@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1284 868" role="img" aria-labelledby="title desc">
+<title id="title">Where the rule lives</title><desc id="desc">Choose the surface this project can inspect, test and reopen. Every route meets one contract.</desc>
+<style>
+svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:#152137} .sub{fill:#465773} .line{stroke:#62738d;fill:none;stroke-width:2} .dash{stroke-dasharray:6 5} .panel{fill:#fff;stroke:#d0d9e7} .lab{fill:#fbfcff} .arrow{fill:#62738d}
+@media(prefers-color-scheme:dark){.bg{fill:#101829} text{fill:#f2f5fb} .sub{fill:#c2cee1} .line{stroke:#a4b7d1} .panel{fill:#182439;stroke:#435570} .lab{fill:#101829} .arrow{fill:#a4b7d1}}
+</style>
+<defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path class="arrow" d="M0 0 7 3.5 0 7z"/></marker></defs>
+<rect width="1284" height="868" rx="22" class="bg"/>
+<text x="36" y="48" font-size="29" font-weight="750">Where the rule lives</text>
+<text x="37" y="75" font-size="15" font-weight="450" class="sub">Choose the surface this project can inspect, test and reopen. Every route meets one contract.</text>
+<path d="M454 180 V212 H642 V242" class="line" marker-end="url(#end)"/>
+<path d="M830 180 V212 H642 V242" class="line" marker-end="url(#end)"/>
+<path d="M642 298 V330 H266 V360" class="line" marker-end="url(#end)"/>
+<path d="M642 298 V360" class="line" marker-end="url(#end)"/>
+<path d="M642 298 V330 H1018 V360" class="line" marker-end="url(#end)"/>
+<path d="M266 434 V466 H642 V496" class="line" marker-end="url(#end)"/>
+<path d="M642 434 V496" class="line" marker-end="url(#end)"/>
+<path d="M1018 434 V466 H642 V496" class="line" marker-end="url(#end)"/>
+<path d="M642 570 V632" class="line" marker-end="url(#end)"/>
+<path d="M642 688 V750" class="line" marker-end="url(#end)"/>
+<path d="M792 661 H1204 V271 H794" class="line" marker-end="url(#end)"/>
+<rect x="648" y="711" width="33" height="20" rx="5" class="lab"/><text x="654" y="725" font-size="12.5" font-weight="560" class="sub">yes</text>
+<rect x="796" y="638" width="26" height="20" rx="5" class="lab"/><text x="802" y="652" font-size="12.5" font-weight="560" class="sub">no</text>
+<rect x="304" y="108" width="300" height="72" rx="13" class="panel"/><rect x="316" y="132" width="7" height="24" rx="3.5" fill="#733ed0"/>
+<text x="332" y="140" font-size="16.5" font-weight="720">Feature spec</text><text x="332" y="160" font-size="13" font-weight="450" class="sub">states, cases, limits</text>
+<rect x="680" y="108" width="300" height="72" rx="13" class="panel"/><rect x="692" y="132" width="7" height="24" rx="3.5" fill="#596b84"/>
+<text x="708" y="140" font-size="16.5" font-weight="720">Installed tools</text><text x="708" y="160" font-size="13" font-weight="450" class="sub">discovered, not assumed</text>
+<rect x="492" y="244" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M508 262 L517 271 L508 280 L499 271Z" fill="#596b84"/>
+<text x="520" y="277" font-size="17" font-weight="720">What does the rule need?</text>
+<rect x="116" y="362" width="300" height="72" rx="13" class="panel"/><rect x="128" y="386" width="7" height="24" rx="3.5" fill="#a05212"/>
+<text x="144" y="394" font-size="16.5" font-weight="720">Native code</text><text x="144" y="414" font-size="13" font-weight="450" class="sub">state, time, resources</text>
+<rect x="492" y="362" width="300" height="72" rx="13" class="panel"/><rect x="504" y="386" width="7" height="24" rx="3.5" fill="#2363cf"/>
+<text x="520" y="394" font-size="16.5" font-weight="720">Visual graph</text><text x="520" y="414" font-size="13" font-weight="450" class="sub">wiring, look, small edits</text>
+<rect x="868" y="362" width="300" height="72" rx="13" class="panel"/><rect x="880" y="386" width="7" height="24" rx="3.5" fill="#087d73"/>
+<text x="896" y="394" font-size="16.5" font-weight="720">Generated content</text><text x="896" y="414" font-size="13" font-weight="450" class="sub">PCG or editor script</text>
+<rect x="492" y="498" width="300" height="72" rx="13" class="panel"/><rect x="504" y="522" width="7" height="24" rx="3.5" fill="#733ed0"/>
+<text x="520" y="530" font-size="16.5" font-weight="720">One acceptance contract</text><text x="520" y="550" font-size="13" font-weight="450" class="sub">same cases</text>
+<rect x="492" y="634" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M508 652 L517 661 L508 670 L499 661Z" fill="#596b84"/>
+<text x="520" y="667" font-size="17" font-weight="720">Behavior passes in play?</text>
+<rect x="492" y="752" width="300" height="72" rx="13" class="panel"/><rect x="504" y="776" width="7" height="24" rx="3.5" fill="#198047"/>
+<text x="520" y="784" font-size="16.5" font-weight="720">Keep the route</text><text x="520" y="804" font-size="13" font-weight="450" class="sub">with its evidence</text>
+</svg>

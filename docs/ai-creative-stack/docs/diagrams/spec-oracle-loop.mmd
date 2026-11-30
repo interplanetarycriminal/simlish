@@ -1,0 +1,33 @@
+%% render: auto
+%% title: Spec and oracle loop
+%% desc: Public sources first, one read-only tool only if needed, then spec, independent build and oracle check.
+flowchart TD
+    A["Authorized question • scope manifest, target hash"]:::slate
+    B{"Docs or source enough?"}:::slate
+    C["One read-only tool • scoped observations"]:::rose
+    D["Evidence ledger • observed, inferred, unresolved"]:::amber
+    E["Approved spec • behavior in your own words"]:::purple
+    G["Oracle fixtures • published, owner-approved"]:::teal
+    F["Independent implementation • from the spec only"]:::blue
+    H["oraclegate run • oracle locked by hash"]:::teal
+    I{"All cases pass?"}:::slate
+    J["Deliver • spec, report, limits, redacted ledger"]:::green
+    A --> B
+    B -->|yes| D
+    B -->|no| C
+    C --> D
+    D --> E
+    E --> G
+    E --> F
+    G --> H
+    F --> H
+    H --> I
+    I -->|yes| J
+    I -.->|no, within budget| F
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

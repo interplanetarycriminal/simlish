@@ -1,0 +1,51 @@
+{
+ "schema_version": "1.0",
+ "edit_id": "pier-night",
+ "timeline_version": 1,
+ "picture_lock_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+ "rational_fps": {
+  "num": 24,
+  "den": 1
+ },
+ "clips": [
+  {
+   "shot_id": "S01",
+   "source_range": [
+    0,
+    48
+   ],
+   "target_range": [
+    0,
+    48
+   ],
+   "speed_map": null
+  }
+ ],
+ "retime": [],
+ "upscale": [],
+ "grade": {
+  "transform_chain": [
+   "Linear Rec.709 to AgX",
+   "AgX to sRGB"
+  ],
+  "lut": null,
+  "display_target": "sRGB 100 nits"
+ },
+ "audio": [
+  {
+   "stem": "ambience",
+   "file": "sea.wav",
+   "offset_samples": 0,
+   "source": "recorded",
+   "license": "own recording"
+  }
+ ],
+ "captions": [],
+ "export": {
+  "codec": "h264",
+  "container": "mp4",
+  "pixel_format": "yuv420p",
+  "color_tags": "bt709",
+  "loudness_lufs": -16
+ }
+}

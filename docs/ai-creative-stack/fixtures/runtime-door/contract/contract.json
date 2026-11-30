@@ -1,0 +1,911 @@
+{
+ "schema": "runtimegate.contract/1",
+ "id": "runtime-door",
+ "version": 1,
+ "title": "A hinged door operated by one lever switch",
+ "frame": {
+  "origin": "hinge axis at floor level",
+  "along": "from the hinge axis toward the latch edge of the closed panel",
+  "swing": "horizontal, toward the side the panel opens to",
+  "up": "vertical",
+  "angle": "atan2(panel direction along swing, panel direction along along), in degrees; 0 closed, 90 open",
+  "lever": "elevation of the lever arm in degrees, pointing away from the swing side; +30 when the target is open, -30 when it is closed"
+ },
+ "parameters": {
+  "open_angle_deg": 90,
+  "travel_seconds": 1.2,
+  "profile": "angle = open_angle * (3p^2 - 2p^3), p linear in world time",
+  "debounce_seconds": 0.04,
+  "panel_m": [0.9, 2.0, 0.05],
+  "lever_deg": 30
+ },
+ "states": ["closed", "opening", "open", "closing"],
+ "transitions": [
+  ["closed", "press", "opening"],
+  ["opening", "press", "closing"],
+  ["open", "press", "closing"],
+  ["closing", "press", "opening"],
+  ["opening", "p reaches 1", "open"],
+  ["closing", "p reaches 0", "closed"],
+  ["opening", "contact", "closing"],
+  ["closing", "contact", "opening"],
+  ["any", "reset", "closed"]
+ ],
+ "rules": [
+  "A press always moves toward the other end. While the door moves it reverses from the current pose, with no jump.",
+  "A press less than debounce_seconds after the last accepted press is ignored. It reports press_ignored and does not extend the window.",
+  "An obstacle at an angle cannot be passed. On contact the door reports blocked and reverses at the exact contact time, even between ticks.",
+  "Reset sets the closed pose at once, stops all motion, removes the obstacle and forgets the last press. It reports reset and nothing else.",
+  "Pose is a function of world time. It must not depend on the number or length of ticks.",
+  "Inputs are applied between ticks, after the sample of that tick. Events carry the world time at which they were reported.",
+  "Telemetry comes from the transforms and bodies of the running scene. The state the implementation reports is recorded beside them."
+ ],
+ "events": ["pressed", "press_ignored", "opening", "opened", "closing", "closed", "blocked", "reset"],
+ "engines": [
+  {"name": "three.js", "version": "0.187.0", "log_profiles": {"build": "node-check", "runtime": "browser"}},
+  {"name": "Unreal Engine", "version": "5.7.3", "log_profiles": {"build": "unreal-build", "runtime": "unreal-automation"}}
+ ],
+ "units": {"t": "s", "angle": "deg", "tip_along": "m", "tip_swing": "m", "lever": "deg", "doorway_blocked": "bool", "state": "enum"},
+ "derived": [
+  {"channel": "tip_angle", "op": "atan2_deg", "args": ["tip_swing", "tip_along"], "unit": "deg"},
+  {"channel": "tip_radius", "op": "hypot", "args": ["tip_along", "tip_swing"], "unit": "m"}
+ ],
+ "time_tolerance": 0.0005,
+ "scenarios": [
+  {"id": "open_once", "about": "One press on a closed door.", "ticks": 132, "dt_pattern": [[1, 60]], "inputs": [{"tick": 30, "action": "press"}]},
+  {
+   "id": "toggle_cycle",
+   "about": "Press to open, press again to close.",
+   "ticks": 240,
+   "dt_pattern": [[1, 60]],
+   "inputs": [{"tick": 30, "action": "press"}, {"tick": 138, "action": "press"}]
+  },
+  {
+   "id": "press_while_opening",
+   "about": "A press during opening reverses the door from where it is.",
+   "ticks": 162,
+   "dt_pattern": [[1, 60]],
+   "inputs": [{"tick": 30, "action": "press"}, {"tick": 84, "action": "press"}]
+  },
+  {
+   "id": "press_while_closing",
+   "about": "A press during closing reverses the door from where it is.",
+   "ticks": 222,
+   "dt_pattern": [[1, 60]],
+   "inputs": [{"tick": 30, "action": "press"}, {"tick": 120, "action": "press"}, {"tick": 156, "action": "press"}]
+  },
+  {
+   "id": "blocked_closing",
+   "about": "An obstacle at 14.0625 degrees. The closing door touches it and reverses to open.",
+   "ticks": 246,
+   "dt_pattern": [[1, 60]],
+   "inputs": [{"tick": 30, "action": "press"}, {"tick": 110, "action": "obstruct", "angle_deg": 14.0625}, {"tick": 120, "action": "press"}]
+  },
+  {
+   "id": "blocked_opening",
+   "about": "An obstacle at 75.9375 degrees. The opening door touches it and reverses to closed.",
+   "ticks": 162,
+   "dt_pattern": [[1, 60]],
+   "inputs": [{"tick": 10, "action": "obstruct", "angle_deg": 75.9375}, {"tick": 30, "action": "press"}]
+  },
+  {
+   "id": "reset_while_moving",
+   "about": "Reset at mid travel, when the panel moves fastest. It must stay closed and then open normally.",
+   "ticks": 204,
+   "dt_pattern": [[1, 60]],
+   "inputs": [{"tick": 30, "action": "press"}, {"tick": 66, "action": "reset"}, {"tick": 120, "action": "press"}]
+  },
+  {
+   "id": "repeat_cycles",
+   "about": "Three full cycles. Counts and end positions must not drift.",
+   "ticks": 570,
+   "dt_pattern": [[1, 60]],
+   "inputs": [
+    {"tick": 30, "action": "press"},
+    {"tick": 120, "action": "press"},
+    {"tick": 210, "action": "press"},
+    {"tick": 300, "action": "press"},
+    {"tick": 390, "action": "press"},
+    {"tick": 480, "action": "press"}
+   ]
+  },
+  {
+   "id": "bounce",
+   "about": "Contact bounce. Presses within 40 ms of an accepted press are ignored and reported.",
+   "ticks": 240,
+   "dt_pattern": [[1, 60]],
+   "inputs": [
+    {"tick": 30, "action": "press"},
+    {"tick": 31, "action": "press"},
+    {"tick": 32, "action": "press"},
+    {"tick": 150, "action": "press"},
+    {"tick": 151, "action": "press"}
+   ]
+  },
+  {
+   "id": "cadence",
+   "about": "Irregular tick lengths. The pose must depend on world time, not on the tick count.",
+   "ticks": 144,
+   "dt_pattern": [[1, 30], [1, 120], [1, 60], [1, 40], [1, 90], [1, 24]],
+   "inputs": [{"tick": 6, "action": "press"}, {"tick": 72, "action": "press"}]
+  }
+ ],
+ "gates": {
+  "build": {"required": true},
+  "asset": {
+   "required": true,
+   "assertions": [
+    {"id": "asset.panel_width", "probe": {"kind": "measurement"}, "type": "number", "unit": "m", "tolerance": 0.001},
+    {"id": "asset.panel_height", "probe": {"kind": "measurement"}, "type": "number", "unit": "m", "tolerance": 0.001},
+    {"id": "asset.panel_thickness", "probe": {"kind": "measurement"}, "type": "number", "unit": "m", "tolerance": 0.001},
+    {"id": "asset.hinge_to_near_edge", "probe": {"kind": "measurement"}, "type": "number", "unit": "m", "tolerance": 0.001},
+    {"id": "asset.panel_parent", "probe": {"kind": "measurement"}, "type": "string", "unit": "name"},
+    {"id": "asset.hinge_parent", "probe": {"kind": "measurement"}, "type": "string", "unit": "name"},
+    {"id": "asset.lever_parent", "probe": {"kind": "measurement"}, "type": "string", "unit": "name"},
+    {"id": "asset.rest_angle", "probe": {"kind": "measurement"}, "type": "number", "unit": "deg", "tolerance": 0.1},
+    {"id": "asset.rest_lever", "probe": {"kind": "measurement"}, "type": "number", "unit": "deg", "tolerance": 0.1},
+    {"id": "asset.missing_references", "probe": {"kind": "measurement"}, "type": "integer", "unit": "count"},
+    {"id": "asset.reload_errors", "probe": {"kind": "measurement"}, "type": "integer", "unit": "count"},
+    {"id": "asset.panel_solid", "probe": {"kind": "measurement"}, "type": "bool", "unit": "bool"},
+    {"id": "asset.reopened_from_disk", "probe": {"kind": "measurement"}, "type": "bool", "unit": "bool"}
+   ]
+  },
+  "runtime": {
+   "required": true,
+   "min_runs": 3,
+   "assertions": [
+    {
+     "id": "open_once.angle_series",
+     "probe": {"kind": "series_max_error", "scenario": "open_once", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "open_once.tip_agrees",
+     "probe": {"kind": "channel_difference", "scenario": "open_once", "a": "angle", "b": "tip_angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "open_once.state_agrees",
+     "probe": {
+      "kind": "state_motion",
+      "scenario": "open_once",
+      "state": "state",
+      "channel": "angle",
+      "band": 0.05,
+      "rules": {"closed": {"equals": 0}, "open": {"equals": 90}, "opening": {"slope": 1}, "closing": {"slope": -1}}
+     },
+     "type": "integer",
+     "unit": "count"
+    },
+    {"id": "open_once.event_order", "probe": {"kind": "event_order", "scenario": "open_once"}, "type": "list", "unit": "name"},
+    {
+     "id": "open_once.final_angle",
+     "probe": {"kind": "final", "scenario": "open_once", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.01
+    },
+    {
+     "id": "toggle_cycle.angle_series",
+     "probe": {"kind": "series_max_error", "scenario": "toggle_cycle", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "toggle_cycle.tip_agrees",
+     "probe": {"kind": "channel_difference", "scenario": "toggle_cycle", "a": "angle", "b": "tip_angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "toggle_cycle.state_agrees",
+     "probe": {
+      "kind": "state_motion",
+      "scenario": "toggle_cycle",
+      "state": "state",
+      "channel": "angle",
+      "band": 0.05,
+      "rules": {"closed": {"equals": 0}, "open": {"equals": 90}, "opening": {"slope": 1}, "closing": {"slope": -1}}
+     },
+     "type": "integer",
+     "unit": "count"
+    },
+    {"id": "toggle_cycle.event_order", "probe": {"kind": "event_order", "scenario": "toggle_cycle"}, "type": "list", "unit": "name"},
+    {
+     "id": "toggle_cycle.final_angle",
+     "probe": {"kind": "final", "scenario": "toggle_cycle", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.01
+    },
+    {
+     "id": "press_while_opening.angle_series",
+     "probe": {"kind": "series_max_error", "scenario": "press_while_opening", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "press_while_opening.tip_agrees",
+     "probe": {"kind": "channel_difference", "scenario": "press_while_opening", "a": "angle", "b": "tip_angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "press_while_opening.state_agrees",
+     "probe": {
+      "kind": "state_motion",
+      "scenario": "press_while_opening",
+      "state": "state",
+      "channel": "angle",
+      "band": 0.05,
+      "rules": {"closed": {"equals": 0}, "open": {"equals": 90}, "opening": {"slope": 1}, "closing": {"slope": -1}}
+     },
+     "type": "integer",
+     "unit": "count"
+    },
+    {"id": "press_while_opening.event_order", "probe": {"kind": "event_order", "scenario": "press_while_opening"}, "type": "list", "unit": "name"},
+    {
+     "id": "press_while_opening.final_angle",
+     "probe": {"kind": "final", "scenario": "press_while_opening", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.01
+    },
+    {
+     "id": "press_while_closing.angle_series",
+     "probe": {"kind": "series_max_error", "scenario": "press_while_closing", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "press_while_closing.tip_agrees",
+     "probe": {"kind": "channel_difference", "scenario": "press_while_closing", "a": "angle", "b": "tip_angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "press_while_closing.state_agrees",
+     "probe": {
+      "kind": "state_motion",
+      "scenario": "press_while_closing",
+      "state": "state",
+      "channel": "angle",
+      "band": 0.05,
+      "rules": {"closed": {"equals": 0}, "open": {"equals": 90}, "opening": {"slope": 1}, "closing": {"slope": -1}}
+     },
+     "type": "integer",
+     "unit": "count"
+    },
+    {"id": "press_while_closing.event_order", "probe": {"kind": "event_order", "scenario": "press_while_closing"}, "type": "list", "unit": "name"},
+    {
+     "id": "press_while_closing.final_angle",
+     "probe": {"kind": "final", "scenario": "press_while_closing", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.01
+    },
+    {
+     "id": "blocked_closing.angle_series",
+     "probe": {"kind": "series_max_error", "scenario": "blocked_closing", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "blocked_closing.tip_agrees",
+     "probe": {"kind": "channel_difference", "scenario": "blocked_closing", "a": "angle", "b": "tip_angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "blocked_closing.state_agrees",
+     "probe": {
+      "kind": "state_motion",
+      "scenario": "blocked_closing",
+      "state": "state",
+      "channel": "angle",
+      "band": 0.05,
+      "rules": {"closed": {"equals": 0}, "open": {"equals": 90}, "opening": {"slope": 1}, "closing": {"slope": -1}}
+     },
+     "type": "integer",
+     "unit": "count"
+    },
+    {"id": "blocked_closing.event_order", "probe": {"kind": "event_order", "scenario": "blocked_closing"}, "type": "list", "unit": "name"},
+    {
+     "id": "blocked_closing.final_angle",
+     "probe": {"kind": "final", "scenario": "blocked_closing", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.01
+    },
+    {
+     "id": "blocked_opening.angle_series",
+     "probe": {"kind": "series_max_error", "scenario": "blocked_opening", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "blocked_opening.tip_agrees",
+     "probe": {"kind": "channel_difference", "scenario": "blocked_opening", "a": "angle", "b": "tip_angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "blocked_opening.state_agrees",
+     "probe": {
+      "kind": "state_motion",
+      "scenario": "blocked_opening",
+      "state": "state",
+      "channel": "angle",
+      "band": 0.05,
+      "rules": {"closed": {"equals": 0}, "open": {"equals": 90}, "opening": {"slope": 1}, "closing": {"slope": -1}}
+     },
+     "type": "integer",
+     "unit": "count"
+    },
+    {"id": "blocked_opening.event_order", "probe": {"kind": "event_order", "scenario": "blocked_opening"}, "type": "list", "unit": "name"},
+    {
+     "id": "blocked_opening.final_angle",
+     "probe": {"kind": "final", "scenario": "blocked_opening", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.01
+    },
+    {
+     "id": "reset_while_moving.angle_series",
+     "probe": {"kind": "series_max_error", "scenario": "reset_while_moving", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "reset_while_moving.tip_agrees",
+     "probe": {"kind": "channel_difference", "scenario": "reset_while_moving", "a": "angle", "b": "tip_angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "reset_while_moving.state_agrees",
+     "probe": {
+      "kind": "state_motion",
+      "scenario": "reset_while_moving",
+      "state": "state",
+      "channel": "angle",
+      "band": 0.05,
+      "rules": {"closed": {"equals": 0}, "open": {"equals": 90}, "opening": {"slope": 1}, "closing": {"slope": -1}}
+     },
+     "type": "integer",
+     "unit": "count"
+    },
+    {"id": "reset_while_moving.event_order", "probe": {"kind": "event_order", "scenario": "reset_while_moving"}, "type": "list", "unit": "name"},
+    {
+     "id": "reset_while_moving.final_angle",
+     "probe": {"kind": "final", "scenario": "reset_while_moving", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.01
+    },
+    {
+     "id": "repeat_cycles.angle_series",
+     "probe": {"kind": "series_max_error", "scenario": "repeat_cycles", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "repeat_cycles.tip_agrees",
+     "probe": {"kind": "channel_difference", "scenario": "repeat_cycles", "a": "angle", "b": "tip_angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "repeat_cycles.state_agrees",
+     "probe": {
+      "kind": "state_motion",
+      "scenario": "repeat_cycles",
+      "state": "state",
+      "channel": "angle",
+      "band": 0.05,
+      "rules": {"closed": {"equals": 0}, "open": {"equals": 90}, "opening": {"slope": 1}, "closing": {"slope": -1}}
+     },
+     "type": "integer",
+     "unit": "count"
+    },
+    {"id": "repeat_cycles.event_order", "probe": {"kind": "event_order", "scenario": "repeat_cycles"}, "type": "list", "unit": "name"},
+    {
+     "id": "repeat_cycles.final_angle",
+     "probe": {"kind": "final", "scenario": "repeat_cycles", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.01
+    },
+    {
+     "id": "bounce.angle_series",
+     "probe": {"kind": "series_max_error", "scenario": "bounce", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "bounce.tip_agrees",
+     "probe": {"kind": "channel_difference", "scenario": "bounce", "a": "angle", "b": "tip_angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "bounce.state_agrees",
+     "probe": {
+      "kind": "state_motion",
+      "scenario": "bounce",
+      "state": "state",
+      "channel": "angle",
+      "band": 0.05,
+      "rules": {"closed": {"equals": 0}, "open": {"equals": 90}, "opening": {"slope": 1}, "closing": {"slope": -1}}
+     },
+     "type": "integer",
+     "unit": "count"
+    },
+    {"id": "bounce.event_order", "probe": {"kind": "event_order", "scenario": "bounce"}, "type": "list", "unit": "name"},
+    {
+     "id": "bounce.final_angle",
+     "probe": {"kind": "final", "scenario": "bounce", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.01
+    },
+    {
+     "id": "cadence.angle_series",
+     "probe": {"kind": "series_max_error", "scenario": "cadence", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "cadence.tip_agrees",
+     "probe": {"kind": "channel_difference", "scenario": "cadence", "a": "angle", "b": "tip_angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "cadence.state_agrees",
+     "probe": {
+      "kind": "state_motion",
+      "scenario": "cadence",
+      "state": "state",
+      "channel": "angle",
+      "band": 0.05,
+      "rules": {"closed": {"equals": 0}, "open": {"equals": 90}, "opening": {"slope": 1}, "closing": {"slope": -1}}
+     },
+     "type": "integer",
+     "unit": "count"
+    },
+    {"id": "cadence.event_order", "probe": {"kind": "event_order", "scenario": "cadence"}, "type": "list", "unit": "name"},
+    {
+     "id": "cadence.final_angle",
+     "probe": {"kind": "final", "scenario": "cadence", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.01
+    },
+    {
+     "id": "open_once.closed_before",
+     "probe": {"kind": "sample", "scenario": "open_once", "channel": "angle", "t": 0.4},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.01
+    },
+    {
+     "id": "open_once.open_angle",
+     "probe": {"kind": "sample", "scenario": "open_once", "channel": "angle", "t": 2.0},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.1
+    },
+    {
+     "id": "open_once.quarter_angle",
+     "probe": {"kind": "sample", "scenario": "open_once", "channel": "angle", "t": 0.8},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "open_once.state_before",
+     "probe": {"kind": "sample", "scenario": "open_once", "channel": "state", "t": 0.4},
+     "type": "string",
+     "unit": "enum"
+    },
+    {
+     "id": "open_once.state_during",
+     "probe": {"kind": "sample", "scenario": "open_once", "channel": "state", "t": 1.1},
+     "type": "string",
+     "unit": "enum"
+    },
+    {
+     "id": "open_once.state_after",
+     "probe": {"kind": "sample", "scenario": "open_once", "channel": "state", "t": 2.0},
+     "type": "string",
+     "unit": "enum"
+    },
+    {
+     "id": "open_once.lever_before",
+     "probe": {"kind": "sample", "scenario": "open_once", "channel": "lever", "t": 0.4},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.1
+    },
+    {
+     "id": "open_once.lever_after",
+     "probe": {"kind": "sample", "scenario": "open_once", "channel": "lever", "t": 1.0},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.1
+    },
+    {
+     "id": "open_once.open_time",
+     "probe": {"kind": "event_interval", "scenario": "open_once", "from": ["opening", 0], "to": ["opened", 0]},
+     "type": "number",
+     "unit": "s",
+     "tolerance": 0.018
+    },
+    {
+     "id": "open_once.peak_rate",
+     "probe": {"kind": "peak_rate", "scenario": "open_once", "channel": "angle"},
+     "type": "number",
+     "unit": "deg/s",
+     "tolerance": 0.5
+    },
+    {
+     "id": "open_once.count_pressed",
+     "probe": {"kind": "event_count", "scenario": "open_once", "event": "pressed"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {"id": "open_once.count_opened", "probe": {"kind": "event_count", "scenario": "open_once", "event": "opened"}, "type": "integer", "unit": "count"},
+    {"id": "open_once.count_closed", "probe": {"kind": "event_count", "scenario": "open_once", "event": "closed"}, "type": "integer", "unit": "count"},
+    {
+     "id": "open_once.time_pressed_0",
+     "probe": {"kind": "event_time", "scenario": "open_once", "event": "pressed", "index": 0},
+     "type": "number",
+     "unit": "s",
+     "tolerance": 0.018
+    },
+    {
+     "id": "open_once.time_opened_0",
+     "probe": {"kind": "event_time", "scenario": "open_once", "event": "opened", "index": 0},
+     "type": "number",
+     "unit": "s",
+     "tolerance": 0.018
+    },
+    {
+     "id": "toggle_cycle.doorway_closed",
+     "probe": {"kind": "sample", "scenario": "toggle_cycle", "channel": "doorway_blocked", "t": 0.4},
+     "type": "bool",
+     "unit": "bool"
+    },
+    {
+     "id": "toggle_cycle.doorway_open",
+     "probe": {"kind": "sample", "scenario": "toggle_cycle", "channel": "doorway_blocked", "t": 2.0},
+     "type": "bool",
+     "unit": "bool"
+    },
+    {
+     "id": "toggle_cycle.doorway_closed_again",
+     "probe": {"kind": "sample", "scenario": "toggle_cycle", "channel": "doorway_blocked", "t": 3.8},
+     "type": "bool",
+     "unit": "bool"
+    },
+    {
+     "id": "toggle_cycle.lever_closed_again",
+     "probe": {"kind": "sample", "scenario": "toggle_cycle", "channel": "lever", "t": 3.8},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.1
+    },
+    {
+     "id": "toggle_cycle.tip_radius_max",
+     "probe": {"kind": "max", "scenario": "toggle_cycle", "channel": "tip_radius"},
+     "type": "number",
+     "unit": "m",
+     "tolerance": 0.001
+    },
+    {
+     "id": "toggle_cycle.tip_radius_min",
+     "probe": {"kind": "min", "scenario": "toggle_cycle", "channel": "tip_radius"},
+     "type": "number",
+     "unit": "m",
+     "tolerance": 0.001
+    },
+    {
+     "id": "toggle_cycle.count_pressed",
+     "probe": {"kind": "event_count", "scenario": "toggle_cycle", "event": "pressed"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "toggle_cycle.count_opened",
+     "probe": {"kind": "event_count", "scenario": "toggle_cycle", "event": "opened"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "toggle_cycle.count_closed",
+     "probe": {"kind": "event_count", "scenario": "toggle_cycle", "event": "closed"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "toggle_cycle.time_closed_0",
+     "probe": {"kind": "event_time", "scenario": "toggle_cycle", "event": "closed", "index": 0},
+     "type": "number",
+     "unit": "s",
+     "tolerance": 0.018
+    },
+    {
+     "id": "press_while_opening.peak_angle",
+     "probe": {"kind": "max", "scenario": "press_while_opening", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "press_while_opening.count_opened",
+     "probe": {"kind": "event_count", "scenario": "press_while_opening", "event": "opened"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "press_while_opening.count_closed",
+     "probe": {"kind": "event_count", "scenario": "press_while_opening", "event": "closed"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "press_while_opening.time_closed_0",
+     "probe": {"kind": "event_time", "scenario": "press_while_opening", "event": "closed", "index": 0},
+     "type": "number",
+     "unit": "s",
+     "tolerance": 0.018
+    },
+    {
+     "id": "press_while_closing.dip_angle",
+     "probe": {"kind": "min", "scenario": "press_while_closing", "channel": "angle", "window": [1.8, 3.6]},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "press_while_closing.count_opened",
+     "probe": {"kind": "event_count", "scenario": "press_while_closing", "event": "opened"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "press_while_closing.count_closed",
+     "probe": {"kind": "event_count", "scenario": "press_while_closing", "event": "closed"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "press_while_closing.time_opened_1",
+     "probe": {"kind": "event_time", "scenario": "press_while_closing", "event": "opened", "index": 1},
+     "type": "number",
+     "unit": "s",
+     "tolerance": 0.018
+    },
+    {
+     "id": "blocked_closing.contact_angle",
+     "probe": {"kind": "min", "scenario": "blocked_closing", "channel": "angle", "window": [1.8, 4.0]},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "blocked_closing.count_blocked",
+     "probe": {"kind": "event_count", "scenario": "blocked_closing", "event": "blocked"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "blocked_closing.count_opened",
+     "probe": {"kind": "event_count", "scenario": "blocked_closing", "event": "opened"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "blocked_closing.count_closed",
+     "probe": {"kind": "event_count", "scenario": "blocked_closing", "event": "closed"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "blocked_closing.time_blocked_0",
+     "probe": {"kind": "event_time", "scenario": "blocked_closing", "event": "blocked", "index": 0},
+     "type": "number",
+     "unit": "s",
+     "tolerance": 0.018
+    },
+    {
+     "id": "blocked_closing.time_opened_1",
+     "probe": {"kind": "event_time", "scenario": "blocked_closing", "event": "opened", "index": 1},
+     "type": "number",
+     "unit": "s",
+     "tolerance": 0.018
+    },
+    {
+     "id": "blocked_opening.contact_angle",
+     "probe": {"kind": "max", "scenario": "blocked_opening", "channel": "angle"},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.05
+    },
+    {
+     "id": "blocked_opening.count_blocked",
+     "probe": {"kind": "event_count", "scenario": "blocked_opening", "event": "blocked"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "blocked_opening.count_opened",
+     "probe": {"kind": "event_count", "scenario": "blocked_opening", "event": "opened"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "blocked_opening.count_closed",
+     "probe": {"kind": "event_count", "scenario": "blocked_opening", "event": "closed"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "blocked_opening.time_blocked_0",
+     "probe": {"kind": "event_time", "scenario": "blocked_opening", "event": "blocked", "index": 0},
+     "type": "number",
+     "unit": "s",
+     "tolerance": 0.018
+    },
+    {
+     "id": "blocked_opening.time_closed_0",
+     "probe": {"kind": "event_time", "scenario": "blocked_opening", "event": "closed", "index": 0},
+     "type": "number",
+     "unit": "s",
+     "tolerance": 0.018
+    },
+    {
+     "id": "reset_while_moving.rest_drift",
+     "probe": {"kind": "max_abs", "scenario": "reset_while_moving", "channel": "angle", "window": [1.11, 1.99]},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.01
+    },
+    {
+     "id": "reset_while_moving.state_after_reset",
+     "probe": {"kind": "sample", "scenario": "reset_while_moving", "channel": "state", "t": 1.5},
+     "type": "string",
+     "unit": "enum"
+    },
+    {
+     "id": "reset_while_moving.lever_after_reset",
+     "probe": {"kind": "sample", "scenario": "reset_while_moving", "channel": "lever", "t": 1.5},
+     "type": "number",
+     "unit": "deg",
+     "tolerance": 0.1
+    },
+    {
+     "id": "reset_while_moving.count_reset",
+     "probe": {"kind": "event_count", "scenario": "reset_while_moving", "event": "reset"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "reset_while_moving.count_opened",
+     "probe": {"kind": "event_count", "scenario": "reset_while_moving", "event": "opened"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "reset_while_moving.count_pressed",
+     "probe": {"kind": "event_count", "scenario": "reset_while_moving", "event": "pressed"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "reset_while_moving.time_opened_0",
+     "probe": {"kind": "event_time", "scenario": "reset_while_moving", "event": "opened", "index": 0},
+     "type": "number",
+     "unit": "s",
+     "tolerance": 0.018
+    },
+    {
+     "id": "repeat_cycles.count_pressed",
+     "probe": {"kind": "event_count", "scenario": "repeat_cycles", "event": "pressed"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "repeat_cycles.count_opening",
+     "probe": {"kind": "event_count", "scenario": "repeat_cycles", "event": "opening"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "repeat_cycles.count_opened",
+     "probe": {"kind": "event_count", "scenario": "repeat_cycles", "event": "opened"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "repeat_cycles.count_closing",
+     "probe": {"kind": "event_count", "scenario": "repeat_cycles", "event": "closing"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "repeat_cycles.count_closed",
+     "probe": {"kind": "event_count", "scenario": "repeat_cycles", "event": "closed"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {
+     "id": "repeat_cycles.time_closed_2",
+     "probe": {"kind": "event_time", "scenario": "repeat_cycles", "event": "closed", "index": 2},
+     "type": "number",
+     "unit": "s",
+     "tolerance": 0.018
+    },
+    {"id": "bounce.count_pressed", "probe": {"kind": "event_count", "scenario": "bounce", "event": "pressed"}, "type": "integer", "unit": "count"},
+    {
+     "id": "bounce.count_press_ignored",
+     "probe": {"kind": "event_count", "scenario": "bounce", "event": "press_ignored"},
+     "type": "integer",
+     "unit": "count"
+    },
+    {"id": "bounce.count_opened", "probe": {"kind": "event_count", "scenario": "bounce", "event": "opened"}, "type": "integer", "unit": "count"},
+    {"id": "bounce.count_closed", "probe": {"kind": "event_count", "scenario": "bounce", "event": "closed"}, "type": "integer", "unit": "count"},
+    {"id": "cadence.count_opened", "probe": {"kind": "event_count", "scenario": "cadence", "event": "opened"}, "type": "integer", "unit": "count"},
+    {"id": "cadence.count_closed", "probe": {"kind": "event_count", "scenario": "cadence", "event": "closed"}, "type": "integer", "unit": "count"}
+   ]
+  },
+  "packaged": {"required": false}
+ },
+ "log_profiles": {
+  "node-check": {"must_contain": ["checked \\d+ modules, 0 errors"], "must_not_match": ["SyntaxError", "^\\s*(Uncaught|FAIL|ERROR)\\b"]},
+  "browser": {
+   "must_contain": ["scenarios finished: 10 of 10"],
+   "must_not_match": ["Uncaught", "TypeError", "ReferenceError", "CONTEXT_LOST", "^\\s*(FAIL|ERROR)\\b", "\\[(error|exception)\\]"]
+  },
+  "unreal-build": {
+   "must_contain": ["Result: Succeeded", "DoorLab saved /Game/BP_Door: yes", "DoorLab saved /Game/DoorLevel: yes"],
+   "must_not_match": ["\\bLog\\w+: (Error|Fatal):", "\\berror [A-Z]+\\d+", "fatal error", "Result: Failed", "Unhandled exception", "warning [A-Z]+\\d+"]
+  },
+  "unreal-automation": {
+   "must_contain": ["\\*\\*\\*\\* TEST COMPLETE\\. EXIT CODE: 0 \\*\\*\\*\\*", "Found 66 automation tests"],
+   "must_not_match": [
+    "\\bLog\\w+: (Error|Fatal):",
+    "Result=\\{?Fail",
+    "Fatal error",
+    "Assertion failed",
+    "Ensure condition failed",
+    "Unhandled Exception",
+    "EXIT CODE: [1-9]"
+   ]
+  }
+ },
+ "limits": {"max_retries": 3, "max_minutes": 60, "max_cost": 0}
+}

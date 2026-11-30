@@ -1,0 +1,173 @@
+{
+ "schema": "runtimegate.build/1",
+ "engine": {
+  "name": "Unreal Engine",
+  "version": "5.7.3"
+ },
+ "toolchain": "Visual Studio 2022 14.44.35223 toolchain, Windows SDK 10.0.22621.0",
+ "command": "Engine/Build/BatchFiles/Build.bat DoorLabEditor Win64 Development -Project=DoorLab.uproject -WaitMutex -NoUBA -NoXGE -NoFASTBuild -NoHotReload -MaxParallelActions=8; UnrealEditor-Cmd DoorLab.uproject -run=DoorLabAssets",
+ "exit_code": 0,
+ "input_globs": [
+  "unreal/Source/*",
+  "unreal/Config/*",
+  "unreal/DoorLab.uproject"
+ ],
+ "inputs": [
+  {
+   "path": "unreal/Config/DefaultEditorSettings.ini",
+   "mode": "lf",
+   "sha256": "5056e8f7ab56b115dddafb7f22abed1b735d2fe27c3d925f9db8d854575c7ae6"
+  },
+  {
+   "path": "unreal/Config/DefaultEngine.ini",
+   "mode": "lf",
+   "sha256": "702f1a33af2275d7140167901b5992148086e8140f734c080cc3197a5532c060"
+  },
+  {
+   "path": "unreal/Config/DefaultGame.ini",
+   "mode": "lf",
+   "sha256": "d4f030fcb4f839a92d0fc311d3c0f3fd6dd9b21fac13752ec4f59ef251847bc3"
+  },
+  {
+   "path": "unreal/DoorLab.uproject",
+   "mode": "lf",
+   "sha256": "4f84486f4054144e30cae379e9efd8a20c5df1f3fe6459ba7f8b3d9725747bc8"
+  },
+  {
+   "path": "unreal/Source/DoorLab.Target.cs",
+   "mode": "lf",
+   "sha256": "3a879561d732547b0412797ab8a64126f8552d38813df0bffcae1e1a9da91f91"
+  },
+  {
+   "path": "unreal/Source/DoorLab/DoorActor.cpp",
+   "mode": "lf",
+   "sha256": "e49ae5d078affe5abab7bf7fce9098201fe3d1f5b717f4f3dd6b4fd4fedc6c69"
+  },
+  {
+   "path": "unreal/Source/DoorLab/DoorActor.h",
+   "mode": "lf",
+   "sha256": "2c5588cdf6c8e0a07ec25bbd48623f376cc6f319d08c15f1b5a3db085255e4e3"
+  },
+  {
+   "path": "unreal/Source/DoorLab/DoorComponent.cpp",
+   "mode": "lf",
+   "sha256": "4d1c0cb4d3dd3a9a549dfcc2f76bfd883ff6003515bd77f74586576cbb15ac5b"
+  },
+  {
+   "path": "unreal/Source/DoorLab/DoorComponent.h",
+   "mode": "lf",
+   "sha256": "e9d7361f8cbf5cd8c59567ccb9ab3c31beaa9b45c6b96740705a482624381824"
+  },
+  {
+   "path": "unreal/Source/DoorLab/DoorControl.cpp",
+   "mode": "lf",
+   "sha256": "186902b7372e37e6ce1b3ad11ee60940b5062413fd983d652f58864d98366bc7"
+  },
+  {
+   "path": "unreal/Source/DoorLab/DoorControl.h",
+   "mode": "lf",
+   "sha256": "ead754a0c1e897bbe3efa13d4ef9c7e57d5284f870551548d828baf1e5f33c98"
+  },
+  {
+   "path": "unreal/Source/DoorLab/DoorDefects.cpp",
+   "mode": "lf",
+   "sha256": "e56ebc275e8554751f30fe0c71c11e3e671404f2b52f85a09476f1f4af449189"
+  },
+  {
+   "path": "unreal/Source/DoorLab/DoorDefects.h",
+   "mode": "lf",
+   "sha256": "d977787ae64b8438cec7de284b2cb11e7143627fc79a046bdbc010a1ebc34194"
+  },
+  {
+   "path": "unreal/Source/DoorLab/DoorLab.Build.cs",
+   "mode": "lf",
+   "sha256": "f4a74adeee09be047d3e62e32736895f192467de114067e45c8e094086020ad6"
+  },
+  {
+   "path": "unreal/Source/DoorLab/DoorLab.cpp",
+   "mode": "lf",
+   "sha256": "f3e80886cc3a04be11385eabc881f2f85a3e2927840106181f04fef31243d288"
+  },
+  {
+   "path": "unreal/Source/DoorLabEditor.Target.cs",
+   "mode": "lf",
+   "sha256": "1d80cce745377e9772afa45e906229d83eeb1ac3e1139a426b66fcc364dd391e"
+  },
+  {
+   "path": "unreal/Source/DoorLabEditor/DoorContractTests.cpp",
+   "mode": "lf",
+   "sha256": "25b6ab976b1f158b7b81dfbdd5dcfe8d9cc9a0507a4fc14bad7d421d9c89a19b"
+  },
+  {
+   "path": "unreal/Source/DoorLabEditor/DoorGraphBuilder.cpp",
+   "mode": "lf",
+   "sha256": "703f814f6c036fe23decb51b0fc5ae6b0e66d1de37aaf47e804f8f876d348040"
+  },
+  {
+   "path": "unreal/Source/DoorLabEditor/DoorGraphBuilder.h",
+   "mode": "lf",
+   "sha256": "ada3875e5596fbee4fa491d26dc9783d8053c9688c65c9dceeedbc9b15cf08b4"
+  },
+  {
+   "path": "unreal/Source/DoorLabEditor/DoorLabAssetsCommandlet.cpp",
+   "mode": "lf",
+   "sha256": "ad9d8be17de1de60675b887b0cb83812e1386f3e9c999414de81102c10dbf063"
+  },
+  {
+   "path": "unreal/Source/DoorLabEditor/DoorLabAssetsCommandlet.h",
+   "mode": "lf",
+   "sha256": "7ea5ac827897ee419f9682ad93427210ad01ab56112015e314a9bc27088c983f"
+  },
+  {
+   "path": "unreal/Source/DoorLabEditor/DoorLabEditor.Build.cs",
+   "mode": "lf",
+   "sha256": "8c571ef1f1165697b68f42d719b901970d75544779f68b50a0d56c2ce01739b9"
+  },
+  {
+   "path": "unreal/Source/DoorLabEditor/DoorLabEditor.cpp",
+   "mode": "lf",
+   "sha256": "5cdf1aadecdd1dfa334c7a1d3f712d92f623171978941a30cb9cf440a8bc7628"
+  }
+ ],
+ "artifacts": [
+  {
+   "path": "Binaries/Win64/UnrealEditor-DoorLab.dll",
+   "sha256": "33d2dae1157482be6923228d7d55f95477dfab9fd2376cc22e34703b9bc90396",
+   "sha1": "cd502c6e44bf6317e815e1f075dd8ea5f8be5e9d",
+   "bytes": 210432,
+   "runtime": true
+  },
+  {
+   "path": "Binaries/Win64/UnrealEditor-DoorLabEditor.dll",
+   "sha256": "3f505c5c1c29df735920af82fe89c3aa8725ab584586d48ad6f53e3178f66b01",
+   "sha1": "86c8a5ed71d0661e68e4ed60211f34be1701c27a",
+   "bytes": 305152,
+   "runtime": true
+  },
+  {
+   "path": "Content/BP_Door.uasset",
+   "sha256": "04594e09cf1f254edf47b02a0e921771c98fba64fe6f02acabbcee0f02a6ddcb",
+   "sha1": "129f7ded9c01a2ea77ceedd78af13c3ebd71128e",
+   "bytes": 415668,
+   "runtime": true
+  },
+  {
+   "path": "Content/BP_DoorNoReverse.uasset",
+   "sha256": "7980d2b14ac99d47a5c6037429936df97c890e0c27d3fdc25d1ba1ceffce936f",
+   "sha1": "a7b96fb6fb61732b2d48aa9d22b96d5d4f1e9d32",
+   "bytes": 314026,
+   "runtime": true
+  },
+  {
+   "path": "Content/DoorLevel.umap",
+   "sha256": "23f5e0899e9385ff4fd3cfe44009df4d5e5e9160b611e7d6d3a3c65dc202a169",
+   "sha1": "c7921f0b31537e0968b60370d51b30a784d35079",
+   "bytes": 26519,
+   "runtime": true
+  }
+ ],
+ "external": [],
+ "created_at": "2026-11-30T04:28:27.879Z",
+ "seconds": 253.08,
+ "build_id": "rg-3097ca846d3bd75be35438c0"
+}

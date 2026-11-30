@@ -1,0 +1,31 @@
+%% render: auto
+%% title: Where the rule lives
+%% desc: Choose the surface this project can inspect, test and reopen. Every route meets one contract.
+flowchart TD
+    A["Feature spec • states, cases, limits"]:::purple
+    P["Installed tools • discovered, not assumed"]:::slate
+    B{"What does the rule need?"}:::slate
+    C["Native code • state, time, resources"]:::amber
+    E["Visual graph • wiring, look, small edits"]:::blue
+    G["Generated content • PCG or editor script"]:::teal
+    T["One acceptance contract • same cases"]:::purple
+    K{"Behavior passes in play?"}:::slate
+    H["Keep the route • with its evidence"]:::green
+    A --> B
+    P --> B
+    B --> C
+    B --> E
+    B --> G
+    C --> T
+    E --> T
+    G --> T
+    T --> K
+    K -->|yes| H
+    K -->|no| B
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

@@ -1,0 +1,178 @@
+{
+ "note": "Written before any implementation was recorded under the lock. Each list is the complete set of assertions that must fail, and no other check may fail. The reasoning is in the README.",
+ "defects": [
+  {
+   "implementation": "threejs-open85",
+   "defect": "opens to 85 degrees",
+   "why": "Angles, rest poses and rates are short. Obstacles are met at another progress, so their times shift. Counts, order and open time stay right.",
+   "must_fail": [
+    "blocked_closing.angle_series",
+    "blocked_closing.contact_angle",
+    "blocked_closing.final_angle",
+    "blocked_closing.state_agrees",
+    "blocked_opening.angle_series",
+    "blocked_opening.contact_angle",
+    "blocked_opening.time_blocked_0",
+    "blocked_opening.time_closed_0",
+    "bounce.angle_series",
+    "bounce.state_agrees",
+    "cadence.angle_series",
+    "cadence.state_agrees",
+    "open_once.angle_series",
+    "open_once.final_angle",
+    "open_once.open_angle",
+    "open_once.peak_rate",
+    "open_once.quarter_angle",
+    "open_once.state_agrees",
+    "press_while_closing.angle_series",
+    "press_while_closing.dip_angle",
+    "press_while_closing.final_angle",
+    "press_while_closing.state_agrees",
+    "press_while_opening.angle_series",
+    "press_while_opening.peak_angle",
+    "repeat_cycles.angle_series",
+    "repeat_cycles.state_agrees",
+    "reset_while_moving.angle_series",
+    "reset_while_moving.final_angle",
+    "reset_while_moving.state_agrees",
+    "toggle_cycle.angle_series",
+    "toggle_cycle.state_agrees"
+   ]
+  },
+  {
+   "implementation": "unreal-cpp-open85",
+   "defect": "opens to 85 degrees",
+   "why": "Angles, rest poses and rates are short. Obstacles are met at another progress, so their times shift. Counts, order and open time stay right.",
+   "must_fail": [
+    "blocked_closing.angle_series",
+    "blocked_closing.contact_angle",
+    "blocked_closing.final_angle",
+    "blocked_closing.state_agrees",
+    "blocked_opening.angle_series",
+    "blocked_opening.contact_angle",
+    "blocked_opening.time_blocked_0",
+    "blocked_opening.time_closed_0",
+    "bounce.angle_series",
+    "bounce.state_agrees",
+    "cadence.angle_series",
+    "cadence.state_agrees",
+    "open_once.angle_series",
+    "open_once.final_angle",
+    "open_once.open_angle",
+    "open_once.peak_rate",
+    "open_once.quarter_angle",
+    "open_once.state_agrees",
+    "press_while_closing.angle_series",
+    "press_while_closing.dip_angle",
+    "press_while_closing.final_angle",
+    "press_while_closing.state_agrees",
+    "press_while_opening.angle_series",
+    "press_while_opening.peak_angle",
+    "repeat_cycles.angle_series",
+    "repeat_cycles.state_agrees",
+    "reset_while_moving.angle_series",
+    "reset_while_moving.final_angle",
+    "reset_while_moving.state_agrees",
+    "toggle_cycle.angle_series",
+    "toggle_cycle.state_agrees"
+   ]
+  },
+  {
+   "implementation": "threejs-double-event",
+   "defect": "the opened event repeats after a second opening",
+   "why": "Counts and order break wherever the door opens twice. All motion stays right.",
+   "must_fail": [
+    "blocked_closing.count_opened",
+    "blocked_closing.event_order",
+    "press_while_closing.count_opened",
+    "press_while_closing.event_order",
+    "repeat_cycles.count_opened",
+    "repeat_cycles.event_order",
+    "reset_while_moving.count_opened",
+    "reset_while_moving.event_order"
+   ]
+  },
+  {
+   "implementation": "unreal-cpp-double-event",
+   "defect": "the opened event repeats after a second opening",
+   "why": "Counts and order break wherever the door opens twice. All motion stays right.",
+   "must_fail": [
+    "blocked_closing.count_opened",
+    "blocked_closing.event_order",
+    "press_while_closing.count_opened",
+    "press_while_closing.event_order",
+    "repeat_cycles.count_opened",
+    "repeat_cycles.event_order",
+    "reset_while_moving.count_opened",
+    "reset_while_moving.event_order"
+   ]
+  },
+  {
+   "implementation": "threejs-reset-velocity",
+   "defect": "reset leaves the panel moving",
+   "why": "The panel drifts after the reset while its state says closed, and the next opening ends early. Counts and order stay right.",
+   "must_fail": [
+    "reset_while_moving.angle_series",
+    "reset_while_moving.rest_drift",
+    "reset_while_moving.state_agrees",
+    "reset_while_moving.time_opened_0"
+   ]
+  },
+  {
+   "implementation": "unreal-cpp-reset-velocity",
+   "defect": "reset leaves the panel moving",
+   "why": "The panel drifts after the reset while its state says closed, and the next opening ends early. Counts and order stay right.",
+   "must_fail": [
+    "reset_while_moving.angle_series",
+    "reset_while_moving.rest_drift",
+    "reset_while_moving.state_agrees",
+    "reset_while_moving.time_opened_0"
+   ]
+  },
+  {
+   "implementation": "unreal-blueprint-no-reverse",
+   "defect": "a blocked door does not reverse",
+   "why": "Only the two obstacle scenarios break.",
+   "must_fail": [
+    "blocked_closing.angle_series",
+    "blocked_closing.contact_angle",
+    "blocked_closing.count_blocked",
+    "blocked_closing.count_closed",
+    "blocked_closing.count_opened",
+    "blocked_closing.event_order",
+    "blocked_closing.final_angle",
+    "blocked_closing.time_blocked_0",
+    "blocked_closing.time_opened_1",
+    "blocked_opening.angle_series",
+    "blocked_opening.contact_angle",
+    "blocked_opening.count_blocked",
+    "blocked_opening.count_closed",
+    "blocked_opening.count_opened",
+    "blocked_opening.event_order",
+    "blocked_opening.final_angle",
+    "blocked_opening.time_blocked_0",
+    "blocked_opening.time_closed_0"
+   ]
+  },
+  {
+   "implementation": "threejs-center-pivot",
+   "defect": "the panel turns about its own center",
+   "why": "The angle is right everywhere. The tip, the doorway and the hinge position are wrong.",
+   "must_fail": [
+    "asset.hinge_to_near_edge",
+    "blocked_closing.tip_agrees",
+    "blocked_opening.tip_agrees",
+    "bounce.tip_agrees",
+    "cadence.tip_agrees",
+    "open_once.tip_agrees",
+    "press_while_closing.tip_agrees",
+    "press_while_opening.tip_agrees",
+    "repeat_cycles.tip_agrees",
+    "reset_while_moving.tip_agrees",
+    "toggle_cycle.doorway_open",
+    "toggle_cycle.tip_agrees",
+    "toggle_cycle.tip_radius_min"
+   ]
+  }
+ ]
+}

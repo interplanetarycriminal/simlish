@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "id": "ideal-external-gears",
+  "question": "How does a larger driven gear change speed and direction?",
+  "claim": "The output turns the opposite way, slower in proportion to the tooth counts.",
+  "learning_objective": "Predict the signed output speed of two meshed gears from their tooth counts.",
+  "audience": {
+    "learner": "Anyone who has seen two gears turn",
+    "prior_knowledge": "Ratios of whole numbers",
+    "device": "Desktop browser and 390 px phone",
+    "misconception": "A bigger gear makes things faster because it is bigger."
+  },
+  "model": {
+    "kind": "closed form",
+    "clock": "seekable",
+    "module": null,
+    "revision": null,
+    "equations": [
+      {"id": "speed", "text": "output_rpm = -input_rpm * input_teeth / output_teeth", "source": "gear_ratio"},
+      {"id": "angle", "text": "output_angle = -input_angle * input_teeth / output_teeth, summed over the log of input changes", "source": "gear_ratio"}
+    ],
+    "input_change": "event log",
+    "fixed_step_s": null,
+    "seed": null
+  },
+  "inputs": [
+    {"name": "input_teeth", "unit": "count", "type": "integer", "min": 10, "max": 60, "default": 20, "out_of_range": "reject"},
+    {"name": "output_teeth", "unit": "count", "type": "integer", "min": 10, "max": 60, "default": 40, "out_of_range": "reject"},
+    {"name": "input_rpm", "unit": "rpm", "type": "number", "min": 0, "max": 120, "default": 60, "out_of_range": "reject"}
+  ],
+  "outputs": [
+    {"name": "output_rpm", "unit": "rpm, negative is opposite to the input", "min": -720, "max": 0, "shown_as": ["readout", "caption"]},
+    {"name": "output_angle", "unit": "degrees", "min": null, "max": null, "shown_as": ["driven wheel marker"]}
+  ],
+  "assumptions": ["External gears", "No slip at the pitch circles", "Rigid wheels"],
+  "omissions": ["Backlash", "Torque and friction losses", "Tooth shape", "Wheel radius on screen encodes tooth count and is not a dimension"],
+  "interaction": {
+    "states": [
+      {"id": "equal", "caption": "Same teeth, same speed, opposite way.", "next": ["predict"], "t": 0},
+      {"id": "predict", "caption": "Now the driven wheel has twice the teeth.", "next": ["reveal"], "t": 4},
+      {"id": "reveal", "caption": "Half the speed. Every tooth still meets one tooth.", "next": ["explore"], "t": 8},
+      {"id": "explore", "caption": "Change the teeth and try your own ratio.", "next": ["equal"], "t": 12}
+    ],
+    "initial": "equal",
+    "controls": [
+      {"label": "Play or pause", "pointer": "Play button", "keyboard": "Space"},
+      {"label": "Input teeth", "pointer": "Slider", "keyboard": "Left and Right on the focused slider"},
+      {"label": "Driven teeth", "pointer": "Slider", "keyboard": "Left and Right on the focused slider"},
+      {"label": "Reset", "pointer": "Reset button", "keyboard": "R"}
+    ],
+    "reduced_motion": "No autoplay. Each state shows its settled pose and readout."
+  },
+  "prediction": {
+    "before_state": "reveal",
+    "prompt": "How fast will the driven wheel turn, and which way?",
+    "answered_by": "output_rpm"
+  },
+  "expected_cases": [
+    {"id": "two_to_one", "inputs": {"input_teeth": 20, "output_teeth": 40, "input_rpm": 60}, "t": 1, "expected": {"output_rpm": -30, "output_angle": -180}, "tolerance": 1e-9, "derived_by": "hand calculation", "derivation": "60 rpm is 360 degrees in 1 s. 360 * 20 / 40 = 180, opposite sign. 60 * 20 / 40 = 30 rpm."},
+    {"id": "equal_teeth", "inputs": {"input_teeth": 24, "output_teeth": 24, "input_rpm": 60}, "t": 1, "expected": {"output_rpm": -60, "output_angle": -360}, "tolerance": 1e-9, "derived_by": "hand calculation", "derivation": "Equal teeth, so one turn gives one turn the other way."},
+    {"id": "at_rest", "inputs": {"input_teeth": 20, "output_teeth": 40, "input_rpm": 0}, "t": 5, "expected": {"output_rpm": 0, "output_angle": 0}, "tolerance": 0, "derived_by": "hand calculation", "derivation": "No input speed, so nothing moves. The readout must show 0, not -0."},
+    {"id": "coprime", "inputs": {"input_teeth": 17, "output_teeth": 53, "input_rpm": 53}, "t": 1, "expected": {"output_rpm": -17, "output_angle": -102}, "tolerance": 1e-9, "derived_by": "hand calculation", "derivation": "53 * 17 / 53 = 17 rpm. 17 rpm is 102 degrees per second. Catches a formula that only works for round ratios."},
+    {"id": "teeth_changed_while_running", "inputs": {"input_teeth": 20, "output_teeth": 40, "input_rpm": 60}, "t": 10, "input_log": [{"t": 10, "input": "output_teeth", "value": 41}], "expected": {"output_angle": -1800}, "tolerance": 1e-9, "derived_by": "hand calculation", "derivation": "3600 degrees in, 1800 out at the moment of the change. Adding a tooth must not move the wheel. Recomputing 3600 * 20 / 41 from time zero would give 1756.1 and jump 43.9 degrees."}
+  ],
+  "invalid_cases": [
+    {"inputs": {"input_teeth": 9, "output_teeth": 40, "input_rpm": 60}, "expect": "rejected"},
+    {"inputs": {"input_teeth": 20.5, "output_teeth": 40, "input_rpm": 60}, "expect": "rejected"},
+    {"inputs": {"input_teeth": 20, "output_teeth": 40, "input_rpm": "NaN"}, "expect": "rejected"}
+  ],
+  "sources": [
+    {"id": "gear_ratio", "supports": "Speed ratio and reversed direction of external gears", "kind": "textbook relation", "citation": "Equal arc length at the pitch circles: r1 * w1 = -r2 * w2, with pitch radius proportional to tooth count."},
+    {"id": "look", "supports": "Two flat wheels instead of drawn teeth", "kind": "illustrative choice", "citation": "Chosen so the ratio reads first. Not a tooth profile."}
+  ],
+  "rights": "Original lesson. Textbook relation, no third-party art.",
+  "verification": {
+    "model": {"status": "UNKNOWN", "evidence": null, "note": "Template: set PASS only with a test log and its hash."},
+    "determinism": {"status": "UNKNOWN", "evidence": null},
+    "interaction": {"status": "UNKNOWN", "evidence": null},
+    "visual": {"status": "UNKNOWN", "evidence": null},
+    "learner": {"status": "UNKNOWN", "evidence": null},
+    "film": {"status": "N/A", "evidence": null, "note": "No film requested."}
+  }
+}

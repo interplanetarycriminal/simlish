@@ -1,4 +1,4 @@
-# Workflow 7: Persistent project intelligence
+# Workflow 19: Persistent project intelligence
 
 Give the execution agent the right excerpts from authorized documents and approved past decisions, then log only the decisions the owner approves.
 

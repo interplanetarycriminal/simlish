@@ -100,3 +100,11 @@ Do not write "deterministic" in a design document, a store page or a netcode pla
 Floor: one runtime, pinned; one solver per world, named; a fixed step; units and the collision matrix written down; a tunnelling test that passes. Reflex: same-machine repeatability measured for any feature that replays or rewinds. Record evidence with the [quality gates](../../QUALITY_GATES.md).
 
 Back to [game development](README.md).
+
+## Unreal Engine (added in V15)
+
+| Runtime | Pick it when | Physics it brings | Evidence |
+| --- | --- | --- | --- |
+| [Unreal Engine](../repositories/unreal-engine.md) | The brief needs its rendering, animation or world tools and the team accepts its license and weight | Chaos | One headless feature test in 5.7.3: the [door fixture](../../fixtures/runtime-door/README.md). Nothing else was run |
+
+The source repository is gated by account linkage and the EULA; a launcher build is enough for most projects. Do not move a project to Unreal, or from Blueprint to C++, because of a benchmark.

@@ -1,0 +1,299 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/interplanetarycriminal/simlish/docs/ai-creative-stack/registry/contracts/edit-manifest.schema.json",
+ "title": "Edit manifest",
+ "description": "The locked timeline: clips, retimes, grade, stems, captions and export.",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "edit_id",
+  "timeline_version",
+  "picture_lock_hash",
+  "rational_fps",
+  "clips",
+  "retime",
+  "upscale",
+  "grade",
+  "audio",
+  "captions",
+  "export"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string",
+   "minLength": 1
+  },
+  "edit_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "timeline_version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "picture_lock_hash": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "rational_fps": {
+   "type": "object",
+   "required": [
+    "num",
+    "den"
+   ],
+   "properties": {
+    "num": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "den": {
+     "type": "integer",
+     "minimum": 1
+    }
+   },
+   "additionalProperties": false
+  },
+  "clips": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "shot_id",
+     "source_range",
+     "target_range"
+    ],
+    "properties": {
+     "shot_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "source_range": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "target_range": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "speed_map": {
+      "type": [
+       "array",
+       "null"
+      ]
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "retime": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "shot_id",
+     "method",
+     "ab_decision"
+    ],
+    "properties": {
+     "shot_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "method": {
+      "enum": [
+       "none",
+       "native",
+       "RIFE"
+      ]
+     },
+     "factor": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "ab_decision": {
+      "type": "string",
+      "minLength": 1
+     },
+     "reviewer": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "upscale": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "shot_id",
+     "method",
+     "ab_decision"
+    ],
+    "properties": {
+     "shot_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "method": {
+      "enum": [
+       "none",
+       "Real-ESRGAN",
+       "other"
+      ]
+     },
+     "factor": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "ab_decision": {
+      "type": "string",
+      "minLength": 1
+     },
+     "reviewer": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "grade": {
+   "type": "object",
+   "required": [
+    "transform_chain",
+    "display_target"
+   ],
+   "properties": {
+    "transform_chain": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "minItems": 1
+    },
+    "lut": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "display_target": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "audio": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "stem",
+     "file",
+     "offset_samples",
+     "source",
+     "license"
+    ],
+    "properties": {
+     "stem": {
+      "enum": [
+       "dialogue",
+       "music",
+       "effects",
+       "ambience"
+      ]
+     },
+     "file": {
+      "type": "string",
+      "minLength": 1
+     },
+     "offset_samples": {
+      "type": "integer"
+     },
+     "source": {
+      "type": "string",
+      "minLength": 1
+     },
+     "license": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "captions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "file",
+     "offset_frames"
+    ],
+    "properties": {
+     "file": {
+      "type": "string",
+      "minLength": 1
+     },
+     "offset_frames": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "export": {
+   "type": "object",
+   "required": [
+    "codec",
+    "container",
+    "pixel_format",
+    "color_tags"
+   ],
+   "properties": {
+    "codec": {
+     "type": "string",
+     "minLength": 1
+    },
+    "container": {
+     "type": "string",
+     "minLength": 1
+    },
+    "pixel_format": {
+     "type": "string",
+     "minLength": 1
+    },
+    "color_tags": {
+     "type": "string",
+     "minLength": 1
+    },
+    "loudness_lufs": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   }
+  }
+ }
+}

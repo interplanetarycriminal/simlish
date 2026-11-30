@@ -1,0 +1,233 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/interplanetarycriminal/simlish/docs/ai-creative-stack/registry/contracts/shot-manifest.schema.json",
+ "title": "Shot manifest",
+ "description": "One shot: actors with versions, camera, one clock, render settings and color.",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "shot_id",
+  "scene",
+  "actors",
+  "camera",
+  "frame_start",
+  "frame_end",
+  "rational_fps",
+  "resolution",
+  "render_settings",
+  "color",
+  "outputs"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string",
+   "minLength": 1
+  },
+  "shot_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "scene": {
+   "type": "string",
+   "minLength": 1
+  },
+  "actors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "character_id",
+     "version",
+     "action"
+    ],
+    "properties": {
+     "character_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "version": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "action": {
+      "type": "string",
+      "minLength": 1
+     },
+     "performance_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "action_version": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "camera": {
+   "type": "object",
+   "required": [
+    "lens_mm"
+   ],
+   "properties": {
+    "lens_mm": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "path": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "aspect": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "frame_start": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "frame_end": {
+   "type": "integer",
+   "minimum": 1,
+   "description": "Exclusive."
+  },
+  "rational_fps": {
+   "type": "object",
+   "required": [
+    "num",
+    "den"
+   ],
+   "properties": {
+    "num": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "den": {
+     "type": "integer",
+     "minimum": 1
+    }
+   },
+   "additionalProperties": false
+  },
+  "resolution": {
+   "type": "array",
+   "items": {
+    "type": "integer",
+    "minimum": 1
+   },
+   "minItems": 2,
+   "maxItems": 2
+  },
+  "render_settings": {
+   "type": "object",
+   "required": [
+    "engine"
+   ],
+   "properties": {
+    "engine": {
+     "type": "string",
+     "minLength": 1
+    },
+    "samples": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "seed": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   }
+  },
+  "color": {
+   "type": "object",
+   "required": [
+    "working_space",
+    "view_transform",
+    "output_space",
+    "alpha_mode"
+   ],
+   "properties": {
+    "working_space": {
+     "type": "string",
+     "minLength": 1
+    },
+    "view_transform": {
+     "type": "string",
+     "minLength": 1
+    },
+    "output_space": {
+     "type": "string",
+     "minLength": 1
+    },
+    "alpha_mode": {
+     "enum": [
+      "none",
+      "straight",
+      "premultiplied"
+     ]
+    }
+   }
+  },
+  "blender": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "version": {
+     "type": "string",
+     "minLength": 1
+    },
+    "build_hash": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "outputs": {
+   "type": "object",
+   "required": [
+    "pattern",
+    "format",
+    "review"
+   ],
+   "properties": {
+    "pattern": {
+     "type": "string",
+     "minLength": 1
+    },
+    "format": {
+     "enum": [
+      "EXR",
+      "PNG",
+      "MP4",
+      "MOV"
+     ]
+    },
+    "review": {
+     "enum": [
+      "pending",
+      "approved",
+      "rejected"
+     ]
+    }
+   }
+  }
+ }
+}

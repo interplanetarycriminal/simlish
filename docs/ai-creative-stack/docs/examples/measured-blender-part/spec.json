@@ -1,0 +1,13 @@
+{
+  "asset_id": "bevel-cube-20mm-hole-6mm",
+  "metres_per_unit": 1.0,
+  "profile": "closed",
+  "frame": "world_aabb",
+  "bounds_m": [0.02, 0.02, 0.02],
+  "tolerance_abs_m": 0.00001,
+  "expected_components": 1,
+  "min_wall_m": 0.006,
+  "required_checks": ["numeric_hygiene", "dimensions", "edge_incidence", "winding", "degeneracy", "connectivity",
+                      "self_intersection", "thickness_clearance", "solid", "delivery"],
+  "blender": {"expect_version": "5.2.2", "objects": ["part"]}
+}

@@ -1,4 +1,4 @@
-# Workflow 13: Surreal cinematic 3D
+# Workflow 8: Surreal cinematic 3D
 
 Make a short rendered film of an original concept, a transparent sculptural head holding liquid and miniature toys, using only the catalogue tools the shots need.
 
@@ -28,7 +28,7 @@ The concept is an original demonstration written for this catalogue: a clear gla
 | Need | Pick | Why |
 | --- | --- | --- |
 | Modelling, simulation, lighting, rendering | Blender with Cycles and Mantaflow | General practice: one application owns geometry, liquid, rigid bodies and path-traced refraction. Blender modelling and export were tested here. |
-| Toys | Modelled in Blender; or one [Stable Fast 3D](../repositories/stable-fast-3d.md) pass from your own sketches through [workflow 9](3d-asset-factory.md) | Toys are 2-4 cm and simple. A generator only saves time if the sketches are detailed. SF3D was not run here. |
+| Toys | Modelled in Blender; or one [Stable Fast 3D](../repositories/stable-fast-3d.md) pass from your own sketches through [workflow 11](3d-asset-factory.md) | Toys are 2-4 cm and simple. A generator only saves time if the sketches are detailed. SF3D was not run here. |
 | Agent-driven Blender, optional | [Blender Skills](../repositories/blender-skills.md) or [Blender MCP](../repositories/blender-mcp.md) | Documented: headless scripts with numeric checks and contact sheets. Arbitrary Python; use a disposable scene. |
 | Asset checks | validate_asset.py | Tested in the fixture. |
 | Encode and stream checks | [FFmpeg](../repositories/ffmpeg.md) and ffprobe | Tested: [media delivery example](../examples/media-delivery.md) and the seekable-scene encode. |

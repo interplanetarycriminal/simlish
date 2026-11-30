@@ -75,6 +75,11 @@ def ranks(nodes, edges, hints=None):
     return rank
 
 
+def fit(text, size, room, per_char):
+    """Shrink a font size so the text fits its room; per_char is the average glyph width at size 1."""
+    return round(min(size, room / max(1, len(text)) / per_char), 1)
+
+
 def render(path):
     nodes, edges, classes, meta, groups = parse(path.read_text(encoding="utf-8"))
     rank = ranks(nodes, edges, meta.get("ranks"))
@@ -100,7 +105,7 @@ def render(path):
            '<defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path class="arrow" d="M0 0 7 3.5 0 7z"/></marker></defs>',
            f'<rect width="{width:.0f}" height="{height:.0f}" rx="22" class="bg"/>',
            f'<text x="36" y="48" font-size="29" font-weight="750">{escape(meta.get("title", path.stem))}</text>',
-           f'<text x="37" y="75" font-size="15" font-weight="450" class="sub">{escape(meta.get("desc", ""))}</text>']
+           f'<text x="37" y="75" font-size="{fit(meta.get("desc", ""), 15, width - 74, 0.505):g}" font-weight="450" class="sub">{escape(meta.get("desc", ""))}</text>']
     for g in groups.values():  # dashed boundaries sit behind everything else
         if not g["members"]:
             continue
@@ -115,9 +120,12 @@ def render(path):
     loops = 0
     order = list(nodes)
     incoming = {}
+    bends_out = set()  # sources with a sideways branch: its horizontal run sits half way down the gap
     for e in edges:
         if rank[e["b"]] > rank[e["a"]]:
             incoming[e["b"]] = incoming.get(e["b"], 0) + 1
+            if abs(pos[e["a"]][0] - pos[e["b"]][0]) >= 1 and rank[e["b"]] - rank[e["a"]] == 1:
+                bends_out.add(e["a"])
     for e in edges:
         ax, ay, ah = pos[e["a"]]
         bx, by, bh = pos[e["b"]]
@@ -142,6 +150,10 @@ def render(path):
             if abs(x1 - x2) < 1:
                 d = f"M{x1:.0f} {y1:.0f} V{y2 - 2:.0f}"
                 lx, ly = x1 + 10, (y1 + y2) / 2 + 5
+                if e["a"] in bends_out:  # keep the label off the branch line
+                    ly = y2 - 12
+                elif incoming.get(e["b"], 0) > 1:  # keep it off the merging line
+                    ly = y1 + 20
             else:
                 # Turn just above the target row, so an edge that skips rows never crosses a card's row mid-way.
                 mid = y2 - GAP_Y / 2 if rank[e["b"]] - rank[e["a"]] > 1 else (y1 + y2) / 2
@@ -159,6 +171,8 @@ def render(path):
             loops += 1
             d = f"M{x1:.0f} {y1:.0f} H{xr:.0f} V{y2:.0f} H{x2 + 2:.0f}"
             lx, ly = x1 + 8, y1 - 9
+            if y2 < y1 and xr - x1 < 7.1 * len(e["label"]) + 20:  # a short stub: the riser would cut a label above it
+                ly = y1 + 22
         out.append(f'<path d="{d}" class="{cls}"{mark}/>')
         if e["label"]:
             labels.append((lx, ly, e["label"]))
@@ -177,10 +191,10 @@ def render(path):
             out.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{W_NODE}" height="{h}" rx="13" class="panel"/>'
                        f'<rect x="{x + 12:.0f}" y="{y + h / 2 - 12:.0f}" width="7" height="24" rx="3.5" fill="{colour}"/>')
         if node["sub"]:
-            out.append(f'<text x="{x + 28:.0f}" y="{y + h / 2 - 4:.0f}" font-size="16.5" font-weight="720">{escape(node["title"])}</text>'
-                       f'<text x="{x + 28:.0f}" y="{y + h / 2 + 16:.0f}" font-size="13" font-weight="450" class="sub">{escape(node["sub"])}</text>')
+            out.append(f'<text x="{x + 28:.0f}" y="{y + h / 2 - 4:.0f}" font-size="{fit(node["title"], 16.5, W_NODE - 42, 0.545):g}" font-weight="720">{escape(node["title"])}</text>'
+                       f'<text x="{x + 28:.0f}" y="{y + h / 2 + 16:.0f}" font-size="{fit(node["sub"], 13, W_NODE - 42, 0.51):g}" font-weight="450" class="sub">{escape(node["sub"])}</text>')
         else:
-            out.append(f'<text x="{x + 28:.0f}" y="{y + h / 2 + 6:.0f}" font-size="17" font-weight="720">{escape(node["title"])}</text>')
+            out.append(f'<text x="{x + 28:.0f}" y="{y + h / 2 + 6:.0f}" font-size="{fit(node["title"], 17, W_NODE - 42, 0.545):g}" font-weight="720">{escape(node["title"])}</text>')
     out.append("</svg>\n")
     return "\n".join(out)
 

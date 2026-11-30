@@ -1,4 +1,4 @@
-# Cinematic promotional video
+# Workflow 6: Cinematic promotional video
 
 Deliver an approved promotional cut and technically validated media masters.
 

@@ -52,7 +52,7 @@ cargo run --example breakout
 | Primary | Game engine |
 | Supporting | 3D rendering, Animation, Game audio, Prototyping |
 
-Skip if you need a visual editor or API stability; README warns 'Important features are missing' and breaking releases arrive about every 3 months. Consider [godot](godot.md), [babylonjs](babylonjs.md), [phaser](phaser.md). Complementary tools include [rapier](rapier.md), [blockbench](blockbench.md), [ldtk](ldtk.md), [pixelorama](pixelorama.md), [blender-mcp](blender-mcp.md), [ink](ink.md), [nakama](nakama.md).
+Skip if you need a visual editor or API stability; README warns 'Important features are missing' and breaking releases arrive about every 3 months. Consider [godot](godot.md), [babylonjs](babylonjs.md), [phaser](phaser.md), [unreal-engine](unreal-engine.md). Complementary tools include [rapier](rapier.md), [blockbench](blockbench.md), [ldtk](ldtk.md), [pixelorama](pixelorama.md), [blender-mcp](blender-mcp.md), [ink](ink.md), [nakama](nakama.md).
 
 - Bevy has no built-in physics engine; add a crate such as bevy_rapier2d/bevy_rapier3d.
 

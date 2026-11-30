@@ -1,4 +1,4 @@
-# Workflow 12: ComfyUI asset processing
+# Workflow 14: ComfyUI asset processing
 
 Run one reviewed ComfyUI workflow JSON over a batch of inputs in a pinned environment, and pass every output through the same validator before it is accepted.
 
@@ -58,7 +58,7 @@ Run one reviewed ComfyUI workflow JSON over a batch of inputs in a pinned enviro
    done
    ```
    The script exits 1 when a Floor check fails. Check orientation and scale too: generators use different axis conventions.
-7. **Reject loop.** Classify each reject: geometry Floor failure, scale or axis, color space, or visual defect. Retry with a new seed or one changed parameter, at most twice, then move it to the manual queue for [workflow 9](3d-asset-factory.md) cleanup.
+7. **Reject loop.** Classify each reject: geometry Floor failure, scale or axis, color space, or visual defect. Retry with a new seed or one changed parameter, at most twice, then move it to the manual queue for [workflow 11](3d-asset-factory.md) cleanup.
 8. **Write the manifest.** One row per input: input, output, seed, report path, verdict, retries. One [asset manifest](../../templates/asset-manifest.json) per accepted asset.
 
 ## Handoff contracts

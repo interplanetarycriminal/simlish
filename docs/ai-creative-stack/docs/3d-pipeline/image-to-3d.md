@@ -78,3 +78,17 @@ Run this before committing a project to one generator. It compares like with lik
 Every output goes to [asset validation](asset-validation.md) first, then [retopology](retopology.md) if the brief needs a budget or deformation, then [UVs and materials](uv-and-materials.md). Keep the raw generator output as the `original` stage described in [export contracts](export-contracts.md).
 
 [Editable diagram](../diagrams/3d-asset-production.mmd)
+
+## More candidates since V8
+
+Same rules: pick one per asset, judge it on the same authorized images, and treat the result as a draft. None was run here.
+
+| Model | Documented need | Gives | Watch |
+| --- | --- | --- | --- |
+| [TripoSR](../repositories/triposr.md) | About 6 GB; CPU fallback | OBJ with vertex colors, or a baked atlas | MIT. Its card names Stable Fast 3D as the newer model |
+| [TripoSG](../repositories/triposg.md) | At least 8 GB | Shape only, no UVs | MIT, with code under a license that excludes the EU, UK and South Korea, and a separate background-removal license |
+| [TRELLIS](../repositories/trellis.md) (v1) | At least 16 GB, Linux | Gaussians, radiance field, mesh, GLB with baked color | MIT. A separate repository from TRELLIS.2; do not mix checkpoints |
+| [Hunyuan3D-2](../repositories/hunyuan3d-2.md) | 6 GB shape, 16 GB with texture | Shape, then texture; can texture a mesh you made | Tencent license excludes the EU, UK and South Korea. The API server binds all interfaces |
+| [Hunyuan3D 2.1](../repositories/hunyuan3d-2-1.md) | 10 GB shape, 21 GB texture, 29 GB both | Shape and PBR maps | Same territory limit, covering Output. Paint remeshes to 40,000 faces and unwraps again, so paint before retopology and rigging |
+
+Decision rules: under 8 GB, start with TripoSR or Stable Fast 3D. If the work ships in, or is made from, an excluded territory, skip the Tencent models. When topology matters more than likeness, model it in Blender and use the generated mesh as reference only. For characters, go on to [game-ready character](../workflows/game-ready-character.md).

@@ -1,0 +1,15 @@
+{
+  "tool": "oraclegate",
+  "version": "1.0.0",
+  "command": "scope-check",
+  "date": "2026-11-29T11:14:23+00:00",
+  "verdict": "PASS",
+  "scope_file": "out/fixtures/scope_good.json",
+  "target": {
+    "id": "synthetic-frame-clock",
+    "sha256": null,
+    "version": "example-1",
+    "synthetic": true
+  },
+  "findings": []
+}

@@ -154,7 +154,7 @@ def main():
     helpers = {pb.custom_shape for o in bpy.context.scene.objects if o.type == "ARMATURE" for pb in o.pose.bones if pb.custom_shape}
     meshes = [o for o in bpy.context.scene.objects if o.type == "MESH" and o not in helpers]
     actions = [{"name": a.name, "frames": [int(a.frame_range[0]), int(a.frame_range[1])]} for a in bpy.data.actions]
-    report = {"asset": asset, "blender": bpy.app.version_string, "ignored_helpers": sorted(h.name for h in helpers), "meshes": [mesh_checks(o) for o in meshes],
+    report = {"asset": os.path.basename(asset) if asset else None, "blender": bpy.app.version_string, "ignored_helpers": sorted(h.name for h in helpers), "meshes": [mesh_checks(o) for o in meshes],
               "rigs": [r for r in (rig_checks(o) for o in meshes) if r], "animations": actions}
 
     floor = {

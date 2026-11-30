@@ -1,4 +1,4 @@
-# Web 2D game
+# Workflow 15: Web 2D game
 
 Ship a small 2D game that runs in the browser: Phaser with its bundled physics, pixel sprites and effects, optional LDtk levels, jsfxr sounds through one audio owner, optional Ink story, and automated browser tests.
 

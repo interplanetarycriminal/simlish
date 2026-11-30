@@ -1,6 +1,6 @@
 # Taxonomy
 
-The [capability matrix](docs/diagrams/capability-matrix.svg) says what each reference does. This page sorts all 75 references by how they behave in a workflow, which predicts how they combine and where the gaps are.
+The [capability matrix](docs/diagrams/capability-matrix.svg) says what each reference does. This page sorts all 133 references by how they behave in a workflow, which predicts how they combine and where the gaps are.
 
 ## Four questions
 
@@ -47,7 +47,7 @@ The [capability matrix](docs/diagrams/capability-matrix.svg) says what each refe
 | [Blender Skills](docs/repositories/blender-skills.md) | Narrows (procedures) | Space and time | Headless renders | Blender timeline |
 | [Dream Loop](docs/repositories/dream-loop.md) | Narrows (judge loop) | Space | A judge subagent scores screenshots against a target | — |
 | [Video Shotcraft](docs/repositories/video-shotcraft.md) | Makes | Time | — | Seekable, through Remotion |
-| [Anatomy](docs/repositories/anatomy.md) | Makes | Flat and space | Geometry and line audits in Chrome | — |
+| [Anatomy](docs/repositories/anatomy.md) | Makes | Flat and space | Geometry and line audits in Chrome | Wall; add a seek to make it frame-addressable |
 | [React Bits](docs/repositories/react-bits.md) | Makes | Flat | — | Wall |
 | [Designlang](docs/repositories/designlang.md) | Narrows (extracts a system) | Flat | CSS health and WCAG audits | — |
 | [Awesome DESIGN.md](docs/repositories/awesome-design-md.md) | Narrows (examples of systems) | Flat | — | — |
@@ -86,6 +86,64 @@ The [capability matrix](docs/diagrams/capability-matrix.svg) says what each refe
 | [Motion](docs/repositories/motion.md) | Makes | Flat and time | — | Seekable `animate()` controls (tested) |
 | [Theatre.js](docs/repositories/theatre.md) | Makes | Flat, space and time | Studio panel | Seekable `sequence.position` (tested) |
 | [React Three Fiber](docs/repositories/react-three-fiber.md) | Makes | Space | — | `frameloop` always, demand or never; `advance()` steps (tested) |
+| [3D Model Anything](docs/repositories/3d-model-anything.md) | Makes, from evidence | Space | Matched-camera comparisons against the capture's photographs | — |
+| [tldraw](docs/repositories/tldraw.md) | Narrows (a board is a decision surface) | Flat | — | — |
+| [cinetic](docs/repositories/cinetic.md) | Makes | Time | Style stills checked before animating, contact-sheet critique, gates that fail frozen or snapping motion | Seekable, through Remotion or HyperFrames |
+| [vork](docs/repositories/vork.md) | Makes | Space and time | Renders a preview for the agent to inspect | Frame-numbered renders at a set frame rate |
+| [Tweakpane](docs/repositories/tweakpane.md) | Narrows (bounded values) | Flat | — | — |
+| [DESIGN.md](docs/repositories/design-md.md) | Narrows (the design contract) | Flat | Lint and diff with structured findings | — |
+| [trimesh](docs/repositories/trimesh.md) | Narrows (measures geometry) | Space | It is the check: bounds, watertightness, winding, volume, components | — |
+| [FLUX](docs/repositories/flux.md) | Makes | Flat | — | — |
+| [TripoSG](docs/repositories/triposg.md) | Makes | Space | — | — |
+| [Hunyuan3D 2.1](docs/repositories/hunyuan3d-2-1.md) | Makes | Space | — | — |
+| [MoMask](docs/repositories/momask.md) | Makes (motion) | Space and time | — | Fixed 20 fps frames |
+| [4D-Humans](docs/repositories/4d-humans.md) | Makes (motion from footage) | Space and time | — | Footage frames |
+| [SMPL-X](docs/repositories/smplx.md) | Neither: represents | Space | — | — |
+| [Audio2Face-3D](docs/repositories/audio2face-3d.md) | Makes (facial motion) | Time | — | Audio clock |
+| [Blender](docs/repositories/blender.md) | Makes | Space and time | Headless renders and scripts, when you write them | Blender timeline |
+| [MMAudio](docs/repositories/mmaudio.md) | Makes | Time | — | Clip duration |
+| [Colour](docs/repositories/colour.md) | Neither: transforms | Flat | Upstream unit tests | — |
+| [RIFE](docs/repositories/rife.md) | Makes (invented frames) | Time | — | Frame pairs |
+| [Auto-Editor](docs/repositories/auto-editor.md) | Narrows (cuts) | Time | — | Footage timeline |
+| [Blender MCP Bridge](docs/repositories/blender-mcp-bridge.md) | Makes | Space | Screenshots, `generate_views`, `check_mesh_for_printing` | Blender timeline |
+| [Blender MCP Assembly Skill](docs/repositories/blender-mcp-assembly-skill.md) | Narrows | Space | `verify_bounds` and `verify_overlap` print, never fail | — |
+| [Spring Bones](docs/repositories/springbones.md) | Makes | Space and time | — | Frame change; steppable in Animation Mode |
+| [ActionPoser](docs/repositories/actionposer.md) | Makes | Space and time | — | Blender timeline |
+| [AnimAide](docs/repositories/animaide.md) | Makes (edits) | Time | — | Blender timeline |
+| [Ucupaint](docs/repositories/ucupaint.md) | Makes | Space (surface) | — | — |
+| [Material Combiner](docs/repositories/material-combiner.md) | Makes | Space (surface) | — | — |
+| [UVgami](docs/repositories/uvgami.md) | Makes | Space | UV viewer and unwrap summary | — |
+| [Sverchok](docs/repositories/sverchok.md) | Makes | Space | — | — |
+| [Tissue](docs/repositories/tissue.md) | Makes | Space | Upstream test script only | — |
+| [LeoMoon LightStudio](docs/repositories/lightstudio.md) | Makes | Space | Panel preview | Animatable and keyable |
+| [Camera Shakify](docs/repositories/camera-shakify.md) | Makes | Space and time | — | Drivers on scene time |
+| [PSK/PSA](docs/repositories/psk-psa.md) | Neither: transforms | Space and time | Upstream tests only | — |
+| [CineCode](docs/repositories/cinecode.md) | Makes | Time | `make.py` and `qc.py` gates; hooks under Claude Code | Seekable |
+| [Every Frame is Code](docs/repositories/every-frame-is-code.md) | Makes | Time | Frame review | Seekable: `__draw(t)` |
+| [Marketing Videos](docs/repositories/marketing-videos.md) | Makes | Time | Approval gates and still checks | Seekable, through Remotion |
+| [Cinematic Video Skill](docs/repositories/cinematic-video-skill.md) | Makes | Time | Layout probe; facts are not checked | Seekable, through Remotion |
+| [Video Motion Craft](docs/repositories/video-motion-craft.md) | Makes, some narrow | Time | Contact sheets | Seekable, through Remotion |
+| [Motion Lab](docs/repositories/motion-lab.md) | Makes | Time | No test suite | Seekable per pipeline |
+| [ESCAPEMENT](docs/repositories/escapement.md) | Makes (one film) | Space and time | Test frames before renders | Blender timeline |
+| [TRELLIS](docs/repositories/trellis.md) | Makes | Space | — | — |
+| [TripoSR](docs/repositories/triposr.md) | Makes | Space | — | — |
+| [Hunyuan3D-2](docs/repositories/hunyuan3d-2.md) | Makes | Space | — | — |
+| [GameRig](docs/repositories/gamerig.md) | Narrows (a rig structure) | Space | — | Blender timeline |
+| [BlenRig](docs/repositories/blenrig.md) | Narrows (a rig structure) | Space | — | Blender timeline |
+| [FreeMoCap](docs/repositories/freemocap.md) | Makes (motion data) | Space and time | Annotated videos and a camera-sync metric (guide) | Camera frames, software sync |
+| [Rokoko Studio Live](docs/repositories/rokoko-studio-live.md) | Makes (motion data) | Space and time | — | Live stream, recorded to keyframes |
+| [Effekseer](docs/repositories/effekseer.md) | Makes | Space and time | Editor preview | Runtime frame clock, not audited |
+| [Taichi](docs/repositories/taichi.md) | Makes | Space and time | — | Stepped by your kernel |
+| [glTF-Blender-IO](docs/repositories/gltf-blender-io.md) | Neither: transforms | Space | glTF validator and round trip in CI (README) | Blender timeline sampled to clips |
+| [anidoodle](docs/repositories/anidoodle.md) | Makes | Flat and time | Hash and PSNR probes | Seekable |
+| [papercraft](docs/repositories/papercraft.md) | Makes | Space and time | Hero-card intersection and continuity checks | Seekable |
+| [Excalidraw](docs/repositories/excalidraw.md) | Makes (plans) | Flat | — | — |
+| [mg-styles-15](docs/repositories/mg-styles-15.md) | Narrows (a style grammar) | Time | A model jury, author-reported | Seekable |
+| [Lottie Web](docs/repositories/lottie-web.md) | Neither: plays | Flat and time | — | Seekable, sub-frames by default |
+| [rembg](docs/repositories/rembg.md) | Narrows (a mask) | Flat | — | — |
+| [unslop](docs/repositories/unslop.md) | Narrows | Flat | Before and after renders, a checklist | — |
+| [Unreal Engine](docs/repositories/unreal-engine.md) | Makes | Space and time | Automation tests | Stepped; fixed step with `-deterministic -FPS` |
+| [CraftBench-UE](docs/repositories/craftbench-ue.md) | Narrows (a verdict) | Space and time | Plays the submission | Stepped at one or two rates |
 
 ## What the sort shows
 
@@ -110,3 +168,7 @@ The [capability matrix](docs/diagrams/capability-matrix.svg) says what each refe
 **Authority moves to the server for online play.** Colyseus, Nakama, LDtk and Ink are all narrowing tools: they own the rules for state, levels or story. That is why each needs exactly one owner in a project, and why the multiplayer gate asks for rejected and clamped input rather than trust in the client.
 
 **Expressive motion needs a critic that watches.** motionmaxxing and reanimate are the first references that judge motion by rendering and comparing it, rather than by reading code. They complete the pattern the earlier design critics started: rules for flat pages, recaptured frames for time.
+
+**Evidence starts to judge space.** The V11 references add a check this catalogue lacked: 3D Model Anything's skill compares camera views of the rebuilt room against the photographs it was built from, and kit/roomkit does the same from measurements and points at the element that disagrees. With DESIGN.md as a lint-checked contract and frozen parameter presets, a 3D shot can now be judged against evidence (the place), a contract (the style) and itself (repeatable renders), not only by how the picture looks.
+
+**The checker finally sits outside the maker.** Until V12, every 3D check in the catalogue ran inside the tool that made the asset: Blender MCP's `look`, a lighting scorecard, `validate_asset.py` inside Blender. trimesh is the first reference that only measures, and it reads the exported file rather than the scene. The source H article's point is that this matters: the defects that break a part (non-manifold edges, thin walls, self-intersections) do not show in a render, and a script written for the wrong Blender can fail quietly. kit/meshgate turns that into gates with an explicit UNKNOWN, so a check that did not run can no longer pass by silence.

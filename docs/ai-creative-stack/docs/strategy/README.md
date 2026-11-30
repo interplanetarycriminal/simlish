@@ -11,7 +11,7 @@ How an agent plans, splits, watches, records and learns from work that uses the 
 | The six practices below | **Proposed.** V7's synthesis, adopted here as guidance | — |
 | Work packages, deterministic monitor, plan/action ledger, decisions with alternatives | **Tested** as [kit/workledger](../../kit/workledger/README.md) | 17 of 17 checks; [measured comparison](../../kit/workledger/out/strategy-evaluation.md) with a direct-execution baseline |
 | Contracts for packages, ledger and decisions | **Tested**: the fixture's output validates against them | [registry/contracts](../../registry/contracts/) |
-| The source article (`x.com/0xcodio/status/2109275834984915150`) | **`source_content_pending`**. Its body could not be retrieved, so nothing here is attributed to it. | [SOURCES.md](../../SOURCES.md) |
+| The article once listed as the source (`x.com/0xcodio/status/2109275834984915150`) | **Recovered; not the source of these practices.** Read through an indexed mirror on 2026-11-28, it is about version-pinned, measured Blender scripting (source H). It does not contain the six practices below, so they remain this catalogue's own proposal and nothing here is attributed to it. | [SOURCES.md](../../SOURCES.md#source-h-verifiable-blender-engineering-article-1-new), [verifiable Blender](../verifiable-blender/README.md) |
 
 ## The six practices
 

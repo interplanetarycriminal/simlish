@@ -1,0 +1,34 @@
+{
+  "project_id": "simlish-paper-intro-example",
+  "status": "planned_not_executed",
+  "style": {
+    "name": "paper diorama with ink accents",
+    "palette": ["#172554", "#d97706", "#fef3c7"],
+    "source_asset_id": "original-character-placeholder-v1",
+    "seed": 17
+  },
+  "timeline": {
+    "fps_numerator": 30,
+    "fps_denominator": 1,
+    "frames": 180,
+    "loop": true,
+    "duplicate_terminal_frame": false
+  },
+  "render": {
+    "renderer": "select_after_verification",
+    "width": 1080,
+    "height": 1080,
+    "alpha": "straight",
+    "color_space": "sRGB",
+    "matte": "#fef3c7",
+    "runtime_version": null
+  },
+  "outputs": ["source", "preview", "opaque-mp4"],
+  "rights": "original or separately authorised assets only",
+  "validation": {
+    "frame_seeking": "not_run",
+    "loop_seam": "not_run",
+    "edge_inspection": "not_run",
+    "playback": "not_run"
+  }
+}

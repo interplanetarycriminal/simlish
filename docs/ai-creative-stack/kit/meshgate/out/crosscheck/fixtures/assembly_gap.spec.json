@@ -1,0 +1,28 @@
+{
+  "asset_id": "gap-0.2mm",
+  "profile": "closed",
+  "tolerance_abs_m": 1e-06,
+  "bounds_m": [
+    0.0402,
+    0.02,
+    0.02
+  ],
+  "expected_components": 1,
+  "parts": {
+    "left": {
+      "bounds_m": [
+        0.02,
+        0.02,
+        0.02
+      ]
+    },
+    "right": {
+      "bounds_m": [
+        0.02,
+        0.02,
+        0.02
+      ]
+    }
+  },
+  "min_clearance_m": 0.0005
+}

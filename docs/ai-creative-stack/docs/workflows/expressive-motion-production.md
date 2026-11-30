@@ -1,4 +1,4 @@
-# Expressive motion production
+# Workflow 9: Expressive motion production
 
 Ship motion with character on one of three routes: a hand-drawn interactive character, motion inspired by an authorized reference, or a refined cinematic motion piece. Every route keeps one representation per asset, one owner per animated property and one clock per render, and ends with a review of rendered frames.
 

@@ -1,0 +1,15 @@
+{
+  "color": "#2a9d8f",
+  "background": "#1d1b26",
+  "count": 9,
+  "size": 30,
+  "angle": 42.5,
+  "spread": 1.6,
+  "shape": "triangle",
+  "outline": true,
+  "offset": {
+    "x": 12,
+    "y": -8
+  },
+  "caption": "frozen A"
+}

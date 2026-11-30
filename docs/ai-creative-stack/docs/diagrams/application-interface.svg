@@ -17,7 +17,7 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="378" y="339" width="168" height="20" rx="5" class="lab"/><text x="384" y="353" font-size="12.5" font-weight="560" class="sub">state screens + tokens</text>
 <rect x="378" y="475" width="118" height="20" rx="5" class="lab"/><text x="384" y="489" font-size="12.5" font-weight="560" class="sub">component build</text>
 <rect x="378" y="611" width="111" height="20" rx="5" class="lab"/><text x="384" y="625" font-size="12.5" font-weight="560" class="sub">audited states</text>
-<rect x="526" y="665" width="83" height="20" rx="5" class="lab"/><text x="532" y="679" font-size="12.5" font-weight="560" class="sub">regression</text>
+<rect x="526" y="696" width="83" height="20" rx="5" class="lab"/><text x="532" y="710" font-size="12.5" font-weight="560" class="sub">regression</text>
 <rect x="222" y="108" width="300" height="72" rx="13" class="panel"/><rect x="234" y="132" width="7" height="24" rx="3.5" fill="#596b84"/>
 <text x="250" y="140" font-size="16.5" font-weight="720">Roles and task flows</text><text x="250" y="160" font-size="13" font-weight="450" class="sub">research, permissions, data model</text>
 <rect x="222" y="244" width="300" height="72" rx="13" class="panel"/><rect x="234" y="268" width="7" height="24" rx="3.5" fill="#733ed0"/>

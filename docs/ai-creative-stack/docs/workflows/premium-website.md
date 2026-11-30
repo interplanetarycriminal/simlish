@@ -1,4 +1,4 @@
-# Premium marketing website
+# Workflow 1: Premium marketing website
 
 Build a deployment-ready page that explains the offer and makes the primary action obvious.
 

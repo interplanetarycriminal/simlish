@@ -1,0 +1,246 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/interplanetarycriminal/simlish/docs/ai-creative-stack/registry/contracts/vfx-event-manifest.schema.json",
+ "title": "Effect event manifest",
+ "description": "Which effect happens at which socket at which time of which action. The GLB does not carry this.",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "character_id",
+  "source_glb",
+  "time",
+  "sockets",
+  "effects",
+  "events"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string",
+   "minLength": 1
+  },
+  "character_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "source_glb": {
+   "type": "object",
+   "required": [
+    "path",
+    "sha256"
+   ],
+   "properties": {
+    "path": {
+     "type": "string",
+     "minLength": 1
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "time": {
+   "type": "object",
+   "required": [
+    "unit",
+    "fps",
+    "origin",
+    "root_motion_default"
+   ],
+   "properties": {
+    "unit": {
+     "const": "seconds"
+    },
+    "fps": {
+     "type": "object",
+     "required": [
+      "num",
+      "den"
+     ],
+     "properties": {
+      "num": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "den": {
+       "type": "integer",
+       "minimum": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "origin": {
+     "type": "string",
+     "minLength": 1
+    },
+    "root_motion_default": {
+     "anyOf": [
+      {
+       "enum": [
+        "gameplay",
+        "clip",
+        "none"
+       ]
+      },
+      {
+       "type": "object"
+      }
+     ]
+    }
+   }
+  },
+  "sockets": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "parent_bone"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "parent_bone": {
+      "type": "string",
+      "minLength": 1
+     },
+     "local_transform": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "emit_axis": {
+      "type": [
+       "array",
+       "null"
+      ]
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "effects": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "kind": {
+      "type": "string",
+      "minLength": 1
+     },
+     "implementation": {
+      "type": [
+       "object",
+       "string",
+       "null"
+      ]
+     },
+     "budget": {
+      "type": [
+       "object",
+       "null"
+      ]
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "events": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "action",
+     "time",
+     "effect",
+     "lifecycle"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "action": {
+      "type": "string",
+      "minLength": 1
+     },
+     "time": {
+      "type": "number",
+      "minimum": 0
+     },
+     "socket": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sockets": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "effect": {
+      "type": "string",
+      "minLength": 1
+     },
+     "lifecycle": {
+      "enum": [
+       "start",
+       "set",
+       "loop",
+       "stop",
+       "burst",
+       "oneshot"
+      ]
+     },
+     "intensity_curve": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "root_motion_authority": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "targets": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "anyOf": [
+     {
+      "required": [
+       "socket"
+      ]
+     },
+     {
+      "required": [
+       "sockets"
+      ]
+     }
+    ]
+   },
+   "minItems": 1
+  }
+ }
+}

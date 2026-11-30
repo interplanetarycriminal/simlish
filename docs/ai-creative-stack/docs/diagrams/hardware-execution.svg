@@ -18,17 +18,17 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <path d="M266 316 V484 H830 V514" class="line" marker-end="url(#end)"/>
 <path d="M642 316 V484 H830 V514" class="line" marker-end="url(#end)"/>
 <path d="M454 452 V484 H830 V514" class="line" marker-end="url(#end)"/>
-<rect x="460" y="475" width="126" height="20" rx="5" class="lab"/><text x="466" y="489" font-size="12.5" font-weight="560" class="sub">if VRAM is short</text>
-<rect x="836" y="475" width="76" height="20" rx="5" class="lab"/><text x="842" y="489" font-size="12.5" font-weight="560" class="sub">splat PLY</text>
+<rect x="460" y="490" width="126" height="20" rx="5" class="lab"/><text x="466" y="504" font-size="12.5" font-weight="560" class="sub">if VRAM is short</text>
+<rect x="836" y="458" width="76" height="20" rx="5" class="lab"/><text x="842" y="472" font-size="12.5" font-weight="560" class="sub">splat PLY</text>
 <rect x="272" y="462" width="48" height="20" rx="5" class="lab"/><text x="278" y="476" font-size="12.5" font-weight="560" class="sub">build</text>
 <rect x="648" y="462" width="97" height="20" rx="5" class="lab"/><text x="654" y="476" font-size="12.5" font-weight="560" class="sub">GLB, renders</text>
 <rect x="460" y="462" width="55" height="20" rx="5" class="lab"/><text x="466" y="476" font-size="12.5" font-weight="560" class="sub">meshes</text>
 <rect x="492" y="108" width="300" height="72" rx="13" class="panel"/><rect x="504" y="132" width="7" height="24" rx="3.5" fill="#596b84"/>
 <text x="520" y="140" font-size="16.5" font-weight="720">Documentation and planning</text><text x="520" y="160" font-size="13" font-weight="450" class="sub">any machine, no GPU</text>
 <rect x="116" y="244" width="300" height="72" rx="13" class="panel"/><rect x="128" y="268" width="7" height="24" rx="3.5" fill="#2363cf"/>
-<text x="144" y="276" font-size="16.5" font-weight="720">Browser frontend and Three.js</text><text x="144" y="296" font-size="13" font-weight="450" class="sub">Node and a browser</text>
+<text x="144" y="276" font-size="16.3" font-weight="720">Browser frontend and Three.js</text><text x="144" y="296" font-size="13" font-weight="450" class="sub">Node and a browser</text>
 <rect x="492" y="244" width="300" height="72" rx="13" class="panel"/><rect x="504" y="268" width="7" height="24" rx="3.5" fill="#a05212"/>
-<text x="520" y="276" font-size="16.5" font-weight="720">Blender authoring and rendering</text><text x="520" y="296" font-size="13" font-weight="450" class="sub">CPU or GPU</text>
+<text x="520" y="276" font-size="15.3" font-weight="720">Blender authoring and rendering</text><text x="520" y="296" font-size="13" font-weight="450" class="sub">CPU or GPU</text>
 <rect x="868" y="244" width="300" height="72" rx="13" class="panel"/><rect x="880" y="268" width="7" height="24" rx="3.5" fill="#596b84"/>
 <text x="896" y="276" font-size="16.5" font-weight="720">Isolated environments</text><text x="896" y="296" font-size="13" font-weight="450" class="sub">one venv or container per model</text>
 <rect x="304" y="380" width="300" height="72" rx="13" class="panel"/><rect x="316" y="404" width="7" height="24" rx="3.5" fill="#a05212"/>
@@ -36,7 +36,7 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="680" y="380" width="300" height="72" rx="13" class="panel"/><rect x="692" y="404" width="7" height="24" rx="3.5" fill="#087d73"/>
 <text x="708" y="412" font-size="16.5" font-weight="720">Reconstruction training</text><text x="708" y="432" font-size="13" font-weight="450" class="sub">Gaussian Splatting, high VRAM</text>
 <rect x="304" y="516" width="300" height="72" rx="13" class="panel"/><rect x="316" y="540" width="7" height="24" rx="3.5" fill="#bf315c"/>
-<text x="332" y="548" font-size="16.5" font-weight="720">Optional authorized remote compute</text><text x="332" y="568" font-size="13" font-weight="450" class="sub">no private data</text>
+<text x="332" y="548" font-size="13.9" font-weight="720">Optional authorized remote compute</text><text x="332" y="568" font-size="13" font-weight="450" class="sub">no private data</text>
 <rect x="680" y="516" width="300" height="72" rx="13" class="panel"/><rect x="692" y="540" width="7" height="24" rx="3.5" fill="#198047"/>
 <text x="708" y="548" font-size="16.5" font-weight="720">Validated artifacts</text><text x="708" y="568" font-size="13" font-weight="450" class="sub">reports, renders, manifests</text>
 </svg>

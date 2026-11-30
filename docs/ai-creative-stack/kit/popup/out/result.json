@@ -1,0 +1,195 @@
+{
+ "pass": true,
+ "checks": [
+  {
+   "name": "clean_lantern-rock",
+   "pass": true,
+   "detail": "exit 0, 14 PASS, 1 N/A, rigidity 5.7e-14 mm, hinges 6.9e-07 mm, flat 5.5e-07 mm, tightest gap 0.463 mm"
+  },
+  {
+   "name": "clean_stage-card-90",
+   "pass": true,
+   "detail": "exit 0, 12 PASS, 3 N/A, rigidity 2.8e-14 mm, hinges 2.8e-08 mm, flat 1.4e-08 mm, tightest gap 1.478 mm"
+  },
+  {
+   "name": "independent_kinematics",
+   "pass": true,
+   "detail": "10 mechanism kinds at 14 angles against trilateration and circle intersection: floating 3.8e-13, nested box 6.6e-13, nested vfold 2.1e-12, rotor 5.5e-12, strip 1.3e-13, vfold cliff 8.1e-14, vfold hills 3.5e-14, vfold sky 2.6e-13, vfold wave1 2.9e-13, vfold wave3 1.9e-12"
+  },
+  {
+   "name": "closed_forms",
+   "pass": true,
+   "detail": "box ridge = 30 uA + 20 uB and V ridge elevation at 0, 60, 90, 120, 180 deg: worst 1.2e-08 mm"
+  },
+  {
+   "name": "glb_hinges",
+   "pass": true,
+   "detail": "50 keys, 49 channels, no scale channel; hinge gap 5.9e-06 mm at keys, 0.026 mm between keys; 37 meshes load in trimesh"
+  },
+  {
+   "name": "glb_pose",
+   "pass": true,
+   "detail": "open pose differs 4.0e-06 mm from the solver; assembly is 306.0 x 206.0 mm (two 150 x 200 pages plus 3 mm board overhang)"
+  },
+  {
+   "name": "pattern_geometry",
+   "pass": true,
+   "detail": "35 panels laid out flat, edge lengths within 0.000 mm (file precision 0.01), folded neighbours share their crease within 0.000 mm and lie on opposite sides"
+  },
+  {
+   "name": "pattern_folds",
+   "pass": true,
+   "detail": "43 fold lines, 0 cut lines along a ridge, warning printed on every sheet (4 times)"
+  },
+  {
+   "name": "planted_not_flat_foldable",
+   "pass": true,
+   "detail": "exit 1, solvable: FAIL (cliff has no real solution at 0.00 deg: the folded panels cannot reach each other)"
+  },
+  {
+   "name": "planted_locks_before_open",
+   "pass": true,
+   "detail": "exit 1, solvable: FAIL (short has no real solution at 114.00 deg: a=30 b=30 wA=25 wB=25 cannot span the gap)"
+  },
+  {
+   "name": "planted_too_tall",
+   "pass": true,
+   "detail": "exit 1, insidePage: FAIL (sky.A reaches 25.878 mm past the 1 mm margin at (19.974, 124.878))"
+  },
+  {
+   "name": "planted_glue_off_page",
+   "pass": true,
+   "detail": "exit 1, outlines: FAIL (v.glueA: 10% of the glue line is off page.A; v.glueB: 10% of the glue line is off page.B)"
+  },
+  {
+   "name": "planted_layers_cross",
+   "pass": true,
+   "detail": "exit 1, intersections: FAIL (x.A x y.B 10 mm deep, 2 to 178 deg)"
+  },
+  {
+   "name": "planted_wrong_fold",
+   "pass": true,
+   "detail": "exit 1, foldDirection: FAIL (sky.ridge is declared mountain but folds as a valley seen from its printed face)"
+  },
+  {
+   "name": "planted_torn_ridge",
+   "pass": true,
+   "detail": "exit 1, outlines: FAIL (hills.A touches its hinge hills.ridge along only 0 mm)"
+  },
+  {
+   "name": "planted_camera_crops",
+   "pass": true,
+   "detail": "exit 1, cameraSafe: FAIL (farthest subject point at 6.167 of the half frame (page.A at 1.896 s), safe limit 0.92)"
+  },
+  {
+   "name": "planted_strip_too_short",
+   "pass": true,
+   "detail": "exit 1, straps: FAIL (moon strip is too short at 178 deg; moon pin radius 16.591 mm is outside its slot at 178 deg; moon strip is to)"
+  },
+  {
+   "name": "planted_never_rises",
+   "pass": true,
+   "detail": "exit 1, lifts: FAIL (v rises only 2.13e-14 mm)"
+  },
+  {
+   "name": "planted_stack_too_thick",
+   "pass": true,
+   "detail": "exit 1, closedStack: FAIL (closed stack is 8 layers, 3.6 mm, limit 1.5 mm)"
+  },
+  {
+   "name": "planted_too_close",
+   "pass": true,
+   "detail": "exit 1, clearance: FAIL (v.A / w.A gap 0.034 mm, 30 to 180 deg; v.A / w.B gap 0.034 mm, 30 to 180 deg; v.B / w.A gap 0.034 mm, 30 to 18)"
+  },
+  {
+   "name": "planted_bowtie_outline",
+   "pass": true,
+   "detail": "exit 1, outlines: FAIL (v.A outline crosses itself 1x; v.A has no area; v.A touches its hinge v.ridge along only 0 mm)"
+  },
+  {
+   "name": "control_plain_v",
+   "pass": true,
+   "detail": "the V-fold used in the planted cases passes alone, exit 0"
+  },
+  {
+   "name": "control_spaced",
+   "pass": true,
+   "detail": "the same pair 10 mm apart passes, tightest 0.7587895776920476"
+  },
+  {
+   "name": "control_declared_contact",
+   "pass": true,
+   "detail": "the too-close pair passes once declared as laminated (4 contacts used)"
+  },
+  {
+   "name": "control_fold",
+   "pass": true,
+   "detail": "the correct fold declaration passes"
+  },
+  {
+   "name": "bad_input",
+   "pass": true,
+   "detail": "unknown crease 3, missing file 3, broken JSON 3"
+  },
+  {
+   "name": "collision_onset",
+   "pass": true,
+   "detail": "formula 92.87 deg, first crossing reported at 96 deg (2 deg sampling)"
+  },
+  {
+   "name": "poses_good",
+   "pass": true,
+   "detail": "re-read poses: rigid 4.3e-14, hinges 6.9e-07 mm"
+  },
+  {
+   "name": "planted_lerp_animation",
+   "pass": true,
+   "detail": "vertices blended between closed and open stretch panels by 43.9 mm (FAIL)"
+  },
+  {
+   "name": "planted_slipping_hinge",
+   "pass": true,
+   "detail": "rigid stays PASS, hinge gap measured 0.4000 mm (planted 0.4)"
+  },
+  {
+   "name": "planted_not_flat",
+   "pass": true,
+   "detail": "a wall left 3 mm off the closed page: measured 3.0000 mm"
+  },
+  {
+   "name": "page_contract",
+   "pass": true,
+   "detail": "{'seek': 'function', 'duration': 6.5, 'frames': 156, 'scene': ['beats', 'digest', 'duration', 'fps', 'seek', 'setBeat', 'setTime'], 'beats': 3}"
+  },
+  {
+   "name": "page_seek",
+   "pass": true,
+   "detail": "6 out-of-order and 2 fresh-load frames byte-identical, 6 distinct pictures"
+  },
+  {
+   "name": "page_picture",
+   "pass": true,
+   "detail": "open frame: {'vivid': 0.22721354166666666, 'tones': 146}, closed frame: {'vivid': 0.21207682291666666, 'tones': 33}"
+  },
+  {
+   "name": "framecap_clip",
+   "pass": true,
+   "detail": "framecap drives the page by its scene clock: 6 frames, ffprobe checks pass"
+  },
+  {
+   "name": "film",
+   "pass": true,
+   "detail": "1200x800, 156 frames at 24/1, every step from 0.5 to 4 s moves (smallest 1.226)"
+  },
+  {
+   "name": "html_portable",
+   "pass": true,
+   "detail": "123 KB, pinned Three.js, no local path, no Math.random or Date.now"
+  },
+  {
+   "name": "size",
+   "pass": true,
+   "detail": "1887 KB in out/"
+  }
+ ]
+}

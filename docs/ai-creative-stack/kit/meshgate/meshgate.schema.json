@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-creative-stack.local/kit/meshgate/meshgate.schema.json",
+  "title": "meshgate report",
+  "description": "Reports written by meshgate: check, blender-check, runtime (probe) and contact-sheet.",
+  "oneOf": [
+    {"$ref": "#/$defs/checkReport"},
+    {"$ref": "#/$defs/blenderCheckReport"},
+    {"$ref": "#/$defs/runtimeReport"},
+    {"$ref": "#/$defs/contactSheetReport"}
+  ],
+  "$defs": {
+    "status": {"enum": ["PASS", "FAIL", "UNKNOWN", "N/A"]},
+    "overall": {"enum": ["PASS", "FAIL", "NEEDS_REVIEW"]},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "gateName": {"enum": ["runtime", "numeric_hygiene", "dimensions", "edge_incidence", "winding", "degeneracy",
+                          "connectivity", "self_intersection", "thickness_clearance", "solid", "delivery"]},
+    "versions": {
+      "type": "object",
+      "required": ["python", "numpy", "scipy", "trimesh"],
+      "properties": {"python": {"type": "string"}, "numpy": {"type": "string"}, "scipy": {"type": "string"},
+                     "trimesh": {"type": "string"}}
+    },
+    "gate": {
+      "type": "object",
+      "required": ["status", "method", "threshold", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"$ref": "#/$defs/status"},
+        "method": {"type": "string", "minLength": 1},
+        "threshold": {"type": "object"},
+        "evidence": {"type": "object"}
+      }
+    },
+    "gateMap": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/gateName"},
+      "additionalProperties": {"$ref": "#/$defs/gate"}
+    },
+    "input": {
+      "type": "object",
+      "required": ["path", "format", "sha256", "bytes"],
+      "properties": {
+        "path": {"type": ["string", "null"]},
+        "format": {"type": "string"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "bytes": {"type": ["integer", "null"], "minimum": 0}
+      }
+    },
+    "checkReport": {
+      "type": "object",
+      "required": ["kind", "tool", "tool_version", "versions", "stage", "input", "spec", "frame", "required_checks", "parts",
+                   "assembly", "gates", "overall_status", "exit_code", "visual_review", "contact_sheet"],
+      "properties": {
+        "kind": {"const": "check"},
+        "tool": {"const": "meshgate"},
+        "tool_version": {"type": "string"},
+        "versions": {"$ref": "#/$defs/versions"},
+        "stage": {"enum": ["file", "evaluated", "exported", "arrays"]},
+        "input": {"$ref": "#/$defs/input"},
+        "spec": {
+          "type": "object",
+          "required": ["path", "sha256", "canonical_sha256"],
+          "properties": {
+            "path": {"type": ["string", "null"]},
+            "sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+            "canonical_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+            "asset_id": {"type": ["string", "null"]}
+          }
+        },
+        "frame": {
+          "type": "object",
+          "required": ["name", "metres_per_unit", "up_axis", "space"],
+          "properties": {
+            "name": {"enum": ["world_aabb", "oriented"]},
+            "metres_per_unit": {"type": "number", "exclusiveMinimum": 0},
+            "up_axis": {"enum": ["+Y", "+Z"]},
+            "space": {"type": "string"}
+          }
+        },
+        "required_checks": {"type": "array", "items": {"$ref": "#/$defs/gateName"}, "uniqueItems": true},
+        "parts": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": ["profile", "vertices", "faces", "gates"],
+            "properties": {
+              "profile": {"enum": ["closed", "open", "character"]},
+              "vertices": {"type": "integer", "minimum": 0},
+              "faces": {"type": "integer", "minimum": 0},
+              "gates": {"$ref": "#/$defs/gateMap"}
+            }
+          }
+        },
+        "assembly": {
+          "type": "object",
+          "required": ["parts", "gates"],
+          "properties": {
+            "parts": {"type": "array", "items": {"type": "string"}},
+            "gates": {"$ref": "#/$defs/gateMap"}
+          }
+        },
+        "gates": {
+          "type": "object",
+          "required": ["runtime", "numeric_hygiene", "dimensions", "edge_incidence", "winding", "degeneracy", "connectivity",
+                       "self_intersection", "thickness_clearance", "solid", "delivery"],
+          "additionalProperties": {
+            "type": "object",
+            "required": ["status", "required"],
+            "properties": {"status": {"$ref": "#/$defs/status"}, "required": {"type": "boolean"}}
+          }
+        },
+        "overall_status": {"$ref": "#/$defs/overall"},
+        "exit_code": {"enum": [0, 1, 2]},
+        "visual_review": {"const": "pending"},
+        "contact_sheet": {
+          "anyOf": [
+            {"type": "null"},
+            {"type": "object", "required": ["path", "sha256", "exists"],
+             "properties": {"path": {"type": "string"}, "sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+                            "exists": {"type": "boolean"}}}
+          ]
+        },
+        "notes": {"type": "array", "items": {"type": "string"}}
+      },
+      "allOf": [
+        {"if": {"properties": {"overall_status": {"const": "PASS"}}}, "then": {"properties": {"exit_code": {"const": 0}}}},
+        {"if": {"properties": {"overall_status": {"const": "FAIL"}}}, "then": {"properties": {"exit_code": {"const": 1}}}},
+        {"if": {"properties": {"overall_status": {"const": "NEEDS_REVIEW"}}}, "then": {"properties": {"exit_code": {"const": 2}}}}
+      ]
+    },
+    "blenderCheckReport": {
+      "type": "object",
+      "required": ["kind", "tool", "tool_version", "versions", "input", "runtime", "export_settings", "objects", "stages",
+                   "round_trip", "overall_status", "exit_code", "visual_review"],
+      "properties": {
+        "kind": {"const": "blender-check"},
+        "tool": {"const": "meshgate"},
+        "input": {"$ref": "#/$defs/input"},
+        "runtime": {"type": "object", "required": ["executable", "version", "build_hash", "python_version", "render_engines"]},
+        "export_settings": {"type": "object", "required": ["operator", "applied"]},
+        "objects": {"type": "array", "minItems": 1, "items": {"type": "object",
+                    "required": ["name", "base_vertices", "evaluated_vertices", "evaluated_triangles", "stage"]}},
+        "stages": {
+          "type": "object",
+          "required": ["evaluated", "exported"],
+          "properties": {
+            "evaluated": {"allOf": [{"$ref": "#/$defs/checkReport"}, {"properties": {"stage": {"const": "evaluated"}}}]},
+            "exported": {"allOf": [{"$ref": "#/$defs/checkReport"}, {"properties": {"stage": {"const": "exported"}}}]}
+          }
+        },
+        "round_trip": {"$ref": "#/$defs/gate"},
+        "overall_status": {"$ref": "#/$defs/overall"},
+        "exit_code": {"enum": [0, 1, 2]},
+        "visual_review": {"const": "pending"}
+      }
+    },
+    "runtimeReport": {
+      "type": "object",
+      "required": ["kind", "tool", "tool_version", "expected_version", "runtime", "gate", "overall_status", "exit_code"],
+      "properties": {
+        "kind": {"const": "runtime"},
+        "tool": {"const": "meshgate"},
+        "expected_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+        "runtime": {
+          "type": "object",
+          "required": ["executable", "version", "build_hash", "python_version", "render_engines", "addons_enabled", "gpu"],
+          "properties": {
+            "version": {"type": "array", "items": {"type": "integer"}, "minItems": 3, "maxItems": 3},
+            "render_engines": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+            "addons_enabled": {"type": "array", "items": {"type": "object", "required": ["module"]}},
+            "gpu": {"type": "object", "required": ["usable"]}
+          }
+        },
+        "gate": {"$ref": "#/$defs/gate"},
+        "overall_status": {"enum": ["PASS", "FAIL"]},
+        "exit_code": {"enum": [0, 1]}
+      }
+    },
+    "contactSheetReport": {
+      "type": "object",
+      "required": ["kind", "tool", "input", "output", "views", "render", "visual_review"],
+      "properties": {
+        "kind": {"const": "contact-sheet"},
+        "tool": {"const": "meshgate"},
+        "input": {"$ref": "#/$defs/input"},
+        "output": {"type": "object", "required": ["path", "sha256", "width", "height"]},
+        "views": {"type": "array", "items": {"enum": ["front", "rear", "left", "right", "top", "three_quarter"]},
+                  "minItems": 6, "maxItems": 6, "uniqueItems": true},
+        "render": {"type": "object", "required": ["engine", "device", "samples", "ortho_scale_m"],
+                   "properties": {"engine": {"const": "CYCLES"}, "device": {"const": "CPU"}}},
+        "visual_review": {"const": "pending"}
+      }
+    }
+  }
+}

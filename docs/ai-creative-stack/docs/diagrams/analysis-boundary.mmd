@@ -1,0 +1,32 @@
+%% render: auto
+%% title: Analysis boundary
+%% desc: Only reviewed requirements, interfaces and fixtures cross the gate. Raw output stays in the lab.
+flowchart TD
+    Q["Scope manifest • question, target, authorization"]:::slate
+    subgraph LAB ["Authorized lab"]
+    A["Owned target • disposable environment"]:::slate
+    B["Analyst • one engine, read-only"]:::rose
+    C["Raw output • stays in the lab"]:::rose
+    end
+    D{"Review gate • approved items only"}:::amber
+    subgraph IMPL ["Implementer"]
+    E["Reviewed requirements • never raw output"]:::purple
+    F["Independent implementation"]:::blue
+    G["oraclegate • approved fixtures"]:::teal
+    end
+    H["Delivery • spec, report, known limits"]:::green
+    Q --> A
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

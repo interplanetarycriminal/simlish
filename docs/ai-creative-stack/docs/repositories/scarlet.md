@@ -50,7 +50,7 @@ Use the desktop release linked from upstream. Linux preview is separate from the
 | Primary | Video editing |
 | Supporting | Animation |
 
-Skip for headless-only delivery or if agent access to original footage is restricted. Consider [video-use](video-use.md), [hyperframes](hyperframes.md). Complementary tools include [ffmpeg](ffmpeg.md).
+Skip for headless-only delivery or if agent access to original footage is restricted. Consider [video-use](video-use.md), [hyperframes](hyperframes.md), [auto-editor](auto-editor.md). Complementary tools include [ffmpeg](ffmpeg.md).
 
 The pinned README documents /motion-graphics rendering HTML to transparent ProRes 4444 through bundled headless Chrome, and edits through Claude Code or Codex over MCP.
 

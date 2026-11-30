@@ -2,7 +2,7 @@
 
 Use its design skill or its Floor checks against a defined brief.
 
-> #03 · Creative direction and design intelligence · Sources A and B, also listed in Source F (expressive motion) · smoke test: **not run**
+> #03 · Creative direction and design intelligence · Sources A and B, also listed in Source F (expressive motion), Source G (visual and spatial production), Source N (draw to post, V13) · smoke test: **not run**
 
 ## Evidence and maintenance
 
@@ -40,7 +40,7 @@ npx skills add nutlope/hallmark -g --agent codex
 | Primary | Creative direction, Design critique |
 | Supporting | Frontend implementation |
 
-Skip global scope in a repo that requires scoped skills. Consider [taste-skill](taste-skill.md), [impeccable](impeccable.md), [anthropic-frontend](anthropic-frontend.md). Complementary tools include [magic-ui](magic-ui.md).
+Skip global scope in a repo that requires scoped skills. Consider [taste-skill](taste-skill.md), [impeccable](impeccable.md), [anthropic-frontend](anthropic-frontend.md), [unslop](unslop.md). Complementary tools include [magic-ui](magic-ui.md).
 
 No native integration with catalogue peers is asserted. Examples using another tool are proposed handoffs.
 

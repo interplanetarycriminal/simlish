@@ -1,0 +1,41 @@
+[
+  {
+    "evidence_id": "ev-001",
+    "target": "synthetic-frame-clock",
+    "type": "specification",
+    "observation": "Section 2: a timestamp is frame * fps_den / fps_num seconds, reported as a reduced fraction; the token count of the log was not recorded",
+    "source": "frame-timing specification (synthetic example), section 2",
+    "limitations": "covers constant frame rates only",
+    "review_status": "reviewed",
+    "redacted": false
+  },
+  {
+    "evidence_id": "ev-001",
+    "target": "synthetic-frame-clock",
+    "type": "observed",
+    "observation": "oraclegate run on cases.example.json: 10 of 10 cases pass, oracle lock matches",
+    "source": "oraclegate run report",
+    "limitations": "five valid and five invalid cases; a passing suite is not proof of equivalence",
+    "review_status": "reviewed",
+    "redacted": false
+  },
+  {
+    "evidence_id": "ev-003",
+    "target": "synthetic-frame-clock",
+    "type": "guess",
+    "observation": "NTSC rates must be given as 30000/1001, so float rates such as 29.97 are rejected rather than rounded",
+    "source": "ev-001 and the float_fps invalid case",
+    "limitations": "inferred from the specification wording; the author has not confirmed it for 59.94",
+    "review_status": "pending",
+    "redacted": false
+  },
+  {
+    "evidence_id": "ev-004",
+    "target": "synthetic-frame-clock",
+    "type": "unresolved",
+    "observation": "Behavior for frames above 2^53 is not specified",
+    "limitations": "",
+    "review_status": "open",
+    "redacted": false
+  }
+]

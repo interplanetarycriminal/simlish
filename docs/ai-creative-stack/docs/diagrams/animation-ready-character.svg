@@ -7,7 +7,7 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path class="arrow" d="M0 0 7 3.5 0 7z"/></marker></defs>
 <rect width="745" height="1312" rx="22" class="bg"/>
 <text x="36" y="48" font-size="29" font-weight="750">Animation-ready character production</text>
-<text x="37" y="75" font-size="15" font-weight="450" class="sub">Deformation drives every decision. Each arrow names the versioned asset the next step consumes.</text>
+<text x="37" y="75" font-size="14" font-weight="450" class="sub">Deformation drives every decision. Each arrow names the versioned asset the next step consumes.</text>
 <path d="M372 180 V242" class="line" marker-end="url(#end)"/>
 <path d="M372 316 V378" class="line" marker-end="url(#end)"/>
 <path d="M372 452 V514" class="line" marker-end="url(#end)"/>
@@ -21,13 +21,13 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="378" y="475" width="111" height="20" rx="5" class="lab"/><text x="384" y="489" font-size="12.5" font-weight="560" class="sub">retopo mesh v2</text>
 <rect x="378" y="611" width="90" height="20" rx="5" class="lab"/><text x="384" y="625" font-size="12.5" font-weight="560" class="sub">textured v3</text>
 <rect x="378" y="747" width="83" height="20" rx="5" class="lab"/><text x="384" y="761" font-size="12.5" font-weight="560" class="sub">FBX rig v4</text>
-<rect x="526" y="937" width="48" height="20" rx="5" class="lab"/><text x="532" y="951" font-size="12.5" font-weight="560" class="sub">fails</text>
+<rect x="526" y="968" width="48" height="20" rx="5" class="lab"/><text x="532" y="982" font-size="12.5" font-weight="560" class="sub">fails</text>
 <rect x="378" y="1019" width="55" height="20" rx="5" class="lab"/><text x="384" y="1033" font-size="12.5" font-weight="560" class="sub">passes</text>
 <rect x="378" y="1155" width="90" height="20" rx="5" class="lab"/><text x="384" y="1169" font-size="12.5" font-weight="560" class="sub">animated v5</text>
 <rect x="222" y="108" width="300" height="72" rx="13" class="panel"/><rect x="234" y="132" width="7" height="24" rx="3.5" fill="#596b84"/>
 <text x="250" y="140" font-size="16.5" font-weight="720">Character reference</text><text x="250" y="160" font-size="13" font-weight="450" class="sub">approved turnaround or images</text>
 <rect x="222" y="244" width="300" height="72" rx="13" class="panel"/><rect x="234" y="268" width="7" height="24" rx="3.5" fill="#a05212"/>
-<text x="250" y="276" font-size="16.5" font-weight="720">Image-to-3D or manual modelling</text><text x="250" y="296" font-size="13" font-weight="450" class="sub">raw geometry v1</text>
+<text x="250" y="276" font-size="15.3" font-weight="720">Image-to-3D or manual modelling</text><text x="250" y="296" font-size="13" font-weight="450" class="sub">raw geometry v1</text>
 <rect x="222" y="380" width="300" height="72" rx="13" class="panel"/><rect x="234" y="404" width="7" height="24" rx="3.5" fill="#a05212"/>
 <text x="250" y="412" font-size="16.5" font-weight="720">Deformation-aware topology</text><text x="250" y="432" font-size="13" font-weight="450" class="sub">loops at joints, Blender retopo</text>
 <rect x="222" y="516" width="300" height="72" rx="13" class="panel"/><rect x="234" y="540" width="7" height="24" rx="3.5" fill="#a05212"/>

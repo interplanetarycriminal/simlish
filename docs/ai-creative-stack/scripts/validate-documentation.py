@@ -28,6 +28,8 @@ docs/game-development/README.md docs/game-development/engines-and-physics.md doc
 docs/game-development/audio-and-narrative.md docs/game-development/multiplayer.md docs/game-development/artifact-contracts.md
 docs/expressive-motion/README.md docs/expressive-motion/ownership.md docs/expressive-motion/pixel-effects.md
 docs/expressive-motion/reference-comparison.md docs/expressive-motion/react-3d.md docs/cinematic-pipeline/README.md
+docs/visual-spatial/README.md docs/workflows/sketch-to-premiere.md
+docs/verifiable-blender/README.md docs/workflows/measured-blender-part.md docs/workflows/generated-mesh-hardening.md
 fixtures/game-dev/README.md fixtures/expressive-motion/README.md kit/workledger/README.md
 prompts/game-developer.md prompts/expressive-motion.md
 prompts/activate-creative-agent.md prompts/creative-director.md prompts/frontend-design.md prompts/motion-design.md
@@ -36,29 +38,58 @@ prompts/project-intelligence.md
 templates/creative-brief.md templates/design-system.md templates/toolchain-plan.md templates/asset-manifest.json
 templates/mesh-quality-report.md templates/rig-validation-report.md templates/shot-list.md templates/execution-report.md
 scripts/validate-registry.py scripts/check-repositories.py scripts/validate-documentation.py
+docs/character-performance/README.md docs/character-performance/retargeting.md docs/character-performance/sound-and-finishing.md
+docs/blender-technical-artistry/README.md docs/blender-technical-artistry/uv-materials-atlas.md
+docs/blender-technical-artistry/cloaks-and-secondary-motion.md docs/blender-technical-artistry/addon-compatibility.md
+docs/code-driven-cinema/README.md docs/code-driven-cinema/deterministic-frames.md docs/code-driven-cinema/escapement-case-study.md
+docs/character-studio/README.md docs/character-studio/export-and-effects.md docs/character-studio/motion-sources.md
+docs/illustration-paper/README.md docs/illustration-paper/paper-and-loops.md docs/illustration-paper/cutouts-and-alpha.md
+docs/interactive-learning/README.md docs/interactive-learning/collections.md
+docs/runtime-verification/README.md docs/runtime-verification/unreal.md docs/runtime-verification/benchmarks.md
+docs/manual-corrections.md docs/pattern-crosswalk.md registry/id-migration.json scripts/check-contracts.py
+registry/contracts/character-manifest.schema.json registry/contracts/performance-manifest.schema.json registry/contracts/shot-manifest.schema.json
+registry/contracts/edit-manifest.schema.json registry/contracts/shot-render-manifest.schema.json registry/contracts/vfx-event-manifest.schema.json
+templates/illustration-motion-spec.json templates/illustration-motion-spec.schema.json templates/interactive-lesson.json
+templates/interactive-lesson.schema.json templates/runtime-contract.schema.json templates/unreal-runtime-contract.example.json
+fixtures/character-studio/README.md fixtures/runtime-door/README.md
+prompts/character-studio.md prompts/interactive-lesson.md prompts/runtime-verification.md AGENT_GUIDE.md
 kit/README.md kit/run-tests.py""".split()
 
 WORKFLOWS = """premium-website application-interface interactive-3d illustration-and-animation cinematic-video full-creative-pipeline
 persistent-intelligence design-system-extraction 3d-asset-factory animation-ready-character spatial-reconstruction
 comfyui-asset-processing surreal-cinematic-3d interactive-learning web-2d-game standalone-game multiplayer-arena
-expressive-motion-production interactive-react-3d""".split()
+expressive-motion-production interactive-react-3d sketch-to-premiere measured-blender-part generated-mesh-hardening
+character-performance animated-short game-ready-character character-showcase code-driven-film character-studio
+hand-drawn-loop paper-world style-study-short cutout-explainer product-ui-motion
+model-first-exhibit exhibit-film tested-gameplay-feature unreal-content-delivery""".split()
+
+if (ROOT / "registry/optional").is_dir():  # the V15+ edition carries the opt-in module
+    REQUIRED += """docs/optional/software-analysis/README.md docs/optional/software-analysis/REPOSITORIES.md
+registry/optional/software-analysis.json registry/optional/software-analysis.txt kit/oraclegate/README.md""".split()
+    WORKFLOWS += ["spec-oracle-conformance", "owned-build-diagnostics"]
 
 DIAGRAMS = """collection-provenance creative-architecture 3d-asset-production mesh-vs-gaussian rigging-and-skinning
 comfyui-orchestration agent-decision-loop design-system-intelligence persistent-intelligence cinematic-video
 asset-handoffs capability-matrix hardware-execution compatibility-overlap game-engine-selection physics-routing
 game-asset-imports narrative-audio multiplayer-authority expressive-motion-selector motion-ownership pixel-atlas-import
-reference-comparison react-3d-architecture cinema-ownership strategy-governance plan-action-ledger decision-review""".split()
+reference-comparison react-3d-architecture cinema-ownership strategy-governance plan-action-ledger decision-review sketch-to-premiere
+verification-loop measured-blender-part generated-mesh-hardening
+performance-pipeline performance-retarget sound-picture-finishing technical-artistry cloak-ownership material-delivery
+production-method-router deterministic-frames five-role-studio character-export-contract draw-to-post style-loop-contract alpha-delivery
+model-first-learning learning-delivery runtime-gates representation-routing""".split()
 
 EMBEDS = {
     "README.md": ["collection-provenance", "creative-architecture", "3d-asset-production", "mesh-vs-gaussian", "capability-matrix", "compatibility-overlap",
-                  "game-engine-selection", "expressive-motion-selector", "strategy-governance"],
+                  "game-engine-selection", "expressive-motion-selector", "strategy-governance", "verification-loop",
+                  "performance-pipeline", "five-role-studio", "draw-to-post", "model-first-learning", "runtime-gates"],
     "AI_CREATIVE_STACK_VISUAL.md": ["agent-decision-loop", "creative-architecture", "3d-asset-production", "mesh-vs-gaussian", "asset-handoffs"],
 }
 
 SECRETS = [r"gh[pousr]_[A-Za-z0-9]{30,}", r"github_pat_[A-Za-z0-9_]{40,}", r"sk-ant-[A-Za-z0-9-]{20,}", r"\bsk-[A-Za-z0-9]{32,}",
            r"AKIA[0-9A-Z]{16}", r"\bhf_[A-Za-z0-9]{30,}", r"-----BEGIN [A-Z ]*PRIVATE KEY-----", r"xox[baprs]-[A-Za-z0-9-]{10,}",
            r"AIza[0-9A-Za-z_-]{35}", r"\bagw_[A-Za-z0-9]{16,}"]
-PRIVATE = [r"[A-Za-z]:\\Users\\", r"/Users/[a-z]", r"[A-Za-z]:[\\/]Aitrepreneur", r"AppData[\\/]Local", r"scratchpad"]
+PRIVATE = [r"[A-Za-z]:[\\/]+Users[\\/]", r"/Users/[a-z]", r"[A-Za-z]:[\\/]+Aitrepreneur", r"AppData[\\/]+Local", r"scratchpad"]
+PRIVATE_BYTES = re.compile(rb"(?i)[A-Za-z]:[\\/]+Users[\\/]|[A-Za-z]:[\\/]+Aitrepreneur|AppData[\\/]+Local")
 TEXT = {".md", ".json", ".py", ".mjs", ".js", ".html", ".mmd", ".svg", ".txt", ".yml", ".yaml"}
 
 
@@ -157,6 +188,12 @@ def main():
         if "QUALITY_GATES.md" not in text:
             fail(f"workflow {w} does not reference the quality gates")
     extra = sorted(p.stem for p in (ROOT / "docs/workflows").glob("*.md") if p.stem not in WORKFLOWS)
+    listed = re.findall(r"^(\d+)\. \[[^\]]+\]\(docs/workflows/([\w-]+)\.md\)", index, re.M)
+    if sorted(slug for _, slug in listed) != sorted(WORKFLOWS) or [int(n) for n, _ in listed] != list(range(1, len(WORKFLOWS) + 1)):
+        fail("WORKFLOWS.md must list every workflow once, numbered 1 to N in order")
+    for n, slug in listed:
+        if not (ROOT / f"docs/workflows/{slug}.md").read_text(encoding="utf-8").startswith(f"# Workflow {n}: "):
+            fail(f"workflow {slug}: heading must start with '# Workflow {n}: ', as in WORKFLOWS.md")
     if extra:
         fail(f"unlisted workflow files: {extra}")
 
@@ -167,9 +204,9 @@ def main():
             evidence += 1
             if data["pass"] is not True:
                 fail(f"recorded fixture evidence {f.relative_to(ROOT)} shows a failed check")
-    if evidence < 6:
+    if evidence < 8:
         fail(f"expected passing evidence from every fixture, found {evidence} files")
-    for fx in ("game-dev", "expressive-motion"):
+    for fx in ("game-dev", "expressive-motion", "character-studio", "runtime-door"):
         if not (ROOT / f"fixtures/{fx}/out/result.json").is_file():
             fail(f"fixtures/{fx} has no recorded result")
     kit_tools = sorted(p.parent for p in ROOT.glob("kit/*/README.md") if p.parent.name != "skills")
@@ -195,6 +232,14 @@ def main():
             for pat in PRIVATE:
                 if re.search(pat, text):
                     fail(f"private machine path in {p.relative_to(ROOT)} (pattern {pat})")
+
+    for p in files:  # pictures, meshes and films can carry a path in their metadata; a .blend hides it behind compression
+        if p.suffix.lower() in TEXT or "__pycache__" in p.parts or "augur" in p.parts:
+            continue
+        if p.suffix.lower().startswith(".blend"):
+            fail(f"{p.relative_to(ROOT)}: do not keep .blend files, they record the user's folders")
+        if PRIVATE_BYTES.search(p.read_bytes()):
+            fail(f"private machine path inside {p.relative_to(ROOT)}")
 
     print(f"Validated {len(REQUIRED)} required files, {links} local links in {len(md)} Markdown files, "
           f"{len(svgs)} diagrams ({auto} rendered from source plus the generated matrix), {len(WORKFLOWS)} workflows, {evidence} passing fixture records, {len(kit_tools)} passing kit tools, "

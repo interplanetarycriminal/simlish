@@ -1,0 +1,13 @@
+Chrome Chrome/158.0.8127.37, software WebGL, run run-1
+variant threejs-open85
+[log] scenario threejs-open85 open_once: 133 samples, 3 events
+[log] scenario threejs-open85 toggle_cycle: 241 samples, 6 events
+[log] scenario threejs-open85 press_while_opening: 163 samples, 5 events
+[log] scenario threejs-open85 press_while_closing: 223 samples, 8 events
+[log] scenario threejs-open85 blocked_closing: 247 samples, 8 events
+[log] scenario threejs-open85 blocked_opening: 163 samples, 5 events
+[log] scenario threejs-open85 reset_while_moving: 205 samples, 6 events
+[log] scenario threejs-open85 repeat_cycles: 571 samples, 18 events
+[log] scenario threejs-open85 bounce: 241 samples, 9 events
+[log] scenario threejs-open85 cadence: 145 samples, 6 events
+scenarios finished: 10 of 10

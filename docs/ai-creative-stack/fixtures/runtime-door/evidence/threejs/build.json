@@ -1,0 +1,107 @@
+{
+ "schema": "runtimegate.build/1",
+ "engine": {
+  "name": "three.js",
+  "version": "0.187.0"
+ },
+ "toolchain": "node v24.14.0 --check",
+ "command": "node run-browser.mjs check",
+ "exit_code": 0,
+ "input_globs": [
+  "browser/*"
+ ],
+ "inputs": [
+  {
+   "path": "browser/door.mjs",
+   "mode": "lf",
+   "sha256": "cc5e88a645822567546f83d5a383c2fc5fe6565cc16b768cf50a46b0adafadf8"
+  },
+  {
+   "path": "browser/index.html",
+   "mode": "lf",
+   "sha256": "c643caee93fb9df9697b5f176a84b8c07f069cc99b3b0c8751a02ebd17d164e1"
+  },
+  {
+   "path": "browser/page.mjs",
+   "mode": "lf",
+   "sha256": "617ac42d56c522d33577d99f59a8878582e89b6f966631300d6000a8b63ded07"
+  },
+  {
+   "path": "browser/probe.mjs",
+   "mode": "lf",
+   "sha256": "5e97f9f0f7b782bdfa264f9a527400fb57bbc29e07b64c376313db9c09323308"
+  },
+  {
+   "path": "browser/run-browser.mjs",
+   "mode": "lf",
+   "sha256": "7c98ba14aeeaa2c500628c51fafc3d7457e44e41aa2e0aae15140d6602cec5aa"
+  },
+  {
+   "path": "browser/scene.mjs",
+   "mode": "lf",
+   "sha256": "6c7a780743ecd84123dc6b288b517bb641d7ff4eabd8105fc0ce64c9f984ef90"
+  },
+  {
+   "path": "browser/variants.mjs",
+   "mode": "lf",
+   "sha256": "9def5d30083adad01199297dc089d251dcc271ed7468c51112c83ce9f03112e4"
+  }
+ ],
+ "artifacts": [
+  {
+   "path": "browser/index.html",
+   "sha256": "c643caee93fb9df9697b5f176a84b8c07f069cc99b3b0c8751a02ebd17d164e1",
+   "sha1": "fd7ab98ce7564667ac7ac8e41900f2a8a846a2c9",
+   "bytes": 4157,
+   "runtime": true
+  },
+  {
+   "path": "browser/page.mjs",
+   "sha256": "617ac42d56c522d33577d99f59a8878582e89b6f966631300d6000a8b63ded07",
+   "sha1": "edd1beea1a3931bbf8c66adc00b36ce3ec526a7f",
+   "bytes": 7041,
+   "runtime": true
+  },
+  {
+   "path": "browser/door.mjs",
+   "sha256": "cc5e88a645822567546f83d5a383c2fc5fe6565cc16b768cf50a46b0adafadf8",
+   "sha1": "7ad92366bd383ef183edb57f99403846f12507f0",
+   "bytes": 3038,
+   "runtime": true
+  },
+  {
+   "path": "browser/scene.mjs",
+   "sha256": "6c7a780743ecd84123dc6b288b517bb641d7ff4eabd8105fc0ce64c9f984ef90",
+   "sha1": "10be869ed45a9be5a0b9f812dc2ff1ad0528021f",
+   "bytes": 8737,
+   "runtime": true
+  },
+  {
+   "path": "browser/probe.mjs",
+   "sha256": "5e97f9f0f7b782bdfa264f9a527400fb57bbc29e07b64c376313db9c09323308",
+   "sha1": "194a8a746733c6083572bccefcbdbacc9f1e7801",
+   "bytes": 3652,
+   "runtime": true
+  },
+  {
+   "path": "browser/variants.mjs",
+   "sha256": "9def5d30083adad01199297dc089d251dcc271ed7468c51112c83ce9f03112e4",
+   "sha1": "3731468842c1edfced763059f3fab945eb1e3c7c",
+   "bytes": 1071,
+   "runtime": true
+  }
+ ],
+ "external": [
+  {
+   "url": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+   "integrity": "sha384-T/E3B9AvPtLn5PKD7aTSFqizQcA4kHDfU0lub7u0fvM4w9BMGcSb3yI7r5LqMAMn"
+  },
+  {
+   "url": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js",
+   "integrity": "sha384-drH6BueSlcvoXCwAqWkNJvXwu2Ax3mnGOmZnIXaomedIw+uXSP9Bf/XIUINgLUW+"
+  }
+ ],
+ "created_at": "2026-11-30T04:22:19.066Z",
+ "seconds": 5.12,
+ "build_id": "rg-ce805df79855982622045eb8"
+}

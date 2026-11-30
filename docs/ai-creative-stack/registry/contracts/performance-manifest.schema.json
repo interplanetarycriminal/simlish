@@ -1,0 +1,378 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/interplanetarycriminal/simlish/docs/ai-creative-stack/registry/contracts/performance-manifest.schema.json",
+ "title": "Performance manifest",
+ "description": "One clip: where the motion came from, how it was mapped, what was tested and the baked action it became.",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "performance_id",
+  "character_id",
+  "character_version",
+  "motion_source",
+  "consent",
+  "clip_range",
+  "skeleton_map",
+  "root_transform",
+  "contacts",
+  "tests",
+  "baked_action"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string",
+   "minLength": 1
+  },
+  "performance_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "character_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "character_version": {
+   "type": [
+    "integer",
+    "string"
+   ],
+   "minimum": 1
+  },
+  "motion_source": {
+   "type": "object",
+   "required": [
+    "kind",
+    "raw_file",
+    "sha256"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "text",
+      "footage",
+      "capture",
+      "hand",
+      "procedural"
+     ]
+    },
+    "tool": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "version": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "prompt": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "seed": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "raw_file": {
+     "type": "string",
+     "minLength": 1
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "consent": {
+   "type": "object",
+   "required": [
+    "subject",
+    "scope"
+   ],
+   "properties": {
+    "subject": {
+     "type": "string",
+     "minLength": 1
+    },
+    "scope": {
+     "type": "string",
+     "minLength": 1
+    },
+    "record": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "clip_range": {
+   "type": "object",
+   "required": [
+    "start",
+    "end",
+    "source_fps",
+    "target_fps",
+    "frame_count"
+   ],
+   "properties": {
+    "start": {
+     "type": "number",
+     "minimum": 0
+    },
+    "end": {
+     "type": "number",
+     "minimum": 0
+    },
+    "source_fps": {
+     "anyOf": [
+      {
+       "type": "object",
+       "required": [
+        "num",
+        "den"
+       ],
+       "properties": {
+        "num": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "den": {
+         "type": "integer",
+         "minimum": 1
+        }
+       },
+       "additionalProperties": false
+      },
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      }
+     ]
+    },
+    "target_fps": {
+     "anyOf": [
+      {
+       "type": "object",
+       "required": [
+        "num",
+        "den"
+       ],
+       "properties": {
+        "num": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "den": {
+         "type": "integer",
+         "minimum": 1
+        }
+       },
+       "additionalProperties": false
+      },
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      }
+     ]
+    },
+    "frame_count": {
+     "type": "integer",
+     "minimum": 1
+    }
+   }
+  },
+  "skeleton_map": {
+   "type": "object",
+   "required": [
+    "source",
+    "target",
+    "rotation_order",
+    "units",
+    "up_axis"
+   ],
+   "properties": {
+    "source": {
+     "type": "string",
+     "minLength": 1
+    },
+    "target": {
+     "type": "string",
+     "minLength": 1
+    },
+    "bone_map_file": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "rotation_order": {
+     "type": "string",
+     "minLength": 1
+    },
+    "units": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "object"
+      }
+     ]
+    },
+    "up_axis": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "object"
+      }
+     ]
+    }
+   }
+  },
+  "root_transform": {
+   "type": "object",
+   "required": [
+    "authority"
+   ],
+   "properties": {
+    "authority": {
+     "enum": [
+      "source",
+      "target",
+      "manual"
+     ]
+    },
+    "scale": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "offset": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "number"
+     }
+    },
+    "locked_axes": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "contacts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "foot",
+     "start_frame",
+     "end_frame"
+    ],
+    "properties": {
+     "foot": {
+      "type": "string",
+      "minLength": 1
+     },
+     "start_frame": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "end_frame": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   }
+  },
+  "facial_channel_map": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "voice_reference": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "tests": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "result"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "result": {
+      "enum": [
+       "PASS",
+       "FAIL",
+       "UNKNOWN",
+       "N/A"
+      ]
+     },
+     "evidence": {}
+    }
+   },
+   "minItems": 1
+  },
+  "baked_action": {
+   "anyOf": [
+    {
+     "type": "object",
+     "required": [
+      "name",
+      "frame_range"
+     ],
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "version": {
+       "type": [
+        "integer",
+        "string"
+       ]
+      },
+      "frame_range": {
+       "type": "array",
+       "items": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "minItems": 2
+      }
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  }
+ }
+}

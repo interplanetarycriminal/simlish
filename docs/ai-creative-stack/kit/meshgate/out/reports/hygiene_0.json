@@ -1,0 +1,243 @@
+{
+  "kind": "check",
+  "tool": "meshgate",
+  "tool_version": "1.0.0",
+  "versions": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.17.1",
+    "trimesh": "4.12.2"
+  },
+  "stage": "arrays",
+  "input": {
+    "path": null,
+    "format": "arrays",
+    "sha256": "3b1491d68436af1ade917c20a4e4291f29e051364fd38be2aec53fcead7b54cf",
+    "bytes": null
+  },
+  "spec": {
+    "path": null,
+    "sha256": null,
+    "canonical_sha256": "3d8683aad8e5f4746fae1b5c1ad98231916526d106fcbd3fc7bf6f62187c0088",
+    "asset_id": null
+  },
+  "frame": {
+    "metres_per_unit": 1.0,
+    "metres_per_unit_source": "caller (arrays in metres)",
+    "up_axis": "+Y",
+    "up_axis_source": "default for arrays",
+    "space": "caller arrays, metres",
+    "name": "world_aabb"
+  },
+  "required_checks": [
+    "numeric_hygiene",
+    "dimensions",
+    "edge_incidence",
+    "winding",
+    "degeneracy",
+    "connectivity",
+    "self_intersection",
+    "thickness_clearance",
+    "solid",
+    "delivery"
+  ],
+  "parts": {
+    "part": {
+      "profile": "closed",
+      "in_spec": false,
+      "mirrored_transform": false,
+      "vertices": 8,
+      "faces": 12,
+      "gates": {
+        "numeric_hygiene": {
+          "status": "FAIL",
+          "method": "finite coordinates, integer indices in [0, V), nonempty",
+          "threshold": {
+            "nonfinite": 0,
+            "out_of_range": 0,
+            "min_faces": 1
+          },
+          "evidence": {
+            "vertices": 8,
+            "faces": 12,
+            "nonfinite_vertices": 1,
+            "out_of_range_indices": 0,
+            "problems": [
+              "non-finite vertex coordinates"
+            ]
+          }
+        },
+        "dimensions": {
+          "status": "UNKNOWN",
+          "method": "skipped",
+          "threshold": {},
+          "evidence": {
+            "reason": "numeric hygiene failed; nothing downstream is measured"
+          }
+        },
+        "edge_incidence": {
+          "status": "UNKNOWN",
+          "method": "skipped",
+          "threshold": {},
+          "evidence": {
+            "reason": "numeric hygiene failed; nothing downstream is measured"
+          }
+        },
+        "winding": {
+          "status": "UNKNOWN",
+          "method": "skipped",
+          "threshold": {},
+          "evidence": {
+            "reason": "numeric hygiene failed; nothing downstream is measured"
+          }
+        },
+        "degeneracy": {
+          "status": "UNKNOWN",
+          "method": "skipped",
+          "threshold": {},
+          "evidence": {
+            "reason": "numeric hygiene failed; nothing downstream is measured"
+          }
+        },
+        "connectivity": {
+          "status": "UNKNOWN",
+          "method": "skipped",
+          "threshold": {},
+          "evidence": {
+            "reason": "numeric hygiene failed; nothing downstream is measured"
+          }
+        },
+        "self_intersection": {
+          "status": "UNKNOWN",
+          "method": "skipped",
+          "threshold": {},
+          "evidence": {
+            "reason": "numeric hygiene failed; nothing downstream is measured"
+          }
+        },
+        "thickness_clearance": {
+          "status": "UNKNOWN",
+          "method": "skipped",
+          "threshold": {},
+          "evidence": {
+            "reason": "numeric hygiene failed; nothing downstream is measured"
+          }
+        },
+        "solid": {
+          "status": "UNKNOWN",
+          "method": "skipped",
+          "threshold": {},
+          "evidence": {
+            "reason": "numeric hygiene failed; nothing downstream is measured"
+          }
+        }
+      }
+    }
+  },
+  "assembly": {
+    "parts": [
+      "part"
+    ],
+    "gates": {
+      "runtime": {
+        "status": "UNKNOWN",
+        "method": "Blender probe",
+        "threshold": {},
+        "evidence": {
+          "reason": "no runtime evidence supplied (run meshgate probe and pass --runtime)"
+        }
+      },
+      "dimensions": {
+        "status": "UNKNOWN",
+        "method": "skipped",
+        "threshold": {},
+        "evidence": {
+          "reason": "a part failed numeric hygiene"
+        }
+      },
+      "connectivity": {
+        "status": "N/A",
+        "method": "part census",
+        "threshold": {},
+        "evidence": {
+          "parts_found": [
+            "part"
+          ],
+          "count": 1,
+          "reason": "spec names no parts and no expected_parts"
+        }
+      },
+      "thickness_clearance": {
+        "status": "UNKNOWN",
+        "method": "skipped",
+        "threshold": {},
+        "evidence": {
+          "reason": "a part failed numeric hygiene"
+        }
+      },
+      "delivery": {
+        "status": "UNKNOWN",
+        "method": "skipped",
+        "threshold": {},
+        "evidence": {
+          "reason": "a part failed numeric hygiene"
+        }
+      }
+    }
+  },
+  "gates": {
+    "runtime": {
+      "status": "UNKNOWN",
+      "required": false
+    },
+    "numeric_hygiene": {
+      "status": "FAIL",
+      "required": true
+    },
+    "dimensions": {
+      "status": "UNKNOWN",
+      "required": true
+    },
+    "edge_incidence": {
+      "status": "UNKNOWN",
+      "required": true
+    },
+    "winding": {
+      "status": "UNKNOWN",
+      "required": true
+    },
+    "degeneracy": {
+      "status": "UNKNOWN",
+      "required": true
+    },
+    "connectivity": {
+      "status": "UNKNOWN",
+      "required": true
+    },
+    "self_intersection": {
+      "status": "UNKNOWN",
+      "required": true
+    },
+    "thickness_clearance": {
+      "status": "UNKNOWN",
+      "required": true
+    },
+    "solid": {
+      "status": "UNKNOWN",
+      "required": true
+    },
+    "delivery": {
+      "status": "UNKNOWN",
+      "required": true
+    }
+  },
+  "overall_status": "FAIL",
+  "exit_code": 1,
+  "visual_review": "pending",
+  "contact_sheet": null,
+  "notes": [
+    "Visual acceptance is a separate human gate; numeric gates cannot prove artistic quality.",
+    "Wall thickness is sampled by rays, not exhaustive."
+  ],
+  "seconds": 0.0
+}

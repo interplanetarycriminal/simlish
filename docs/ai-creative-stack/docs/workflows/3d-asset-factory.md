@@ -1,4 +1,4 @@
-# Workflow 9: 3D asset factory
+# Workflow 11: 3D asset factory
 
 Turn approved reference imagery into a validated, exported asset with one image-to-3D model and Blender for cleanup, UVs and materials.
 
@@ -35,7 +35,7 @@ None of the generators below was run here; their facts are documented. Blender, 
 | Low-poly retopology, non-commercial only | [MeshAnything V2](../repositories/meshanything-v2.md) | At most 1,600 faces, untextured OBJ, about 8 GB. S-Lab non-commercial code license; the Hugging Face weights are tagged MIT, a contradiction to treat as non-commercial. |
 | UVs and materials | Blender, with [Dream Textures](../repositories/dream-textures.md) optional for color images | Dream Textures (GPL-3.0) projects Stable Diffusion images onto faces; Blender nodes assemble the PBR set (proposed pair). |
 | Validation | [validate_asset.py](../../scripts/blender/validate_asset.py) | Tested on GLB and FBX in the fixture. |
-| Batch runs | [ComfyUI-3D-Pack](../repositories/comfyui-3d-pack.md) | Only for SF3D or TRELLIS v1 batches; see [workflow 12](comfyui-asset-processing.md). |
+| Batch runs | [ComfyUI-3D-Pack](../repositories/comfyui-3d-pack.md) | Only for SF3D or TRELLIS v1 batches; see [workflow 14](comfyui-asset-processing.md). |
 
 ## Rejected alternatives
 

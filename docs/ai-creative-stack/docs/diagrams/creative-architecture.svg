@@ -30,31 +30,31 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="460" y="598" width="90" height="20" rx="5" class="lab"/><text x="466" y="612" font-size="12.5" font-weight="560" class="sub">game design</text>
 <rect x="418" y="528" width="33" height="20" rx="5" class="lab"/><text x="424" y="542" font-size="12.5" font-weight="560" class="sub">GLB</text>
 <rect x="570" y="598" width="62" height="20" rx="5" class="lab"/><text x="576" y="612" font-size="12.5" font-weight="560" class="sub">renders</text>
-<rect x="648" y="611" width="97" height="20" rx="5" class="lab"/><text x="654" y="625" font-size="12.5" font-weight="560" class="sub">GLB, sprites</text>
+<rect x="648" y="626" width="97" height="20" rx="5" class="lab"/><text x="654" y="640" font-size="12.5" font-weight="560" class="sub">GLB, sprites</text>
 <rect x="418" y="664" width="69" height="20" rx="5" class="lab"/><text x="424" y="678" font-size="12.5" font-weight="560" class="sub">captures</text>
 <rect x="272" y="870" width="48" height="20" rx="5" class="lab"/><text x="278" y="884" font-size="12.5" font-weight="560" class="sub">build</text>
 <rect x="272" y="870" width="55" height="20" rx="5" class="lab"/><text x="278" y="884" font-size="12.5" font-weight="560" class="sub">master</text>
-<rect x="460" y="883" width="111" height="20" rx="5" class="lab"/><text x="466" y="897" font-size="12.5" font-weight="560" class="sub">playable build</text>
+<rect x="460" y="866" width="111" height="20" rx="5" class="lab"/><text x="466" y="880" font-size="12.5" font-weight="560" class="sub">playable build</text>
 <rect x="460" y="1019" width="69" height="20" rx="5" class="lab"/><text x="466" y="1033" font-size="12.5" font-weight="560" class="sub">approved</text>
 <rect x="608" y="1073" width="83" height="20" rx="5" class="lab"/><text x="614" y="1087" font-size="12.5" font-weight="560" class="sub">next brief</text>
 <rect x="304" y="108" width="300" height="72" rx="13" class="panel"/><rect x="316" y="132" width="7" height="24" rx="3.5" fill="#596b84"/>
-<text x="332" y="140" font-size="16.5" font-weight="720">User intent and acceptance criteria</text><text x="332" y="160" font-size="13" font-weight="450" class="sub">brief, constraints</text>
+<text x="332" y="140" font-size="13.5" font-weight="720">User intent and acceptance criteria</text><text x="332" y="160" font-size="13" font-weight="450" class="sub">brief, constraints</text>
 <rect x="304" y="244" width="300" height="72" rx="13" class="panel"/><rect x="316" y="268" width="7" height="24" rx="3.5" fill="#733ed0"/>
 <text x="332" y="276" font-size="16.5" font-weight="720">Specification and strategy</text><text x="332" y="296" font-size="13" font-weight="450" class="sub">Spec Kit, specflow, workledger</text>
 <rect x="304" y="380" width="300" height="72" rx="13" class="panel"/><rect x="316" y="404" width="7" height="24" rx="3.5" fill="#733ed0"/>
-<text x="332" y="412" font-size="16.5" font-weight="720">Creative direction and DESIGN.md</text><text x="332" y="432" font-size="13" font-weight="450" class="sub">Taste · Frontend Design · Meng To</text>
+<text x="332" y="412" font-size="14.8" font-weight="720">Creative direction and DESIGN.md</text><text x="332" y="432" font-size="13" font-weight="450" class="sub">Taste · Frontend Design · Meng To</text>
 <rect x="116" y="516" width="300" height="72" rx="13" class="panel"/><rect x="128" y="540" width="7" height="24" rx="3.5" fill="#2363cf"/>
-<text x="144" y="548" font-size="16.5" font-weight="720">Design and frontend</text><text x="144" y="568" font-size="13" font-weight="450" class="sub">Penpot · Magic UI · Motion · R3F</text>
+<text x="144" y="548" font-size="16.5" font-weight="720">Design, frontend, lessons</text><text x="144" y="568" font-size="13" font-weight="450" class="sub">Motion · R3F · Anatomy · lessonkit</text>
 <rect x="492" y="516" width="300" height="72" rx="13" class="panel"/><rect x="504" y="540" width="7" height="24" rx="3.5" fill="#a05212"/>
-<text x="520" y="548" font-size="16.5" font-weight="720">3D, illustration, capture</text><text x="520" y="568" font-size="13" font-weight="450" class="sub">SAM 3D · SF3D · UniRig · Splats</text>
+<text x="520" y="548" font-size="16.5" font-weight="720">3D, characters, illustration</text><text x="520" y="568" font-size="13" font-weight="450" class="sub">generators · rigs · paper · capture</text>
 <rect x="116" y="652" width="300" height="72" rx="13" class="panel"/><rect x="128" y="676" width="7" height="24" rx="3.5" fill="#087d73"/>
-<text x="144" y="684" font-size="16.5" font-weight="720">Cinematic production</text><text x="144" y="704" font-size="13" font-weight="450" class="sub">HyperFrames · Remotion · GSAP · Theatre</text>
+<text x="144" y="684" font-size="16.5" font-weight="720">Film and performance</text><text x="144" y="704" font-size="13" font-weight="450" class="sub">Remotion · Blender · retarget · sound</text>
 <rect x="492" y="652" width="300" height="72" rx="13" class="panel"/><rect x="504" y="676" width="7" height="24" rx="3.5" fill="#2363cf"/>
-<text x="520" y="684" font-size="16.5" font-weight="720">Game development</text><text x="520" y="704" font-size="13" font-weight="450" class="sub">Godot · Phaser · Bevy · Babylon.js</text>
+<text x="520" y="684" font-size="16.5" font-weight="720">Game development</text><text x="520" y="704" font-size="13" font-weight="450" class="sub">Godot · Phaser · Babylon.js · Unreal</text>
 <rect x="304" y="788" width="300" height="72" rx="13" class="panel"/><rect x="316" y="812" width="7" height="24" rx="3.5" fill="#198047"/>
-<text x="332" y="820" font-size="16.5" font-weight="720">Gameplay QA and online security</text><text x="332" y="840" font-size="13" font-weight="450" class="sub">physics, Colyseus, Nakama</text>
+<text x="332" y="820" font-size="16.5" font-weight="720">Runtime proof</text><text x="332" y="840" font-size="13" font-weight="450" class="sub">build, asset and runtime gates</text>
 <rect x="304" y="924" width="300" height="72" rx="13" class="panel"/><rect x="316" y="948" width="7" height="24" rx="3.5" fill="#198047"/>
-<text x="332" y="956" font-size="16.5" font-weight="720">Quality gates and delivery</text><text x="332" y="976" font-size="13" font-weight="450" class="sub">designlint, validate_asset, ffprobe</text>
+<text x="332" y="956" font-size="16.5" font-weight="720">Quality gates and delivery</text><text x="332" y="976" font-size="13" font-weight="450" class="sub">meshgate, charbudget, loopgate, ffprobe</text>
 <rect x="304" y="1060" width="300" height="72" rx="13" class="panel"/><rect x="316" y="1084" width="7" height="24" rx="3.5" fill="#733ed0"/>
-<text x="332" y="1092" font-size="16.5" font-weight="720">Versioned source and decisions</text><text x="332" y="1112" font-size="13" font-weight="450" class="sub">manifests, ledger</text>
+<text x="332" y="1092" font-size="15.8" font-weight="720">Versioned source and decisions</text><text x="332" y="1112" font-size="13" font-weight="450" class="sub">manifests, ledger</text>
 </svg>

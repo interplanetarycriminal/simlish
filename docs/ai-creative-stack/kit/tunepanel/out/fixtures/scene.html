@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>tunepanel fixture scene</title>
+<style>
+  body { margin: 0; padding: 16px; background: #e9ebef; display: flex; gap: 16px; align-items: flex-start; font: 14px system-ui, sans-serif; }
+  canvas { display: block; width: 480px; height: 300px; flex: 0 0 auto; }
+</style></head>
+<body>
+<canvas id="c" width="480" height="300" aria-label="Fixture scene"></canvas>
+<aside id="side"></aside>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const mode = q.get('mode') || 'bare';
+const spec = await (await fetch('./spec.json')).json();
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d', { willReadFrequently: true });
+let params = {};
+window.renders = 0;
+function render() {
+  const t0 = performance.now();
+  const p = params, W = cv.width, H = cv.height;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = p.background; ctx.fillRect(0, 0, W, H);
+  const r = 70 + 50 * Math.log10(p.spread);
+  for (let i = 0; i < p.count; i++) {
+    const a = (p.angle + i * 360 / p.count) * Math.PI / 180;
+    ctx.save();
+    ctx.translate(W / 2 + p.offset.x + Math.cos(a) * r, H / 2 + p.offset.y + Math.sin(a) * r);
+    ctx.rotate(a);
+    const s = p.size / 2;
+    ctx.beginPath();
+    if (p.shape === 'circle') ctx.arc(0, 0, s, 0, Math.PI * 2);
+    else if (p.shape === 'square') ctx.rect(-s, -s, 2 * s, 2 * s);
+    else { ctx.moveTo(s, 0); ctx.lineTo(-s, -s * 0.87); ctx.lineTo(-s, s * 0.87); ctx.closePath(); }
+    ctx.fillStyle = p.color; ctx.fill();
+    if (p.outline) { ctx.lineWidth = 2; ctx.strokeStyle = '#ffffff'; ctx.stroke(); }
+    ctx.restore();
+  }
+  ctx.fillStyle = '#ffffff'; ctx.font = '16px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(p.caption, W / 2, H - 16);
+  window.renders++;
+  window.lastFrameMs = performance.now() - t0;
+}
+window.canvasHash = async () => {
+  const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', d)), (b) => b.toString(16).padStart(2, '0')).join('');
+};
+if (mode === 'pane') {
+  const { mount } = await import('../../tunepanel.js');
+  const { defaultsOf, hashBackend, canonical, serialise } = await import('../../preset.mjs');
+  Object.assign(window, { hashBackend, canonical, serialise, defaultsOf, spec });
+  const stats = { renders: 0, frameMs: 0 };
+  window.stats = stats;
+  const pane = mount(document.getElementById('side'), spec, { object: params, monitors: stats, monitorInterval: 100 });
+  window.pane = pane;
+  window.changes = 0; window.changeKeys = []; window.buttons = [];
+  pane.on('change', (e) => { window.changes++; window.changeKeys.push(e.key); render(); stats.renders = window.renders; stats.frameMs = window.lastFrameMs; });
+  pane.on('button', (e) => { window.buttons.push(e.id); if (e.id === 'reset') pane.set(defaultsOf(spec)); });
+} else if (mode === 'preset') {
+  const { applyPreset } = await import('../../preset.mjs');
+  const preset = await (await fetch(q.get('preset'))).json();
+  try { params = await applyPreset(spec, preset); window.presetError = null; }
+  catch (e) { window.presetError = e.errors.map((x) => x.code); params = await applyPreset(spec, preset, {}, { fallback: true }); }
+} else {
+  const { defaultsOf } = await import('../../preset.mjs');
+  params = defaultsOf(spec);
+  window.sceneParams = params;
+  window.sceneRender = render;
+}
+window.params = params;
+render();
+window.__ready = true;
+</script>
+</body></html>

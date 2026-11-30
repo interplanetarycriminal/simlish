@@ -2,7 +2,7 @@
 
 This manual works on its own: paste it into an agent's instructions. Links add detail but are not needed to follow it.
 
-The catalogue holds 75 optional tools. None is mandatory. The best result is the smallest coherent toolchain that produces an excellent, validated artifact. Follow the user's brief and the host project's instructions first, always.
+The catalogue holds 133 optional tools. None is mandatory. The best result is the smallest coherent toolchain that produces an excellent, validated artifact. Follow the user's brief and the host project's instructions first, always.
 
 ![Agent decision loop from requirements to recorded decisions](docs/diagrams/agent-decision-loop.svg)
 
@@ -52,7 +52,8 @@ The catalogue holds 75 optional tools. None is mandatory. The best result is the
 | Retopology | Blender for deformation topology. MeshAnything V2 for low-poly props (at most 1,600 faces, non-commercial code license). |
 | Texturing | Blender material nodes, with Dream Textures for generated or projected color. |
 | Rigging | UniRig to predict, Blender to correct. Only for skeletal motion. |
-| Blender access | Blender MCP, with Blender Skills as guidance. Dream Loop only if its fal.ai, non-Blender approach is wanted. |
+| Blender access | Blender MCP (1.6.5 or later), with Blender Skills as guidance, or a reviewed headless script. One write authority per scene. Dream Loop only if its fal.ai, non-Blender approach is wanted. |
+| Proving geometry | kit/meshgate against a spec, with trimesh or `validate_asset.py` as an independent check. Measure before you look; a render never proves dimensions or topology. |
 | Batch 3D | ComfyUI-3D-Pack for its native models (SF3D, TRELLIS v1, Hunyuan3D, TripoSG, 3DGS) in its own install. |
 | Real places | Gaussian Splatting (research-only license; 24 GB for training). |
 | Interactive delivery | Three.js with a validated GLB, or React Three Fiber in a React project (it is Three.js, not a second engine). Write time-driven scenes to the time contract. |
@@ -66,6 +67,13 @@ The catalogue holds 75 optional tools. None is mandatory. The best result is the
 | Editing | Scarlet or Video Use, not both. |
 | Finish | Real-ESRGAN only after an A/B test. FFmpeg and ffprobe for encoding and inspection. |
 | Project memory | A plain decision log. Graphify or Claude Mem only if the project approved one, and never both. Spec Kit for specification-driven work. |
+| Body and face performance | One source per action: hand keys, MoMask (text), 4D-Humans (footage), FreeMoCap or Rokoko (capture), an Audio2Face-3D backend for speech. kit/retarget maps it onto the rig and measures contacts. |
+| Game-ready characters | A written budget first. Ucupaint or native layers, baked; kit/atlaspack after an atlas test; kit/springbake or the engine for cloaks; kit/charbudget on the delivered file. |
+| Character rigs | One of GameRig, BlenRig, UniRig or a native armature. Never two on one armature. |
+| Films made in code | One method per shot: Every Frame is Code or CineCode, Video Shotcraft or Marketing Videos, Cinematic Video Skill, Video Motion Craft, or Blender. One assembly timeline. |
+| Hand-drawn, paper, cutouts | anidoodle for drawn loops, papercraft or kit/popup for paper, mg-styles-15 to study a style, rembg for stills without alpha, Lottie Web to play vector motion. |
+| Lessons with numbers | A tested model first, then kit/lessonkit, Anatomy or Three.js to draw it. |
+| Proof of behavior | kit/runtimegate on any engine. Unreal Engine only when the brief needs it; CraftBench-UE to study agent evaluation. |
 | Long or delegated work | The [strategy layer](docs/strategy/README.md): bounded work packages, an independent monitor, an evidence ledger and decisions with real alternatives. kit/workledger runs it. |
 
 ## The 3D subsystem
@@ -78,6 +86,8 @@ The catalogue holds 75 optional tools. None is mandatory. The best result is the
 - **Color spaces:** base color and emission are sRGB. Roughness, metallic, normal, AO, displacement and opacity are Non-Color.
 - **A predicted rig is a starting point.** Check the hierarchy, joints, rest pose, normalized weights, at most four influences for glTF, and test poses at each joint's limit. Weight sums can pass while a joint still creases.
 - **Know what changes in export.** Blender Z up becomes glTF Y up, in meters. glTF splits vertices along UV seams, so a watertight check needs welding first. FBX can rename animation clips, so check names after re-import.
+- **Script the Blender you actually run.** Record the executable, full version, build hash and Python; probe enums instead of remembering them. Run headless with `--background --factory-startup --disable-autoexec --python-exit-code 1`, write geometry through `bpy.data` and `bmesh`, and model in meters with named constants. See [verifiable Blender engineering](docs/verifiable-blender/README.md).
+- **Name the stage and frame of every measurement** (base, evaluated, exported; world or part frame). Gates report PASS, FAIL, UNKNOWN or N/A; a required UNKNOWN means NEEDS REVIEW, never a pass. Declare a profile per part: closed solid, open surface, character or non-mesh.
 - **ComfyUI-3D-Pack runs only its native nodes.** SAM 3D Objects, TRELLIS.2, UniRig and MeshAnything V2 cross as files through reviewed adapters.
 
 ![A polygon mesh and a Gaussian splat are different representations](docs/diagrams/mesh-vs-gaussian.svg)
@@ -97,6 +107,16 @@ The catalogue holds 75 optional tools. None is mandatory. The best result is the
 - **Two owners of one property fail silently.** In the fixture, GSAP and Motion both animating `x` gave last-writer-wins with no error and stale state in GSAP. Give each property and each clock one owner.
 - **Pixel art stays nearest-neighbor.** Check frame rectangles, pivots and timing after import; a visual hit never decides damage.
 
+## Characters, lessons and runtime proof
+
+- **Keep identity, motion, face and presentation apart** until a bone map joins them. A mesh is not a rig, a body take is not a face, a render is not a film.
+- **Measure feet, not impressions.** A contact that slides, a scale in centimeters read as meters or a swapped limb can all pass a glance. kit/retarget found that only a check on the source's height catches the scale error.
+- **One writer per stage.** Modeler, rigger and animator take turns on the scene; effects and runtime work in their own paths. Sockets and event times travel in a manifest, because the GLB does not carry them.
+- **Atlases are a test, not a default.** In the kit's own test they cut materials and raised texture memory.
+- **A lesson's picture never computes its own numbers.** One model feeds the drawing, the readouts and the film; the checker proves they agree.
+- **Three gates on one build:** it compiles, the saved assets read back as intended, and the running thing behaves. In the door fixture one build passed all 114 behavior checks while its saved scene was wrong, and Unreal's own tests reported success for broken doors.
+- **Wrong versions must fail for the predicted reason.** A gate that has never rejected anything has not been tested.
+
 ## Hardware
 
 Do not assume a machine's GPU. Light tools need no GPU. Blender benefits from one. Image-to-3D models need 6 to 32 GB of VRAM, and their CUDA and PyTorch versions disagree, so each model gets its own environment. Never replace a working driver to suit one tool. Download weights only for a real job.
@@ -108,17 +128,20 @@ Each gate has three tiers. Floor failures block delivery. Reflex failures need a
 - **Visual:** render at target sizes. One focal point, a clear hierarchy, readable type, contrast of at least 4.5:1.
 - **Engineering:** rebuild from the lockfile; error, empty and loading states; performance budgets.
 - **Accessibility:** keyboard, focus, labels, reduced motion, and text alternatives for 3D and video.
-- **Geometry, UVs and materials, rigging:** validator reports, a turntable, test poses.
+- **Geometry, UVs and materials, rigging:** a measured census with named stage and frame, checks that fit the part's profile, validator reports, a six-view contact sheet, test poses.
 - **Physics and animation:** baked, versioned caches; no unintended clipping; reproducible playback.
 - **Games:** controls and core loop tested; fixed-step physics; save and load; every narrative branch reached; server authority, invalid input and reconnect tested for online play.
 - **Motion:** one owner per property and clock; seek gives the same frame as playback; reduced motion honored (Motion's is opt-in).
 - **Gaussian reconstruction:** coverage, pose convergence, held-out views, target-device performance.
 - **Media:** ffprobe for codec, size, frame rate, frame count and duration; sync, captions, safe areas.
+- **Characters:** delivered file inside its budget; contacts planted; every clip, socket and event works in the running target.
+- **Loops, paper and alpha:** the seam matches the loop's own motion; folds rigid and clear; edges clean on light and dark.
+- **Runtime behavior:** build, asset and runtime gates on one hashed build; every planted wrong version rejected; UNKNOWN is never a pass.
 - **Learning:** captions true and clear of the subject; a prediction before the reveal; tested with a real learner.
 - **Delivery:** every artifact opens; rights recorded; commands reproduce it.
 
 ## License red flags
 
-MeshAnything V2's code license and Gaussian Splatting's license are non-commercial or research-only. Stable Fast 3D is free only under US$1M annual revenue. The SAM License bans some uses. TRELLIS.2's default pipeline pulls models under their own terms. Dream Textures is GPL-3.0. React Bits cannot be resold. Awesome DESIGN.md files describe real brands whose marks are not licensed. Remotion needs a paid license for some companies. GSAP uses its own no-charge license, not an open-source one, and motionmaxxing vendors it. Theatre.js's studio is AGPL-3.0. Phaser's logo and characters are not covered by its MIT license. Blockbench is GPL-3.0, but the models you export are yours.
+MeshAnything V2's code license and Gaussian Splatting's license are non-commercial or research-only. Stable Fast 3D is free only under US$1M annual revenue. The SAM License bans some uses. TRELLIS.2's default pipeline pulls models under their own terms. Dream Textures is GPL-3.0. React Bits cannot be resold. Awesome DESIGN.md files describe real brands whose marks are not licensed. Remotion needs a paid license for some companies. GSAP uses its own no-charge license, not an open-source one, and motionmaxxing vendors it. Theatre.js's studio is AGPL-3.0. Phaser's logo and characters are not covered by its MIT license. Blockbench is GPL-3.0, but the models you export are yours. SMPL-X and the FLUX dev weights are non-commercial, MMAudio's checkpoints are CC BY-NC, Hunyuan3D and part of TripoSG exclude the EU, UK and South Korea, rembg's default model needs a paid agreement for commercial use, unslop is CC BY 4.0 with required credit, and Unreal Engine is under Epic's EULA. Six references have no license file.
 
 [Repository evidence](REPOSITORIES.md) · [Workflows](WORKFLOWS.md) · [Hardware](HARDWARE.md) · [Security](SECURITY.md) · [Quality gates](QUALITY_GATES.md) · Editable diagram sources: [decision loop](docs/diagrams/agent-decision-loop.mmd), [architecture](docs/diagrams/creative-architecture.mmd), [3D production](docs/diagrams/3d-asset-production.mmd), [mesh and splat](docs/diagrams/mesh-vs-gaussian.mmd), [handoffs](docs/diagrams/asset-handoffs.mmd), [game engines](docs/diagrams/game-engine-selection.mmd)

@@ -1,4 +1,4 @@
-# Production application interface
+# Workflow 2: Production application interface
 
 Deliver a production surface showing the core user journey and all operational states.
 

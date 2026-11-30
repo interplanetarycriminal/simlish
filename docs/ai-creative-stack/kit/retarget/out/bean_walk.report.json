@@ -1,0 +1,449 @@
+{
+ "tool": "kit/retarget",
+ "spec": {
+  "source": "walk.bvh",
+  "target": "bean.glb",
+  "clip": "walk"
+ },
+ "lock": {
+  "requested": true,
+  "applied": true,
+  "pelvis_drop_max_m": 0.0,
+  "unreached_max_m": 0.0,
+  "episodes": {
+   "L": 6,
+   "R": 6
+  },
+  "toes_flattened": false,
+  "toe_contact_point": {
+   "L": "front of the sole",
+   "R": "front of the sole"
+  }
+ },
+ "overall_status": "PASS",
+ "visual_review": "pending",
+ "checks": [
+  {
+   "name": "rights",
+   "status": "PASS",
+   "required": true,
+   "detail": "consent not_applicable_synthetic; license, subject, scope, evidence stated (recorded, not verified)"
+  },
+  {
+   "name": "source_frame_rate",
+   "status": "PASS",
+   "required": true,
+   "detail": "file 30.0 fps, spec 30.0 fps, clip 3.0 s"
+  },
+  {
+   "name": "source_stature",
+   "status": "PASS",
+   "required": true,
+   "detail": "joint extent at rest 1.52 m, allowed 0.9 to 2.4 m"
+  },
+  {
+   "name": "source_upright",
+   "status": "PASS",
+   "required": true,
+   "detail": "feet to head leans 0.4 deg from up at rest, 2.9 deg (median) in motion"
+  },
+  {
+   "name": "facing",
+   "status": "PASS",
+   "required": true,
+   "detail": "right-to-left hip axis is 0.0 deg (source) and 0.0 deg (target) from the stated left, toes 0.0 deg from forward"
+  },
+  {
+   "name": "map_hierarchy",
+   "status": "PASS",
+   "required": true,
+   "detail": "15 bones, ancestor order agrees"
+  },
+  {
+   "name": "laterality",
+   "status": "PASS",
+   "required": true,
+   "detail": "14 sided bones are on their stated side on both rigs",
+   "evidence": {
+    "wrong": 0
+   }
+  },
+  {
+   "name": "rest_alignment",
+   "status": "PASS",
+   "required": true,
+   "detail": "largest rest-pose correction 28.0 deg on hand.R, limit 100.0 deg"
+  },
+  {
+   "name": "rest_is_bind_pose",
+   "status": "PASS",
+   "required": true,
+   "detail": "node rest pose against inverse bind matrices: largest deviation 1.15e-08"
+  },
+  {
+   "name": "keys_valid",
+   "status": "PASS",
+   "required": true,
+   "detail": "16 channels, 91 keys, all finite, unit and increasing"
+  },
+  {
+   "name": "quaternion_continuity",
+   "status": "PASS",
+   "required": true,
+   "detail": "0 sign flips in 15 rotation tracks"
+  },
+  {
+   "name": "timing",
+   "status": "PASS",
+   "required": true,
+   "detail": "91 keys at 30.0 fps (asked 30.0), uniform; ends 0.0 s before the source clip; best match is 'as stated' (1.45 deg) vs as stated (1.45 deg)"
+  },
+  {
+   "name": "pose_error",
+   "status": "PASS",
+   "required": true,
+   "detail": "11 bones, worst 0.0 deg (forearm.L), mean 0.0 deg, limit 0.5; legs moved by contact locking: worst 7.73 deg (shin.R), mean 2.91 deg, limit 25.0"
+  },
+  {
+   "name": "joint_limits",
+   "status": "PASS",
+   "required": true,
+   "detail": "bend in degrees: shin.L 14.1 to 74.2, shin.R 14.1 to 74.2, forearm.L 12.6 to 37.8, forearm.R 12.6 to 37.8"
+  },
+  {
+   "name": "joint_flips",
+   "status": "PASS",
+   "required": true,
+   "detail": "fastest bone shin.L, 10.9 deg per frame, limit 60.0"
+  },
+  {
+   "name": "jitter",
+   "status": "PASS",
+   "required": true,
+   "detail": "worst change of turn between frames: head 0.0 deg, source 0.0 deg; allowed 1.6 x source + 4.0"
+  },
+  {
+   "name": "root_scale",
+   "status": "PASS",
+   "required": true,
+   "detail": "root path 0.929 m against 3.159 m: ratio 0.2939, leg ratio 0.2939"
+  },
+  {
+   "name": "root_drift",
+   "status": "PASS",
+   "required": true,
+   "detail": "largest departure from the scaled source path 0.0 mm, at the end 0.0 mm, limit 4.8 mm"
+  },
+  {
+   "name": "bone_lengths",
+   "status": "PASS",
+   "required": true,
+   "detail": "largest change 0.00000 percent (b_hand_r)"
+  },
+  {
+   "name": "foot_slide",
+   "status": "PASS",
+   "required": true,
+   "detail": "13 contacts, worst 0.45 mm = 0.19 percent of leg (L toe at 2.03 s), limit 1.0 percent; mean 0.24 mm"
+  },
+  {
+   "name": "contact_timing",
+   "status": "PASS",
+   "required": true,
+   "detail": "overlap of source and target contact by geometric side: left 1.0, right 1.0, limit 0.75"
+  },
+  {
+   "name": "ground_penetration",
+   "status": "PASS",
+   "required": true,
+   "detail": "skinned mesh: deepest 0.0 mm (b_foot_l at 0.23 s), limit 3.6 mm"
+  },
+  {
+   "name": "contact_float",
+   "status": "PASS",
+   "required": true,
+   "detail": "lowest point of a foot in contact is at most 5.15 mm above ground, limit 6.0 mm"
+  },
+  {
+   "name": "loop_seam",
+   "status": "PASS",
+   "required": true,
+   "detail": "first and last pose differ by 0.0 deg (b_hips), source by 0.0 deg; hips height by 0.0 mm; turn rate changes by 11.89 deg per frame across the seam"
+  },
+  {
+   "name": "bvh_matches_glb",
+   "status": "PASS",
+   "required": true,
+   "detail": "15 joints, 91 frames at 30.0 fps; largest position difference 0.0011 mm"
+  }
+ ],
+ "numbers": {
+  "leg_source_m": 0.82,
+  "leg_target_m": 0.241,
+  "timing_error_deg": {
+   "as stated": 1.452,
+   "reversed": 6.685,
+   "half speed": 22.271,
+   "double speed": 23.686,
+   "shifted -0.200 s": 19.619,
+   "shifted -0.100 s": 10.69,
+   "shifted -0.067 s": 7.313,
+   "shifted +0.067 s": 7.855,
+   "shifted +0.100 s": 11.333,
+   "shifted +0.200 s": 20.246
+  },
+  "pose_error_deg": {
+   "upperarm.L": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "forearm.L": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "thigh.L": {
+    "mean": 1.8506,
+    "max": 3.5967
+   },
+   "shin.L": {
+    "mean": 4.0001,
+    "max": 7.7348
+   },
+   "upperarm.R": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "forearm.R": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "thigh.R": {
+    "mean": 1.8461,
+    "max": 3.5967
+   },
+   "shin.R": {
+    "mean": 3.9578,
+    "max": 7.7348
+   },
+   "hips": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "chest": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "head": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "hand.L": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "foot.L": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "hand.R": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "foot.R": {
+    "mean": 0.0,
+    "max": 0.0
+   }
+  },
+  "bend_deg": {
+   "shin.L": [
+    14.15,
+    74.2
+   ],
+   "shin.R": [
+    14.15,
+    74.2
+   ],
+   "forearm.L": [
+    12.61,
+    37.8
+   ],
+   "forearm.R": [
+    12.61,
+    37.8
+   ]
+  },
+  "root": {
+   "leg_ratio": 0.29394,
+   "path_source_m": 3.1591,
+   "path_target_m": 0.9286,
+   "drift_end_m": 0.0,
+   "drift_max_m": 0.0
+  },
+  "contacts": [
+   {
+    "foot": "L",
+    "point": "ankle",
+    "from_s": 0.0,
+    "to_s": 0.433,
+    "path_mm": 0.06,
+    "excursion_mm": 0.06,
+    "excursion_legs": 0.00023,
+    "source_excursion_mm": 0.19
+   },
+   {
+    "foot": "L",
+    "point": "ankle",
+    "from_s": 1.033,
+    "to_s": 1.433,
+    "path_mm": 0.06,
+    "excursion_mm": 0.06,
+    "excursion_legs": 0.00023,
+    "source_excursion_mm": 0.19
+   },
+   {
+    "foot": "L",
+    "point": "ankle",
+    "from_s": 2.033,
+    "to_s": 2.433,
+    "path_mm": 0.06,
+    "excursion_mm": 0.06,
+    "excursion_legs": 0.00023,
+    "source_excursion_mm": 0.19
+   },
+   {
+    "foot": "L",
+    "point": "toe",
+    "from_s": 0.0,
+    "to_s": 0.567,
+    "path_mm": 0.45,
+    "excursion_mm": 0.45,
+    "excursion_legs": 0.00186,
+    "source_excursion_mm": 0.0
+   },
+   {
+    "foot": "L",
+    "point": "toe",
+    "from_s": 1.033,
+    "to_s": 1.567,
+    "path_mm": 0.45,
+    "excursion_mm": 0.45,
+    "excursion_legs": 0.00186,
+    "source_excursion_mm": 0.0
+   },
+   {
+    "foot": "L",
+    "point": "toe",
+    "from_s": 2.033,
+    "to_s": 2.567,
+    "path_mm": 0.45,
+    "excursion_mm": 0.45,
+    "excursion_legs": 0.00186,
+    "source_excursion_mm": 0.0
+   },
+   {
+    "foot": "R",
+    "point": "ankle",
+    "from_s": 0.533,
+    "to_s": 0.933,
+    "path_mm": 0.06,
+    "excursion_mm": 0.06,
+    "excursion_legs": 0.00023,
+    "source_excursion_mm": 0.19
+   },
+   {
+    "foot": "R",
+    "point": "ankle",
+    "from_s": 1.533,
+    "to_s": 1.933,
+    "path_mm": 0.06,
+    "excursion_mm": 0.06,
+    "excursion_legs": 0.00023,
+    "source_excursion_mm": 0.19
+   },
+   {
+    "foot": "R",
+    "point": "ankle",
+    "from_s": 2.533,
+    "to_s": 2.933,
+    "path_mm": 0.06,
+    "excursion_mm": 0.06,
+    "excursion_legs": 0.00023,
+    "source_excursion_mm": 0.19
+   },
+   {
+    "foot": "R",
+    "point": "toe",
+    "from_s": 0.0,
+    "to_s": 0.067,
+    "path_mm": 0.34,
+    "excursion_mm": 0.34,
+    "excursion_legs": 0.00142,
+    "source_excursion_mm": 0.0
+   },
+   {
+    "foot": "R",
+    "point": "toe",
+    "from_s": 0.533,
+    "to_s": 1.067,
+    "path_mm": 0.45,
+    "excursion_mm": 0.45,
+    "excursion_legs": 0.00186,
+    "source_excursion_mm": 0.0
+   },
+   {
+    "foot": "R",
+    "point": "toe",
+    "from_s": 1.533,
+    "to_s": 2.067,
+    "path_mm": 0.45,
+    "excursion_mm": 0.45,
+    "excursion_legs": 0.00186,
+    "source_excursion_mm": 0.0
+   },
+   {
+    "foot": "R",
+    "point": "toe",
+    "from_s": 2.533,
+    "to_s": 3.0,
+    "path_mm": 0.11,
+    "excursion_mm": 0.11,
+    "excursion_legs": 0.00044,
+    "source_excursion_mm": 0.0
+   }
+  ],
+  "slide": {
+   "contacts": 13,
+   "max_excursion_mm": 0.45,
+   "mean_excursion_mm": 0.24,
+   "mean_path_mm": 0.24,
+   "max_excursion_legs": 0.00186
+  },
+  "contact_iou": {
+   "L": 1.0,
+   "R": 1.0
+  },
+  "penetration_mm": 0.0,
+  "float_mm": 5.15,
+  "loop_seam": {
+   "max_deg": 0.0,
+   "source_max_deg": 0.0,
+   "hips_height_m": 0.0,
+   "max_step_change_deg": 11.8916
+  }
+ },
+ "limits": {
+  "slide": 0.01,
+  "penetration": 0.015,
+  "float": 0.025,
+  "root_scale": 0.02,
+  "root_drift": 0.02,
+  "pose_deg": 0.5,
+  "locked_leg_deg": 25.0,
+  "flip_deg_s": 1800.0,
+  "bone_length": 0.0001,
+  "contact_iou": 0.75,
+  "seam_deg": 1.0,
+  "align_deg": 100.0,
+  "bvh_m": 0.0001
+ }
+}

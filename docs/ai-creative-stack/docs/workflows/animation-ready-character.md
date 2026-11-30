@@ -1,4 +1,4 @@
-# Workflow 10: Animation-ready character
+# Workflow 12: Animation-ready character
 
 Produce a character whose topology, skeleton and weights hold up in test poses, and export it as validated FBX and GLB with named clips.
 
@@ -25,7 +25,7 @@ Produce a character whose topology, skeleton and weights hold up in test poses, 
 
 | Need | Pick | Why |
 | --- | --- | --- |
-| Base geometry | Manual modelling in Blender, or one generator through [workflow 9](3d-asset-factory.md) | A generated mesh is a sculpt reference; its topology is not built to bend. |
+| Base geometry | Manual modelling in Blender, or one generator through [workflow 11](3d-asset-factory.md) | A generated mesh is a sculpt reference; its topology is not built to bend. |
 | Deformation topology | Blender retopology | General practice. Registry note: characters still need Blender retopology; MeshAnything V2 caps at 1,600 faces and cannot place loops at joints. |
 | Skeleton and skin, first pass | [UniRig](../repositories/unirig.md) | Documented: predicts a skeleton, then skin weights; takes OBJ, FBX, GLB or VRM (also DAE and glTF) and writes FBX, merged through bpy 4.2. MIT, but bundles GPL-3.0 Michelangelo code. Not run here. Check its successor SkinTokens for new work. |
 | Correction, weights, rest pose | Blender rigging | Tested in [the fixture](../../fixtures/blender-glb/make_asset.py): automatic weights, normalize, limit to 4 influences, FBX and GLB export. |
@@ -93,3 +93,7 @@ Apply the [quality gates](../../QUALITY_GATES.md): **Rigging** (single root, bin
 Manifest with versions `v1` to `v5`, final `.blend`, FBX and GLB, validator JSON for each export, a test-pose contact sheet, the rig validation report, the clip list as exported, Three.js load evidence, and license notes for UniRig's GPL-3.0 component if it is redistributed.
 
 [Editable diagram](../diagrams/animation-ready-character.mmd)
+
+## Where this goes next
+
+A character that also needs effects, sockets, events and a runtime follows [workflow 28, character studio](character-studio.md). One that needs an engine budget, atlas and cloak follows [workflow 25](game-ready-character.md). Captured or generated motion comes in through [workflow 23](character-performance.md).

@@ -1,0 +1,123 @@
+{
+  "tool": "oraclegate",
+  "version": "1.0.0",
+  "command": "run",
+  "date": "2026-11-29T11:14:11+00:00",
+  "verdict": "PASS",
+  "provisional": false,
+  "reasons": [],
+  "cases_file": "out/fixtures/srgb_tol.json",
+  "oracle_sha256": "2f9111861f0b624a9800a661603b676b0d2c45a41f3cae152f3b78cdd909bdf1",
+  "lock": {
+    "status": "created",
+    "locked_sha256": "2f9111861f0b624a9800a661603b676b0d2c45a41f3cae152f3b78cdd909bdf1",
+    "current_sha256": "2f9111861f0b624a9800a661603b676b0d2c45a41f3cae152f3b78cdd909bdf1",
+    "relock_history_length": 0,
+    "path": "out/fixtures/srgb_tol.oracle.lock"
+  },
+  "implementation": {
+    "cmd": "python out/fixtures/srgb.py",
+    "python_substituted": true,
+    "timeout_s": 10.0,
+    "receives": "one case input as JSON on stdin; never the expected values"
+  },
+  "compare_default": {
+    "abs_tol": 1e-06
+  },
+  "counts": {
+    "valid": 4,
+    "valid_passed": 4,
+    "invalid": 3,
+    "invalid_passed": 3,
+    "failed": 0,
+    "timeouts": 0
+  },
+  "failed_ids": [],
+  "oracle": {
+    "source": "IEC 61966-2-1 sRGB transfer function, values rounded to 6 decimals by hand",
+    "establishes": "per-channel sRGB-encoded to linear conversion"
+  },
+  "limits": {
+    "domain": "three channels, each a number in [0, 1]",
+    "unresolved": [
+      "extended-range values outside [0, 1]"
+    ],
+    "coverage_note": "A passing suite is limited evidence, not proof of equivalence. It covers only the listed cases inside the stated domain. Behavior outside them, and the items listed as unresolved, is untested."
+  },
+  "results": [
+    {
+      "id": "black",
+      "kind": "valid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.125,
+      "compare": {
+        "abs_tol": 1e-06
+      },
+      "reason": "output matches expected"
+    },
+    {
+      "id": "white",
+      "kind": "valid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.115,
+      "compare": {
+        "abs_tol": 1e-06
+      },
+      "reason": "output matches expected"
+    },
+    {
+      "id": "mid_grey",
+      "kind": "valid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.108,
+      "compare": {
+        "abs_tol": 1e-06
+      },
+      "reason": "output matches expected"
+    },
+    {
+      "id": "knee",
+      "kind": "valid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.104,
+      "compare": {
+        "abs_tol": 1e-06
+      },
+      "reason": "output matches expected"
+    },
+    {
+      "id": "out_of_range",
+      "kind": "invalid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.101,
+      "reason": "rejected (error object)",
+      "rejected_by": "error object",
+      "message": "rgb must be three numbers in [0, 1]"
+    },
+    {
+      "id": "two_channels",
+      "kind": "invalid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.101,
+      "reason": "rejected (error object)",
+      "rejected_by": "error object",
+      "message": "rgb must be three numbers in [0, 1]"
+    },
+    {
+      "id": "string_channel",
+      "kind": "invalid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.1,
+      "reason": "rejected (error object)",
+      "rejected_by": "error object",
+      "message": "rgb must be three numbers in [0, 1]"
+    }
+  ]
+}

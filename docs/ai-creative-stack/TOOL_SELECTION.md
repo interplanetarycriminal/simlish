@@ -50,13 +50,27 @@ Every tool also has a role. **Guidance** shapes decisions (skills, lists). **Exe
 | Deformation topology | Blender retopology | Recommended over MeshAnything V2 for characters. |
 | Rig and skin | UniRig to predict, Blender to correct | Complementary. Rig only assets with skeletal motion. |
 | Texture generation | Dream Textures inside Blender | Complementary with Blender's material nodes, which assemble the full PBR set. GPL-3.0. |
-| Agent access to Blender | Blender MCP; Blender Skills as guidance on top | Complementary. Blender Skills can run headless or through Blender MCP. |
+| Agent access to Blender | Blender MCP (1.6.5 or later); Blender Skills as guidance on top; or a reviewed headless script | Complementary. Blender Skills can run headless or through Blender MCP. One write authority per scene. Any bridge runs code with Blender's rights; see [SECURITY.md](SECURITY.md). |
 | Generate-and-judge loop | Dream Loop | Potentially conflicting with a Blender-first pipeline: it routes image-to-3D to fal.ai (paid) and tells agents not to model in Blender. |
 | Node-based batch runs | ComfyUI with ComfyUI-3D-Pack, or kit/assetpipe | ComfyUI is the host; the pack adds 3D nodes (SF3D, TRELLIS v1, Hunyuan3D, TripoSG, InstantMesh, 3DGS). Give the pack its own install, because its installer can replace PyTorch. kit/assetpipe runs the kit's own chain with manifests. |
 | Real places from photos | Gaussian Splatting | A different representation, not an alternative mesh. Research-only license. |
 | Interactive delivery | Three.js with a validated GLB | Recommended. Tested here with a Blender-built skinned GLB. |
 | 3D craft recipes | One Meng To 3D skill | Optional. Load the single skill that matches the scene. |
 | One scene, live and as film | Three.js to the [time contract](docs/contracts/time-contract.md) | Recommended for explainers and learning. Tested by the [seekable scene fixture](fixtures/seekable-scene/README.md). |
+
+## Checking geometry
+
+See the [verifiable Blender guide](docs/verifiable-blender/README.md) and workflows [21](docs/workflows/measured-blender-part.md) and [22](docs/workflows/generated-mesh-hardening.md).
+
+| Need | Pick | Classification and reason |
+| --- | --- | --- |
+| Measure a mesh against a spec | kit/meshgate `check` | Recommended. Eleven gates with PASS, FAIL, UNKNOWN or N/A; a required UNKNOWN gives NEEDS REVIEW. Tested in `kit/run-tests.py`. |
+| An independent look at an exported file | trimesh | Complementary with Blender. Reads the file the target reads; `is_volume` is stronger than `is_watertight`. Neither proves the absence of self-intersections or thin walls. MIT. |
+| Floor checks inside Blender, with UVs, color spaces and rig weights | `scripts/blender/validate_asset.py` | Complementary with kit/meshgate. Tested on the Blender GLB fixture. Reads base mesh data, not evaluated modifiers. |
+| Evaluated geometry and the export round trip | kit/meshgate `blender-check` | Recommended when modifiers, Booleans or deformation change the mesh. |
+| Proportion and placement | kit/meshgate `contact-sheet` and a person | A separate gate, after the numbers pass. A render never proves dimensions or topology. |
+| Print-specific analysis | The 3D-Print Toolbox extension (Blender-hosted, GPL-3.0-or-later) | Optional, only for physical prints; not run here. Measure again after any repair it makes, and get process-specific tolerances. |
+| Gaussian splats or point clouds | Their own checks in [Gaussian Splatting](docs/3d-pipeline/gaussian-splatting.md) | The mesh census does not apply. |
 
 ## Game development
 
@@ -106,12 +120,143 @@ Every tool also has a role. **Guidance** shapes decisions (skills, lists). **Exe
 | Upscale | Real-ESRGAN | Optional, after an A/B test at delivery size. Never on text, UI captures or faces that must stay accurate. |
 | Deliver | FFmpeg and ffprobe | Recommended. Tested here. Avoid duplicate lossy encodes. |
 
+## Visual direction and spatial production
+
+See the [guide area](docs/visual-spatial/README.md) and [workflow 20](docs/workflows/sketch-to-premiere.md).
+
+| Need | Pick | Classification and reason |
+| --- | --- | --- |
+| Storyboard or plan shots on a canvas | tldraw, or a JSON shot manifest | Optional. tldraw is an SDK you build into an app; a production deployment needs a license key. A board never becomes the edit timeline. |
+| An editable model of a real room | 3D Model Anything with a LiDAR iPhone or iPad, or kit/roomkit from measurements | Recommended alternatives. Both compare matched camera views against the evidence. Gaussian Splatting is a different deliverable: captured appearance, not editable geometry. |
+| Explain how a mechanism works | Anatomy | Optional. Illustrative geometry; check the mechanism against a real source or a simulation. |
+| A portable design contract | DESIGN.md, linted, diffed and exported with kit/designmd | Recommended. kit/designmd adds Three.js, Blender and GSAP exports the upstream CLI lacks. Designlang or kit/tokenextract extract a draft; they are not the contract. |
+| Tune parameters live | Tweakpane, or kit/tunepanel when presets must be frozen, hashed and validated | Recommended alternatives. The pane owns only approved parameters; no animation library writes them at the same time. |
+| A code-native VFX shot | Three.js, Blender or vork | Recommended alternatives per shot. vork is a source-available research preview that needs Vulkan or Metal on a recent GPU; check its license before shipping. |
+| A launch or product film | cinetic, or another single director from Motion and video | Recommended alternative to Huashu Motion, Video Shotcraft and OneTake. One director per film. |
+
+## Character performance and film finishing
+
+See the [guide area](docs/character-performance/README.md) and workflows [23](docs/workflows/character-performance.md) and [24](docs/workflows/animated-short.md).
+
+| Need | Pick | Instead of, and boundary |
+| --- | --- | --- |
+| Character reference sheets and storyboard frames | FLUX (schnell if commercial) or an existing ComfyUI workflow | Prompt-only continuity; use Kontext editing from one approved reference (proposed). Dev-family weights are non-commercial. |
+| Textured base mesh from one image | Hunyuan3D 2.1, paint before retopology | TripoSG when you need shape only or have 8 GB; paint remeshes and re-unwraps by default. |
+| Shape-only base mesh, low VRAM | TripoSG | Hunyuan3D 2.1 when texture matters; both are sculpt references, not rigs. |
+| Body motion from text | MoMask | Hand animation for nonhuman or stylized motion. Human, 22 joints, 20 fps, no hands or face. |
+| Body motion from authorized footage | 4D-Humans | FreeMoCap when calibrated multi-camera capture is available. Root motion needs calibration. |
+| Captured body and face | FreeMoCap or Rokoko Studio Live | MoMask or 4D-Humans for the same action; one source per action. |
+| Facial animation from speech | An Audio2Face-3D backend | Hand animation. Needs a facial rig; no Blender add-on listed. |
+| Parametric body for fitting | SMPL-X (non-commercial) | A Blender armature and bone map for a stylized character. |
+| Retarget and bake | kit/retarget | Keemap or Rokoko add-ons, one owner per action. |
+| Character census | kit/charbudget | Eyeballing bone and triangle counts. |
+| Candidate effects and ambience | MMAudio for non-commercial drafts | Recorded or licensed audio for commercial work and for all dialogue and music. |
+| Verify color transform math | Colour | Blender's compositor or an approved tool for the grade. |
+| Frame interpolation | RIFE per shot, A/B tested | Native render at the target rate. |
+| First-pass cut of recorded footage | Auto-Editor | kit/silencecut or Video Use; never on rendered animation or after lock. |
+
+## Blender technical artistry
+
+See the [guide area](docs/blender-technical-artistry/README.md), its [add-on compatibility matrix](docs/blender-technical-artistry/addon-compatibility.md), and workflows [25](docs/workflows/game-ready-character.md) and [26](docs/workflows/character-showcase.md).
+
+| Need | Pick | Instead of, and boundary |
+| --- | --- | --- |
+| Agent access to Blender for modeling and print prep | Blender MCP Bridge, or Blender MCP | One write authority per scene; the Bridge has no rig, UV or run-Python tool; set hosts to 127.0.0.1 |
+| Measured assembly guidance | Assembly Skill method with workflow 21 | Skill text has no license; `finalize()` never on rigged assets |
+| Pose correctives from authored actions | ActionPoser | Direct keys when no correctives are needed; bake before export |
+| Offline cloak or tail motion | kit/springbake, native constraints, or hand keys | Spring Bones only as a tested experiment; engine system for live response |
+| Curve cleanup | Native Graph Editor | AnimAide optional; unmaintained |
+| Layered materials | Ucupaint, then bake | Layers do not reach the engine |
+| Atlas | A test first, then Material Combiner or kit/atlaspack | Not for transparent or tiling materials |
+| Automatic UV unwrap | UVgami (OptCuts, xatlas, PartUV geometric) | PartUV AI segmentation is non-commercial |
+| Procedural ornament | Geometry Nodes, Tissue or Sverchok; one per object | Freeze, budget triangles, bake detail |
+| Studio lighting | LightStudio with a separate neutral rig | Inspection renders use the neutral rig |
+| Camera shake | Camera Shakify on a hero camera | Never on inspection or turntable renders |
+| Unreal pipeline that reads PSK and PSA | PSK/PSA | glTF or FBX for other targets |
+| Character budget census | kit/charbudget on the exported file | Blender counts are not draw calls |
+| Generated draft to engine asset | Workflow 25 | Workflow 12 for rig tests, 21 and 22 for geometry |
+| Character presentation | Workflow 26 | Hero render never replaces the inspection render |
+
+## Character studio
+
+See the [guide area](docs/character-studio/README.md) and workflow [28](docs/workflows/character-studio.md).
+
+| Need | Pick | Instead of, and boundary |
+| --- | --- | --- |
+| Character base from a concept image, 16 GB Linux GPU | TRELLIS (MIT, Gaussians, mesh, baked-color GLB) | TRELLIS.2 when you need PBR or open surfaces and have 24 GB. Separate repositories; do not mix |
+| Fast shape study, about 6 GB | TripoSR | TripoSG is a separate shape-only model; Stable Fast 3D is the follow-up its card names |
+| Draft mesh plus a separate texture pass, or texturing a hand-made mesh | Hunyuan3D-2 (or 2.1 for PBR) | Check the Tencent license territory and user cap first. 2.0 and 2.1 do not share checkpoints or figures |
+| Engine-bound character rig with a clean deformation hierarchy | GameRig on Rigify | BlenRig and UniRig. Never two rig systems on one armature. Blender 5.2.2 is outside its stated range: test |
+| Expressive film biped on Blender 5.0+ | BlenRig | GameRig for a light real-time export; bake before any glTF export |
+| Human reference motion | One of MoMask, 4D-Humans, FreeMoCap, Rokoko Studio Live per [motion sources](docs/character-studio/motion-sources.md) | Hand animation for any flight |
+| Particle and emissive effects for a character | Native runtime particles; Effekseer when a designer needs an editor and a runtime exists | Effects are not inside the GLB. Confirm a Godot 4 or Three.js runtime before choosing Effekseer |
+| A custom simulation no engine provides | Taichi behind a fixed-step cache | Blender or engine simulation first |
+| Exporting a character | Blender's bundled glTF exporter with pinned arguments | A second copy of glTF-Blender-IO |
+| A character with rig, clips, sockets, effects, runtime and film | Workflow 28, [five-role studio](docs/character-studio/README.md) | |
+
+## Code-driven cinema
+
+See the [guide area](docs/code-driven-cinema/README.md) and workflow [27](docs/workflows/code-driven-film.md).
+
+| Need | Pick | Instead of, and boundary |
+| --- | --- | --- |
+| Method for each shot in a film | The router in `docs/code-driven-cinema/README.md` | One method per shot, the cheapest that meets the brief. Write the rejected route down. |
+| Code-drawn short | Every Frame is Code, or CineCode for a gated, question-led flow | Recommended alternatives; both are single directors. CineCode runs hooks on every prompt under Claude Code and has not been tried for a whole film on Windows. |
+| Product showcase from real UI | Video Shotcraft or Marketing Videos | Recommended alternatives. Shotcraft: recipe cards. Marketing Videos: scaffold, 3D device stage, still-approval gate for AI footage. |
+| Fact-checked documentary | Cinematic Video Skill | Instead of anything2explainer for commercial work (PolyForm Noncommercial). Layout is probed, facts are not. |
+| Cut real footage, add motion | Video Motion Craft with FFmpeg and Whisper | Potentially conflicting with Video Shotcraft and Video Use. Load one motion authority. |
+| Several video pipelines in one repo | Motion Lab, as a reference | No license file in the pinned tree. |
+| Procedural offline 3D film | Blender scripts, ESCAPEMENT as architecture | Potentially conflicting with Blender MCP on the same scene: one writer. |
+| Prove a shot's frames | kit/framecap plus the repeat checks | Tested on toy pages; see `docs/code-driven-cinema/deterministic-frames.md`. |
+
+## Illustration, paper and delivery
+
+See the [guide area](docs/illustration-paper/README.md) and workflows [29](docs/workflows/hand-drawn-loop.md) to [33](docs/workflows/product-ui-motion.md).
+
+| Need | Pick | Instead of, and boundary |
+| --- | --- | --- |
+| Storyboard and name parts on one editable board | Excalidraw | tldraw when you need an SDK with custom shapes (license key in production). One board per project; no timeline export either way. |
+| Procedural hand-drawn illustration, drawing timelapses and loops | anidoodle | Rough.js for sketch primitives; Line Art Animation for a walking figure. One stroke system per figure. |
+| Pop-up paper diorama as a scene or film | papercraft | Three.js or Blender for general 3D. Not for printable patterns or authoritative game physics. |
+| Study a motion style, then write an original short | mg-styles-15 | cinetic, Lemo Opuscar or motionmaxxing as the film method. A reference collection, not a timeline director. |
+| Vector UI animation exported from After Effects | Lottie Web | Motion or GSAP for interactive state. Plays Lottie JSON only; supply your own reduced-motion path. |
+| Cut the background from an authorized still | rembg | Manual masking for hard cases. Not for art with clean alpha; not a video matting tool. |
+| Cut keyed prop sheets | papercraft's `extract_cutouts.py` | rembg for photos and scans. One mask authority per asset. |
+| Redesign an AI-looking interface | unslop | Impeccable or Hallmark as the one editing reviewer; kit/designlint for measured checks. |
+| Loop seam, seek determinism, alpha edge and flicker checks | kit/loopgate | Frame-by-frame human review remains required. |
+| Fold rigidity and collisions for a paper model | kit/popup | papercraft's own hero-card check is narrower. |
+
+## Runtime proof and interactive lessons
+
+See [runtime verification](docs/runtime-verification/README.md), [interactive learning](docs/interactive-learning/README.md) and workflows [34](docs/workflows/model-first-exhibit.md) to [37](docs/workflows/unreal-content-delivery.md).
+
+| Need | Pick | Instead of, and boundary |
+| --- | --- | --- |
+| Prove a gameplay feature works | Contract, three gates and wrong variants, with [kit/runtimegate](kit/runtimegate/README.md) | Not a screenshot or an exit code. Recommended; any engine |
+| Where gameplay rules live in Unreal | Native code for interacting rules, the existing graph for local edits and presentation | Neither by default. Project conventions decide. One owner per value |
+| Run Unreal from an agent | Command line at 5.7; official MCP plus command line at 5.8; check the 5.9 Preview on a copy | Not an unofficial bridge. Discover tools first. Optional |
+| Compare agents on Unreal work | CraftBench-UE | Optional. 5.8 only, about 100 GB engine, bounded features, no quality score |
+| Generate a world | PCG with a seed and one measured tile | Not a placement by hand at scale, not PCG for one prop. Optional |
+| Teach a mechanism with numbers | [kit/lessonkit](kit/lessonkit/README.md), or Anatomy for a crafted machine, after a tested model | Not an animation that computes its own numbers. Recommended alternatives per figure |
+| Film of a lesson | Workflow 35 with kit/framecap, or one compositor | Not a screen recording, not a second animation |
+| Unreal as a runtime | Unreal only when the brief needs it | Alternative to Godot, Bevy, Babylon.js, Phaser. One primary runtime |
+
+## Checking behavior against an oracle
+
+See [workflow 38](docs/workflows/spec-oracle-conformance.md).
+
+| Need | Pick | Classification and reason |
+| --- | --- | --- |
+| A utility checked against independent expected results | kit/oraclegate `run` | Recommended. Each case runs in its own process with a timeout; exact or tolerance comparison; invalid inputs must be rejected; the oracle is locked by hash, so changed expected values give NEEDS_REVIEW. Tested in `kit/run-tests.py`. |
+| Unit tests inside one codebase | The project's own test runner | Complementary. oraclegate is for behavior defined outside the code, such as a published standard or owner-approved fixtures. |
+| Learning behavior by inspecting software | Not offered here | Only through the opt-in [software-analysis module](docs/optional/software-analysis/README.md), when the user explicitly asks for an authorized, scoped analysis of software they own or are licensed to analyze. |
+
 ## Judgment
 
 | Need | Pick | Classification and reason |
 | --- | --- | --- |
 | Judge pages | Impeccable or Hallmark against `DESIGN.md` | Recommended alternatives per pass. |
-| Judge 3D or motion | The [quality gates](QUALITY_GATES.md), `scripts/blender/validate_asset.py`, Blender MCP `look`, a Meng To scorecard | Partial. These judge the picture and the geometry. |
+| Judge 3D or motion | The [quality gates](QUALITY_GATES.md), kit/meshgate, trimesh, `scripts/blender/validate_asset.py`, Blender MCP `look`, a Meng To scorecard | Partial. The first three measure geometry; the rest judge the picture. |
 | Judge understanding | The Learning gate with a real learner | No tool in the catalogue does this. |
 | Judge a game | A playtest against the vertical-slice criteria, plus the Games gate | No tool in the catalogue does this. |
 

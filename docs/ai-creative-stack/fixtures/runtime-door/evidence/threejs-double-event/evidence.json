@@ -1,0 +1,104 @@
+{
+ "schema": "runtimegate.evidence/1",
+ "contract_id": "runtime-door",
+ "contract_sha256": "775346f9fc43e06c6258a98064da555181ce939fc3baacb347fadef17b55afbe",
+ "expected_sha256": "cbf21a4bac4b872806f5a0d383b3b0d3241cd1933f45694d9c94e77629295bcb",
+ "implementation": "threejs-double-event",
+ "build_id": "rg-ce805df79855982622045eb8",
+ "challenge": {
+  "path": "challenge.json",
+  "sha256": "0cb5515e91b940b368c81d8efcbf0934b22232d15ad59167de353d629bc2befc"
+ },
+ "gates": {
+  "build": {
+   "status": "passed",
+   "record": {
+    "path": "build.json",
+    "sha256": "64a1392a4bfa85c81e67838e30900c3ceaf0de0b23711d32fbfcf153b461469c"
+   },
+   "log": {
+    "path": "build.log",
+    "sha256": "85891c8c7cbbcc6ffec9b6291e9971af48618852269181985ee55fe76391d5db"
+   }
+  },
+  "asset": {
+   "status": "passed",
+   "reports": [
+    {
+     "run_id": "run-1",
+     "path": "asset-run-1.json",
+     "sha256": "77c7b30d9a4c423a70a85430edcc6c87c988add75c6437bf836d6f79db48135b"
+    },
+    {
+     "run_id": "run-2",
+     "path": "asset-run-2.json",
+     "sha256": "ca96ccec056f2ff555ec083a821b934840f5b3c26d215578746579321f4183e3"
+    },
+    {
+     "run_id": "run-3",
+     "path": "asset-run-3.json",
+     "sha256": "df622db9c1c243ade0d33a5a6bc229a4dbd231b191bfe211c502e5400a566067"
+    }
+   ]
+  },
+  "runtime": {
+   "status": "passed",
+   "runs": [
+    {
+     "run_id": "run-1",
+     "exit_code": 0,
+     "started_at": "2026-11-30T04:22:19.069Z",
+     "finished_at": "2026-11-30T04:22:48.303Z",
+     "telemetry": {
+      "path": "telemetry-run-1.json",
+      "sha256": "61c120a4abcd9987397943ccfdcaca37c919236e36a883b37e8a8ac06f609167"
+     },
+     "log": {
+      "path": "run-1.log",
+      "sha256": "ac167136e90515857cf0445b4fce4c6f9c3516035927967f7f63c0a4a9547d1d"
+     }
+    },
+    {
+     "run_id": "run-2",
+     "exit_code": 0,
+     "started_at": "2026-11-30T04:22:48.303Z",
+     "finished_at": "2026-11-30T04:23:21.062Z",
+     "telemetry": {
+      "path": "telemetry-run-2.json",
+      "sha256": "49c17f0c9f3dc693801c9c7ecab417e1ebf7bfba035cb69c994c7d460eb3ef90"
+     },
+     "log": {
+      "path": "run-2.log",
+      "sha256": "8a2d0cf1ee9b06343aa8fc70e943c72d1f7049644009e149b68d498e17697302"
+     }
+    },
+    {
+     "run_id": "run-3",
+     "exit_code": 0,
+     "started_at": "2026-11-30T04:23:21.063Z",
+     "finished_at": "2026-11-30T04:23:52.577Z",
+     "telemetry": {
+      "path": "telemetry-run-3.json",
+      "sha256": "9cee228fb986ecf30036b11ad366e84f44943a9c3b6beb8f10cbb6642d2b7a68"
+     },
+     "log": {
+      "path": "run-3.log",
+      "sha256": "64dc96cedc82a81f1ff58f56423d423f6b125e15a048359480d2b5ce3315c435"
+     }
+    }
+   ]
+  },
+  "packaged": {
+   "status": "not_run",
+   "reason": "no packaged build was made for this fixture"
+  }
+ },
+ "attempts": [
+  {
+   "n": 1,
+   "started_at": "2026-11-30T04:22:13.741Z",
+   "outcome": "passed",
+   "finished_at": "2026-11-30T04:23:52.577Z"
+  }
+ ]
+}

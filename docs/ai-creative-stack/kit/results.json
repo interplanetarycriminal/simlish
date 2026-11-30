@@ -1,96 +1,168 @@
 {
-  "date": "2026-11-27T04:45:48+00:00",
-  "passed": 15,
-  "total": 15,
+  "date": "2026-11-30T05:41:08+00:00",
+  "passed": 27,
+  "total": 27,
   "results": {
     "inflate3d": {
       "pass": true,
-      "seconds": 8.7,
+      "seconds": 12.1,
       "recorded_pass": true,
       "checks": "9/9"
     },
     "remesh": {
       "pass": true,
-      "seconds": 22.2,
+      "seconds": 27.3,
       "recorded_pass": true,
       "checks": "17/17"
     },
     "autorig": {
       "pass": true,
-      "seconds": 14.9,
+      "seconds": 23.2,
       "recorded_pass": true,
       "checks": "12/12"
     },
     "materialforge": {
       "pass": true,
-      "seconds": 9.1,
+      "seconds": 15.9,
       "recorded_pass": true
     },
     "splatview": {
       "pass": true,
-      "seconds": 14.4,
+      "seconds": 19.1,
       "recorded_pass": true,
       "checks": "6/6"
     },
     "assetpipe": {
       "pass": true,
-      "seconds": 66.4,
+      "seconds": 78.1,
       "recorded_pass": true,
       "checks": "15/15"
     },
     "designlint": {
       "pass": true,
-      "seconds": 3.0,
+      "seconds": 4.0,
       "recorded_pass": true,
       "checks": "24/24"
     },
     "tokenextract": {
       "pass": true,
-      "seconds": 1.0,
+      "seconds": 2.3,
       "recorded_pass": true,
       "checks": "31/31"
     },
     "framecap": {
       "pass": true,
-      "seconds": 35.8,
+      "seconds": 41.2,
       "recorded_pass": true,
       "checks": "6/6"
     },
     "silencecut": {
       "pass": true,
-      "seconds": 2.8,
+      "seconds": 3.5,
       "recorded_pass": true,
       "checks": "6/6"
     },
     "sketchy": {
       "pass": true,
-      "seconds": 1.2,
+      "seconds": 1.8,
       "recorded_pass": true,
       "checks": "5/5"
     },
     "projectgraph": {
       "pass": true,
-      "seconds": 5.1,
+      "seconds": 17.7,
       "recorded_pass": true,
       "checks": "32/32"
     },
     "decisionlog": {
       "pass": true,
-      "seconds": 3.4,
+      "seconds": 4.4,
       "recorded_pass": true,
       "checks": "39/39"
     },
     "specflow": {
       "pass": true,
-      "seconds": 2.7,
+      "seconds": 3.7,
       "recorded_pass": true,
       "checks": "29/29"
     },
     "workledger": {
       "pass": true,
-      "seconds": 5.9,
+      "seconds": 6.2,
       "recorded_pass": true,
       "checks": "17/17"
+    },
+    "designmd": {
+      "pass": true,
+      "seconds": 9.8,
+      "recorded_pass": true,
+      "checks": "65/65"
+    },
+    "tunepanel": {
+      "pass": true,
+      "seconds": 6.4,
+      "recorded_pass": true,
+      "checks": "51/51"
+    },
+    "roomkit": {
+      "pass": true,
+      "seconds": 15.3,
+      "recorded_pass": true,
+      "checks": "49/49"
+    },
+    "meshgate": {
+      "pass": true,
+      "seconds": 82.8,
+      "recorded_pass": true,
+      "checks": "78/78"
+    },
+    "retarget": {
+      "pass": true,
+      "seconds": 66.3,
+      "recorded_pass": true,
+      "checks": "72/72"
+    },
+    "charbudget": {
+      "pass": true,
+      "seconds": 66.2,
+      "recorded_pass": true,
+      "checks": "97/97"
+    },
+    "springbake": {
+      "pass": true,
+      "seconds": 141.5,
+      "recorded_pass": true,
+      "checks": "42/42"
+    },
+    "atlaspack": {
+      "pass": true,
+      "seconds": 146.2,
+      "recorded_pass": true,
+      "checks": "47/47"
+    },
+    "popup": {
+      "pass": true,
+      "seconds": 27.0,
+      "recorded_pass": true,
+      "checks": "38/38"
+    },
+    "loopgate": {
+      "pass": true,
+      "seconds": 149.0,
+      "recorded_pass": true,
+      "checks": "77/77"
+    },
+    "lessonkit": {
+      "pass": true,
+      "seconds": 1155.0,
+      "recorded_pass": true,
+      "checks": "61/61"
+    },
+    "runtimegate": {
+      "pass": true,
+      "seconds": 7.9,
+      "recorded_pass": true,
+      "checks": "133/133"
     }
   }
 }

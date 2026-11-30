@@ -1,0 +1,277 @@
+{
+  "clip": "run_stop",
+  "out_clip": "run_stop__spring",
+  "fps": 30,
+  "substep_hz": 480,
+  "gravity": [
+    0,
+    -9.81,
+    0
+  ],
+  "settle_in_s": 1.5,
+  "friction": 0.1,
+  "defaults": {
+    "drag": 1.0
+  },
+  "chains": [
+    {
+      "name": "cloak_0",
+      "root": "cloak_0_0",
+      "limit_deg": 60,
+      "radius": 0.02,
+      "frequency_hz": 0.4,
+      "damping_ratio": 0.5,
+      "bend_damping": 6
+    },
+    {
+      "name": "cloak_1",
+      "root": "cloak_1_0",
+      "limit_deg": 60,
+      "radius": 0.02,
+      "frequency_hz": 0.4,
+      "damping_ratio": 0.5,
+      "bend_damping": 6
+    },
+    {
+      "name": "cloak_2",
+      "root": "cloak_2_0",
+      "limit_deg": 60,
+      "radius": 0.02,
+      "frequency_hz": 0.4,
+      "damping_ratio": 0.5,
+      "bend_damping": 6
+    },
+    {
+      "name": "cloak_3",
+      "root": "cloak_3_0",
+      "limit_deg": 60,
+      "radius": 0.02,
+      "frequency_hz": 0.4,
+      "damping_ratio": 0.5,
+      "bend_damping": 6
+    },
+    {
+      "name": "cloak_4",
+      "root": "cloak_4_0",
+      "limit_deg": 60,
+      "radius": 0.02,
+      "frequency_hz": 0.4,
+      "damping_ratio": 0.5,
+      "bend_damping": 6
+    },
+    {
+      "name": "cloak_5",
+      "root": "cloak_5_0",
+      "limit_deg": 60,
+      "radius": 0.02,
+      "frequency_hz": 0.4,
+      "damping_ratio": 0.5,
+      "bend_damping": 6
+    },
+    {
+      "name": "cloak_6",
+      "root": "cloak_6_0",
+      "limit_deg": 60,
+      "radius": 0.02,
+      "frequency_hz": 0.4,
+      "damping_ratio": 0.5,
+      "bend_damping": 6
+    },
+    {
+      "name": "plume_L",
+      "root": "plume_L_0",
+      "drag": 0.4,
+      "limit_deg": 40,
+      "gravity_scale": 0.0,
+      "frequency_hz": 3.0,
+      "damping_ratio": 0.12,
+      "bend_damping": 4
+    },
+    {
+      "name": "plume_R",
+      "root": "plume_R_0",
+      "drag": 0.4,
+      "limit_deg": 40,
+      "gravity_scale": 0.0,
+      "frequency_hz": 3.0,
+      "damping_ratio": 0.12,
+      "bend_damping": 4
+    }
+  ],
+  "links": [
+    {
+      "a": "cloak_0",
+      "b": "cloak_1",
+      "stiffness": 220,
+      "damping": 3
+    },
+    {
+      "a": "cloak_1",
+      "b": "cloak_2",
+      "stiffness": 220,
+      "damping": 3
+    },
+    {
+      "a": "cloak_2",
+      "b": "cloak_3",
+      "stiffness": 220,
+      "damping": 3
+    },
+    {
+      "a": "cloak_3",
+      "b": "cloak_4",
+      "stiffness": 220,
+      "damping": 3
+    },
+    {
+      "a": "cloak_4",
+      "b": "cloak_5",
+      "stiffness": 220,
+      "damping": 3
+    },
+    {
+      "a": "cloak_5",
+      "b": "cloak_6",
+      "stiffness": 220,
+      "damping": 3
+    }
+  ],
+  "colliders": [
+    {
+      "name": "chest",
+      "type": "capsule",
+      "bone": "chest",
+      "a": [
+        0.085,
+        0.06,
+        0
+      ],
+      "b": [
+        -0.085,
+        0.06,
+        0
+      ],
+      "radius": 0.1
+    },
+    {
+      "name": "waist",
+      "type": "capsule",
+      "bone": "spine",
+      "a": [
+        0.06,
+        -0.02,
+        0
+      ],
+      "b": [
+        -0.06,
+        -0.02,
+        0
+      ],
+      "radius": 0.115
+    },
+    {
+      "name": "hips",
+      "type": "capsule",
+      "bone": "hips",
+      "a": [
+        0.055,
+        -0.04,
+        0
+      ],
+      "b": [
+        -0.055,
+        -0.04,
+        0
+      ],
+      "radius": 0.135
+    },
+    {
+      "name": "skirt",
+      "type": "capsule",
+      "bone": "hips",
+      "a": [
+        0.065,
+        -0.2,
+        0
+      ],
+      "b": [
+        -0.065,
+        -0.2,
+        0
+      ],
+      "radius": 0.17
+    },
+    {
+      "name": "thigh_L",
+      "type": "capsule",
+      "bone": "thigh_L",
+      "a": [
+        0,
+        -0.05,
+        0
+      ],
+      "b": [
+        0.008,
+        -0.39,
+        0.015
+      ],
+      "radius": 0.11
+    },
+    {
+      "name": "thigh_R",
+      "type": "capsule",
+      "bone": "thigh_R",
+      "a": [
+        0,
+        -0.05,
+        0
+      ],
+      "b": [
+        -0.008,
+        -0.39,
+        0.015
+      ],
+      "radius": 0.11
+    },
+    {
+      "name": "shin_L",
+      "type": "capsule",
+      "bone": "shin_L",
+      "a": [
+        0,
+        0,
+        0
+      ],
+      "b": [
+        0.004,
+        -0.36,
+        -0.02
+      ],
+      "radius": 0.085
+    },
+    {
+      "name": "shin_R",
+      "type": "capsule",
+      "bone": "shin_R",
+      "a": [
+        0,
+        0,
+        0
+      ],
+      "b": [
+        -0.004,
+        -0.36,
+        -0.02
+      ],
+      "radius": 0.085
+    }
+  ],
+  "measure": {
+    "settle_max_s": 2.2,
+    "overshoot_max": 0.75,
+    "penetration_max_m": 0.002,
+    "jitter_rms_max_m": 0.004,
+    "seam_ratio_max": 1.8,
+    "mesh": "cloak"
+  }
+}

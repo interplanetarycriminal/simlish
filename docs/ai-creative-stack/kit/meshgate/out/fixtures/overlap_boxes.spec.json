@@ -1,0 +1,13 @@
+{
+  "asset_id": "overlap",
+  "profile": "closed",
+  "bounds_m": [
+    0.03,
+    0.025,
+    0.025
+  ],
+  "tolerance_abs_m": 1e-06,
+  "expected_components": 2,
+  "min_wall_m": null,
+  "metres_per_unit": 1.0
+}

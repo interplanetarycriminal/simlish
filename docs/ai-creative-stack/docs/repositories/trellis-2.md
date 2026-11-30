@@ -2,14 +2,14 @@
 
 Use for high-fidelity single-image to PBR-textured GLB generation, and for PBR texturing of an existing mesh from a reference image.
 
-> #67 · Supplementary research candidates · Supplementary · smoke test: **not feasible here**
+> #67 · Supplementary research candidates · Supplementary, also listed in Source H (verifiable Blender engineering) · smoke test: **not feasible here**
 
 ## Evidence and maintenance
 
 - [Canonical reference](https://github.com/microsoft/TRELLIS.2)
 - Verified 2026-11-26 against default branch `main` at [`75fbf0183001`](https://github.com/microsoft/TRELLIS.2/commit/75fbf0183001ed9876c8dbb35de6b68552ee08bd).
 - GitHub reports archive state **false** and a repository push at `2026-07-10T12:34:32Z`. Push activity is a maintenance signal, not a quality rating.
-- Attribution: Not attributable to any source post. Identified during related research.
+- Attribution: Not attributable to sources A to F; identified during related research. Named in the recovered @0xCodio article (source H) as a generator whose output can have non-manifold geometry and open surfaces, where it keeps its supplementary group and stable number.
 
 - [README.md](https://github.com/microsoft/TRELLIS.2/blob/75fbf0183001ed9876c8dbb35de6b68552ee08bd/README.md)
 - [LICENSE](https://github.com/microsoft/TRELLIS.2/blob/75fbf0183001ed9876c8dbb35de6b68552ee08bd/LICENSE)
@@ -61,7 +61,7 @@ cd TRELLIS.2
 | Primary | Image-to-3D, Texturing |
 | Supporting | Retopology, 3D rendering |
 
-Skip when you have under 24 GB of VRAM or no Linux box; TRELLIS.2 is only tested on Linux with A100/H100. Consider [stable-fast-3d](stable-fast-3d.md), [sam-3d-objects](sam-3d-objects.md), [dream-textures](dream-textures.md), [comfyui-3d-pack](comfyui-3d-pack.md). Complementary tools include [unirig](unirig.md), [meshanything-v2](meshanything-v2.md), [blender-mcp](blender-mcp.md), [three-js](three-js.md), [real-esrgan](real-esrgan.md), [dream-loop](dream-loop.md), [blender-skills](blender-skills.md), [comfyui](comfyui.md), [babylonjs](babylonjs.md).
+Skip when you have under 24 GB of VRAM or no Linux box; TRELLIS.2 is only tested on Linux with A100/H100. Consider [stable-fast-3d](stable-fast-3d.md), [sam-3d-objects](sam-3d-objects.md), [dream-textures](dream-textures.md), [comfyui-3d-pack](comfyui-3d-pack.md), [hunyuan3d-2-1](hunyuan3d-2-1.md), [trellis](trellis.md), [triposg](triposg.md). Complementary tools include [unirig](unirig.md), [meshanything-v2](meshanything-v2.md), [blender-mcp](blender-mcp.md), [three-js](three-js.md), [real-esrgan](real-esrgan.md), [dream-loop](dream-loop.md), [blender-skills](blender-skills.md), [comfyui](comfyui.md), [babylonjs](babylonjs.md), [trimesh](trimesh.md), [flux](flux.md).
 
 The default pipeline downloads DINOv3 and RMBG-2.0, which have their own licenses and need a Hugging Face login. ComfyUI-3D-Pack supports TRELLIS v1, not TRELLIS.2.
 

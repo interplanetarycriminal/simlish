@@ -49,7 +49,7 @@ claude mcp add designlang -- npx -y designlang mcp
 | Primary | Design-system extraction |
 | Supporting | Design critique, Prototyping, Frontend implementation |
 
-Skip when the target site's terms forbid automated access, or when the result would ship as a near-copy of another brand. Consider [awesome-design-md](awesome-design-md.md). Complementary tools include [figma-context](figma-context.md), [react-bits](react-bits.md), [stitch-skills](stitch-skills.md).
+Skip when the target site's terms forbid automated access, or when the result would ship as a near-copy of another brand. Consider [awesome-design-md](awesome-design-md.md). Complementary tools include [figma-context](figma-context.md), [react-bits](react-bits.md), [stitch-skills](stitch-skills.md), [design-md](design-md.md).
 
 Ships an MCP server for Claude Code, Cursor and Windsurf and emits DTCG tokens and Tailwind config for implementation.
 

@@ -1,4 +1,4 @@
-# Interactive 3D learning
+# Workflow 7: Interactive 3D learning
 
 Teach one idea with a 3D scene the learner can handle, and a film of the same scene that explains it. Both come from one scene module, and any paused frame of the film opens as the live scene.
 
@@ -66,3 +66,7 @@ Each beat is legible as a still at delivery size, with its caption clear of the 
 Scene module, explorable page, film master and encodes, caption files, `LEARNING.md`, beat sheet, fixture evidence and learner-test notes. Record tool versions, preview evidence and any blocked checks using the [quality gates](../../QUALITY_GATES.md).
 
 [Editable diagram](../diagrams/interactive-learning.mmd)
+
+## Lessons with numbers
+
+When the lesson teaches a quantity, put a tested model behind it first: see [interactive learning](../interactive-learning/README.md), [workflow 34](model-first-exhibit.md) and [kit/lessonkit](../../kit/lessonkit/README.md). The time contract, beats and prediction step above still apply.

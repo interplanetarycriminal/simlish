@@ -1,0 +1,18 @@
+{
+ "schema_version": "1.0",
+ "role": "vfx",
+ "manifest": "vfx-event-manifest.json",
+ "manifest_sha256": "effa6ed6b6062b42278555d14cdba13faca7daa60d86530ca1ed82bb7ff9c486",
+ "events": 26,
+ "thruster_sockets": [
+  "socket_thruster_UL",
+  "socket_thruster_UR",
+  "socket_thruster_LL",
+  "socket_thruster_LR"
+ ],
+ "input": {
+  "animator_blend_sha256": "95dbf0a0c7073c93ada199cdea817e419d7506cecf42b6ff14d212fced0a11c9",
+  "rigger_blend_sha256": "9ed05e7b1c6dc93666a64f096708a37451d53c6b4ece11877fa1aa6f724b3f9a",
+  "glb_sha256": "7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d"
+ }
+}

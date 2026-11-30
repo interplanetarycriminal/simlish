@@ -35,6 +35,43 @@ Each workflow states its objectives, prerequisites, tool selection, rejected alt
 
 18. [Coordinated creative ecosystem](docs/workflows/full-creative-pipeline.md). One identity governs the site, app, illustrations, 3D assets, animation and promotional media.
 19. [Persistent project intelligence](docs/workflows/persistent-intelligence.md). Authorized documents → relevant context → specification → execution → validation → approved decision log.
+20. [Sketch to premiere](docs/workflows/sketch-to-premiere.md). Board → measured evidence → named geometry → `DESIGN.md` contract → frozen parameters → matched-view check → one director → premiere master.
+
+## Verifiable Blender engineering
+
+21. [Measured Blender part](docs/workflows/measured-blender-part.md). Parameter spec → pinned runtime → data-API script run headless → evaluated census → contact sheet → GLB re-measured outside Blender → target import.
+22. [Generated mesh hardening](docs/workflows/generated-mesh-hardening.md). Original kept → raw report → profile per part → targeted repair → optional retopology → rig and test poses → exported file re-measured → runtime playback.
+
+## Characters, performance and film
+
+23. [Character performance](docs/workflows/character-performance.md). Text, footage, speech or capture → one source per action → retarget to a validated rig → contact and limit tests → baked, versioned action.
+24. [Animated short](docs/workflows/animated-short.md). Character bible and storyboard → acting → shots → picture lock → sound, color and optional retime → master.
+25. [Game-ready character](docs/workflows/game-ready-character.md). A written budget → draft kept → frozen game mesh → layered materials, atlas test, rig, cloak → census → engine run.
+26. [Character showcase](docs/workflows/character-showcase.md). Steady inspection turntable first, then a separate hero shot; procedural ornament and measured assembly on the way.
+27. [Code-driven film](docs/workflows/code-driven-film.md). A method per shot (code-drawn, product, sourced, footage, offline 3D) → frames proven → one assembly timeline.
+28. [Character studio](docs/workflows/character-studio.md). Five roles with separate write scopes: model, rig, animate, effects, integrate. Proved by the [character-studio fixture](fixtures/character-studio/README.md).
+
+## Illustration, paper and interface motion
+
+29. [Hand-drawn loop](docs/workflows/hand-drawn-loop.md). One approved hand → frame table → seam and seek samples → loop, film and still.
+30. [Paper world](docs/workflows/paper-world.md). Named parts and hinges → fold checks → capture, with kit/popup for fold kinematics.
+31. [Style study short](docs/workflows/style-study-short.md). One style's grammar written as a card → an original story → draft against the card → final.
+32. [Cutout explainer](docs/workflows/cutout-explainer.md). Cut only what lacks clean alpha → edges on two mattes → temporal check → alpha format or matte.
+33. [Product UI motion](docs/workflows/product-ui-motion.md). Baseline → one reviewer → scoped patches → parity, contrast and reduced motion → before and after.
+
+## Lessons and runtime proof
+
+34. [Model-first exhibit](docs/workflows/model-first-exhibit.md). Question and evidence → tested model → view that reads the model → picture checked against numbers → learner.
+35. [Exhibit to film](docs/workflows/exhibit-film.md). The same lesson sampled at frame times → order, jumps, sound and stream checked → film and collection.
+36. [Tested gameplay feature](docs/workflows/tested-gameplay-feature.md). Cases and wrong variants first → implementation (code or graph) → build, asset and runtime gates on one build hash. Proved by the [door fixture](fixtures/runtime-door/README.md).
+37. [Content into Unreal](docs/workflows/unreal-content-delivery.md). A measured PCG tile and a checked character → import → reopen and compare → play → package.
+
+## Specs, oracles and authorized analysis
+
+38. [Spec and oracle conformance](docs/workflows/spec-oracle-conformance.md). Spec in your own words → oracle fixtures written separately → implementation from the spec only → oraclegate with the oracle locked by hash → fix by evidence within a retry budget.
+39. [Owned build diagnostics (opt-in)](docs/workflows/owned-build-diagnostics.md). Written authorization and scope → public sources first → one read-only engine in a disposable lab → review gate → spec and oracle → independent implementation. Only for software you own or are licensed to analyze; see the [optional module](docs/optional/software-analysis/README.md).
+
+A measured assembly (parts that must fit) follows workflow 20 with kit/roomkit for the room and kit/meshgate's clearance gate for the parts.
 
 ## Contracts
 
@@ -43,4 +80,5 @@ Each workflow states its objectives, prerequisites, tool selection, rejected alt
 - [Export contracts](docs/3d-pipeline/export-contracts.md). Which format carries what, and what each one loses.
 - [Game artifact contracts](docs/game-development/artifact-contracts.md). Game design, assets, levels, audio, narrative, multiplayer and delivery.
 - [Motion ownership contract](docs/expressive-motion/ownership.md). One owner per property and per clock, proved by the [expressive-motion fixture](fixtures/expressive-motion/README.md).
+- [Performance, shot and edit manifests](docs/character-performance/README.md), the [shot render manifest](docs/code-driven-cinema/README.md#shot-render-manifest), [character work packages and effect events](docs/character-studio/README.md), the [lesson contract](docs/interactive-learning/README.md) and the [runtime contract](docs/runtime-verification/README.md). Schemas are in `registry/contracts/` and `templates/`.
 - [Strategy contracts](docs/strategy/README.md). Work packages, the execution ledger and the decision log, as JSON Schemas in `registry/contracts/`.

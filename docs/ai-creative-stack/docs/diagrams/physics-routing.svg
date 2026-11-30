@@ -22,7 +22,7 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="868" y="108" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M884 126 L893 135 L884 144 L875 135Z" fill="#596b84"/>
 <text x="896" y="141" font-size="17" font-weight="720">Which runtime?</text>
 <rect x="116" y="226" width="300" height="72" rx="13" class="panel"/><rect x="128" y="250" width="7" height="24" rx="3.5" fill="#2363cf"/>
-<text x="144" y="258" font-size="16.5" font-weight="720">Godot</text><text x="144" y="278" font-size="13" font-weight="450" class="sub">built-in physics; Jolt where the version provides it</text>
+<text x="144" y="258" font-size="16.5" font-weight="720">Godot</text><text x="144" y="278" font-size="9.7" font-weight="450" class="sub">built-in physics; Jolt where the version provides it</text>
 <rect x="492" y="226" width="300" height="72" rx="13" class="panel"/><rect x="504" y="250" width="7" height="24" rx="3.5" fill="#2363cf"/>
 <text x="520" y="258" font-size="16.5" font-weight="720">Phaser</text><text x="520" y="278" font-size="13" font-weight="450" class="sub">Arcade, or its bundled Matter</text>
 <rect x="868" y="226" width="300" height="72" rx="13" class="panel"/><rect x="880" y="250" width="7" height="24" rx="3.5" fill="#2363cf"/>
@@ -34,5 +34,5 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="868" y="362" width="300" height="72" rx="13" class="panel"/><rect x="880" y="386" width="7" height="24" rx="3.5" fill="#596b84"/>
 <text x="896" y="394" font-size="16.5" font-weight="720">Fixed step</text><text x="896" y="414" font-size="13" font-weight="450" class="sub">units, collision groups</text>
 <rect x="868" y="498" width="300" height="72" rx="13" class="panel"/><rect x="880" y="522" width="7" height="24" rx="3.5" fill="#198047"/>
-<text x="896" y="530" font-size="16.5" font-weight="720">Tests</text><text x="896" y="550" font-size="13" font-weight="450" class="sub">determinism per run, tunnelling, filtering</text>
+<text x="896" y="530" font-size="16.5" font-weight="720">Tests</text><text x="896" y="550" font-size="12" font-weight="450" class="sub">determinism per run, tunnelling, filtering</text>
 </svg>

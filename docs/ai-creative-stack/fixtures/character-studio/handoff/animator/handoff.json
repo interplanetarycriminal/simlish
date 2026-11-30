@@ -1,0 +1,148 @@
+{
+ "schema_version": "1.0",
+ "role": "animator",
+ "blend": "handoff/animator/anim.blend",
+ "blend_sha256": "95dbf0a0c7073c93ada199cdea817e419d7506cecf42b6ff14d212fced0a11c9",
+ "input": {
+  "rig_blend_sha256": "9ed05e7b1c6dc93666a64f096708a37451d53c6b4ece11877fa1aa6f724b3f9a"
+ },
+ "time_unit": "seconds from action start; frame = seconds x frame_rate",
+ "frame_rate": {
+  "num": 24,
+  "den": 1
+ },
+ "actions": {
+  "liftoff": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": false,
+   "markers": [
+    {
+     "event": "wake",
+     "frame": 4,
+     "time": 0.166667
+    },
+    {
+     "event": "ignite",
+     "frame": 10,
+     "time": 0.416667
+    },
+    {
+     "event": "spool",
+     "frame": 22,
+     "time": 0.916667
+    },
+    {
+     "event": "launch",
+     "frame": 32,
+     "time": 1.333333
+    },
+    {
+     "event": "cruise",
+     "frame": 58,
+     "time": 2.416667
+    }
+   ]
+  },
+  "hover": {
+   "frames": 96,
+   "seconds": 4.0,
+   "loop": true,
+   "markers": [
+    {
+     "event": "sustain",
+     "frame": 0,
+     "time": 0.0
+    },
+    {
+     "event": "blink",
+     "frame": 59,
+     "time": 2.458333
+    }
+   ]
+  },
+  "landing": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": false,
+   "markers": [
+    {
+     "event": "flare",
+     "frame": 9,
+     "time": 0.375
+    },
+    {
+     "event": "touchdown",
+     "frame": 33,
+     "time": 1.375
+    },
+    {
+     "event": "cutoff",
+     "frame": 37,
+     "time": 1.541667
+    },
+    {
+     "event": "stow",
+     "frame": 46,
+     "time": 1.916667
+    }
+   ]
+  }
+ },
+ "hover_height_m": 2.4,
+ "touchdown_frame": 33,
+ "contacts": {
+  "liftoff": {
+   "planted_frames": [
+    0,
+    29
+   ],
+   "both_feet": true
+  },
+  "landing": {
+   "planted_frames": [
+    33,
+    72
+   ],
+   "both_feet": true
+  }
+ },
+ "root_motion": {
+  "bone": "root",
+  "vertical_authority": "animation",
+  "horizontal_authority": "runtime",
+  "heading_authority": "runtime",
+  "lean_authority": "runtime",
+  "contract": "The root bone moves only in z. Ground height is 0 at lift-off frame 0 and from the touchdown frame to the end of landing. Lift-off ends and landing starts at hover_height_m. The runtime moves and turns the actor node and never writes the root bone.",
+  "start_end_z": {
+   "liftoff": [
+    0,
+    2.4
+   ],
+   "hover": [
+    2.4,
+    2.4
+   ],
+   "landing": [
+    2.4,
+    0
+   ]
+  }
+ },
+ "pose_matching": {
+  "liftoff.start": "landing.end",
+  "liftoff.end": "hover.start",
+  "hover.end": "hover.start",
+  "landing.start": "hover.start"
+ },
+ "measurements": {
+  "bake_fidelity_m": {
+   "liftoff": 3.6e-06,
+   "hover": 3e-06,
+   "landing": 3.6e-06
+  },
+  "non_location_bone_drift_m": 1.4e-06,
+  "scale_drift": 1.2e-05,
+  "pennant_loop_gap_before_closing": 0.0
+ }
+}

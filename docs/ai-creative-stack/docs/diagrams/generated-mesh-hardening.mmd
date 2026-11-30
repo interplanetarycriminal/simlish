@@ -1,0 +1,36 @@
+%% render: auto
+%% title: Generated mesh hardening
+%% desc: Keep the original, measure it raw, route each part by profile, repair only what the report names, then prove it in the target.
+flowchart TD
+    A["Generated mesh • kept byte for byte"]:::amber
+    B["Raw report • meshgate check, no repair"]:::teal
+    C{"Profile of each part?"}:::slate
+    D["Closed solid • volume, intersections, walls"]:::amber
+    E["Open surface • boundaries kept, back faces"]:::amber
+    F["Non-mesh • own checks, leaves this path"]:::slate
+    G["Targeted repair • named defects, new version"]:::rose
+    H["Retopology and UVs • only where needed"]:::amber
+    I["Rig and test poses • characters"]:::blue
+    J["Export and re-measure • exported stage"]:::teal
+    K{"Gates and playback pass?"}:::slate
+    L["Deliver with evidence • reports, hashes"]:::green
+    A --> B
+    B --> C
+    C --> D
+    C --> E
+    C --> F
+    D --> G
+    E --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K -->|yes| L
+    K -.->|no| G
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

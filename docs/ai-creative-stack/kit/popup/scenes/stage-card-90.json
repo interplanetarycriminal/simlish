@@ -1,0 +1,131 @@
+{
+ "name": "stage-card-90",
+ "title": "Stage card",
+ "units": "mm",
+ "page": {
+  "width": 130,
+  "depth": 180,
+  "margin": 1
+ },
+ "open": 90,
+ "anchor": "right",
+ "paper": {
+  "thickness": 0.4
+ },
+ "mechanisms": [
+  {
+   "id": "back",
+   "type": "parallel",
+   "on": "spine",
+   "a": 70,
+   "b": 30,
+   "wA": 30,
+   "wB": 70,
+   "s0": -70,
+   "s1": 70,
+   "face": "outside",
+   "fold": "mountain"
+  },
+  {
+   "id": "middle",
+   "type": "parallel",
+   "on": "back.outerB",
+   "a": 46,
+   "b": 28,
+   "wA": 28,
+   "wB": 46,
+   "s0": -55,
+   "s1": 55,
+   "face": "outside",
+   "fold": "mountain"
+  },
+  {
+   "id": "front",
+   "type": "parallel",
+   "on": "middle.outerB",
+   "a": 24,
+   "b": 26,
+   "wA": 26,
+   "wB": 24,
+   "s0": -40,
+   "s1": 40,
+   "face": "outside",
+   "fold": "mountain"
+  },
+  {
+   "id": "prow",
+   "type": "vfold",
+   "on": "front.outerB",
+   "at": -14,
+   "dir": 1,
+   "phi": 45,
+   "beta": 45,
+   "length": 26,
+   "ridgeLength": 20,
+   "face": "outside"
+  }
+ ],
+ "film": {
+  "duration": 3,
+  "fps": 24,
+  "size": [
+   1200,
+   800
+  ],
+  "still": 3,
+  "safe": 0.04,
+  "open": [
+   [
+    0,
+    0
+   ],
+   [
+    0.3,
+    0
+   ],
+   [
+    2.6,
+    1,
+    "inOut"
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "camera": {
+   "eye": [
+    [
+     0,
+     [
+      420,
+      -150,
+      230
+     ]
+    ]
+   ],
+   "target": [
+    [
+     0,
+     [
+      62,
+      0,
+      44
+     ]
+    ]
+   ],
+   "fov": [
+    [
+     0,
+     38
+    ]
+   ]
+  },
+  "lamp": [
+   [
+    0,
+    0
+   ]
+  ]
+ }
+}

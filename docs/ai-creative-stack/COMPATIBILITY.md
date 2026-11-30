@@ -4,16 +4,16 @@ A tool's type decides how it is integrated and what counts as evidence. A skill,
 
 | Integration surface | Examples | What counts as evidence | First controlled check |
 | --- | --- | --- | --- |
-| Agent skill | Taste Skill, Impeccable, Blender Skills, Anatomy, Dream Loop | Upstream documents the host and discovery location | Load one skill and confirm its scope and the files it touches. |
+| Agent skill | Taste Skill, Impeccable, Blender Skills, Anatomy, Dream Loop, cinetic, 3D Model Anything's scan-to-threejs, CineCode, Video Motion Craft, anidoodle, unslop | Upstream documents the host and discovery location | Load one skill and confirm its scope and the files it touches. |
 | MCP server | Blender MCP, Figma Context MCP, 21st MCP, Designlang | Host, transport, auth and permission scope are documented | Configure it in a scoped test project and perform one approved read. |
-| Library or framework | Three.js, Rough.js, Remotion, HyperFrames, Motion, React Three Fiber, Phaser, Babylon.js, Matter.js, Rapier | Runtime and peer dependencies match | Build a fixture with the project's package manager and render it. |
-| Game engine or editor | Godot, Bevy, Pixelorama, Blockbench, LDtk | Engine or editor version, export targets and importer versions match | Import one asset or level and play it in a disposable project. |
+| Library or framework | trimesh, Three.js, Rough.js, Remotion, HyperFrames, Motion, React Three Fiber, tldraw, Tweakpane, Phaser, Babylon.js, Matter.js, Rapier | Runtime and peer dependencies match | Build a fixture with the project's package manager and render it. |
+| Game engine or editor | Godot, Bevy, Unreal Engine, Unreal Engine, Pixelorama, Blockbench, LDtk | Engine or editor version, export targets and importer versions match | Import one asset or level and play it in a disposable project. |
 | Game server | Colyseus, Nakama | Server, schema and client SDK versions match | Run a room on loopback with two clients, invalid input and a reconnect. |
 | Model and inference code | SAM 3D Objects, Stable Fast 3D, TRELLIS.2, MeshAnything V2, UniRig | GPU, VRAM, CUDA, PyTorch and weights access match | Run one authorized image in an isolated environment and validate the output. |
-| Blender add-on | Dream Textures, Blender MCP's add-on | Blender version matches | Open a disposable copy and export one asset. |
+| Blender add-on or extension | Dream Textures, Blender MCP's add-on, and the V9 and V10 add-ons in the [compatibility matrix](docs/blender-technical-artistry/addon-compatibility.md); outside the registry, the 3D-Print Toolbox extension | Blender version matches | Open a disposable copy and export one asset. |
 | ComfyUI node pack | ComfyUI-3D-Pack | ComfyUI, Python, PyTorch and CUDA builds match; each model's node exists | Run one pinned workflow JSON in a dedicated install. |
 | Desktop application | Penpot, Scarlet, Open Design | Supported app build and OS | Open a disposable project and export one asset. |
-| CLI | FFmpeg, Spec Kit, Graphify | Version, executable and compute requirements match | Process one fixture and inspect output metadata and appearance. |
+| CLI | FFmpeg, Spec Kit, Graphify, the DESIGN.md CLI, vork (headless GPU renderer) | Version, executable and compute requirements match | Process one fixture and inspect output metadata and appearance. |
 | Curated list | Awesome DESIGN.md, Awesome Claude Skills | Not applicable: each linked item needs its own review | Review one item end to end before using it. |
 
 ## Integrations by evidence
@@ -29,6 +29,15 @@ A tool's type decides how it is integrated and what counts as evidence. A skill,
 | Ink → compiled JSON → inkjs (branches, save and load) | Tested | [fixtures/game-dev](fixtures/game-dev/README.md) |
 | jsfxr → WAV | Tested | [fixtures/game-dev](fixtures/game-dev/README.md) |
 | Colyseus server ↔ @colyseus/sdk 0.18 clients on loopback | Tested | [fixtures/game-dev](fixtures/game-dev/README.md) |
+| Blender five-role character → GLB → Three.js (clips, sockets, events, state machine, film) | Tested | [fixtures/character-studio](fixtures/character-studio/README.md) |
+| One door contract → three.js, Unreal 5.7.3 C++ and Unreal Blueprint | Tested, editor only | [fixtures/runtime-door](fixtures/runtime-door/README.md) |
+| BVH or joint tracks → GLB clips on two rigs, read back in Blender 5.2.2 and Three.js | Tested on synthetic motion | [kit/retarget](kit/retarget/README.md) |
+| Spring chains → glTF clip → Three.js playback | Tested | [kit/springbake](kit/springbake/README.md) |
+| Atlas → GLB → Three.js image comparison | Tested | [kit/atlaspack](kit/atlaspack/README.md) |
+| Fold kinematics → GLB, seekable page, film | Tested | [kit/popup](kit/popup/README.md) |
+| Unreal editor Python → Blueprint graph nodes | Not possible in 5.7.3: no node, pin or link API | [fixtures/runtime-door](fixtures/runtime-door/README.md#what-57-lets-python-do-to-a-blueprint) |
+| FreeMoCap → Blender | Documented: a keypoint skeleton mesh for MediaPipe only, so retargeting is required | [Motion sources](docs/character-studio/motion-sources.md) |
+| Blender glTF export → effects | Not carried; needs a runtime or Effekseer's own exporter and loader | [Export and effects](docs/character-studio/export-and-effects.md) |
 | Phaser → bundled Matter.js | Documented | [Phaser guide](docs/repositories/phaser.md) |
 | Godot → built-in Jolt | Documented | [Jolt guide](docs/repositories/jolt-physics.md) |
 | Bevy → bevy_rapier (version-matched) | Documented | [Rapier guide](docs/repositories/rapier.md) |
@@ -43,6 +52,9 @@ A tool's type decides how it is integrated and what counts as evidence. A skill,
 | Blender Skills → Blender MCP | Documented | [Blender Skills guide](docs/repositories/blender-skills.md) |
 | Video Shotcraft → Remotion project | Documented | [Video Shotcraft guide](docs/repositories/video-shotcraft.md) |
 | SAM 3D Objects, SF3D or TRELLIS.2 GLB → Blender | Proposed | [Image to 3D](docs/3d-pipeline/image-to-3d.md) |
+| TRELLIS.2 → trimesh (its texturing example loads a mesh through trimesh) | Documented | [trimesh guide](docs/repositories/trimesh.md) |
+| Blender MCP → Blender GLB → trimesh measurement | Proposed for the bridge; kit/meshgate's own test reads Blender-made GLBs with trimesh | [Verifiable Blender](docs/verifiable-blender/README.md) |
+| trimesh check → Three.js load of the same GLB | Proposed | [Workflow 21](docs/workflows/measured-blender-part.md) |
 | MeshAnything V2 OBJ → Blender UVs | Proposed | [Retopology](docs/3d-pipeline/retopology.md) |
 | Gaussian PLY → polygon mesh | Proposed, lossy | [Gaussian Splatting](docs/3d-pipeline/gaussian-splatting.md) |
 | SAM 3D Objects, TRELLIS.2, UniRig or MeshAnything V2 inside ComfyUI | Not available natively at the pinned commit | [ComfyUI orchestration](docs/3d-pipeline/comfyui-orchestration.md) |

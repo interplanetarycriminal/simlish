@@ -20,7 +20,7 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <path d="M642 552 V614" class="line dash" marker-end="url(#end)"/>
 <path d="M642 670 V732" class="line" marker-end="url(#end)"/>
 <rect x="272" y="308" width="62" height="20" rx="5" class="lab"/><text x="278" y="322" font-size="12.5" font-weight="560" class="sub">footage</text>
-<rect x="648" y="321" width="55" height="20" rx="5" class="lab"/><text x="654" y="335" font-size="12.5" font-weight="560" class="sub">frames</text>
+<rect x="648" y="304" width="55" height="20" rx="5" class="lab"/><text x="654" y="318" font-size="12.5" font-weight="560" class="sub">frames</text>
 <rect x="897" y="308" width="111" height="20" rx="5" class="lab"/><text x="903" y="322" font-size="12.5" font-weight="560" class="sub">seekable pages</text>
 <rect x="648" y="457" width="55" height="20" rx="5" class="lab"/><text x="654" y="471" font-size="12.5" font-weight="560" class="sub">master</text>
 <rect x="304" y="108" width="300" height="72" rx="13" class="panel"/><rect x="316" y="132" width="7" height="24" rx="3.5" fill="#733ed0"/>
@@ -30,13 +30,13 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="116" y="244" width="300" height="54" rx="13" class="panel"/><rect x="128" y="259" width="7" height="24" rx="3.5" fill="#087d73"/>
 <text x="144" y="277" font-size="17" font-weight="720">OpenScreen captures</text>
 <rect x="492" y="244" width="300" height="54" rx="13" class="panel"/><rect x="504" y="259" width="7" height="24" rx="3.5" fill="#a05212"/>
-<text x="520" y="277" font-size="17" font-weight="720">Generated imagery and 3D renders</text>
+<text x="520" y="277" font-size="14.8" font-weight="720">Generated imagery and 3D renders</text>
 <rect x="868" y="244" width="300" height="54" rx="13" class="panel"/><rect x="880" y="259" width="7" height="24" rx="3.5" fill="#087d73"/>
-<text x="896" y="277" font-size="17" font-weight="720">OneTake choreography, GSAP motion</text>
+<text x="896" y="277" font-size="14.3" font-weight="720">OneTake choreography, GSAP motion</text>
 <rect x="492" y="362" width="300" height="72" rx="13" class="panel"/><rect x="504" y="386" width="7" height="24" rx="3.5" fill="#087d73"/>
 <text x="520" y="394" font-size="16.5" font-weight="720">One composition engine</text><text x="520" y="414" font-size="13" font-weight="450" class="sub">HyperFrames, Remotion or Motion Canvas</text>
 <rect x="492" y="498" width="300" height="54" rx="13" class="panel"/><rect x="504" y="513" width="7" height="24" rx="3.5" fill="#bf315c"/>
-<text x="520" y="531" font-size="17" font-weight="720">Optional EffectCraft, editor, grade</text>
+<text x="520" y="531" font-size="13.5" font-weight="720">Optional EffectCraft, editor, grade</text>
 <rect x="492" y="616" width="300" height="54" rx="13" class="panel"/><rect x="504" y="631" width="7" height="24" rx="3.5" fill="#198047"/>
 <text x="520" y="649" font-size="17" font-weight="720">Frame, audio and caption QA</text>
 <rect x="492" y="734" width="300" height="72" rx="13" class="panel"/><rect x="504" y="758" width="7" height="24" rx="3.5" fill="#198047"/>

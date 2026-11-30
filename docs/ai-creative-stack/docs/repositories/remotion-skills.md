@@ -44,7 +44,7 @@ npx create-video@latest --skills
 | Primary | Video composition, Animation |
 | Supporting | Frontend implementation, Media processing |
 
-Skip if your project is not built on Remotion; the skills only cover Remotion APIs and workflows. Consider [motionmaxxing](motionmaxxing.md). Complementary tools include [remotion](remotion.md), [anything2explainer](anything2explainer.md), [ffmpeg](ffmpeg.md).
+Skip if your project is not built on Remotion; the skills only cover Remotion APIs and workflows. Consider [motionmaxxing](motionmaxxing.md), [cinetic](cinetic.md), [video-motion-craft](video-motion-craft.md). Complementary tools include [remotion](remotion.md), [anything2explainer](anything2explainer.md), [ffmpeg](ffmpeg.md), [motion-lab](motion-lab.md).
 
 Agent skills for Remotion, generated from the Remotion monorepo's packages/skills folder.
 

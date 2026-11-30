@@ -1,0 +1,49 @@
+{
+ "schema_version": "1.0",
+ "shot_id": "S01",
+ "scene": "pier-night",
+ "actors": [
+  {
+   "character_id": "example-lantern-keeper",
+   "version": 1,
+   "action": "walk",
+   "performance_id": "walk-01",
+   "action_version": 1
+  }
+ ],
+ "camera": {
+  "lens_mm": 50,
+  "path": null,
+  "aspect": "16:9"
+ },
+ "frame_start": 0,
+ "frame_end": 48,
+ "rational_fps": {
+  "num": 24,
+  "den": 1
+ },
+ "resolution": [
+  1920,
+  1080
+ ],
+ "render_settings": {
+  "engine": "CYCLES",
+  "samples": 64,
+  "seed": 1
+ },
+ "color": {
+  "working_space": "Linear Rec.709",
+  "view_transform": "AgX",
+  "output_space": "sRGB",
+  "alpha_mode": "none"
+ },
+ "blender": {
+  "version": "5.2.2",
+  "build_hash": null
+ },
+ "outputs": {
+  "pattern": "S01/####.exr",
+  "format": "EXR",
+  "review": "pending"
+ }
+}

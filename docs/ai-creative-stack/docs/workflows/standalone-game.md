@@ -1,4 +1,4 @@
-# Standalone game
+# Workflow 16: Standalone game
 
 Build a game that ships as its own build rather than inside a web page, in one of three routes: a 2D indie game in Godot, a low-poly 3D adventure in Godot or Babylon.js, or a Rust simulation in Bevy with Rapier. A fourth route makes the launch campaign from real gameplay once the game is done.
 

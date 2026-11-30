@@ -45,7 +45,7 @@ pip install kokoro soundfile && brew install espeak-ng
 | Primary | Video composition, Animation |
 | Supporting | Shot planning, Design critique, Media processing |
 
-Skip if you need vertical 9:16 video, a visual style other than its black-canvas look, live action or a talking presenter. Consider [huashu-motion](huashu-motion.md), [lemo-opuscar](lemo-opuscar.md), [motion-canvas](motion-canvas.md), [hyperframes](hyperframes.md). Complementary tools include [remotion](remotion.md), [remotion-skills](remotion-skills.md), [ffmpeg](ffmpeg.md).
+Skip if you need vertical 9:16 video, a visual style other than its black-canvas look, live action or a talking presenter. Consider [huashu-motion](huashu-motion.md), [lemo-opuscar](lemo-opuscar.md), [motion-canvas](motion-canvas.md), [hyperframes](hyperframes.md), [cinematic-video-skill](cinematic-video-skill.md). Complementary tools include [remotion](remotion.md), [remotion-skills](remotion-skills.md), [ffmpeg](ffmpeg.md).
 
 Renders with Remotion 4.0.507.
 

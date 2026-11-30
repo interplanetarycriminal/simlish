@@ -66,3 +66,7 @@ Write the vertical slice first: controls, the core loop and one level, playable 
 | [Multiplayer arena](../workflows/multiplayer-arena.md) | A client engine plus a Colyseus or Nakama authoritative match, with network and security tests |
 
 Related: [3D asset factory](../workflows/3d-asset-factory.md), [asset validation](../3d-pipeline/asset-validation.md), [pixel effects](../expressive-motion/pixel-effects.md), [cinematic video](../workflows/cinematic-video.md) and the [quality gates](../../QUALITY_GATES.md).
+
+## Unreal, and proving a feature
+
+Unreal Engine is a fifth runtime option, for briefs that need it. The rules are the same: one runtime per game, its own physics, a vertical slice first. [Runtime verification](../runtime-verification/README.md) covers where a rule should live (native code, a visual graph, generated content), what Unreal 5.7, 5.8 and 5.9 Preview expose to agents, and the build, asset and runtime gates. Those gates apply to every engine here, not only Unreal: see [workflow 36](../workflows/tested-gameplay-feature.md) and the [door fixture](../../fixtures/runtime-door/README.md).

@@ -2,7 +2,7 @@
 
 Use for automatically adding a skeleton and per-vertex skinning weights to humans, animals and objects.
 
-> #29 · AI-assisted 3D asset production · Source C (3D) · smoke test: **not feasible here**
+> #29 · AI-assisted 3D asset production · Source C (3D), also listed in Source J (filmmaking, V8) · smoke test: **not feasible here**
 
 ## Evidence and maintenance
 
@@ -67,7 +67,7 @@ python -m pip install numpy==1.26.4
 | Primary | Rigging |
 | Supporting | Animation |
 
-Skip if you need physics bone attributes or the paper's Rig-XL/VRoid model; only the Articulation-XL2.0 checkpoint is released. Consider the existing project toolchain. Complementary tools include [trellis-2](trellis-2.md), [stable-fast-3d](stable-fast-3d.md), [sam-3d-objects](sam-3d-objects.md), [meshanything-v2](meshanything-v2.md), [blender-mcp](blender-mcp.md), [blender-skills](blender-skills.md), [three-js](three-js.md), [comfyui-3d-pack](comfyui-3d-pack.md).
+Skip if you need physics bone attributes or the paper's Rig-XL/VRoid model; only the Articulation-XL2.0 checkpoint is released. Consider [blenrig](blenrig.md), [gamerig](gamerig.md). Complementary tools include [trellis-2](trellis-2.md), [stable-fast-3d](stable-fast-3d.md), [sam-3d-objects](sam-3d-objects.md), [meshanything-v2](meshanything-v2.md), [blender-mcp](blender-mcp.md), [blender-skills](blender-skills.md), [three-js](three-js.md), [comfyui-3d-pack](comfyui-3d-pack.md), [actionposer](actionposer.md), [blender](blender.md), [gltf-blender-io](gltf-blender-io.md), [hunyuan3d-2](hunyuan3d-2.md), [hunyuan3d-2-1](hunyuan3d-2-1.md), [momask](momask.md), [springbones](springbones.md), [trellis](trellis.md), [triposg](triposg.md), [triposr](triposr.md).
 
 UniRig's merge step uses Blender's Python module (bpy 4.2) to write FBX, GLB, VRM or DAE. Import into Blender is a documented file handoff.
 

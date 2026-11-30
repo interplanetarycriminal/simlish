@@ -1,0 +1,1426 @@
+{
+ "schema_version": "1.0",
+ "role": "modeler",
+ "character": "skerry-vane",
+ "units": "meters",
+ "axes": {
+  "blender": "Z up, character faces -Y, character left is +X",
+  "gltf": "Y up, character faces +Z, character left is +X"
+ },
+ "blend": "handoff/modeler/model.blend",
+ "blend_sha256": "83049b34026eb3efb8488db1ac9ea8e4b0fb4af034b495e87751812151ec19be",
+ "blender": "5.2.2 LTS",
+ "bounds_m": {
+  "min": [
+   -0.73438,
+   -0.25699,
+   0.0
+  ],
+  "max": [
+   0.73438,
+   0.676,
+   2.07676
+  ]
+ },
+ "height_m": 2.07676,
+ "triangles": 56088,
+ "unique_mesh_triangles": 48504,
+ "materials": [
+  "brass",
+  "ember",
+  "ivory",
+  "lens",
+  "lens_prism",
+  "petrol",
+  "rope",
+  "rubber",
+  "soot",
+  "verdigris",
+  "vermilion"
+ ],
+ "textures": {
+  "brass_orm": {
+   "size": [
+    512,
+    512
+   ],
+   "colorspace": "Non-Color"
+  },
+  "enamel_albedo": {
+   "size": [
+    512,
+    512
+   ],
+   "colorspace": "sRGB"
+  },
+  "enamel_orm": {
+   "size": [
+    512,
+    512
+   ],
+   "colorspace": "Non-Color"
+  },
+  "hammer_normal": {
+   "size": [
+    256,
+    256
+   ],
+   "colorspace": "Non-Color"
+  },
+  "verdigris_albedo": {
+   "size": [
+    512,
+    512
+   ],
+   "colorspace": "sRGB"
+  },
+  "verdigris_orm": {
+   "size": [
+    512,
+    512
+   ],
+   "colorspace": "Non-Color"
+  },
+  "weave_normal": {
+   "size": [
+    256,
+    256
+   ],
+   "colorspace": "Non-Color"
+  }
+ },
+ "pivots": {
+  "root": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hips": [
+   0.0,
+   0.0,
+   0.72
+  ],
+  "spine": [
+   0.0,
+   0.0,
+   0.82
+  ],
+  "chest": [
+   0.0,
+   0.0,
+   0.92
+  ],
+  "neck": [
+   0.0,
+   0.01,
+   1.275
+  ],
+  "head": [
+   0.0,
+   0.01,
+   1.335
+  ],
+  "shutter": [
+   0.0,
+   0.01,
+   1.57
+  ],
+  "vane": [
+   0.0,
+   0.01,
+   1.94
+  ],
+  "clavicle_L": [
+   0.12,
+   0.02,
+   1.16
+  ],
+  "shoulder_L": [
+   0.335,
+   0.02,
+   1.155
+  ],
+  "elbow_L": [
+   0.468,
+   0.03,
+   0.967
+  ],
+  "wrist_L": [
+   0.584,
+   -0.008,
+   0.791
+  ],
+  "knuckle_L": [
+   0.634,
+   -0.024,
+   0.713
+  ],
+  "hand_end_L": [
+   0.678,
+   -0.037,
+   0.643
+  ],
+  "hip_L": [
+   0.135,
+   0.0,
+   0.7
+  ],
+  "knee_L": [
+   0.172,
+   -0.02,
+   0.445
+  ],
+  "ankle_L": [
+   0.192,
+   0.015,
+   0.235
+  ],
+  "toe_L": [
+   0.192,
+   -0.18,
+   0.05
+  ],
+  "yoke_UL": [
+   0.12,
+   0.31,
+   1.19
+  ],
+  "pod_UL": [
+   0.56,
+   0.415,
+   1.36
+  ],
+  "yoke_LL": [
+   0.12,
+   0.31,
+   0.97
+  ],
+  "pod_LL": [
+   0.51,
+   0.425,
+   0.77
+  ],
+  "clavicle_R": [
+   -0.12,
+   0.02,
+   1.16
+  ],
+  "shoulder_R": [
+   -0.335,
+   0.02,
+   1.155
+  ],
+  "elbow_R": [
+   -0.468,
+   0.03,
+   0.967
+  ],
+  "wrist_R": [
+   -0.584,
+   -0.008,
+   0.791
+  ],
+  "knuckle_R": [
+   -0.634,
+   -0.024,
+   0.713
+  ],
+  "hand_end_R": [
+   -0.678,
+   -0.037,
+   0.643
+  ],
+  "hip_R": [
+   -0.135,
+   0.0,
+   0.7
+  ],
+  "knee_R": [
+   -0.172,
+   -0.02,
+   0.445
+  ],
+  "ankle_R": [
+   -0.192,
+   0.015,
+   0.235
+  ],
+  "toe_R": [
+   -0.192,
+   -0.18,
+   0.05
+  ],
+  "yoke_UR": [
+   -0.12,
+   0.31,
+   1.19
+  ],
+  "pod_UR": [
+   -0.56,
+   0.415,
+   1.36
+  ],
+  "yoke_LR": [
+   -0.12,
+   0.31,
+   0.97
+  ],
+  "pod_LR": [
+   -0.51,
+   0.425,
+   0.77
+  ]
+ },
+ "attachment_points": {
+  "socket_thruster_UL": {
+   "group": "pod_UL",
+   "location": [
+    0.56,
+    0.415,
+    1.18
+   ],
+   "thrust_axis": "-Z"
+  },
+  "socket_thruster_UR": {
+   "group": "pod_UR",
+   "location": [
+    -0.56,
+    0.415,
+    1.18
+   ],
+   "thrust_axis": "-Z"
+  },
+  "socket_thruster_LL": {
+   "group": "pod_LL",
+   "location": [
+    0.51,
+    0.425,
+    0.59
+   ],
+   "thrust_axis": "-Z"
+  },
+  "socket_thruster_LR": {
+   "group": "pod_LR",
+   "location": [
+    -0.51,
+    0.425,
+    0.59
+   ],
+   "thrust_axis": "-Z"
+  },
+  "socket_lens": {
+   "group": "head",
+   "location": [
+    0.0,
+    -0.18,
+    1.576
+   ],
+   "thrust_axis": null
+  },
+  "socket_contact_L": {
+   "group": "foot_L",
+   "location": [
+    0.192,
+    -0.03,
+    0.0
+   ],
+   "thrust_axis": null
+  },
+  "socket_contact_R": {
+   "group": "foot_R",
+   "location": [
+    -0.192,
+    -0.03,
+    0.0
+   ],
+   "thrust_axis": null
+  },
+  "socket_ground": {
+   "group": "root",
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "thrust_axis": null
+  },
+  "socket_embers": {
+   "group": "chest",
+   "location": [
+    0.0,
+    0.335,
+    1.09
+   ],
+   "thrust_axis": null
+  }
+ },
+ "parts": {
+  "helm_dish": {
+   "group": "head",
+   "class": "armor",
+   "pivot": [
+    0.0,
+    0.01,
+    1.335
+   ],
+   "triangles": 1860,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "vermilion",
+    "brass"
+   ],
+   "mesh": "helm_dish"
+  },
+  "helm_lens": {
+   "group": "head",
+   "class": "lens",
+   "pivot": [
+    0.0,
+    0.01,
+    1.335
+   ],
+   "triangles": 1080,
+   "open_edges": 0,
+   "materials": [
+    "lens",
+    "lens_prism"
+   ],
+   "mesh": "helm_lens"
+  },
+  "helm_bullseye": {
+   "group": "head",
+   "class": "lens",
+   "pivot": [
+    0.0,
+    0.01,
+    1.335
+   ],
+   "triangles": 360,
+   "open_edges": 0,
+   "materials": [
+    "lens",
+    "lens_prism"
+   ],
+   "mesh": "helm_bullseye"
+  },
+  "helm_bullseye_ring": {
+   "group": "head",
+   "class": "armor",
+   "pivot": [
+    0.0,
+    0.01,
+    1.335
+   ],
+   "triangles": 240,
+   "open_edges": 0,
+   "materials": [
+    "brass"
+   ],
+   "mesh": "helm_bullseye_ring"
+  },
+  "helm_housing": {
+   "group": "head",
+   "class": "armor",
+   "pivot": [
+    0.0,
+    0.01,
+    1.335
+   ],
+   "triangles": 684,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "brass"
+   ],
+   "mesh": "helm_housing"
+  },
+  "helm_astragals": {
+   "group": "head",
+   "class": "armor",
+   "pivot": [
+    0.0,
+    0.01,
+    1.335
+   ],
+   "triangles": 504,
+   "open_edges": 0,
+   "materials": [
+    "brass"
+   ],
+   "mesh": "helm_astragals"
+  },
+  "helm_roof": {
+   "group": "head",
+   "class": "armor",
+   "pivot": [
+    0.0,
+    0.01,
+    1.335
+   ],
+   "triangles": 3348,
+   "open_edges": 0,
+   "materials": [
+    "brass",
+    "verdigris"
+   ],
+   "mesh": "helm_roof"
+  },
+  "shutter_L": {
+   "group": "shutter_L",
+   "class": "armor",
+   "pivot": [
+    0.0,
+    0.01,
+    1.57
+   ],
+   "triangles": 968,
+   "open_edges": 0,
+   "materials": [
+    "petrol",
+    "vermilion",
+    "brass"
+   ],
+   "mesh": "shutter_L"
+  },
+  "shutter_R": {
+   "group": "shutter_R",
+   "class": "armor",
+   "pivot": [
+    0.0,
+    0.01,
+    1.57
+   ],
+   "triangles": 968,
+   "open_edges": 0,
+   "materials": [
+    "petrol",
+    "vermilion",
+    "brass"
+   ],
+   "mesh": "shutter_R"
+  },
+  "neck_bellows": {
+   "group": "neck",
+   "class": "undersuit",
+   "pivot": [
+    0.0,
+    0.01,
+    1.275
+   ],
+   "triangles": 576,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "neck_bellows"
+  },
+  "vane_pennant": {
+   "group": "vane",
+   "class": "cloth",
+   "pivot": [
+    0.0,
+    0.01,
+    1.94
+   ],
+   "triangles": 476,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "vermilion"
+   ],
+   "mesh": "vane_pennant"
+  },
+  "chest_tower": {
+   "group": "chest",
+   "class": "armor",
+   "pivot": [
+    0.0,
+    0.0,
+    0.92
+   ],
+   "triangles": 2060,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "petrol",
+    "vermilion",
+    "brass"
+   ],
+   "mesh": "chest_tower"
+  },
+  "chest_emblem": {
+   "group": "chest",
+   "class": "armor",
+   "pivot": [
+    0.0,
+    0.0,
+    0.92
+   ],
+   "triangles": 804,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "petrol",
+    "brass"
+   ],
+   "mesh": "chest_emblem"
+  },
+  "gallery": {
+   "group": "chest",
+   "class": "armor",
+   "pivot": [
+    0.0,
+    0.0,
+    0.92
+   ],
+   "triangles": 2756,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "brass"
+   ],
+   "mesh": "gallery"
+  },
+  "shoulder_stub_L": {
+   "group": "chest",
+   "class": "undersuit",
+   "pivot": [
+    0.0,
+    0.0,
+    0.92
+   ],
+   "triangles": 136,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "shoulder_stub_L"
+  },
+  "shoulder_stub_R": {
+   "group": "chest",
+   "class": "undersuit",
+   "pivot": [
+    0.0,
+    0.0,
+    0.92
+   ],
+   "triangles": 136,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "shoulder_stub_R"
+  },
+  "waist_bellows": {
+   "group": "spine",
+   "class": "undersuit",
+   "pivot": [
+    0.0,
+    0.0,
+    0.82
+   ],
+   "triangles": 864,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "waist_bellows"
+  },
+  "pelvis": {
+   "group": "hips",
+   "class": "armor",
+   "pivot": [
+    0.0,
+    0.0,
+    0.72
+   ],
+   "triangles": 2040,
+   "open_edges": 0,
+   "materials": [
+    "petrol",
+    "vermilion",
+    "brass"
+   ],
+   "mesh": "pelvis"
+  },
+  "tasset_center": {
+   "group": "hips",
+   "class": "armor",
+   "pivot": [
+    0.0,
+    0.0,
+    0.72
+   ],
+   "triangles": 656,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "brass"
+   ],
+   "mesh": "tasset_center"
+  },
+  "tasset_side": {
+   "group": "hips",
+   "class": "armor",
+   "pivot": [
+    0.0,
+    0.0,
+    0.72
+   ],
+   "triangles": 944,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "petrol",
+    "brass"
+   ],
+   "mesh": "tasset_side"
+  },
+  "hip_ball_L": {
+   "group": "thigh_L",
+   "class": "undersuit",
+   "pivot": [
+    0.135,
+    0.0,
+    0.7
+   ],
+   "triangles": 140,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "hip_ball_L"
+  },
+  "hip_ball_R": {
+   "group": "thigh_R",
+   "class": "undersuit",
+   "pivot": [
+    -0.135,
+    0.0,
+    0.7
+   ],
+   "triangles": 140,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "hip_ball_R"
+  },
+  "thigh_core_L": {
+   "group": "thigh_L",
+   "class": "undersuit",
+   "pivot": [
+    0.135,
+    0.0,
+    0.7
+   ],
+   "triangles": 150,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "thigh_core_L"
+  },
+  "thigh_core_R": {
+   "group": "thigh_R",
+   "class": "undersuit",
+   "pivot": [
+    -0.135,
+    0.0,
+    0.7
+   ],
+   "triangles": 150,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "thigh_core_R"
+  },
+  "cuisse_L": {
+   "group": "thigh_L",
+   "class": "armor",
+   "pivot": [
+    0.135,
+    0.0,
+    0.7
+   ],
+   "triangles": 828,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "petrol",
+    "brass"
+   ],
+   "mesh": "cuisse_L"
+  },
+  "cuisse_R": {
+   "group": "thigh_R",
+   "class": "armor",
+   "pivot": [
+    -0.135,
+    0.0,
+    0.7
+   ],
+   "triangles": 828,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "petrol",
+    "brass"
+   ],
+   "mesh": "cuisse_R"
+  },
+  "knee_ball_L": {
+   "group": "shin_L",
+   "class": "undersuit",
+   "pivot": [
+    0.172,
+    -0.02,
+    0.445
+   ],
+   "triangles": 140,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "knee_ball_L"
+  },
+  "knee_ball_R": {
+   "group": "shin_R",
+   "class": "undersuit",
+   "pivot": [
+    -0.172,
+    -0.02,
+    0.445
+   ],
+   "triangles": 140,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "knee_ball_R"
+  },
+  "shin_core_L": {
+   "group": "shin_L",
+   "class": "undersuit",
+   "pivot": [
+    0.172,
+    -0.02,
+    0.445
+   ],
+   "triangles": 150,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "shin_core_L"
+  },
+  "shin_core_R": {
+   "group": "shin_R",
+   "class": "undersuit",
+   "pivot": [
+    -0.172,
+    -0.02,
+    0.445
+   ],
+   "triangles": 150,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "shin_core_R"
+  },
+  "knee_cap_L": {
+   "group": "shin_L",
+   "class": "armor",
+   "pivot": [
+    0.172,
+    -0.02,
+    0.445
+   ],
+   "triangles": 384,
+   "open_edges": 0,
+   "materials": [
+    "petrol",
+    "brass"
+   ],
+   "mesh": "knee_cap_L"
+  },
+  "knee_cap_R": {
+   "group": "shin_R",
+   "class": "armor",
+   "pivot": [
+    -0.172,
+    -0.02,
+    0.445
+   ],
+   "triangles": 384,
+   "open_edges": 0,
+   "materials": [
+    "petrol",
+    "brass"
+   ],
+   "mesh": "knee_cap_R"
+  },
+  "greave_L": {
+   "group": "shin_L",
+   "class": "armor",
+   "pivot": [
+    0.172,
+    -0.02,
+    0.445
+   ],
+   "triangles": 828,
+   "open_edges": 0,
+   "materials": [
+    "petrol",
+    "vermilion",
+    "brass"
+   ],
+   "mesh": "greave_L"
+  },
+  "greave_R": {
+   "group": "shin_R",
+   "class": "armor",
+   "pivot": [
+    -0.172,
+    -0.02,
+    0.445
+   ],
+   "triangles": 828,
+   "open_edges": 0,
+   "materials": [
+    "petrol",
+    "vermilion",
+    "brass"
+   ],
+   "mesh": "greave_R"
+  },
+  "boot_L": {
+   "group": "foot_L",
+   "class": "armor",
+   "pivot": [
+    0.192,
+    0.015,
+    0.235
+   ],
+   "triangles": 2492,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "petrol",
+    "brass",
+    "rubber"
+   ],
+   "mesh": "boot_L"
+  },
+  "boot_R": {
+   "group": "foot_R",
+   "class": "armor",
+   "pivot": [
+    -0.192,
+    0.015,
+    0.235
+   ],
+   "triangles": 2492,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "petrol",
+    "brass",
+    "rubber"
+   ],
+   "mesh": "boot_R"
+  },
+  "ankle_bellows_L": {
+   "group": "shin_L",
+   "class": "undersuit",
+   "pivot": [
+    0.172,
+    -0.02,
+    0.445
+   ],
+   "triangles": 576,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "ankle_bellows_L"
+  },
+  "ankle_bellows_R": {
+   "group": "shin_R",
+   "class": "undersuit",
+   "pivot": [
+    -0.172,
+    -0.02,
+    0.445
+   ],
+   "triangles": 576,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "ankle_bellows_R"
+  },
+  "upper_core_L": {
+   "group": "upper_arm_L",
+   "class": "undersuit",
+   "pivot": [
+    0.335,
+    0.02,
+    1.155
+   ],
+   "triangles": 150,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "upper_core_L"
+  },
+  "upper_core_R": {
+   "group": "upper_arm_R",
+   "class": "undersuit",
+   "pivot": [
+    -0.335,
+    0.02,
+    1.155
+   ],
+   "triangles": 150,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "upper_core_R"
+  },
+  "elbow_ball_L": {
+   "group": "forearm_L",
+   "class": "undersuit",
+   "pivot": [
+    0.468,
+    0.03,
+    0.967
+   ],
+   "triangles": 112,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "elbow_ball_L"
+  },
+  "elbow_ball_R": {
+   "group": "forearm_R",
+   "class": "undersuit",
+   "pivot": [
+    -0.468,
+    0.03,
+    0.967
+   ],
+   "triangles": 112,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "elbow_ball_R"
+  },
+  "rerebrace_L": {
+   "group": "upper_arm_L",
+   "class": "armor",
+   "pivot": [
+    0.335,
+    0.02,
+    1.155
+   ],
+   "triangles": 308,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "brass"
+   ],
+   "mesh": "rerebrace_L"
+  },
+  "rerebrace_R": {
+   "group": "upper_arm_R",
+   "class": "armor",
+   "pivot": [
+    -0.335,
+    0.02,
+    1.155
+   ],
+   "triangles": 308,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "brass"
+   ],
+   "mesh": "rerebrace_R"
+  },
+  "shoulder_bell_L": {
+   "group": "clavicle_L",
+   "class": "armor",
+   "pivot": [
+    0.12,
+    0.02,
+    1.16
+   ],
+   "triangles": 1992,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "vermilion",
+    "brass"
+   ],
+   "mesh": "shoulder_bell_L"
+  },
+  "shoulder_bell_R": {
+   "group": "clavicle_R",
+   "class": "armor",
+   "pivot": [
+    -0.12,
+    0.02,
+    1.16
+   ],
+   "triangles": 1668,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "petrol",
+    "brass"
+   ],
+   "mesh": "shoulder_bell_R"
+  },
+  "fore_core_L": {
+   "group": "forearm_L",
+   "class": "undersuit",
+   "pivot": [
+    0.468,
+    0.03,
+    0.967
+   ],
+   "triangles": 150,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "fore_core_L"
+  },
+  "fore_core_R": {
+   "group": "forearm_R",
+   "class": "undersuit",
+   "pivot": [
+    -0.468,
+    0.03,
+    0.967
+   ],
+   "triangles": 150,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "fore_core_R"
+  },
+  "forearm_bell_L": {
+   "group": "forearm_L",
+   "class": "armor",
+   "pivot": [
+    0.468,
+    0.03,
+    0.967
+   ],
+   "triangles": 772,
+   "open_edges": 0,
+   "materials": [
+    "petrol",
+    "brass"
+   ],
+   "mesh": "forearm_bell_L"
+  },
+  "forearm_rope_R": {
+   "group": "forearm_R",
+   "class": "armor",
+   "pivot": [
+    -0.468,
+    0.03,
+    0.967
+   ],
+   "triangles": 1536,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "brass",
+    "rope"
+   ],
+   "mesh": "forearm_rope_R"
+  },
+  "hand_L": {
+   "group": "hand_L",
+   "class": "undersuit",
+   "pivot": [
+    0.584,
+    -0.008,
+    0.791
+   ],
+   "triangles": 484,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "brass",
+    "rubber"
+   ],
+   "mesh": "hand_L"
+  },
+  "hand_R": {
+   "group": "hand_R",
+   "class": "undersuit",
+   "pivot": [
+    -0.584,
+    -0.008,
+    0.791
+   ],
+   "triangles": 484,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "brass",
+    "rubber"
+   ],
+   "mesh": "hand_R"
+  },
+  "fingers_L": {
+   "group": "fingers_L",
+   "class": "undersuit",
+   "pivot": [
+    0.634,
+    -0.024,
+    0.713
+   ],
+   "triangles": 276,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "fingers_L"
+  },
+  "fingers_R": {
+   "group": "fingers_R",
+   "class": "undersuit",
+   "pivot": [
+    -0.634,
+    -0.024,
+    0.713
+   ],
+   "triangles": 276,
+   "open_edges": 0,
+   "materials": [
+    "rubber"
+   ],
+   "mesh": "fingers_R"
+  },
+  "pack_body": {
+   "group": "chest",
+   "class": "armor",
+   "pivot": [
+    0.0,
+    0.0,
+    0.92
+   ],
+   "triangles": 788,
+   "open_edges": 0,
+   "materials": [
+    "petrol",
+    "brass",
+    "verdigris"
+   ],
+   "mesh": "pack_body"
+  },
+  "pack_embers": {
+   "group": "chest",
+   "class": "lens",
+   "pivot": [
+    0.0,
+    0.0,
+    0.92
+   ],
+   "triangles": 324,
+   "open_edges": 0,
+   "materials": [
+    "ember"
+   ],
+   "mesh": "pack_embers"
+  },
+  "pack_grille": {
+   "group": "chest",
+   "class": "mechanism",
+   "pivot": [
+    0.0,
+    0.0,
+    0.92
+   ],
+   "triangles": 204,
+   "open_edges": 0,
+   "materials": [
+    "soot"
+   ],
+   "mesh": "pack_grille"
+  },
+  "yoke_knuckles": {
+   "group": "chest",
+   "class": "mechanism",
+   "pivot": [
+    0.0,
+    0.0,
+    0.92
+   ],
+   "triangles": 672,
+   "open_edges": 0,
+   "materials": [
+    "brass"
+   ],
+   "mesh": "yoke_knuckles"
+  },
+  "yoke_UL": {
+   "group": "yoke_UL",
+   "class": "mechanism",
+   "pivot": [
+    0.12,
+    0.31,
+    1.19
+   ],
+   "triangles": 556,
+   "open_edges": 0,
+   "materials": [
+    "petrol",
+    "brass"
+   ],
+   "mesh": "yoke_UL"
+  },
+  "yoke_UR": {
+   "group": "yoke_UR",
+   "class": "mechanism",
+   "pivot": [
+    -0.12,
+    0.31,
+    1.19
+   ],
+   "triangles": 556,
+   "open_edges": 0,
+   "materials": [
+    "petrol",
+    "brass"
+   ],
+   "mesh": "yoke_UR"
+  },
+  "yoke_LL": {
+   "group": "yoke_LL",
+   "class": "mechanism",
+   "pivot": [
+    0.12,
+    0.31,
+    0.97
+   ],
+   "triangles": 556,
+   "open_edges": 0,
+   "materials": [
+    "petrol",
+    "brass"
+   ],
+   "mesh": "yoke_LL"
+  },
+  "yoke_LR": {
+   "group": "yoke_LR",
+   "class": "mechanism",
+   "pivot": [
+    -0.12,
+    0.31,
+    0.97
+   ],
+   "triangles": 556,
+   "open_edges": 0,
+   "materials": [
+    "petrol",
+    "brass"
+   ],
+   "mesh": "yoke_LR"
+  },
+  "pod_UL": {
+   "group": "pod_UL",
+   "class": "armor",
+   "pivot": [
+    0.56,
+    0.415,
+    1.36
+   ],
+   "triangles": 2528,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "vermilion",
+    "brass",
+    "verdigris",
+    "ember",
+    "soot"
+   ],
+   "mesh": "pod"
+  },
+  "pod_UR": {
+   "group": "pod_UR",
+   "class": "armor",
+   "pivot": [
+    -0.56,
+    0.415,
+    1.36
+   ],
+   "triangles": 2528,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "vermilion",
+    "brass",
+    "verdigris",
+    "ember",
+    "soot"
+   ],
+   "mesh": "pod"
+  },
+  "pod_LL": {
+   "group": "pod_LL",
+   "class": "armor",
+   "pivot": [
+    0.51,
+    0.425,
+    0.77
+   ],
+   "triangles": 2528,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "vermilion",
+    "brass",
+    "verdigris",
+    "ember",
+    "soot"
+   ],
+   "mesh": "pod"
+  },
+  "pod_LR": {
+   "group": "pod_LR",
+   "class": "armor",
+   "pivot": [
+    -0.51,
+    0.425,
+    0.77
+   ],
+   "triangles": 2528,
+   "open_edges": 0,
+   "materials": [
+    "ivory",
+    "vermilion",
+    "brass",
+    "verdigris",
+    "ember",
+    "soot"
+   ],
+   "mesh": "pod"
+  }
+ }
+}

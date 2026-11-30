@@ -1,0 +1,97 @@
+{
+  "findings": [
+    {
+      "severity": "warning",
+      "rule": "near-duplicate-color",
+      "path": "colors.neutral.neutral-4",
+      "message": "colors.neutral.neutral-4 (#fbfcff) is within CIEDE2000 1.63 of colors.neutral.neutral-2 (#ffffff); merge them or make the difference deliberate",
+      "value": 1.633
+    },
+    {
+      "severity": "info",
+      "rule": "orphaned-token",
+      "path": "colors.neutral.neutral-1",
+      "message": "colors.neutral.neutral-1 is not referenced by any component or token"
+    },
+    {
+      "severity": "info",
+      "rule": "orphaned-token",
+      "path": "colors.neutral.neutral-4",
+      "message": "colors.neutral.neutral-4 is not referenced by any component or token"
+    },
+    {
+      "severity": "info",
+      "rule": "token-summary",
+      "path": "tokens",
+      "message": "colors: 9, typography: 2, rounded: 2, spacing: 4, motion: 3, components: 2"
+    }
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 1,
+    "infos": 3
+  },
+  "metrics": {
+    "tokens": {
+      "colors": 9,
+      "typography": 2,
+      "rounded": 2,
+      "spacing": 4,
+      "motion": 3,
+      "components": 2
+    },
+    "spacingBase": 8,
+    "contrast": [
+      {
+        "path": "components.button-primary",
+        "ratio": 5.59,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor #ffffff on backgroundColor #2363cf"
+      },
+      {
+        "path": "components.page",
+        "ratio": 16.1,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor #152137 on backgroundColor #ffffff"
+      },
+      {
+        "path": "colors.on-background",
+        "ratio": 16.1,
+        "required": 4.5,
+        "pass": true,
+        "pair": "colors.on-background (#152137) on colors.background (#ffffff)"
+      },
+      {
+        "path": "colors.on-primary",
+        "ratio": 5.59,
+        "required": 4.5,
+        "pass": true,
+        "pair": "colors.on-primary (#ffffff) on colors.primary (#2363cf)"
+      }
+    ],
+    "typeScale": [
+      {
+        "path": "typography.text-2",
+        "px": 32
+      },
+      {
+        "path": "typography.text-1",
+        "px": 16
+      }
+    ],
+    "sections": [
+      "Overview",
+      "Colors",
+      "Typography",
+      "Layout",
+      "Elevation & Depth",
+      "Shapes",
+      "Motion & Micro-interaction",
+      "Voice & Content Strategy",
+      "Components",
+      "Do's and Don'ts"
+    ]
+  }
+}

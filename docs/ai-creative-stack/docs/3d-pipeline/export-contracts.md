@@ -74,3 +74,12 @@ Rules:
 Producer, consumer, file and version consumed, format and exporter settings, up axis and forward axis, units and measured size, triangle and texture budgets, materials and color spaces, skeleton and influence limit, clip names and durations, validation commands and results, rights for every input. The [example asset contract](../examples/asset-contract.md) shows the shape for a Blender to Three.js product model, and the [interactive 3D workflow](../workflows/interactive-3d.md) shows where it sits.
 
 [Editable diagram](../diagrams/asset-handoffs.mmd)
+
+## Characters: sockets, events and effects
+
+- **Blender's exporter defaults are not a game export.** Deformation bones only, custom properties and modifier application are all off by default; influences default to four. Pin every argument and record them with the file's SHA-256.
+- **Sockets** are empties parented to a bone; the exporter writes them as named child nodes of the joint. Test that each one follows its bone in the target.
+- **Event times are not exported.** Timeline markers do not reach the GLB. Keep them in an event manifest (action, event, time, socket, effect) and check that every entry resolves.
+- **Effects are not in a Blender GLB.** They are runtime particles, or assets for a runtime such as [Effekseer](../repositories/effekseer.md), whose own editor can write a vendor extension that only its loaders read.
+
+The contract and its tested example are in the [character studio guide](../character-studio/export-and-effects.md) and [fixture](../../fixtures/character-studio/README.md). Count what you deliver with [kit/charbudget](../../kit/charbudget/README.md).

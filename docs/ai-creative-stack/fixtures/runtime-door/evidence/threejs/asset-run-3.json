@@ -1,0 +1,99 @@
+{
+ "schema": "runtimegate.telemetry/1",
+ "implementation": "threejs",
+ "run_id": "run-3",
+ "nonce": "d562b4390b4282bd691763764e81e260",
+ "build_id": "rg-ce805df79855982622045eb8",
+ "engine": {
+  "name": "three.js",
+  "version": "0.187.0"
+ },
+ "environment": {
+  "browser": "Chrome/158.0.8127.37",
+  "gl": "SwiftShader",
+  "mode": "headless, rendered every tick"
+ },
+ "loaded": [
+  {
+   "name": "index.html",
+   "sha256": "c643caee93fb9df9697b5f176a84b8c07f069cc99b3b0c8751a02ebd17d164e1"
+  },
+  {
+   "name": "page.mjs",
+   "sha256": "617ac42d56c522d33577d99f59a8878582e89b6f966631300d6000a8b63ded07"
+  },
+  {
+   "name": "door.mjs",
+   "sha256": "cc5e88a645822567546f83d5a383c2fc5fe6565cc16b768cf50a46b0adafadf8"
+  },
+  {
+   "name": "scene.mjs",
+   "sha256": "6c7a780743ecd84123dc6b288b517bb641d7ff4eabd8105fc0ce64c9f984ef90"
+  },
+  {
+   "name": "probe.mjs",
+   "sha256": "5e97f9f0f7b782bdfa264f9a527400fb57bbc29e07b64c376313db9c09323308"
+  },
+  {
+   "name": "variants.mjs",
+   "sha256": "9def5d30083adad01199297dc089d251dcc271ed7468c51112c83ce9f03112e4"
+  }
+ ],
+ "started_at": "2026-11-30T04:23:24.139Z",
+ "finished_at": "2026-11-30T04:23:24.747Z",
+ "representation": "three.js scene graph, saved as JSON and reloaded",
+ "measurements": {
+  "asset.panel_width": {
+   "value": 0.9,
+   "unit": "m"
+  },
+  "asset.panel_height": {
+   "value": 2,
+   "unit": "m"
+  },
+  "asset.panel_thickness": {
+   "value": 0.05,
+   "unit": "m"
+  },
+  "asset.hinge_to_near_edge": {
+   "value": 0,
+   "unit": "m"
+  },
+  "asset.panel_parent": {
+   "value": "hinge",
+   "unit": "name"
+  },
+  "asset.hinge_parent": {
+   "value": "frame",
+   "unit": "name"
+  },
+  "asset.lever_parent": {
+   "value": "leverpivot",
+   "unit": "name"
+  },
+  "asset.rest_angle": {
+   "value": 0,
+   "unit": "deg"
+  },
+  "asset.rest_lever": {
+   "value": -30,
+   "unit": "deg"
+  },
+  "asset.missing_references": {
+   "value": 0,
+   "unit": "count"
+  },
+  "asset.reload_errors": {
+   "value": 0,
+   "unit": "count"
+  },
+  "asset.panel_solid": {
+   "value": true,
+   "unit": "bool"
+  },
+  "asset.reopened_from_disk": {
+   "value": true,
+   "unit": "bool"
+  }
+ }
+}

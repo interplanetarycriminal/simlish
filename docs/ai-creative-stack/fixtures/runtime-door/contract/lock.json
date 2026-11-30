@@ -1,0 +1,7 @@
+{
+ "schema": "runtimegate.lock/1",
+ "locked_at": "2026-11-30T03:44:28.190Z",
+ "hash_mode": "lf",
+ "contract_sha256": "775346f9fc43e06c6258a98064da555181ce939fc3baacb347fadef17b55afbe",
+ "expected_sha256": "cbf21a4bac4b872806f5a0d383b3b0d3241cd1933f45694d9c94e77629295bcb"
+}

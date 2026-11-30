@@ -44,7 +44,7 @@ npm install motion
 | Primary | Animation, Frontend implementation |
 | Supporting | Prototyping |
 
-Skip when you need a visual keyframe timeline editor in the browser; Theatre.js studio fits that, or use Motion Studio, which is a separate product. Consider [gsap](gsap.md), [theatre](theatre.md). Complementary tools include [react-bits](react-bits.md), [magic-ui](magic-ui.md), [react-three-fiber](react-three-fiber.md), [reanimate](reanimate.md), [remotion](remotion.md).
+Skip when you need a visual keyframe timeline editor in the browser; Theatre.js studio fits that, or use Motion Studio, which is a separate product. Consider [gsap](gsap.md), [theatre](theatre.md), [lottie-web](lottie-web.md). Complementary tools include [react-bits](react-bits.md), [magic-ui](magic-ui.md), [react-three-fiber](react-three-fiber.md), [reanimate](reanimate.md), [remotion](remotion.md).
 
 ## Craft notes
 

@@ -2,7 +2,7 @@
 
 Use for having Claude make a narrated, scored short film entirely in code in one of 99 named visual styles, or for turning a library style into your own reusable style.
 
-> #37 · Motion films, explainers and engines · Source D (cinema) · smoke test: **not run**
+> #37 · Motion films, explainers and engines · Source D (cinema), also listed in Source G (visual and spatial production) · smoke test: **not run**
 
 ## Evidence and maintenance
 
@@ -53,7 +53,7 @@ claude plugin install lemo-opuscar@lemolab
 | Primary | Video composition, Animation, Creative direction |
 | Supporting | Illustration, 3D rendering, Media processing |
 
-Skip if you are not using a Claude model; the README says other models may not reproduce the styles well. Consider [huashu-motion](huashu-motion.md), [onetake](onetake.md), [anything2explainer](anything2explainer.md), [hyperframes](hyperframes.md), [remotion](remotion.md). Complementary tools include [three-js](three-js.md), [ffmpeg](ffmpeg.md), [blender-mcp](blender-mcp.md).
+Skip if you are not using a Claude model; the README says other models may not reproduce the styles well. Consider [huashu-motion](huashu-motion.md), [onetake](onetake.md), [anything2explainer](anything2explainer.md), [hyperframes](hyperframes.md), [remotion](remotion.md), [cinecode](cinecode.md), [mg-styles-15](mg-styles-15.md). Complementary tools include [three-js](three-js.md), [ffmpeg](ffmpeg.md), [blender-mcp](blender-mcp.md).
 
 Its own render(t) pages captured by headless Chrome, with three.js and ffmpeg.
 

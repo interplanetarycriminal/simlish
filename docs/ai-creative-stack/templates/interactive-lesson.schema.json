@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Interactive lesson contract",
+  "description": "One lesson: its question, its model, the numbers the model must give, and the evidence so far. A schema pass means the contract is complete, not that the lesson is right. Rules a schema cannot express are listed in docs/interactive-learning/README.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "question", "claim", "learning_objective", "audience", "model", "inputs", "outputs", "assumptions", "omissions", "interaction", "prediction", "expected_cases", "invalid_cases", "sources", "rights", "verification"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "question": {"type": "string", "pattern": "\\?$"},
+    "claim": {"type": "string", "minLength": 10, "description": "The one sentence the lesson proves. One claim per scene."},
+    "learning_objective": {"type": "string", "minLength": 10},
+    "audience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["learner", "prior_knowledge", "device", "misconception"],
+      "properties": {
+        "learner": {"type": "string", "minLength": 1},
+        "prior_knowledge": {"type": "string", "minLength": 1},
+        "device": {"type": "string", "minLength": 1},
+        "misconception": {"type": ["string", "null"], "description": "The wrong idea the lesson corrects, or null if none is known."}
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "clock", "module", "revision", "equations", "input_change"],
+      "properties": {
+        "kind": {"enum": ["closed form", "state machine", "stepped simulation", "table"]},
+        "clock": {"enum": ["seekable", "stepped with checkpoints", "static"]},
+        "module": {"type": ["string", "null"], "description": "Path of the one module every view reads."},
+        "revision": {"type": ["string", "null"], "description": "Commit or SHA-256 of the module."},
+        "equations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "text", "source"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "text": {"type": "string", "minLength": 1},
+              "source": {"type": "string", "minLength": 1, "description": "A sources id, or 'original'."}
+            }
+          }
+        },
+        "input_change": {
+          "enum": ["event log", "reset on change", "locked while running", "not applicable"],
+          "description": "What happens to accumulated state when a learner changes an input while time runs. Recomputing from time zero with the new value is not an option: it makes the picture jump."
+        },
+        "fixed_step_s": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "seed": {"type": ["integer", "null"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"kind": {"const": "stepped simulation"}}},
+          "then": {"required": ["fixed_step_s"], "properties": {"fixed_step_s": {"type": "number"}, "clock": {"const": "stepped with checkpoints"}}}
+        }
+      ]
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "unit", "type", "min", "max", "default", "out_of_range"],
+        "properties": {
+          "name": {"$ref": "#/$defs/name"},
+          "unit": {"type": "string", "minLength": 1},
+          "type": {"enum": ["number", "integer"]},
+          "min": {"type": "number"},
+          "max": {"type": "number"},
+          "default": {"type": "number"},
+          "out_of_range": {"enum": ["reject", "clamp and say so"]}
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "unit", "min", "max", "shown_as"],
+        "properties": {
+          "name": {"$ref": "#/$defs/name"},
+          "unit": {"type": "string", "minLength": 1},
+          "min": {"type": ["number", "null"]},
+          "max": {"type": ["number", "null"]},
+          "shown_as": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "description": "Every view of this number: readout, needle, part angle, caption. All read the same field."}
+        }
+      }
+    },
+    "assumptions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "omissions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "description": "What the model leaves out. Shown to the learner, not only recorded here."},
+    "interaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["states", "initial", "controls", "reduced_motion"],
+      "properties": {
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "caption", "next"],
+            "properties": {
+              "id": {"$ref": "#/$defs/name"},
+              "caption": {"type": "string", "minLength": 1},
+              "next": {"type": "array", "items": {"$ref": "#/$defs/name"}},
+              "t": {"type": ["number", "null"], "minimum": 0, "description": "Story time of the settled state, when the lesson has a timeline."}
+            }
+          }
+        },
+        "initial": {"$ref": "#/$defs/name"},
+        "controls": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "pointer", "keyboard"],
+            "properties": {
+              "label": {"type": "string", "minLength": 1},
+              "pointer": {"type": "string", "minLength": 1},
+              "keyboard": {"type": "string", "minLength": 1}
+            }
+          },
+          "contains": {"type": "object", "properties": {"label": {"pattern": "[Rr]eset|[Ss]tart over|[Rr]estart"}}}
+        },
+        "reduced_motion": {"type": "string", "minLength": 1}
+      }
+    },
+    "prediction": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["before_state", "prompt", "answered_by"],
+      "properties": {
+        "before_state": {"$ref": "#/$defs/name"},
+        "prompt": {"type": "string", "pattern": "\\?$"},
+        "answered_by": {"$ref": "#/$defs/name", "description": "The output that reveals the answer."}
+      }
+    },
+    "expected_cases": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "inputs", "t", "expected", "tolerance", "derived_by", "derivation"],
+        "properties": {
+          "id": {"$ref": "#/$defs/name"},
+          "inputs": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number"}},
+          "t": {"type": ["number", "null"], "minimum": 0},
+          "input_log": {
+            "type": "array",
+            "description": "Input changes made while time runs, in order. Every lesson whose input_change is 'event log' needs one case that uses it.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["t", "input", "value"],
+              "properties": {"t": {"type": "number", "minimum": 0}, "input": {"$ref": "#/$defs/name"}, "value": {"type": "number"}}
+            }
+          },
+          "expected": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number"}},
+          "tolerance": {"type": "number", "minimum": 0},
+          "derived_by": {"enum": ["hand calculation", "published value", "second implementation", "measurement"]},
+          "derivation": {"type": "string", "minLength": 5, "description": "Enough to redo it without running the model. Never 'model output'."}
+        }
+      }
+    },
+    "invalid_cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["inputs", "expect"],
+        "properties": {
+          "inputs": {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["number", "string", "null"]}},
+          "expect": {"enum": ["rejected", "clamped and said so"]}
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "supports", "kind", "citation"],
+        "properties": {
+          "id": {"$ref": "#/$defs/name"},
+          "supports": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["reference", "measurement", "textbook relation", "illustrative choice"]},
+          "citation": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "rights": {"type": "string", "minLength": 1},
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "determinism", "interaction", "visual", "learner", "film"],
+      "properties": {
+        "model": {"$ref": "#/$defs/status"},
+        "determinism": {"$ref": "#/$defs/status"},
+        "interaction": {"$ref": "#/$defs/status"},
+        "visual": {"$ref": "#/$defs/status"},
+        "learner": {"$ref": "#/$defs/status"},
+        "film": {"$ref": "#/$defs/status"}
+      }
+    }
+  },
+  "$defs": {
+    "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "evidence"],
+      "properties": {
+        "status": {"enum": ["PASS", "FAIL", "UNKNOWN", "N/A"]},
+        "evidence": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["path", "sha256", "command", "date"],
+          "properties": {
+            "path": {"type": "string", "minLength": 1},
+            "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "command": {"type": "string", "minLength": 1},
+            "date": {"type": "string", "format": "date"}
+          }
+        },
+        "note": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"enum": ["PASS", "FAIL"]}}},
+          "then": {"properties": {"evidence": {"type": "object"}}},
+          "else": {"properties": {"evidence": {"type": "null"}}}
+        }
+      ]
+    }
+  }
+}

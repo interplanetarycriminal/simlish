@@ -7,7 +7,7 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path class="arrow" d="M0 0 7 3.5 0 7z"/></marker></defs>
 <rect width="908" height="1176" rx="22" class="bg"/>
 <text x="36" y="48" font-size="29" font-weight="750">Asset handoffs</text>
-<text x="37" y="75" font-size="15" font-weight="450" class="sub">File-format boundaries between stages. Solid arrows were verified by a fixture here; dashed ones are documented upstream or proposed.</text>
+<text x="37" y="75" font-size="12.4" font-weight="450" class="sub">File-format boundaries between stages. Solid arrows were verified by a fixture here; dashed ones are documented upstream or proposed.</text>
 <path d="M454 180 V212 H266 V242" class="line dash" marker-end="url(#end)"/>
 <path d="M454 180 V212 H642 V242" class="line dash" marker-end="url(#end)"/>
 <path d="M266 316 V378" class="line dash" marker-end="url(#end)"/>

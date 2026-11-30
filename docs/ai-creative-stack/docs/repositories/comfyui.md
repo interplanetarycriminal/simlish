@@ -2,7 +2,7 @@
 
 Use for running open image, video, audio and 3D generation models locally as node-graph workflows, and for driving those workflows from code over its HTTP API.
 
-> #40 · Motion films, explainers and engines · Source D (cinema) · smoke test: **passed**
+> #40 · Motion films, explainers and engines · Source D (cinema), also listed in Source G (visual and spatial production), Source N (draw to post, V13) · smoke test: **passed**
 
 ## Evidence and maintenance
 
@@ -58,7 +58,7 @@ python main.py
 | Primary | Media processing, Illustration |
 | Supporting | Upscaling, Image-to-3D, Animation, Spatial reconstruction |
 
-Skip if you cannot accept GPL-3.0 obligations when redistributing a modified ComfyUI inside your product. Consider [dream-textures](dream-textures.md). Complementary tools include [comfyui-3d-pack](comfyui-3d-pack.md), [real-esrgan](real-esrgan.md), [trellis-2](trellis-2.md), [stable-fast-3d](stable-fast-3d.md), [blender-mcp](blender-mcp.md).
+Skip if you cannot accept GPL-3.0 obligations when redistributing a modified ComfyUI inside your product. Consider [dream-textures](dream-textures.md). Complementary tools include [comfyui-3d-pack](comfyui-3d-pack.md), [real-esrgan](real-esrgan.md), [trellis-2](trellis-2.md), [stable-fast-3d](stable-fast-3d.md), [blender-mcp](blender-mcp.md), [flux](flux.md), [rembg](rembg.md), [triposg](triposg.md).
 
 ComfyUI hosts custom node packs such as ComfyUI-3D-Pack. Its HTTP API takes workflow JSON on POST /prompt.
 

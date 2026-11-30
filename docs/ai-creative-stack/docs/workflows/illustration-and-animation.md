@@ -1,4 +1,4 @@
-# Illustration and animated storytelling
+# Workflow 5: Illustration and animated storytelling
 
 Produce reusable illustrations and an accessible animated sequence.
 

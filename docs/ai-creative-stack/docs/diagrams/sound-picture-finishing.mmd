@@ -1,0 +1,29 @@
+%% render: auto
+%% title: Sound, picture and finishing
+%% desc: Picture lock comes first; audio, retime and color follow it and are checked against the same frame clock.
+flowchart TD
+    A["Picture lock • timeline, captions, fps"]:::purple
+    F{"Retime or upscale needed?"}
+    B["Dialogue and music • approved, rights"]:::rose
+    C["Effects and ambience • MMAudio or licensed"]:::rose
+    G["Shot-local retime • A/B tested"]:::amber
+    E["Mix • stems, loudness, sync"]:::rose
+    H["Color finish • one display transform"]:::teal
+    I["Master • FFmpeg, ffprobe, archive"]:::green
+    A -->|frame clock| F
+    A -->|cue list| B
+    A -->|shot clips| C
+    F -->|yes| G
+    B -->|dialogue stem| E
+    C -->|effects stem| E
+    F -->|no| H
+    G -->|new durations| H
+    H -->|picture| I
+    E -->|mix| I
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

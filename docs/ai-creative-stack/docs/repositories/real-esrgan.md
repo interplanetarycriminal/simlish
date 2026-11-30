@@ -2,7 +2,7 @@
 
 Use when a reference A/B test confirms a valuable restoration improvement.
 
-> #22 · Video composition and post-production · Source B · smoke test: **not run**
+> #22 · Video composition and post-production · Source B, also listed in Source J (filmmaking, V8), Source N (draw to post, V13) · smoke test: **not run**
 
 ## Evidence and maintenance
 
@@ -52,7 +52,7 @@ pip install -r requirements.txt
 | Primary | Upscaling |
 | Supporting | — |
 
-Skip native-resolution media or footage where hallucinated details are unacceptable. Consider the existing project toolchain. Complementary tools include [ffmpeg](ffmpeg.md), [stable-fast-3d](stable-fast-3d.md), [dream-textures](dream-textures.md), [comfyui-3d-pack](comfyui-3d-pack.md), [trellis-2](trellis-2.md), [effectcraft](effectcraft.md), [comfyui](comfyui.md).
+Skip native-resolution media or footage where hallucinated details are unacceptable. Consider the existing project toolchain. Complementary tools include [ffmpeg](ffmpeg.md), [stable-fast-3d](stable-fast-3d.md), [dream-textures](dream-textures.md), [comfyui-3d-pack](comfyui-3d-pack.md), [trellis-2](trellis-2.md), [effectcraft](effectcraft.md), [comfyui](comfyui.md), [auto-editor](auto-editor.md), [flux](flux.md), [rembg](rembg.md), [rife](rife.md).
 
 No native integration with catalogue peers is asserted. Examples using another tool are proposed handoffs.
 

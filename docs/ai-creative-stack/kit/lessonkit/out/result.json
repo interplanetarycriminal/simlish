@@ -1,0 +1,339 @@
+{
+  "pass": true,
+  "quick": false,
+  "checks": [
+    {
+      "name": "expressions: values worked by hand, and nothing outside the state is reachable",
+      "pass": true,
+      "detail": "11 values, 9 refusals"
+    },
+    {
+      "name": "numbers: real minus sign, no negative zero, read back exactly",
+      "pass": true,
+      "detail": "[-6400.5,3]"
+    },
+    {
+      "name": "the PNG reader decodes all five filters",
+      "pass": true,
+      "detail": "4 x 5"
+    },
+    {
+      "name": "image difference finds the one changed pixel",
+      "pass": true,
+      "detail": "{\"count\":1,\"x\":1.5,\"y\":2.5}"
+    },
+    {
+      "name": "mesh measure: right pose touches, wrong poses overlap or part by the expected amount",
+      "pass": true,
+      "detail": "right: overlap 0, gap 0.0004; turned 0.5 degrees into the drive flank: 0.328 mm (expected 0.328); the other way: 0.271 (expected 0.272); 0.3 mm too close: 0.100; 0.3 mm apart: gap 0.105"
+    },
+    {
+      "name": "point in polygon",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "timeline: closed-form clock against stepped integration",
+      "pass": true,
+      "detail": "worst 7.1e-9 s at 40 times"
+    },
+    {
+      "name": "timeline: events are data, replayed in any order",
+      "pass": true,
+      "detail": "speed change at 3 s: jump 3.6e-5 degrees, then 28.800 degrees in 0.4 s at 12 rpm"
+    },
+    {
+      "name": "timeline: captions change before their numbers do, and every beat is settled",
+      "pass": true,
+      "detail": "6 beats"
+    },
+    {
+      "name": "schema: clean lessons pass, six broken ones do not",
+      "pass": true,
+      "detail": "missing, unknown, type, empty, question, measure"
+    },
+    {
+      "name": "continuity: an unexplained jump is a review lead, not a pass",
+      "pass": true,
+      "detail": "for review: red rim arc this turn moves 125.24 in one frame in stage try (usually under 0.42); blue rim arc this turn moves 125.24 in one frame in stage try (usually under 0.42)"
+    },
+    {
+      "name": "contract: each broken lesson file fails the check written for it",
+      "pass": true,
+      "detail": "6 rules"
+    },
+    {
+      "name": "gears: every check passes, none unknown",
+      "pass": true,
+      "detail": "57 pass"
+    },
+    {
+      "name": "straightline: every check passes, none unknown",
+      "pass": true,
+      "detail": "55 pass"
+    },
+    {
+      "name": "clean variant not flagged: another palette",
+      "pass": true,
+      "detail": "19 pass"
+    },
+    {
+      "name": "clean variant not flagged: a much longer caption",
+      "pass": true,
+      "detail": "14 pass"
+    },
+    {
+      "name": "caught in the model: sign error in the model",
+      "pass": true,
+      "detail": "independent expected cases; the same length of rim passes on both wheels; teeth mesh over a full tooth cycle: no overlap beyond 0.004 mm, always in contact"
+    },
+    {
+      "name": "caught in the model: ratio upside down",
+      "pass": true,
+      "detail": "independent expected cases; more blue teeth, slower blue wheel"
+    },
+    {
+      "name": "caught in the model: wrong pressure angle in the tooth cutter",
+      "pass": true,
+      "detail": "tooth flanks are involutes, against the closed form; teeth mesh over a full tooth cycle: no overlap beyond 0.004 mm, always in contact"
+    },
+    {
+      "name": "caught in the model: hidden state in the model",
+      "pass": true,
+      "detail": "pure: equal inputs and time give equal state, in any order"
+    },
+    {
+      "name": "caught in the model: bad inputs silently clamped in the model",
+      "pass": true,
+      "detail": "invalid inputs are refused"
+    },
+    {
+      "name": "caught in the model: a clock in the model",
+      "pass": true,
+      "detail": "no clocks, chance or requests in the model or view"
+    },
+    {
+      "name": "caught in the model: inversion with the wrong power",
+      "pass": true,
+      "detail": "independent expected cases; closed form against a numeric solve of the rod lengths; every rod keeps its length"
+    },
+    {
+      "name": "caught in the model: a product that is only nearly constant",
+      "pass": true,
+      "detail": "OP times OQ never changes during a swing; closed form against a numeric solve of the rod lengths"
+    },
+    {
+      "name": "caught: a figure label works out its own speed (right by luck, not from the model)",
+      "pass": true,
+      "detail": "no number in the figure is typed or worked out by the view: not tied to a state value: 3.9 rpm; 8.2 rpm; 11.0 rpm"
+    },
+    {
+      "name": "caught: a readout is computed apart from the model, with the same formula",
+      "pass": true,
+      "detail": "one state store: change the model, and readouts, words and picture all follow: readout driven.rpm did not follow the model"
+    },
+    {
+      "name": "caught: a readout rounds an already rounded number",
+      "pass": true,
+      "detail": "every readout equals the model: Blue speed shows \"−4.0\", the model says -3.9; Blue turns per red turn shows \"0.000\", the model says 0.358; Red speed shows \"9.0\", the model says 8.5"
+    },
+    {
+      "name": "caught: the view ignores an input (the arrow never hears about speed)",
+      "pass": true,
+      "detail": "every input changes the picture and a readout: driver_teeth: blue one-second arrow should change and does not; driver_rpm: red one-second arrow should change and does not; driver_rpm: only 0.00% of"
+    },
+    {
+      "name": "caught: the view ignores an input (blue always has 40 teeth)",
+      "pass": true,
+      "detail": "the drawing agrees with the model: blue painted tooth is off by 13.000 (tolerance 0.05); blue painted tooth is off by 16.000 (tolerance 0.05); blue painted tooth is off by 11.000 (toler"
+    },
+    {
+      "name": "caught: sign error in the picture (blue turns the same way as red)",
+      "pass": true,
+      "detail": "the drawing agrees with the model: blue wheel angle is off by 17.594 (tolerance 0.02); blue painted tooth is off by 14.804 (tolerance 0.05); blue wheel angle is off by 169.993 (toleranc"
+    },
+    {
+      "name": "caught: the drawing is upside down (world frame not flipped)",
+      "pass": true,
+      "detail": "the frame of the drawing is true: uniform scale, right way up: screen matrix 3.269 0.000 0.000 3.269"
+    },
+    {
+      "name": "caught: paint and transform disagree (a mark is drawn off its own center)",
+      "pass": true,
+      "detail": "pixels: marks are painted where the model says: red painted tooth: painted 3.95 px from the model's place; blue painted tooth: painted 3.94 px from the model's place; red painted tooth: painted 6.87"
+    },
+    {
+      "name": "caught: seek-order dependence (the blue wheel eases toward its angle)",
+      "pass": true,
+      "detail": "seek order does not matter: differs on a second visit to 6.37, 3.6999999999999997, 18.37, 1.37, 5 s"
+    },
+    {
+      "name": "caught: the clock adds up frame steps, so live play and seeking part",
+      "pass": true,
+      "detail": "stopping live play shows the same as seeking there: the live picture at 1.834 s differs from a seek to it"
+    },
+    {
+      "name": "caught: an unlabeled control",
+      "pass": true,
+      "detail": "every control and the figure have a name a screen reader can say: a slider is named \"\""
+    },
+    {
+      "name": "caught: the description never changes",
+      "pass": true,
+      "detail": "the figure description changes with the state: it stays the same when an input changes"
+    },
+    {
+      "name": "caught: the caption is a live region and talks on every change",
+      "pass": true,
+      "detail": "live regions stay quiet while the story plays: 3 announcements in 1.6 s of play inside one stage"
+    },
+    {
+      "name": "caught: overflow at phone width",
+      "pass": true,
+      "detail": "readable at 390 px: nothing overflows, overlaps or shrinks: 99 problems: page is 497 px wide in a 390 px window (DD) ( t=0.0); \"Blue turns per red tur\" runs off the page ( t=0.0); \"0.500\" runs off the page ( t="
+    },
+    {
+      "name": "caught: labels overlap",
+      "pass": true,
+      "detail": "readable at 390 px: nothing overflows, overlaps or shrinks: 20 problems: \"M\" overlaps \"P\" ( t=0.0); \"M\" overlaps \"P\" ( t=1.3); \"M\" overlaps \"P\" ( t=6.0)"
+    },
+    {
+      "name": "caught: labels too small on a phone",
+      "pass": true,
+      "detail": "readable at 390 px: nothing overflows, overlaps or shrinks: 14 problems: \"10 teeth\" is 9.0 px ( t=5.0); \"13 teeth\" is 9.0 px ( t=6.3); \"middle point\" is 9.0 px ( t=25.0)"
+    },
+    {
+      "name": "caught: text too faint",
+      "pass": true,
+      "detail": "text contrast, measured in pixels, is at least 4.5 to 1: \"Red speed\" 2.4:1 at 390 px; \"Blue speed\" 2.4:1 at 390 px; \"Blue turns per red tur\" 2.4:1 at 390 px; \"Teeth meeting each min\" 2.4:1 at 390 px"
+    },
+    {
+      "name": "caught: the focus ring is removed",
+      "pass": true,
+      "detail": "every control can be focused, and the focus can be seen: focus hard to see on: meet (0 px change), count (0 px change), rim (0 px change), predict (0 px change)"
+    },
+    {
+      "name": "caught: Next is a picture of a button",
+      "pass": true,
+      "detail": "every stage is reachable with the keyboard alone: Tab never reaches Next after meet"
+    },
+    {
+      "name": "caught: reduced motion is ignored",
+      "pass": true,
+      "detail": "reduced motion is honored: play still animates (28 different pictures in 2.7 s)"
+    },
+    {
+      "name": "caught: an invalid entry is silently clamped",
+      "pass": true,
+      "detail": "invalid entries are rejected or visibly clamped: driver_teeth: \"1036\" was changed without saying so; driver_teeth: \"-982\" was changed without saying so; driver_teeth: \"e\" was changed without saying s"
+    },
+    {
+      "name": "caught: the answer is readable before the question is answered",
+      "pass": true,
+      "detail": "question in \"Swap the wheels\" comes before its answer: Blue speed is readable before the answer; Blue turns per red turn is readable before the answer"
+    },
+    {
+      "name": "caught: the picture gives the answer away",
+      "pass": true,
+      "detail": "question in \"Swap the wheels\" comes before its answer: the drawing shows blue one-second arrow before the answer"
+    },
+    {
+      "name": "caught: the time slider walks past the question",
+      "pass": true,
+      "detail": "question in \"Swap the wheels\" comes before its answer: the time slider skips the question; the stage list skips the question; Next skips the question"
+    },
+    {
+      "name": "caught: restart keeps the learner's changes",
+      "pass": true,
+      "detail": "play moves, pause holds, restart returns to the start: after restart driver_teeth turns back to 36 later on"
+    },
+    {
+      "name": "caught: a wheel is mounted half a degree out, so the teeth overlap",
+      "pass": true,
+      "detail": "drawn teeth mesh on the page: no overlap beyond 0.004 mm: 21 drawn poses: deepest overlap 0.36169 mm, widest gap 0.02975 mm"
+    },
+    {
+      "name": "caught: a script error",
+      "pass": true,
+      "detail": "no script errors, nothing fetched from elsewhere: Uncaught Error: late"
+    },
+    {
+      "name": "film: frames match live seeks, digests match, the file shows those frames",
+      "pass": true,
+      "detail": "h264 1280x720, 36 frames at 1 fps, scene clock | 9 frames, 6 byte-identical, the rest within 1 antialiasing pixels | 9 of 9 digests equal | lowest PSNR 33.9 dB over 6 frames, at least 13.1 dB above a frame half a second away (6 moving frames)"
+    },
+    {
+      "name": "caught: a view that reads the wall clock, in the film",
+      "pass": true,
+      "detail": "differs at frame 2 (13590 pixels), frame 5 (12618 pixels), frame 0 (9331 pixels)"
+    },
+    {
+      "name": "the kept film of gears still shows the lesson",
+      "pass": true,
+      "detail": "4 frames, lowest PSNR 30.3 dB, at least 9.0 dB better than 0.7 s later"
+    },
+    {
+      "name": "the kept film of straightline still shows the lesson",
+      "pass": true,
+      "detail": "4 frames, lowest PSNR 30.6 dB, at least 7.3 dB better than 0.7 s later"
+    },
+    {
+      "name": "packed gears opens from disk and shows the same",
+      "pass": true,
+      "detail": "3 of 3 digests equal, 95 KB"
+    },
+    {
+      "name": "packed straightline opens from disk and shows the same",
+      "pass": true,
+      "detail": "3 of 3 digests equal, 86 KB"
+    },
+    {
+      "name": "exit codes: 0 pass, 1 fail, 2 needs review, 3 bad input",
+      "pass": true,
+      "detail": "good lesson, wrong model, no independent check, empty folder, no such command"
+    },
+    {
+      "name": "both lessons also satisfy the schema of the V14 package",
+      "pass": true,
+      "detail": "and so does its template; an empty input list does not"
+    },
+    {
+      "name": "V14 example: what it claims holds (model, readouts, drawing, seeking)",
+      "pass": true,
+      "detail": "26 pass, 9 fail, 1 unknown, 2 n/a"
+    },
+    {
+      "name": "V14 example: its known gaps are reported, not excused",
+      "pass": true,
+      "detail": "the text description says what the model says; every input changes the picture and a readout; follows the time contract; play moves, pause holds, restart returns to the start; a prediction comes before the reveal; every stage is reachable with the keyboard alone; the figure description changes with the state; reduced motion is honored; readable at 390 px: nothing overflows, overlaps or shrinks"
+    }
+  ],
+  "metrics": {
+    "chrome": "Chrome/158.0.8127.37",
+    "gears": {
+      "PASS": 57,
+      "FAIL": 0,
+      "UNKNOWN": 0,
+      "N/A": 0
+    },
+    "straightline": {
+      "PASS": 55,
+      "FAIL": 0,
+      "UNKNOWN": 0,
+      "N/A": 0
+    },
+    "film": {
+      "frames": 36,
+      "seconds": 179.012
+    },
+    "v14": {
+      "PASS": 26,
+      "FAIL": 9,
+      "UNKNOWN": 1,
+      "N/A": 2
+    },
+    "seconds": 1155,
+    "out_kb": 1879
+  },
+  "not_run": []
+}

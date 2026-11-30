@@ -1,4 +1,4 @@
-# Workflow 11: Spatial reconstruction
+# Workflow 13: Spatial reconstruction
 
 Reconstruct an authorized real place or object from photographs as a validated Gaussian splat, shown in a viewer that supports it.
 
@@ -47,7 +47,7 @@ Reconstruct an authorized real place or object from photographs as a validated G
 4. **Train.** `python train.py -s <location> --eval` holds out test views. Inputs wider than 1.6K pixels are downscaled automatically. On smaller GPUs, follow the FAQ: fewer iterations, a higher `--densify_grad_threshold`, a lower `--densify_until_iter`, `--data_device cpu`, `--test_iterations -1`. For large scenes, lower the position and scaling learning rates. Commands follow the pinned README; check the [guide](../repositories/gaussian-splatting.md).
 5. **Validate.** Render the held-out views and compute metrics with the repo's render and metrics scripts. Fly the viewer through the scene: look for floaters, holes, smeared thin parts and view-dependent color that flips. Crop or clean the PLY and record what was removed.
 6. **Deliver to a viewer.** Open the approved PLY in the chosen viewer on the target device. Record frame rate, load time and file size.
-7. **Convert only if required.** If a mesh is contractually needed, convert, then validate the mesh as in [workflow 9](3d-asset-factory.md). Record the losses: view-dependent effects (spherical harmonics) gone, thin and transparent parts degraded, holes where coverage was thin, scale checked against a measured reference.
+7. **Convert only if required.** If a mesh is contractually needed, convert, then validate the mesh as in [workflow 11](3d-asset-factory.md). Record the losses: view-dependent effects (spherical harmonics) gone, thin and transparent parts degraded, holes where coverage was thin, scale checked against a measured reference.
 
 ## Handoff contracts
 

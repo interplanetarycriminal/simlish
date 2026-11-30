@@ -1,0 +1,8 @@
+node v24.14.0 --check
+ok door.mjs
+ok page.mjs
+ok probe.mjs
+ok run-browser.mjs
+ok scene.mjs
+ok variants.mjs
+checked 6 modules, 0 errors

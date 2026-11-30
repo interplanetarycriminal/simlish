@@ -1,0 +1,347 @@
+{
+ "schema_version": "1.0",
+ "role": "integrator",
+ "step": "export",
+ "glb": "out/skerry.glb",
+ "glb_sha256": "7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d",
+ "glb_bytes": 1681932,
+ "glb_bytes_before_packing": 2086432,
+ "input": {
+  "animator_blend_sha256": "95dbf0a0c7073c93ada199cdea817e419d7506cecf42b6ff14d212fced0a11c9"
+ },
+ "sockets": {
+  "socket_lens": {
+   "translation_m": [
+    -0.0,
+    0.241,
+    0.19
+   ],
+   "rotation_xyzw": [
+    0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "socket_thruster_LL": {
+   "translation_m": [
+    -0.0,
+    0.18,
+    -0.0
+   ],
+   "rotation_xyzw": [
+    0.0,
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "socket_thruster_LR": {
+   "translation_m": [
+    -0.0,
+    0.18,
+    -0.0
+   ],
+   "rotation_xyzw": [
+    0.0,
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "socket_thruster_UL": {
+   "translation_m": [
+    -0.0,
+    0.18,
+    0.0
+   ],
+   "rotation_xyzw": [
+    -0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "socket_thruster_UR": {
+   "translation_m": [
+    0.0,
+    0.18,
+    -0.0
+   ],
+   "rotation_xyzw": [
+    0.0,
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "socket_embers": {
+   "translation_m": [
+    0.0,
+    0.179366,
+    -0.33008
+   ],
+   "rotation_xyzw": [
+    0.01408,
+    -0.0,
+    0.0,
+    0.999901
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "socket_contact_L": {
+   "translation_m": [
+    -0.0,
+    0.194387,
+    -0.139512
+   ],
+   "rotation_xyzw": [
+    2e-06,
+    -0.394804,
+    -0.918765,
+    0.0
+   ],
+   "scale": [
+    1.000006,
+    1.0,
+    1.000002
+   ]
+  },
+  "socket_contact_R": {
+   "translation_m": [
+    -0.0,
+    0.194387,
+    -0.139512
+   ],
+   "rotation_xyzw": [
+    -2e-06,
+    -0.394804,
+    -0.918765,
+    0.0
+   ],
+   "scale": [
+    1.000006,
+    1.0,
+    1.000001
+   ]
+  },
+  "socket_ground": {
+   "translation_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_xyzw": [
+    0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "exporter": "Khronos glTF Blender I/O v5.2.40",
+ "extensions_used": [
+  "KHR_materials_clearcoat",
+  "KHR_materials_emissive_strength",
+  "KHR_mesh_quantization"
+ ],
+ "merged_parts": {
+  "hips": [
+   "pelvis",
+   "tasset_center",
+   "tasset_side"
+  ],
+  "spine": [
+   "waist_bellows"
+  ],
+  "chest": [
+   "chest_emblem",
+   "chest_tower",
+   "gallery",
+   "pack_body",
+   "pack_embers",
+   "pack_grille",
+   "shoulder_stub_L",
+   "shoulder_stub_R",
+   "yoke_knuckles"
+  ],
+  "neck": [
+   "neck_bellows"
+  ],
+  "head": [
+   "helm_astragals",
+   "helm_bullseye",
+   "helm_bullseye_ring",
+   "helm_dish",
+   "helm_housing",
+   "helm_lens",
+   "helm_roof"
+  ],
+  "shutter_L": [
+   "shutter_L"
+  ],
+  "shutter_R": [
+   "shutter_R"
+  ],
+  "clavicle_L": [
+   "shoulder_bell_L"
+  ],
+  "upper_arm_L": [
+   "rerebrace_L",
+   "upper_core_L"
+  ],
+  "forearm_L": [
+   "elbow_ball_L",
+   "fore_core_L",
+   "forearm_bell_L"
+  ],
+  "hand_L": [
+   "hand_L"
+  ],
+  "fingers_L": [
+   "fingers_L"
+  ],
+  "thigh_L": [
+   "cuisse_L",
+   "hip_ball_L",
+   "thigh_core_L"
+  ],
+  "shin_L": [
+   "ankle_bellows_L",
+   "greave_L",
+   "knee_ball_L",
+   "knee_cap_L",
+   "shin_core_L"
+  ],
+  "foot_L": [
+   "boot_L"
+  ],
+  "clavicle_R": [
+   "shoulder_bell_R"
+  ],
+  "upper_arm_R": [
+   "rerebrace_R",
+   "upper_core_R"
+  ],
+  "forearm_R": [
+   "elbow_ball_R",
+   "fore_core_R",
+   "forearm_rope_R"
+  ],
+  "hand_R": [
+   "hand_R"
+  ],
+  "fingers_R": [
+   "fingers_R"
+  ],
+  "thigh_R": [
+   "cuisse_R",
+   "hip_ball_R",
+   "thigh_core_R"
+  ],
+  "shin_R": [
+   "ankle_bellows_R",
+   "greave_R",
+   "knee_ball_R",
+   "knee_cap_R",
+   "shin_core_R"
+  ],
+  "foot_R": [
+   "boot_R"
+  ],
+  "yoke_UL": [
+   "yoke_UL"
+  ],
+  "pod_UL": [
+   "pod_UL"
+  ],
+  "yoke_UR": [
+   "yoke_UR"
+  ],
+  "pod_UR": [
+   "pod_UR"
+  ],
+  "yoke_LL": [
+   "yoke_LL"
+  ],
+  "pod_LL": [
+   "pod_LL"
+  ],
+  "yoke_LR": [
+   "yoke_LR"
+  ],
+  "pod_LR": [
+   "pod_LR"
+  ]
+ },
+ "census": {
+  "nodes": 80,
+  "meshes": 29,
+  "mesh_nodes": 32,
+  "primitives_drawn": 111,
+  "triangles_stored": 48504,
+  "triangles_drawn": 56088,
+  "materials": 11,
+  "texture_bytes": {
+   "enamel_albedo": 15449,
+   "enamel_orm": 16707,
+   "weave_normal": 25664,
+   "hammer_normal": 5974,
+   "brass_orm": 37151,
+   "verdigris_albedo": 16034,
+   "verdigris_orm": 17837
+  },
+  "texture_bytes_total": 134816,
+  "joints": 38,
+  "animations": {
+   "hover": 4,
+   "landing": 3,
+   "liftoff": 3
+  }
+ },
+ "budget": {
+  "triangles_max": 60000,
+  "materials_max": 12,
+  "texture_bytes_max": 700000,
+  "texture_edge_max": 512,
+  "draw_calls_character_max": 120,
+  "bones_max": 48,
+  "glb_bytes_max": 1800000,
+  "scene_triangles_max": 120000,
+  "scene_draw_calls_max": 260
+ }
+}

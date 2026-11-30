@@ -43,7 +43,7 @@ npm install gsap
 | Primary | Animation, Frontend implementation |
 | Supporting | Video composition |
 
-Skip if your project requires an OSI-approved open-source license for every dependency; GSAP's standard license is a custom no-charge license. Consider [motion-canvas](motion-canvas.md), [react-bits](react-bits.md), [motion](motion.md), [theatre](theatre.md). Complementary tools include [hyperframes](hyperframes.md), [three-js](three-js.md), [huashu-motion](huashu-motion.md), [matter-js](matter-js.md), [motionmaxxing](motionmaxxing.md), [reanimate](reanimate.md).
+Skip if your project requires an OSI-approved open-source license for every dependency; GSAP's standard license is a custom no-charge license. Consider [motion-canvas](motion-canvas.md), [react-bits](react-bits.md), [motion](motion.md), [theatre](theatre.md), [lottie-web](lottie-web.md). Complementary tools include [hyperframes](hyperframes.md), [three-js](three-js.md), [huashu-motion](huashu-motion.md), [matter-js](matter-js.md), [motionmaxxing](motionmaxxing.md), [reanimate](reanimate.md), [motion-lab](motion-lab.md).
 
 kit/framecap seeks GSAP pages by pausing gsap.globalTimeline (tested). HyperFrames lists GSAP as an animation runtime; huashu-motion vendors GSAP.
 

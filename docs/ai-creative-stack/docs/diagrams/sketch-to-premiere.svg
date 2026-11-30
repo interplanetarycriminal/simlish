@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1284 886" role="img" aria-labelledby="title desc">
+<title id="title">Sketch to premiere</title><desc id="desc">Each artifact is versioned on its own with one owner. Mismatched views send you back to the geometry; frozen presets make renders repeatable.</desc>
+<style>
+svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:#152137} .sub{fill:#465773} .line{stroke:#62738d;fill:none;stroke-width:2} .dash{stroke-dasharray:6 5} .panel{fill:#fff;stroke:#d0d9e7} .lab{fill:#fbfcff} .arrow{fill:#62738d}
+@media(prefers-color-scheme:dark){.bg{fill:#101829} text{fill:#f2f5fb} .sub{fill:#c2cee1} .line{stroke:#a4b7d1} .panel{fill:#182439;stroke:#435570} .lab{fill:#101829} .arrow{fill:#a4b7d1}}
+</style>
+<defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path class="arrow" d="M0 0 7 3.5 0 7z"/></marker></defs>
+<rect width="1284" height="886" rx="22" class="bg"/>
+<text x="36" y="48" font-size="29" font-weight="750">Sketch to premiere</text>
+<text x="37" y="75" font-size="15" font-weight="450" class="sub">Each artifact is versioned on its own with one owner. Mismatched views send you back to the geometry; frozen presets make renders repeatable.</text>
+<path d="M266 180 V212 H454 V242" class="line" marker-end="url(#end)"/>
+<path d="M642 180 V212 H454 V242" class="line" marker-end="url(#end)"/>
+<path d="M1018 180 V212 H830 V242" class="line" marker-end="url(#end)"/>
+<path d="M454 316 V348 H642 V378" class="line" marker-end="url(#end)"/>
+<path d="M830 316 V348 H642 V378" class="line" marker-end="url(#end)"/>
+<path d="M642 452 V514" class="line" marker-end="url(#end)"/>
+<path d="M642 570 V632" class="line" marker-end="url(#end)"/>
+<path d="M642 706 V768" class="line" marker-end="url(#end)"/>
+<rect x="272" y="190" width="118" height="20" rx="5" class="lab"/><text x="278" y="204" font-size="12.5" font-weight="560" class="sub">shots and parts</text>
+<rect x="549" y="190" width="83" height="20" rx="5" class="lab"/><text x="555" y="204" font-size="12.5" font-weight="560" class="sub">dimensions</text>
+<rect x="836" y="219" width="225" height="20" rx="5" class="lab"/><text x="842" y="233" font-size="12.5" font-weight="560" class="sub">color, type, motion, materials</text>
+<rect x="702" y="326" width="118" height="20" rx="5" class="lab"/><text x="708" y="340" font-size="12.5" font-weight="560" class="sub">approved values</text>
+<rect x="648" y="475" width="111" height="20" rx="5" class="lab"/><text x="654" y="489" font-size="12.5" font-weight="560" class="sub">camera renders</text>
+<rect x="648" y="593" width="33" height="20" rx="5" class="lab"/><text x="654" y="607" font-size="12.5" font-weight="560" class="sub">yes</text>
+<rect x="648" y="729" width="140" height="20" rx="5" class="lab"/><text x="654" y="743" font-size="12.5" font-weight="560" class="sub">one final timeline</text>
+<rect x="116" y="108" width="300" height="72" rx="13" class="panel"/><rect x="128" y="132" width="7" height="24" rx="3.5" fill="#733ed0"/>
+<text x="144" y="140" font-size="16.5" font-weight="720">Board</text><text x="144" y="160" font-size="13" font-weight="450" class="sub">tldraw or a JSON shot manifest</text>
+<rect x="492" y="108" width="300" height="72" rx="13" class="panel"/><rect x="504" y="132" width="7" height="24" rx="3.5" fill="#596b84"/>
+<text x="520" y="140" font-size="16.5" font-weight="720">Evidence</text><text x="520" y="160" font-size="13" font-weight="450" class="sub">measurements, photos, scan</text>
+<rect x="868" y="108" width="300" height="72" rx="13" class="panel"/><rect x="880" y="132" width="7" height="24" rx="3.5" fill="#733ed0"/>
+<text x="896" y="140" font-size="16.5" font-weight="720">Design contract</text><text x="896" y="160" font-size="13" font-weight="450" class="sub">DESIGN.md tokens</text>
+<rect x="304" y="244" width="300" height="72" rx="13" class="panel"/><rect x="316" y="268" width="7" height="24" rx="3.5" fill="#a05212"/>
+<text x="332" y="276" font-size="16.5" font-weight="720">Semantic geometry</text><text x="332" y="296" font-size="13" font-weight="450" class="sub">named parts, measured room</text>
+<rect x="680" y="244" width="300" height="72" rx="13" class="panel"/><rect x="692" y="268" width="7" height="24" rx="3.5" fill="#2363cf"/>
+<text x="708" y="276" font-size="16.5" font-weight="720">Tunable parameters</text><text x="708" y="296" font-size="13" font-weight="450" class="sub">Tweakpane, frozen preset</text>
+<rect x="492" y="380" width="300" height="72" rx="13" class="panel"/><rect x="504" y="404" width="7" height="24" rx="3.5" fill="#a05212"/>
+<text x="520" y="412" font-size="16.5" font-weight="720">Renderer</text><text x="520" y="432" font-size="13" font-weight="450" class="sub">Three.js, Blender or vork</text>
+<rect x="492" y="516" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M508 534 L517 543 L508 552 L499 543Z" fill="#596b84"/>
+<text x="520" y="549" font-size="15.3" font-weight="720">Matched views fit the evidence?</text>
+<rect x="492" y="634" width="300" height="72" rx="13" class="panel"/><rect x="504" y="658" width="7" height="24" rx="3.5" fill="#087d73"/>
+<text x="520" y="666" font-size="16.5" font-weight="720">Film</text><text x="520" y="686" font-size="13" font-weight="450" class="sub">one director, one compositor</text>
+<rect x="492" y="770" width="300" height="72" rx="13" class="panel"/><rect x="504" y="794" width="7" height="24" rx="3.5" fill="#198047"/>
+<text x="520" y="802" font-size="16.5" font-weight="720">Premiere master</text><text x="520" y="822" font-size="13" font-weight="450" class="sub">reviewed frames and audio</text>
+</svg>

@@ -1,0 +1,43 @@
+{
+  "schema": "vfx-event-manifest",
+  "time_units": "seconds",
+  "root_motion_authority": "animation",
+  "events": [
+    {
+      "id": "thruster_glow",
+      "action": "lift_off",
+      "time": 0.35,
+      "socket": "socket_thruster_L",
+      "effect": "thruster_glow",
+      "lifecycle": "start",
+      "target_runtime": "three.js"
+    },
+    {
+      "id": "thruster_glow_end",
+      "action": "lift_off",
+      "time": 1.1,
+      "socket": "socket_thruster_L",
+      "effect": "thruster_glow",
+      "lifecycle": "stop",
+      "target_runtime": "three.js"
+    },
+    {
+      "id": "lantern_flare",
+      "action": "turn",
+      "time": 0.5,
+      "socket": "socket_lantern",
+      "effect": "flare",
+      "lifecycle": "oneshot",
+      "target_runtime": "three.js"
+    },
+    {
+      "id": "footstep",
+      "action": "walk",
+      "time": 0.25,
+      "socket": "socket_thruster_R",
+      "effect": "dust",
+      "lifecycle": "oneshot",
+      "target_runtime": "three.js"
+    }
+  ]
+}

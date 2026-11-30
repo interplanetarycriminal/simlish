@@ -28,7 +28,7 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="492" y="108" width="300" height="72" rx="13" class="panel"/><rect x="504" y="132" width="7" height="24" rx="3.5" fill="#596b84"/>
 <text x="520" y="140" font-size="16.5" font-weight="720">Visual reference</text><text x="520" y="160" font-size="13" font-weight="450" class="sub">authorized images or video</text>
 <rect x="304" y="244" width="300" height="72" rx="13" class="panel"/><rect x="316" y="268" width="7" height="24" rx="3.5" fill="#a05212"/>
-<text x="332" y="276" font-size="16.5" font-weight="720">Object geometry reconstruction</text><text x="332" y="296" font-size="13" font-weight="450" class="sub">SAM 3D, SF3D, TRELLIS.2, modelling</text>
+<text x="332" y="276" font-size="15.8" font-weight="720">Object geometry reconstruction</text><text x="332" y="296" font-size="13" font-weight="450" class="sub">SAM 3D, SF3D, TRELLIS.2, modelling</text>
 <rect x="680" y="244" width="300" height="72" rx="13" class="panel"/><rect x="692" y="268" width="7" height="24" rx="3.5" fill="#087d73"/>
 <text x="708" y="276" font-size="16.5" font-weight="720">Multi-view scene capture</text><text x="708" y="296" font-size="13" font-weight="450" class="sub">many overlapping photos</text>
 <rect x="304" y="380" width="300" height="72" rx="13" class="panel"/><rect x="316" y="404" width="7" height="24" rx="3.5" fill="#a05212"/>
@@ -38,7 +38,7 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="304" y="516" width="300" height="72" rx="13" class="panel"/><rect x="316" y="540" width="7" height="24" rx="3.5" fill="#a05212"/>
 <text x="332" y="548" font-size="16.5" font-weight="720">Topology and UVs</text><text x="332" y="568" font-size="13" font-weight="450" class="sub">retopology, unwrap</text>
 <rect x="680" y="516" width="300" height="72" rx="13" class="panel"/><rect x="692" y="540" width="7" height="24" rx="3.5" fill="#087d73"/>
-<text x="708" y="548" font-size="16.5" font-weight="720">Gaussian Splatting optimization</text><text x="708" y="568" font-size="13" font-weight="450" class="sub">GPU training</text>
+<text x="708" y="548" font-size="15.3" font-weight="720">Gaussian Splatting optimization</text><text x="708" y="568" font-size="13" font-weight="450" class="sub">GPU training</text>
 <rect x="304" y="652" width="300" height="72" rx="13" class="panel"/><rect x="316" y="676" width="7" height="24" rx="3.5" fill="#a05212"/>
 <text x="332" y="684" font-size="16.5" font-weight="720">Materials and optional rig</text><text x="332" y="704" font-size="13" font-weight="450" class="sub">PBR maps, skeleton</text>
 <rect x="680" y="652" width="300" height="72" rx="13" class="panel"/><rect x="692" y="676" width="7" height="24" rx="3.5" fill="#087d73"/>
@@ -48,5 +48,5 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="492" y="788" width="300" height="72" rx="13" class="panel"/><rect x="504" y="812" width="7" height="24" rx="3.5" fill="#198047"/>
 <text x="520" y="820" font-size="16.5" font-weight="720">Compatible splat viewer</text><text x="520" y="840" font-size="13" font-weight="450" class="sub">not a mesh renderer</text>
 <rect x="868" y="788" width="300" height="72" rx="13" class="panel"/><rect x="880" y="812" width="7" height="24" rx="3.5" fill="#bf315c"/>
-<text x="896" y="820" font-size="16.5" font-weight="720">Optional verified mesh conversion</text><text x="896" y="840" font-size="13" font-weight="450" class="sub">lossy; result re-enters as a mesh</text>
+<text x="896" y="820" font-size="14.3" font-weight="720">Optional verified mesh conversion</text><text x="896" y="840" font-size="13" font-weight="450" class="sub">lossy; result re-enters as a mesh</text>
 </svg>

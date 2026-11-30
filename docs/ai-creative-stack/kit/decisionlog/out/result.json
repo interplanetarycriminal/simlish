@@ -120,7 +120,7 @@
   {
    "check": "verify passes on clean log",
    "pass": true,
-   "detail": "OK 9 records, head 8fc50a4c6d30d1eccf127a176115260d168fbb13e5363fe002822c4e3a9fa0bc"
+   "detail": "OK 9 records, head b7df71c910d95fd01fa3c6c1b25a010e5ab59e89836798cdd94bb83674a46517"
   },
   {
    "check": "verify fails on edited content",
@@ -165,7 +165,7 @@
   {
    "check": "compact removes redacted text from disk",
    "pass": true,
-   "detail": "compacted D-0003; chain verifies; head 281706cd010bf7a6c39543b987751a32df4fb70af70fcd9df3fa3960282f4f9a"
+   "detail": "compacted D-0003; chain verifies; head 1919dd2f35fab7ecc15f5cd6a8b87164080dedec8d23d0eb1d071013eed7af89"
   },
   {
    "check": "checkpoint entry appended",
@@ -175,7 +175,7 @@
   {
    "check": "verify passes after compact",
    "pass": true,
-   "detail": "OK 11 records, head 281706cd010bf7a6c39543b987751a32df4fb70af70fcd9df3fa3960282f4f9a"
+   "detail": "OK 11 records, head 1919dd2f35fab7ecc15f5cd6a8b87164080dedec8d23d0eb1d071013eed7af89"
   },
   {
    "check": "history untouched by compact",

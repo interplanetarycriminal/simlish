@@ -68,7 +68,7 @@ hf download --repo-type model --local-dir checkpoints/hf-download --max-workers 
 | Primary | Image-to-3D, Spatial reconstruction |
 | Supporting | Texturing |
 
-Skip when you have less than 32 GB of VRAM, no Linux box, or no object mask; SAM 3D Objects needs all three. Consider [stable-fast-3d](stable-fast-3d.md), [trellis-2](trellis-2.md), [comfyui-3d-pack](comfyui-3d-pack.md). Complementary tools include [gaussian-splatting](gaussian-splatting.md), [three-js](three-js.md), [blender-mcp](blender-mcp.md), [meshanything-v2](meshanything-v2.md), [unirig](unirig.md).
+Skip when you have less than 32 GB of VRAM, no Linux box, or no object mask; SAM 3D Objects needs all three. Consider [stable-fast-3d](stable-fast-3d.md), [trellis-2](trellis-2.md), [comfyui-3d-pack](comfyui-3d-pack.md), [hunyuan3d-2-1](hunyuan3d-2-1.md), [triposg](triposg.md). Complementary tools include [gaussian-splatting](gaussian-splatting.md), [three-js](three-js.md), [blender-mcp](blender-mcp.md), [meshanything-v2](meshanything-v2.md), [unirig](unirig.md).
 
 No native integration with catalogue peers is asserted. Examples using another tool are proposed handoffs.
 

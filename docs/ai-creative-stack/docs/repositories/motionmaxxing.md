@@ -53,7 +53,7 @@ bash ~/.claude/skills/motionmaxxing/install.sh
 | Primary | Video composition, Animation, Creative direction |
 | Supporting | Design critique, Shot planning, 3D rendering, Visual effects |
 
-Skip when you need a commercial product that lets end users build animations, unless GSAP's Standard License terms are cleared, because GSAP is vendored under its own non-open license. Consider [remotion](remotion.md), [motion-canvas](motion-canvas.md), [huashu-motion](huashu-motion.md), [remotion-skills](remotion-skills.md). Complementary tools include [gsap](gsap.md), [three-js](three-js.md), [ffmpeg](ffmpeg.md), [hyperframes](hyperframes.md).
+Skip when you need a commercial product that lets end users build animations, unless GSAP's Standard License terms are cleared, because GSAP is vendored under its own non-open license. Consider [remotion](remotion.md), [motion-canvas](motion-canvas.md), [huashu-motion](huashu-motion.md), [remotion-skills](remotion-skills.md), [cinetic](cinetic.md), [mg-styles-15](mg-styles-15.md). Complementary tools include [gsap](gsap.md), [three-js](three-js.md), [ffmpeg](ffmpeg.md), [hyperframes](hyperframes.md).
 
 ## Craft notes
 

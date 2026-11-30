@@ -16,7 +16,7 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <path d="M372 860 V922" class="line" marker-end="url(#end)"/>
 <path d="M522 960 H558 V416 H524" class="line dash" marker-end="url(#end)"/>
 <rect x="378" y="883" width="126" height="20" rx="5" class="lab"/><text x="384" y="897" font-size="12.5" font-weight="560" class="sub">files + manifest</text>
-<rect x="526" y="937" width="55" height="20" rx="5" class="lab"/><text x="532" y="951" font-size="12.5" font-weight="560" class="sub">reject</text>
+<rect x="526" y="968" width="55" height="20" rx="5" class="lab"/><text x="532" y="982" font-size="12.5" font-weight="560" class="sub">reject</text>
 <rect x="222" y="108" width="300" height="72" rx="13" class="panel"/><rect x="234" y="132" width="7" height="24" rx="3.5" fill="#596b84"/>
 <text x="250" y="140" font-size="16.5" font-weight="720">Approved workflow definition</text><text x="250" y="160" font-size="13" font-weight="450" class="sub">JSON, seeds, parameters</text>
 <rect x="222" y="244" width="300" height="72" rx="13" class="panel"/><rect x="234" y="268" width="7" height="24" rx="3.5" fill="#596b84"/>

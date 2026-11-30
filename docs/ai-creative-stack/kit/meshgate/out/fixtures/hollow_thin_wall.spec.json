@@ -1,0 +1,14 @@
+{
+  "asset_id": "hollow-0.4mm",
+  "profile": "closed",
+  "bounds_m": [
+    0.02,
+    0.02,
+    0.02
+  ],
+  "tolerance_abs_m": 1e-06,
+  "expected_components": 2,
+  "min_wall_m": 0.001,
+  "metres_per_unit": 1.0,
+  "expected_volume_m3": 9.221120000000029e-07
+}

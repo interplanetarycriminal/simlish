@@ -2,7 +2,7 @@
 
 Use for building and exporting complete 2D and 3D games from one editor to desktop, mobile and web targets.
 
-> #42 · Game development · Source E (games) · smoke test: **not run**
+> #42 · Game development · Source E (games), also listed in Source M (character studio, V10) · smoke test: **not run**
 
 ## Evidence and maintenance
 
@@ -55,7 +55,7 @@ No install command is documented upstream. Follow the pinned documentation.
 | Primary | Game engine |
 | Supporting | Physics, 3D rendering, Animation, Level design, Game audio, Prototyping |
 
-Skip when the game must run as a small embeddable web bundle inside an existing JS site; Phaser or Babylon.js fit that better. Consider [bevy](bevy.md), [phaser](phaser.md), [babylonjs](babylonjs.md). Complementary tools include [godot-mcp](godot-mcp.md), [jolt-physics](jolt-physics.md), [pixelorama](pixelorama.md), [blockbench](blockbench.md), [ldtk](ldtk.md), [ink](ink.md), [nakama](nakama.md), [colyseus](colyseus.md), [jsfxr](jsfxr.md), [blender-mcp](blender-mcp.md), [pixelfx](pixelfx.md).
+Skip when the game must run as a small embeddable web bundle inside an existing JS site; Phaser or Babylon.js fit that better. Consider [bevy](bevy.md), [phaser](phaser.md), [babylonjs](babylonjs.md), [unreal-engine](unreal-engine.md). Complementary tools include [godot-mcp](godot-mcp.md), [jolt-physics](jolt-physics.md), [pixelorama](pixelorama.md), [blockbench](blockbench.md), [ldtk](ldtk.md), [ink](ink.md), [nakama](nakama.md), [colyseus](colyseus.md), [jsfxr](jsfxr.md), [blender-mcp](blender-mcp.md), [pixelfx](pixelfx.md), [effekseer](effekseer.md), [gamerig](gamerig.md), [gltf-blender-io](gltf-blender-io.md).
 
 - Changing physics/3d/physics_engine requires a restart; DEFAULT still maps to GodotPhysics3D for projects not created by the editor.
 

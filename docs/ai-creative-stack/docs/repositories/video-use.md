@@ -2,7 +2,7 @@
 
 Use for agent-driven shell editing with approved transcription access.
 
-> #21 · Video composition and post-production · Source B · smoke test: **not run**
+> #21 · Video composition and post-production · Source B, also listed in Source G (visual and spatial production) · smoke test: **not run**
 
 ## Evidence and maintenance
 
@@ -50,7 +50,7 @@ uv sync
 | Primary | Video editing |
 | Supporting | Media processing |
 
-Skip if speech data cannot be submitted to a remote provider. Consider [scarlet](scarlet.md). Complementary tools include [ffmpeg](ffmpeg.md), [hyperframes](hyperframes.md), [remotion](remotion.md), [video-shotcraft](video-shotcraft.md).
+Skip if speech data cannot be submitted to a remote provider. Consider [scarlet](scarlet.md), [auto-editor](auto-editor.md), [motion-lab](motion-lab.md), [video-motion-craft](video-motion-craft.md). Complementary tools include [ffmpeg](ffmpeg.md), [hyperframes](hyperframes.md), [remotion](remotion.md), [video-shotcraft](video-shotcraft.md).
 
 The pinned README documents FFmpeg processing and animation overlays generated with HyperFrames or Remotion.
 

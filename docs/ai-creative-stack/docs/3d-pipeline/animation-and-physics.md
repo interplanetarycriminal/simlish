@@ -69,3 +69,9 @@ When the deliverable is film rather than a live scene:
 ## Acceptance
 
 Floor: clips play, seek and repeat in the consumer; names and durations match the manifest; bakes are on disk with recorded versions. Reflex: no constraint, driver or live simulation left unbaked in a delivery file. Record evidence with the [quality gates](../../QUALITY_GATES.md).
+
+## Secondary motion and effects since V9
+
+- Cloaks, tails and hair: one authority per chain. [kit/springbake](../../kit/springbake/README.md) bakes a deterministic chain to a clip; live response belongs to the engine. See [cloaks and secondary motion](../blender-technical-artistry/cloaks-and-secondary-motion.md).
+- Body motion: hand keys, MoMask, 4D-Humans, FreeMoCap or Rokoko, one per action. See [motion sources](../character-studio/motion-sources.md).
+- Particles: native runtime particles first; [Effekseer](../repositories/effekseer.md) when a designer needs an editor and a runtime exists for the target; [Taichi](../repositories/taichi.md) for a custom simulation behind a fixed-step cache.

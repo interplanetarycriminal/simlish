@@ -1,0 +1,991 @@
+{
+ "tool": "retarget",
+ "pass": true,
+ "checks": [
+  {
+   "name": "quaternion_math_matches_scipy",
+   "pass": true,
+   "detail": "matrices and six Euler orders, worst 1.7e-14"
+  },
+  {
+   "name": "two_bone_ik_hits_target",
+   "pass": true,
+   "detail": "300 random limbs: target 1.1e-16 m, lengths 7.8e-16 m, knee against the law of cosines 6.3e-15 rad"
+  },
+  {
+   "name": "two_bone_ik_reports_out_of_reach",
+   "pass": true,
+   "detail": "smallest reported miss 0.43 m"
+  },
+  {
+   "name": "source_contacts_are_exact",
+   "pass": true,
+   "detail": "feet move at most 1.3e-15 m inside the stated contacts, at 240 fps"
+  },
+  {
+   "name": "bvh_readers_match_closed_form",
+   "pass": true,
+   "detail": "4 unit, axis, handedness and Euler conventions: solver reader 5.0e-08 m, checker reader 5.0e-08 m"
+  },
+  {
+   "name": "closed_form_retarget",
+   "pass": true,
+   "detail": "source proportions at 1.0, 1.5 and 0.4 scale, T-pose and A-pose, arbitrary bone axes, 3 motions: GLB 2.2e-07 m, BVH 9.9e-07 m from scale x source"
+  },
+  {
+   "name": "same_bake_from_every_convention",
+   "pass": true,
+   "detail": "4 encodings of one motion onto hero: largest difference 2.9e-07 m, all PASS"
+  },
+  {
+   "name": "resampling_matches_scipy_and_truth",
+   "pass": true,
+   "detail": "walk 30 to 24: 1e-07 m from scipy, 4.2 mm from the exact motion (nearest frame: 67); walk 30 to 60: 2e-07 m from scipy, 5.8 mm from the exact motion (nearest frame: 70); turn 30 to 24: 8e-08 m from scipy, 2.5 mm from the exact motion (nearest frame: 20); turn 30 to 60: 7e-08 m from scipy, 2.8 mm from the exact motion (nearest frame: 20)"
+  },
+  {
+   "name": "source_rest_pose_does_not_matter",
+   "pass": true,
+   "detail": "T-pose offsets, A-pose offsets and a reference frame give the same joints on hero within 2.6e-08 m"
+  },
+  {
+   "name": "arm_angles_match_the_formula",
+   "pass": true,
+   "detail": "hero's A-pose arms against the swing and bend formulas: worst 0.0000 deg"
+  },
+  {
+   "name": "contact_detector_against_truth",
+   "pass": true,
+   "detail": "walk: overlap 0.950, edges within 1 frames; wave: overlap 1.000, edges within 0 frames; turn: overlap 0.883, edges within 1 frames"
+  },
+  {
+   "name": "joint_track_matches_bvh",
+   "pass": true,
+   "detail": "bone directions within 0.0092 deg of the BVH route, torso exact; twist is not recovered: {'pelvis': 0.0, 'spine_02': 0.0, 'thigh_l': 8.63, 'upperarm_r': 26.0, 'foot_l': 3.16}; overall PASS []"
+  },
+  {
+   "name": "positions_have_no_toe_rotation",
+   "pass": true,
+   "detail": "without flattening the toes go 41.17 mm into the floor and the gate fails; with it 0.06 mm"
+  },
+  {
+   "name": "clean_bakes_pass_every_check",
+   "pass": true,
+   "detail": "18 of 18 bakes clean (2 rigs, 3 motions, 30 to 30, 30 to 24, 60 to 30)"
+  },
+  {
+   "name": "locking_removes_slide",
+   "pass": true,
+   "detail": "hero walk 5.14 to 0 mm; hero wave 3.31 to 0 mm; hero turn 7.51 to 0 mm; bean walk 9.87 to 0.78 mm; bean wave 7.96 to 0 mm; bean turn 43.92 to 0 mm"
+  },
+  {
+   "name": "locking_leaves_the_upper_body_alone",
+   "pass": true,
+   "detail": "arms, torso, head, feet within 0.01 deg of the source in every locked bake"
+  },
+  {
+   "name": "pelvis_lowers_when_a_foot_is_out_of_reach",
+   "pass": true,
+   "detail": "root scale 1.5 instead of 1.148: pelvis drops up to 309 mm, unreached 0.00 mm, slide 0.0 mm; the gate still fails root_scale"
+  },
+  {
+   "name": "big_feet_need_a_tilt_gain",
+   "pass": true,
+   "detail": "without tilt_gain the bean's feet go 46.04 mm into the floor and the gate fails; with 0.3 1.24 mm"
+  },
+  {
+   "name": "bean_without_lock_fails_the_gate",
+   "pass": true,
+   "detail": "walk 4.1 percent of leg, wave 3.3 percent of leg, turn 18.2 percent of leg"
+  },
+  {
+   "name": "target_glb_is_preserved",
+   "pass": true,
+   "detail": "160464 original bytes unchanged, nodes, meshes, skins and materials unchanged, one clip added"
+  },
+  {
+   "name": "clips_accumulate",
+   "pass": true,
+   "detail": "a second bake onto the baked file keeps both clips: ['walk', 'wave']"
+  },
+  {
+   "name": "manifests_match_the_v8_contract",
+   "pass": true,
+   "detail": "12 manifests against registry/contracts/performance-manifest.schema.json, hashes and frame counts recomputed; 4 planted errors give 4"
+  },
+  {
+   "name": "manifest_contacts_match_truth",
+   "pass": true,
+   "detail": "start and end frames of every toe contact longer than 0.1 s within 0.8 frames of the generator's times"
+  },
+  {
+   "name": "root_transform_is_recorded",
+   "pass": true,
+   "detail": "scale 0.293937 (leg ratio 0.293937), offset [0.0, 0.036485, 0.0] (expected height 0.03649)"
+  },
+  {
+   "name": "rest_offsets_are_recorded",
+   "pass": true,
+   "detail": "upperarm.L 50.0 deg, quaternion [0.0, 0.0, 0.422618, 0.906308]"
+  },
+  {
+   "name": "explicit_rest_offset",
+   "pass": true,
+   "detail": "stated 50 deg offset reproduces the automatic bake (0.0e+00); a 20 deg offset moves a joint by 160 mm"
+  },
+  {
+   "name": "planted_swapped_left_right_hero",
+   "pass": true,
+   "detail": "caught by facing, laterality, rest_alignment, contact_timing"
+  },
+  {
+   "name": "planted_swapped_left_right_bean",
+   "pass": true,
+   "detail": "caught by facing, laterality, rest_alignment, contact_timing"
+  },
+  {
+   "name": "planted_swapped_arms_only",
+   "pass": true,
+   "detail": "caught by laterality, rest_alignment"
+  },
+  {
+   "name": "planted_sides_named_backwards",
+   "pass": true,
+   "detail": "caught by facing, laterality"
+  },
+  {
+   "name": "planted_wrong_up_axis",
+   "pass": true,
+   "detail": "caught by source_upright, pose_error, joint_flips, ground_penetration"
+  },
+  {
+   "name": "planted_wrong_up_axis_bean",
+   "pass": true,
+   "detail": "caught by source_upright, facing, laterality, rest_alignment, pose_error, foot_slide, contact_timing, ground_penetration"
+  },
+  {
+   "name": "planted_facing_backwards",
+   "pass": true,
+   "detail": "caught by facing, laterality, rest_alignment, joint_limits, contact_timing"
+  },
+  {
+   "name": "planted_mirrored_handedness",
+   "pass": true,
+   "detail": "caught by facing, laterality, rest_alignment, contact_timing"
+  },
+  {
+   "name": "planted_cm_treated_as_m",
+   "pass": true,
+   "detail": "caught by source_stature"
+  },
+  {
+   "name": "planted_cm_treated_as_m_no_root_scale",
+   "pass": true,
+   "detail": "caught by source_stature, root_scale, root_drift, foot_slide, contact_timing, contact_float"
+  },
+  {
+   "name": "planted_missing_root_scale_hero",
+   "pass": true,
+   "detail": "caught by root_scale, root_drift, foot_slide, ground_penetration"
+  },
+  {
+   "name": "planted_missing_root_scale_bean",
+   "pass": true,
+   "detail": "caught by root_scale, root_drift, foot_slide, contact_timing, contact_float"
+  },
+  {
+   "name": "planted_quaternion_sign_flip",
+   "pass": true,
+   "detail": "caught by quaternion_continuity"
+  },
+  {
+   "name": "planted_joint_flipped_180",
+   "pass": true,
+   "detail": "caught by quaternion_continuity, pose_error, joint_flips, jitter"
+  },
+  {
+   "name": "planted_small_twist_on_one_shin",
+   "pass": true,
+   "detail": "caught by pose_error, bvh_matches_glb"
+  },
+  {
+   "name": "planted_arm_off_by_1_5_degrees",
+   "pass": true,
+   "detail": "caught by pose_error"
+  },
+  {
+   "name": "planted_jitter_on_the_head",
+   "pass": true,
+   "detail": "caught by pose_error, joint_flips, jitter"
+  },
+  {
+   "name": "planted_non_unit_quaternion",
+   "pass": true,
+   "detail": "caught by keys_valid"
+  },
+  {
+   "name": "planted_frame_time_inverted",
+   "pass": true,
+   "detail": "caught by source_frame_rate"
+  },
+  {
+   "name": "planted_declared_60_on_a_30_fps_file",
+   "pass": true,
+   "detail": "caught by source_frame_rate"
+  },
+  {
+   "name": "planted_time_mirrored_hero_walk",
+   "pass": true,
+   "detail": "caught by timing, pose_error, root_drift, foot_slide, contact_timing, contact_float"
+  },
+  {
+   "name": "planted_time_mirrored_bean_turn",
+   "pass": true,
+   "detail": "caught by timing, pose_error, root_drift, foot_slide, contact_timing, contact_float"
+  },
+  {
+   "name": "planted_keys_written_at_24_fps",
+   "pass": true,
+   "detail": "caught by timing, pose_error, root_drift, foot_slide, contact_timing, contact_float"
+  },
+  {
+   "name": "planted_stretched_forearm",
+   "pass": true,
+   "detail": "caught by keys_valid, bone_lengths"
+  },
+  {
+   "name": "planted_sunk_into_the_floor_hero",
+   "pass": true,
+   "detail": "caught by ground_penetration"
+  },
+  {
+   "name": "planted_floating_hero",
+   "pass": true,
+   "detail": "caught by contact_float"
+  },
+  {
+   "name": "planted_sunk_into_the_floor_bean",
+   "pass": true,
+   "detail": "caught by ground_penetration"
+  },
+  {
+   "name": "planted_floating_bean",
+   "pass": true,
+   "detail": "caught by contact_float"
+  },
+  {
+   "name": "planted_root_drifts_sideways",
+   "pass": true,
+   "detail": "caught by root_drift, foot_slide"
+  },
+  {
+   "name": "planted_loop_seam_pops",
+   "pass": true,
+   "detail": "caught by pose_error, joint_flips, jitter, loop_seam"
+  },
+  {
+   "name": "planted_bvh_differs_from_glb",
+   "pass": true,
+   "detail": "caught by bvh_matches_glb"
+  },
+  {
+   "name": "planted_rig_saved_in_a_pose",
+   "pass": true,
+   "detail": "caught by rest_is_bind_pose"
+  },
+  {
+   "name": "planted_thigh_and_shin_swapped",
+   "pass": true,
+   "detail": "caught by facing, map_hierarchy, rest_alignment, pose_error, joint_limits, jitter, root_drift, foot_slide, contact_timing, contact_float"
+  },
+  {
+   "name": "planted_knee_bent_backwards",
+   "pass": true,
+   "detail": "caught by pose_error, joint_limits, joint_flips, jitter"
+  },
+  {
+   "name": "planted_consent_withdrawn",
+   "pass": true,
+   "detail": "caught by rights"
+  },
+  {
+   "name": "every_planted_failure_caught",
+   "pass": true,
+   "detail": "35 of 35"
+  },
+  {
+   "name": "exit_codes_0_1_2",
+   "pass": true,
+   "detail": "clean 0, no lock 1, consent unknown 2"
+  },
+  {
+   "name": "check_command_gates_a_foreign_bake",
+   "pass": true,
+   "detail": "exit 1"
+  },
+  {
+   "name": "missing_legs_are_unknown_not_pass",
+   "pass": true,
+   "detail": "exit 2, UNKNOWN: source_upright, facing, joint_limits, root_scale, root_drift, foot_slide, contact_timing, ground_penetration, contact_float"
+  },
+  {
+   "name": "bad_input_exits_3",
+   "pass": true,
+   "detail": "14 of 14"
+  },
+  {
+   "name": "clip_range",
+   "pass": true,
+   "detail": "1.0 to 2.0 s cut from the walk equals frames 30 to 60 of the full bake within 0.000 mm, loop seam 0.0 deg"
+  },
+  {
+   "name": "blender_agrees",
+   "pass": true,
+   "detail": "Blender 5.2.2 LTS, clip names kept: hero walk GLB 0.012 mm, BVH 0.001 mm; bean turn GLB 0.000 mm, BVH 0.001 mm; hero wave GLB 0.012 mm, BVH 0.001 mm"
+  },
+  {
+   "name": "three_js_agrees",
+   "pass": true,
+   "detail": "Chrome/158.0.8127.37: 6 takes at 3 times, joints 0.0000 mm, skinned vertices 0.0000 mm"
+  },
+  {
+   "name": "viewer_renders",
+   "pass": true,
+   "detail": "five views, gray spread 37.3 to 64.0, no sideways scroll at 390 px"
+  },
+  {
+   "name": "contact_sheets_show_a_figure_in_every_tile",
+   "pass": true,
+   "detail": "{'sheet_hero_walk.png': (0.065, 149651), 'sheet_bean_walk.png': (0.065, 163700), 'sheet_bean_turn.png': (0.061, 126650), 'sheet_hero_wave.png': (0.073, 100118)}"
+  },
+  {
+   "name": "outputs_small_and_portable",
+   "pass": true,
+   "detail": "1.90 MB in out/, no absolute paths"
+  }
+ ],
+ "numbers": {
+  "closed_form_max_error_m": {
+   "glb": 2.1945452299831913e-07,
+   "bvh": 9.878457657430673e-07
+  },
+  "resampling_mm": {
+   "walk 30 to 24": {
+    "against_exact_motion": 4.21,
+    "nearest_frame_would_give": 67.42
+   },
+   "walk 30 to 60": {
+    "against_exact_motion": 5.77,
+    "nearest_frame_would_give": 69.68
+   },
+   "turn 30 to 24": {
+    "against_exact_motion": 2.47,
+    "nearest_frame_would_give": 20.3
+   },
+   "turn 30 to 60": {
+    "against_exact_motion": 2.78,
+    "nearest_frame_would_give": 20.3
+   }
+  },
+  "joint_track_orientation_error_deg": {
+   "pelvis": 0.0,
+   "spine_02": 0.0,
+   "thigh_l": 8.63,
+   "upperarm_r": 26.0,
+   "foot_l": 3.16
+  },
+  "joint_track_toe_penetration_mm": {
+   "toes_follow_foot": 41.17,
+   "toes_flattened": 0.06
+  },
+  "foot_slide_analytic_contacts": {
+   "hero walk": {
+    "leg_mm": 941,
+    "no_lock": {
+     "contacts": 13,
+     "max_mm": 5.14,
+     "mean_mm": 4.81,
+     "mean_path_mm": 8.8
+    },
+    "locked": {
+     "contacts": 13,
+     "max_mm": 0.0,
+     "mean_mm": 0.0,
+     "mean_path_mm": 0.0
+    },
+    "penetration_mm": [
+     8.8,
+     0.04
+    ],
+    "pelvis_drop_mm": 0.0,
+    "leg_change_deg_max": 1.8291
+   },
+   "hero wave": {
+    "leg_mm": 941,
+    "no_lock": {
+     "contacts": 4,
+     "max_mm": 3.31,
+     "mean_mm": 3.29,
+     "mean_path_mm": 7.23
+    },
+    "locked": {
+     "contacts": 4,
+     "max_mm": 0.0,
+     "mean_mm": 0.0,
+     "mean_path_mm": 0.0
+    },
+    "penetration_mm": [
+     0.31,
+     0.0
+    ],
+    "pelvis_drop_mm": 0.0,
+    "leg_change_deg_max": 0.1858
+   },
+   "hero turn": {
+    "leg_mm": 941,
+    "no_lock": {
+     "contacts": 24,
+     "max_mm": 7.51,
+     "mean_mm": 6.5,
+     "mean_path_mm": 9.08
+    },
+    "locked": {
+     "contacts": 24,
+     "max_mm": 0.0,
+     "mean_mm": 0.0,
+     "mean_path_mm": 0.0
+    },
+    "penetration_mm": [
+     1.07,
+     0.0
+    ],
+    "pelvis_drop_mm": 0.0,
+    "leg_change_deg_max": 2.4833
+   },
+   "bean walk": {
+    "leg_mm": 241,
+    "no_lock": {
+     "contacts": 13,
+     "max_mm": 9.87,
+     "mean_mm": 9.08,
+     "mean_path_mm": 10.86
+    },
+    "locked": {
+     "contacts": 13,
+     "max_mm": 0.78,
+     "mean_mm": 0.36,
+     "mean_path_mm": 0.36
+    },
+    "penetration_mm": [
+     1.24,
+     0.0
+    ],
+    "pelvis_drop_mm": 0.0,
+    "leg_change_deg_max": 7.7348
+   },
+   "bean wave": {
+    "leg_mm": 241,
+    "no_lock": {
+     "contacts": 4,
+     "max_mm": 7.96,
+     "mean_mm": 7.96,
+     "mean_path_mm": 15.93
+    },
+    "locked": {
+     "contacts": 4,
+     "max_mm": 0.0,
+     "mean_mm": 0.0,
+     "mean_path_mm": 0.0
+    },
+    "penetration_mm": [
+     1.99,
+     0.0
+    ],
+    "pelvis_drop_mm": 0.0,
+    "leg_change_deg_max": 4.1246
+   },
+   "bean turn": {
+    "leg_mm": 241,
+    "no_lock": {
+     "contacts": 24,
+     "max_mm": 43.92,
+     "mean_mm": 33.98,
+     "mean_path_mm": 34.6
+    },
+    "locked": {
+     "contacts": 24,
+     "max_mm": 0.0,
+     "mean_mm": 0.0,
+     "mean_path_mm": 0.0
+    },
+    "penetration_mm": [
+     0.02,
+     0.0
+    ],
+    "pelvis_drop_mm": 0.0,
+    "leg_change_deg_max": 12.2689
+   }
+  },
+  "bean_full_foot_tilt_penetration_mm": 46.04,
+  "cm_as_m_other_checks_failed": [],
+  "missing_root_scale_hero_slide_mm": 83.89,
+  "missing_root_scale_bean_slide_mm": 412.28,
+  "blender_first_frame": {
+   "hero walk": {
+    "glb": 0,
+    "bvh": 1
+   },
+   "bean turn": {
+    "glb": 0,
+    "bvh": 1
+   },
+   "hero wave": {
+    "glb": 0,
+    "bvh": 1
+   }
+  },
+  "viewer_overflow_at_390px": false
+ },
+ "planted": [
+  {
+   "name": "swapped_left_right_hero",
+   "expected": [
+    "laterality",
+    "contact_timing"
+   ],
+   "failed": [
+    "facing",
+    "laterality",
+    "rest_alignment",
+    "contact_timing"
+   ],
+   "caught": true
+  },
+  {
+   "name": "swapped_left_right_bean",
+   "expected": [
+    "laterality",
+    "contact_timing"
+   ],
+   "failed": [
+    "facing",
+    "laterality",
+    "rest_alignment",
+    "contact_timing"
+   ],
+   "caught": true
+  },
+  {
+   "name": "swapped_arms_only",
+   "expected": [
+    "laterality",
+    "rest_alignment"
+   ],
+   "failed": [
+    "laterality",
+    "rest_alignment"
+   ],
+   "caught": true
+  },
+  {
+   "name": "sides_named_backwards",
+   "expected": [
+    "laterality"
+   ],
+   "failed": [
+    "facing",
+    "laterality"
+   ],
+   "caught": true
+  },
+  {
+   "name": "wrong_up_axis",
+   "expected": [
+    "source_upright"
+   ],
+   "failed": [
+    "source_upright",
+    "pose_error",
+    "joint_flips",
+    "ground_penetration"
+   ],
+   "caught": true
+  },
+  {
+   "name": "wrong_up_axis_bean",
+   "expected": [
+    "source_upright"
+   ],
+   "failed": [
+    "source_upright",
+    "facing",
+    "laterality",
+    "rest_alignment",
+    "pose_error",
+    "foot_slide",
+    "contact_timing",
+    "ground_penetration"
+   ],
+   "caught": true
+  },
+  {
+   "name": "facing_backwards",
+   "expected": [
+    "facing"
+   ],
+   "failed": [
+    "facing",
+    "laterality",
+    "rest_alignment",
+    "joint_limits",
+    "contact_timing"
+   ],
+   "caught": true
+  },
+  {
+   "name": "mirrored_handedness",
+   "expected": [
+    "facing",
+    "laterality"
+   ],
+   "failed": [
+    "facing",
+    "laterality",
+    "rest_alignment",
+    "contact_timing"
+   ],
+   "caught": true
+  },
+  {
+   "name": "cm_treated_as_m",
+   "expected": [
+    "source_stature"
+   ],
+   "failed": [
+    "source_stature"
+   ],
+   "caught": true
+  },
+  {
+   "name": "cm_treated_as_m_no_root_scale",
+   "expected": [
+    "source_stature",
+    "root_scale",
+    "foot_slide"
+   ],
+   "failed": [
+    "source_stature",
+    "root_scale",
+    "root_drift",
+    "foot_slide",
+    "contact_timing",
+    "contact_float"
+   ],
+   "caught": true
+  },
+  {
+   "name": "missing_root_scale_hero",
+   "expected": [
+    "root_scale",
+    "foot_slide"
+   ],
+   "failed": [
+    "root_scale",
+    "root_drift",
+    "foot_slide",
+    "ground_penetration"
+   ],
+   "caught": true
+  },
+  {
+   "name": "missing_root_scale_bean",
+   "expected": [
+    "root_scale",
+    "foot_slide"
+   ],
+   "failed": [
+    "root_scale",
+    "root_drift",
+    "foot_slide",
+    "contact_timing",
+    "contact_float"
+   ],
+   "caught": true
+  },
+  {
+   "name": "quaternion_sign_flip",
+   "expected": [
+    "quaternion_continuity"
+   ],
+   "failed": [
+    "quaternion_continuity"
+   ],
+   "caught": true
+  },
+  {
+   "name": "joint_flipped_180",
+   "expected": [
+    "joint_flips",
+    "pose_error"
+   ],
+   "failed": [
+    "quaternion_continuity",
+    "pose_error",
+    "joint_flips",
+    "jitter"
+   ],
+   "caught": true
+  },
+  {
+   "name": "small_twist_on_one_shin",
+   "expected": [
+    "bvh_matches_glb"
+   ],
+   "failed": [
+    "pose_error",
+    "bvh_matches_glb"
+   ],
+   "caught": true
+  },
+  {
+   "name": "arm_off_by_1_5_degrees",
+   "expected": [
+    "pose_error"
+   ],
+   "failed": [
+    "pose_error"
+   ],
+   "caught": true
+  },
+  {
+   "name": "jitter_on_the_head",
+   "expected": [
+    "jitter",
+    "pose_error"
+   ],
+   "failed": [
+    "pose_error",
+    "joint_flips",
+    "jitter"
+   ],
+   "caught": true
+  },
+  {
+   "name": "non_unit_quaternion",
+   "expected": [
+    "keys_valid"
+   ],
+   "failed": [
+    "keys_valid"
+   ],
+   "caught": true
+  },
+  {
+   "name": "frame_time_inverted",
+   "expected": [
+    "source_frame_rate"
+   ],
+   "failed": [
+    "source_frame_rate"
+   ],
+   "caught": true
+  },
+  {
+   "name": "declared_60_on_a_30_fps_file",
+   "expected": [
+    "source_frame_rate"
+   ],
+   "failed": [
+    "source_frame_rate"
+   ],
+   "caught": true
+  },
+  {
+   "name": "time_mirrored_hero_walk",
+   "expected": [
+    "timing",
+    "pose_error"
+   ],
+   "failed": [
+    "timing",
+    "pose_error",
+    "root_drift",
+    "foot_slide",
+    "contact_timing",
+    "contact_float"
+   ],
+   "caught": true
+  },
+  {
+   "name": "time_mirrored_bean_turn",
+   "expected": [
+    "timing",
+    "pose_error"
+   ],
+   "failed": [
+    "timing",
+    "pose_error",
+    "root_drift",
+    "foot_slide",
+    "contact_timing",
+    "contact_float"
+   ],
+   "caught": true
+  },
+  {
+   "name": "keys_written_at_24_fps",
+   "expected": [
+    "timing"
+   ],
+   "failed": [
+    "timing",
+    "pose_error",
+    "root_drift",
+    "foot_slide",
+    "contact_timing",
+    "contact_float"
+   ],
+   "caught": true
+  },
+  {
+   "name": "stretched_forearm",
+   "expected": [
+    "bone_lengths",
+    "keys_valid"
+   ],
+   "failed": [
+    "keys_valid",
+    "bone_lengths"
+   ],
+   "caught": true
+  },
+  {
+   "name": "sunk_into_the_floor_hero",
+   "expected": [
+    "ground_penetration"
+   ],
+   "failed": [
+    "ground_penetration"
+   ],
+   "caught": true
+  },
+  {
+   "name": "floating_hero",
+   "expected": [
+    "contact_float"
+   ],
+   "failed": [
+    "contact_float"
+   ],
+   "caught": true
+  },
+  {
+   "name": "sunk_into_the_floor_bean",
+   "expected": [
+    "ground_penetration"
+   ],
+   "failed": [
+    "ground_penetration"
+   ],
+   "caught": true
+  },
+  {
+   "name": "floating_bean",
+   "expected": [
+    "contact_float"
+   ],
+   "failed": [
+    "contact_float"
+   ],
+   "caught": true
+  },
+  {
+   "name": "root_drifts_sideways",
+   "expected": [
+    "root_drift",
+    "foot_slide"
+   ],
+   "failed": [
+    "root_drift",
+    "foot_slide"
+   ],
+   "caught": true
+  },
+  {
+   "name": "loop_seam_pops",
+   "expected": [
+    "loop_seam"
+   ],
+   "failed": [
+    "pose_error",
+    "joint_flips",
+    "jitter",
+    "loop_seam"
+   ],
+   "caught": true
+  },
+  {
+   "name": "bvh_differs_from_glb",
+   "expected": [
+    "bvh_matches_glb"
+   ],
+   "failed": [
+    "bvh_matches_glb"
+   ],
+   "caught": true
+  },
+  {
+   "name": "rig_saved_in_a_pose",
+   "expected": [
+    "rest_is_bind_pose"
+   ],
+   "failed": [
+    "rest_is_bind_pose"
+   ],
+   "caught": true
+  },
+  {
+   "name": "thigh_and_shin_swapped",
+   "expected": [
+    "map_hierarchy"
+   ],
+   "failed": [
+    "facing",
+    "map_hierarchy",
+    "rest_alignment",
+    "pose_error",
+    "joint_limits",
+    "jitter",
+    "root_drift",
+    "foot_slide",
+    "contact_timing",
+    "contact_float"
+   ],
+   "caught": true
+  },
+  {
+   "name": "knee_bent_backwards",
+   "expected": [
+    "joint_limits",
+    "joint_flips"
+   ],
+   "failed": [
+    "pose_error",
+    "joint_limits",
+    "joint_flips",
+    "jitter"
+   ],
+   "caught": true
+  },
+  {
+   "name": "consent_withdrawn",
+   "expected": [
+    "rights"
+   ],
+   "failed": [
+    "rights"
+   ],
+   "caught": true
+  }
+ ],
+ "seconds": 65.1
+}

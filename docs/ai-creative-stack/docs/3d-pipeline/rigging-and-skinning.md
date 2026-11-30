@@ -82,3 +82,15 @@ blender --background --factory-startup --python-exit-code 1 --python scripts/ble
 Exit code 0 means every Floor check passed, including `rig_weights_normalised`. The fixture's rig passed on both GLB and FBX: 3 bones, one root, 0 unweighted, 0 non-normalized and 0 over-4 vertices. See [asset validation](asset-validation.md) for each field and [export contracts](export-contracts.md) for the formats and clip names.
 
 [Editable diagram](../diagrams/rigging-and-skinning.mmd)
+
+## Rig systems: pick one skeleton source per character
+
+| System | Good for | Stated Blender range | Watch |
+| --- | --- | --- | --- |
+| [UniRig](../repositories/unirig.md) | Predicting a skeleton and weights | bpy 4.2 for its merge step | A starting point; correct it in Blender |
+| [GameRig](../repositories/gamerig.md) | Engine-bound rigs with a clean deformation hierarchy, on Rigify | 4.5.4 LTS and 5.0 | Outside its range on 5.2.2: test first. It overrides private Rigify methods |
+| [BlenRig](../repositories/blenrig.md) | Expressive film bipeds | 5.0 or later (beta) | Biped only; bake before glTF export |
+| kit/autorig | Single chains | 5.2.2, tested | Not for bipeds |
+| Native armature | Everything else | Any | Your own work |
+
+Never stack two systems on one armature. Captured or generated motion reaches any of them through [retargeting](../character-performance/retargeting.md) and [kit/retarget](../../kit/retarget/README.md).

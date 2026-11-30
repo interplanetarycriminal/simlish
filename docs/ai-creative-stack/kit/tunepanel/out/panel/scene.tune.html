@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tune: Scene</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; }
+  #scene { display: block; width: 100%; height: 100%; border: 0; }
+  #wait { position: fixed; left: 12px; bottom: 12px; font: 12px system-ui, sans-serif; color: #eee; }
+</style>
+</head>
+<body>
+<iframe id="scene" src="../fixtures/scene.html?mode=bare" title="Scene scene"></iframe>
+<p id="wait" role="status">Waiting for the scene to expose window.sceneParams</p>
+<script type="module">
+import { mount } from "../../tunepanel.js";
+const spec = {"id":"fixture-scene","title":"Scene","items":[{"key":"color","type":"color","label":"Colour","default":"#e4572e"},{"key":"background","type":"color","label":"Background","default":"#101820"},{"type":"folder","label":"Shapes","items":[{"key":"count","type":"number","label":"Count","min":1,"max":40,"step":1,"default":12},{"key":"size","type":"number","label":"Size","min":4,"max":80,"step":1,"unit":"px","default":24},{"key":"angle","type":"number","label":"Angle","min":0,"max":360,"step":0.5,"unit":"deg","default":30},{"key":"spread","type":"number","label":"Spread","min":0.1,"max":10,"step":0.01,"log":true,"default":1},{"key":"shape","type":"select","label":"Shape","options":["circle","square","triangle"],"default":"circle"},{"key":"outline","type":"boolean","label":"Outline","default":false}]},{"type":"folder","label":"Layout","items":[{"key":"offset","type":"vec2","label":"Offset","x":{"min":-100,"max":100,"step":1},"y":{"min":-50,"max":50,"step":1},"default":{"x":0,"y":0}},{"key":"caption","type":"text","label":"Caption","maxLength":24,"default":"tunepanel"}]},{"type":"separator"},{"type":"monitor","key":"renders","label":"Renders","digits":0},{"type":"monitor","key":"frameMs","label":"Frame time","unit":"ms","graph":true,"history":32},{"type":"button","id":"reset","label":"Reset to defaults"}]};
+const frame = document.getElementById('scene');
+const params = await new Promise((ok, fail) => {
+  const t0 = performance.now();
+  const tick = () => {
+    let p = null;
+    try { p = frame.contentWindow && frame.contentWindow["sceneParams"]; } catch (e) { return fail(new Error('the scene page must be same-origin with this page')); }
+    if (p && typeof p === 'object') return ok(p);
+    if (performance.now() - t0 > 15000) return fail(new Error('the scene never exposed window.' + "sceneParams"));
+    setTimeout(tick, 50);
+  };
+  tick();
+});
+document.getElementById('wait').remove();
+const render = () => { const fn = frame.contentWindow["sceneRender"]; if (typeof fn === 'function') fn(); };
+const pane = mount(document.body, spec, { object: params, float: true, title: "Scene", presetTools: true });
+pane.on('change', render);
+render();
+window.pane = pane;
+window.__ready = true;
+</script>
+</body>
+</html>

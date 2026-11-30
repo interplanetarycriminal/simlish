@@ -7,7 +7,7 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path class="arrow" d="M0 0 7 3.5 0 7z"/></marker></defs>
 <rect width="908" height="1312" rx="22" class="bg"/>
 <text x="36" y="48" font-size="29" font-weight="750">ComfyUI orchestration</text>
-<text x="37" y="75" font-size="15" font-weight="450" class="sub">Amber cards run as native ComfyUI-3D-Pack nodes. The rose card is outside ComfyUI and crosses as files through a reviewed adapter.</text>
+<text x="37" y="75" font-size="12.7" font-weight="450" class="sub">Amber cards run as native ComfyUI-3D-Pack nodes. The rose card is outside ComfyUI and crosses as files through a reviewed adapter.</text>
 <path d="M454 180 V242" class="line" marker-end="url(#end)"/>
 <path d="M454 316 V378" class="line" marker-end="url(#end)"/>
 <path d="M454 452 V484 H266 V514" class="line" marker-end="url(#end)"/>
@@ -28,7 +28,7 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="304" y="380" width="300" height="72" rx="13" class="panel"/><rect x="316" y="404" width="7" height="24" rx="3.5" fill="#a05212"/>
 <text x="332" y="412" font-size="16.5" font-weight="720">Native generation nodes</text><text x="332" y="432" font-size="13" font-weight="450" class="sub">SF3D, TRELLIS v1, Hunyuan3D, TripoSG</text>
 <rect x="116" y="516" width="300" height="72" rx="13" class="panel"/><rect x="128" y="540" width="7" height="24" rx="3.5" fill="#a05212"/>
-<text x="144" y="548" font-size="16.5" font-weight="720">Native geometry and splat nodes</text><text x="144" y="568" font-size="13" font-weight="450" class="sub">mesh ops, 3DGS optimize</text>
+<text x="144" y="548" font-size="15.3" font-weight="720">Native geometry and splat nodes</text><text x="144" y="568" font-size="13" font-weight="450" class="sub">mesh ops, 3DGS optimize</text>
 <rect x="492" y="516" width="300" height="72" rx="13" class="panel"/><rect x="504" y="540" width="7" height="24" rx="3.5" fill="#bf315c"/>
 <text x="520" y="548" font-size="16.5" font-weight="720">Reviewed external adapter</text><text x="520" y="568" font-size="13" font-weight="450" class="sub">SAM 3D, TRELLIS.2, UniRig, MeshAnything</text>
 <rect x="304" y="652" width="300" height="72" rx="13" class="panel"/><rect x="316" y="676" width="7" height="24" rx="3.5" fill="#a05212"/>

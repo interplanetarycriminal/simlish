@@ -1,0 +1,36 @@
+{
+  "oracle": {
+    "source": "V12-plus software-analysis example: oracle_cases.json and the invalid inputs of test_frame_clock.py",
+    "establishes": "timestamp(frame, fps_num, fps_den) = frame * fps_den / fps_num seconds as a reduced fraction",
+    "domain": "non-negative integer frame; positive integer fps_num and fps_den",
+    "unresolved": [
+      "frames above 2^53",
+      "variable frame rate"
+    ]
+  },
+  "compare": "exact",
+  "cases": [
+    {
+      "id": "frame0_30fps",
+      "input": {
+        "frame": 0,
+        "fps_num": 30,
+        "fps_den": 1
+      },
+      "expected": [
+        0,
+        1
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "id": "negative_frame",
+      "input": {
+        "frame": -1,
+        "fps_num": 30,
+        "fps_den": 1
+      }
+    }
+  ]
+}

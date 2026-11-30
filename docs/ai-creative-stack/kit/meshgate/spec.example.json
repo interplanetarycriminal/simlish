@@ -1,0 +1,28 @@
+{
+  "asset_id": "decorative-cube-20mm",
+  "metres_per_unit": 1.0,
+  "up_axis": "+Y",
+  "profile": "closed",
+  "frame": "world_aabb",
+  "bounds_m": [0.02, 0.02, 0.02],
+  "tolerance_abs_m": 0.00001,
+  "tolerance_rel": 0.0,
+  "weld_tolerance_m": null,
+  "face_area_threshold_m2": null,
+  "expected_components": 1,
+  "min_wall_m": 0.001,
+  "min_clearance_m": 0.0005,
+  "allowed_contacts": [],
+  "allowed_intersections": [],
+  "parts": {
+    "cube": {"profile": "closed", "bounds_m": [0.02, 0.02, 0.02], "frame": "oriented"}
+  },
+  "assembly": {"expected_parts": 1},
+  "character": {"weight_sum_tolerance": null, "expected_joints": null},
+  "target_engine": null,
+  "target_evidence": null,
+  "round_trip_tolerance_m": 0.000001,
+  "required_checks": ["numeric_hygiene", "dimensions", "edge_incidence", "winding", "degeneracy", "connectivity",
+                      "self_intersection", "thickness_clearance", "solid", "delivery"],
+  "blender": {"expect_version": "5.2.2", "objects": ["cube"]}
+}

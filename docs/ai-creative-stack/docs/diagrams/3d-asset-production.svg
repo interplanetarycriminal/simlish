@@ -32,22 +32,22 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <path d="M642 1758 V1790 H1018 V1820" class="line" marker-end="url(#end)"/>
 <path d="M266 1894 V1926 H454 V1956" class="line" marker-end="url(#end)"/>
 <path d="M1018 1894 V1926 H830 V1956" class="line" marker-end="url(#end)"/>
-<rect x="648" y="321" width="97" height="20" rx="5" class="lab"/><text x="654" y="335" font-size="12.5" font-weight="560" class="sub">photo object</text>
+<rect x="648" y="336" width="97" height="20" rx="5" class="lab"/><text x="654" y="350" font-size="12.5" font-weight="560" class="sub">photo object</text>
 <rect x="272" y="337" width="76" height="20" rx="5" class="lab"/><text x="278" y="351" font-size="12.5" font-weight="560" class="sub">fast prop</text>
 <rect x="1024" y="337" width="90" height="20" rx="5" class="lab"/><text x="1030" y="351" font-size="12.5" font-weight="560" class="sub">high detail</text>
-<rect x="648" y="457" width="33" height="20" rx="5" class="lab"/><text x="654" y="471" font-size="12.5" font-weight="560" class="sub">GLB</text>
+<rect x="648" y="440" width="33" height="20" rx="5" class="lab"/><text x="654" y="454" font-size="12.5" font-weight="560" class="sub">GLB</text>
 <rect x="272" y="444" width="33" height="20" rx="5" class="lab"/><text x="278" y="458" font-size="12.5" font-weight="560" class="sub">GLB</text>
 <rect x="975" y="444" width="33" height="20" rx="5" class="lab"/><text x="981" y="458" font-size="12.5" font-weight="560" class="sub">GLB</text>
 <rect x="648" y="711" width="33" height="20" rx="5" class="lab"/><text x="654" y="725" font-size="12.5" font-weight="560" class="sub">Yes</text>
 <rect x="420" y="784" width="26" height="20" rx="5" class="lab"/><text x="426" y="798" font-size="12.5" font-weight="560" class="sub">No</text>
-<rect x="648" y="847" width="33" height="20" rx="5" class="lab"/><text x="654" y="861" font-size="12.5" font-weight="560" class="sub">OBJ</text>
+<rect x="648" y="830" width="33" height="20" rx="5" class="lab"/><text x="654" y="844" font-size="12.5" font-weight="560" class="sub">OBJ</text>
 <rect x="648" y="1237" width="33" height="20" rx="5" class="lab"/><text x="654" y="1251" font-size="12.5" font-weight="560" class="sub">Yes</text>
 <rect x="420" y="1310" width="26" height="20" rx="5" class="lab"/><text x="426" y="1324" font-size="12.5" font-weight="560" class="sub">No</text>
-<rect x="648" y="1373" width="33" height="20" rx="5" class="lab"/><text x="654" y="1387" font-size="12.5" font-weight="560" class="sub">FBX</text>
+<rect x="648" y="1356" width="33" height="20" rx="5" class="lab"/><text x="654" y="1370" font-size="12.5" font-weight="560" class="sub">FBX</text>
 <rect x="492" y="108" width="300" height="72" rx="13" class="panel"/><rect x="504" y="132" width="7" height="24" rx="3.5" fill="#596b84"/>
 <text x="520" y="140" font-size="16.5" font-weight="720">Approved reference imagery</text><text x="520" y="160" font-size="13" font-weight="450" class="sub">authorized, masked if required</text>
 <rect x="492" y="244" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M508 262 L517 271 L508 280 L499 271Z" fill="#733ed0"/>
-<text x="520" y="277" font-size="17" font-weight="720">Select one generation approach</text>
+<text x="520" y="277" font-size="15.8" font-weight="720">Select one generation approach</text>
 <rect x="116" y="362" width="300" height="72" rx="13" class="panel"/><rect x="128" y="386" width="7" height="24" rx="3.5" fill="#a05212"/>
 <text x="144" y="394" font-size="16.5" font-weight="720">Stable Fast 3D</text><text x="144" y="414" font-size="13" font-weight="450" class="sub">fast UV-unwrapped GLB, about 6 GB</text>
 <rect x="492" y="362" width="300" height="72" rx="13" class="panel"/><rect x="504" y="386" width="7" height="24" rx="3.5" fill="#a05212"/>
@@ -59,13 +59,13 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="492" y="634" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M508 652 L517 661 L508 670 L499 661Z" fill="#596b84"/>
 <text x="520" y="667" font-size="17" font-weight="720">Retopology required?</text>
 <rect x="492" y="752" width="300" height="72" rx="13" class="panel"/><rect x="504" y="776" width="7" height="24" rx="3.5" fill="#a05212"/>
-<text x="520" y="784" font-size="16.5" font-weight="720">MeshAnything V2 or Blender retopology</text><text x="520" y="804" font-size="13" font-weight="450" class="sub">at most 1,600 faces</text>
+<text x="520" y="784" font-size="12.8" font-weight="720">MeshAnything V2 or Blender retopology</text><text x="520" y="804" font-size="13" font-weight="450" class="sub">at most 1,600 faces</text>
 <rect x="492" y="888" width="300" height="72" rx="13" class="panel"/><rect x="504" y="912" width="7" height="24" rx="3.5" fill="#a05212"/>
 <text x="520" y="920" font-size="16.5" font-weight="720">UV and attribute validation</text><text x="520" y="940" font-size="13" font-weight="450" class="sub">rebuild after retopology</text>
 <rect x="492" y="1024" width="300" height="72" rx="13" class="panel"/><rect x="504" y="1048" width="7" height="24" rx="3.5" fill="#a05212"/>
-<text x="520" y="1056" font-size="16.5" font-weight="720">Dream Textures and Blender materials</text><text x="520" y="1076" font-size="13" font-weight="450" class="sub">PBR maps, color spaces</text>
+<text x="520" y="1056" font-size="13.1" font-weight="720">Dream Textures and Blender materials</text><text x="520" y="1076" font-size="13" font-weight="450" class="sub">PBR maps, color spaces</text>
 <rect x="492" y="1160" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M508 1178 L517 1187 L508 1196 L499 1187Z" fill="#596b84"/>
-<text x="520" y="1193" font-size="17" font-weight="720">Skeletal animation required?</text>
+<text x="520" y="1193" font-size="16.9" font-weight="720">Skeletal animation required?</text>
 <rect x="492" y="1278" width="300" height="72" rx="13" class="panel"/><rect x="504" y="1302" width="7" height="24" rx="3.5" fill="#a05212"/>
 <text x="520" y="1310" font-size="16.5" font-weight="720">UniRig skeleton and skinning</text><text x="520" y="1330" font-size="13" font-weight="450" class="sub">FBX</text>
 <rect x="492" y="1414" width="300" height="72" rx="13" class="panel"/><rect x="504" y="1438" width="7" height="24" rx="3.5" fill="#a05212"/>

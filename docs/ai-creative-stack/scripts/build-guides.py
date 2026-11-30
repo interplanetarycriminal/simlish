@@ -2,6 +2,9 @@
 """Generate one guide per registry entry in docs/repositories/ and the REPOSITORIES.md index.
 
 The registry is the single source of truth. Edit registry/repositories.json, then run:
+(The opt-in software-analysis module has its own registry, registry/optional/software-analysis.json. Its guides go to
+docs/optional/software-analysis/repositories/ with their own index, so they never appear in the core index or tool selection.)
+
   python scripts/build-guides.py          # write guides and index
   python scripts/build-guides.py --check  # exit 1 if any generated file is out of date
 """
@@ -22,9 +25,22 @@ CATEGORIES = {
     "I": "Motion films, explainers and engines",
     "J": "Game development",
     "K": "Expressive motion",
+    "L": "Visual direction and spatial production",
+    "M": "Optional software analysis (opt-in)",
+    "N": "Character performance and filmmaking",
+    "O": "Blender technical artistry",
+    "P": "Code-driven cinema",
+    "Q": "Illustration, paper and delivery",
 }
 SOURCE = {"A": "Source A", "B": "Source B", "A+B": "Sources A and B", "C": "Source C (3D)", "D": "Source D (cinema)", "E": "Source E (games)",
-          "F": "Source F (expressive motion)", "supplementary": "Supplementary"}
+          "F": "Source F (expressive motion)", "G": "Source G (visual and spatial production)",
+          "H": "Source H (verifiable Blender engineering)", "I": "Source I (optional software analysis, opt-in)",
+           "J": "Source J (filmmaking, V8)", "K": "Source K (Blender technical artistry, V9)", "L": "Source L (code-driven cinema, V10)",
+           "M": "Source M (character studio, V10)", "N": "Source N (draw to post, V13)", "O": "Source O (interactive learning article, V14)",
+           "P": "Source P (Unreal runtime article, V15)",
+          "supplementary": "Supplementary"}
+OPTIONAL = ROOT / "registry/optional/software-analysis.json"
+OPTIONAL_DOCS = ROOT / "docs/optional/software-analysis"
 
 
 def link(i):
@@ -57,13 +73,18 @@ def guide(e):
              f"> #{e['num']:02d} · {CATEGORIES[e['category']]} · {SOURCE[e['source_group']]}" + (f", also listed in {', '.join(also)}" if also else "")
              + f" · smoke test: **{e['smoke_test']['status']}**", "",
              "## Evidence and maintenance", ""]
-    lines += [f"- [Canonical reference]({e['verified_url']})"]
+    gated = not e["inspected_commit"]
+    lines += [f"- [Canonical reference]({e['verified_url']})" + (" (access is gated; the repository itself was not read)" if gated else "")]
     if e["original_url"].rstrip("/").lower() != e["verified_url"].rstrip("/").lower():
         lines += [f"- Original reference: {e['original_url']} (status: {e['verification_status']}; see security notes for the evidence)"]
-    lines += [f"- Verified {e['verification_date']} against default branch `{m['default_branch']}` at [`{short(e['inspected_commit'])}`]({base}/commit/{e['inspected_commit']}).",
-              f"- GitHub reports archive state **{str(m['archived']).lower()}** and a repository push at `{m['last_repository_push']}`. Push activity is a maintenance signal, not a quality rating.",
-              f"- Attribution: {e['attribution_status']}", ""]
-    lines += [f"- [{s.rsplit('/', 1)[-1]}]({s})" for s in e["documentation_sources"]] + [""]
+    if gated:
+        lines += [f"- Status {e['verification_status']} on {e['verification_date']}: no commit could be pinned. Facts below come from the official pages listed here.", f"- Attribution: {e['attribution_status']}", ""]
+    else:
+        lines += [f"- Verified {e['verification_date']} against default branch `{m['default_branch']}` at [`{short(e['inspected_commit'])}`]({base}/commit/{e['inspected_commit']}).",
+                  f"- GitHub reports archive state **{str(m['archived']).lower()}** and a repository push at `{m['last_repository_push']}`. Push activity is a maintenance signal, not a quality rating.",
+                  f"- Attribution: {e['attribution_status']}", ""]
+    # Label each source by its last path segment, or its host for a bare site URL ending in "/".
+    lines += [f"- [{s.rstrip('/').rsplit('/', 1)[-1]}]({s})" for s in e["documentation_sources"]] + [""]
 
     h = e["hardware"] or {}
     lines += ["## Runtime, hardware and setup", "",
@@ -130,16 +151,31 @@ def guide(e):
 def index(records):
     lines = ["# Repository index", "",
              "One guide per reference, generated from [the registry](registry/repositories.json) by `scripts/build-guides.py`. "
-             "Each guide carries pinned evidence, hardware, licences, craft notes and a smoke-test status. "
+             "Each guide carries pinned evidence, hardware, licenses, craft notes and a smoke-test status. "
              "The [taxonomy](TAXONOMY.md) sorts the same references by how they behave in a workflow, and [SOURCES.md](SOURCES.md) records where each came from.", ""]
     for k, title in CATEGORIES.items():
         group = [e for e in records if e["category"] == k]
-        lines += [f"## {k}. {title}", "", "| # | Reference | Type | Primary | Licence | Source | Smoke test |", "| --- | --- | --- | --- | --- | --- | --- |"]
+        if not group:  # category M lives in the optional module's own index
+            continue
+        lines += [f"## {k}. {title}", "", "| # | Reference | Type | Primary | License | Source | Smoke test |", "| --- | --- | --- | --- | --- | --- | --- |"]
         for e in group:
             lic = e["license"] if len(e["license"]) < 48 else e["license"][:45] + "…"
             lines += [f"| {e['num']:02d} | [{e['name']}](docs/repositories/{e['id']}.md) | {e['tool_type']} | {', '.join(e['primary_capabilities'])} | {lic} | {SOURCE[e['source_group']]} | {e['smoke_test']['status']} |"]
         lines += [""]
     return "\n".join(lines)
+
+
+def optional_index(records):
+    lines = ["# Optional module: repository index", "",
+             "Opt-in only. These references are for an explicitly authorized, scoped software-analysis task on software you own or are licensed to analyze; "
+             "read [the module guide](README.md) first. They are kept out of the core [repository index](../../../REPOSITORIES.md) and "
+             "[tool selection](../../../TOOL_SELECTION.md). Generated from [the optional registry](../../../registry/optional/software-analysis.json) by "
+             "`scripts/build-guides.py`. None was installed or run.", "",
+             "| # | Reference | Type | Primary | License | Smoke test |", "| --- | --- | --- | --- | --- | --- |"]
+    for e in records:
+        lic = e["license"] if len(e["license"]) < 48 else e["license"][:45] + "…"
+        lines += [f"| {e['num']:02d} | [{e['name']}](repositories/{e['id']}.md) | {e['tool_type']} | {', '.join(e['primary_capabilities'])} | {lic} | {e['smoke_test']['status']} |"]
+    return "\n".join(lines + [""])
 
 
 def main():
@@ -150,12 +186,18 @@ def main():
     for name, keep in (("repositories", lambda e: True), ("core-repositories", lambda e: e["source_group"] != "supplementary"),
                        ("supplementary-repositories", lambda e: e["source_group"] == "supplementary")):
         targets[ROOT / f"registry/{name}.txt"] = "".join(e["original_url"] + "\n" for e in records if keep(e))
+    if OPTIONAL.exists():
+        optional = json.loads(OPTIONAL.read_text(encoding="utf-8"))
+        targets.update({OPTIONAL_DOCS / f"repositories/{e['id']}.md": guide(e) for e in optional})
+        targets[OPTIONAL_DOCS / "REPOSITORIES.md"] = optional_index(optional)
+        targets[ROOT / "registry/optional/software-analysis.txt"] = "".join(e["original_url"] + "\n" for e in optional)
     stale = []
     for path, text in targets.items():
         if check:
             if not path.exists() or path.read_text(encoding="utf-8") != text:
                 stale.append(path.name)
         else:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8", newline="\n")
     if check and stale:
         print("Out of date: " + ", ".join(stale) + ". Run python scripts/build-guides.py", file=sys.stderr)

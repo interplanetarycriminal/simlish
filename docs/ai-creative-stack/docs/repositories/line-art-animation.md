@@ -50,7 +50,7 @@ git clone https://github.com/JDhruv14/line-art-animation .claude/skills/line-art
 | Primary | Illustration, Animation |
 | Supporting | Frontend implementation |
 
-Skip when simple static SVG is sufficient. Consider [rough-js](rough-js.md), [sakuga-vfx](sakuga-vfx.md). Complementary tools include [motion-canvas](motion-canvas.md), [ffmpeg](ffmpeg.md).
+Skip when simple static SVG is sufficient. Consider [rough-js](rough-js.md), [sakuga-vfx](sakuga-vfx.md), [anidoodle](anidoodle.md). Complementary tools include [motion-canvas](motion-canvas.md), [ffmpeg](ffmpeg.md).
 
 The pinned README documents deterministic DevTools frame capture followed by an FFmpeg encode.
 

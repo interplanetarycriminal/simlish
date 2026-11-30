@@ -1,0 +1,149 @@
+{
+  "tokens": {
+    "colors": {
+      "added": [
+        "primary-alt",
+        "caution",
+        "loop-a",
+        "loop-b"
+      ],
+      "removed": [
+        "secondary",
+        "on-secondary",
+        "tertiary",
+        "on-tertiary",
+        "accent",
+        "surface.raised",
+        "surface.sunken"
+      ],
+      "modified": [
+        "ink"
+      ]
+    },
+    "typography": {
+      "added": [],
+      "removed": [
+        "display",
+        "body-lg",
+        "body-sm",
+        "label-md"
+      ],
+      "modified": [
+        "h1",
+        "h2",
+        "h3",
+        "body-md"
+      ]
+    },
+    "rounded": {
+      "added": [],
+      "removed": [
+        "lg",
+        "full"
+      ],
+      "modified": []
+    },
+    "spacing": {
+      "added": [
+        "odd"
+      ],
+      "removed": [
+        "base",
+        "2xl"
+      ],
+      "modified": [
+        "md"
+      ]
+    },
+    "motion": {
+      "added": [
+        "slow"
+      ],
+      "removed": [
+        "standard",
+        "emphasised",
+        "settle",
+        "pause"
+      ],
+      "modified": [
+        "quick"
+      ]
+    },
+    "components": {
+      "added": [
+        "button-caution",
+        "button-secondary"
+      ],
+      "removed": [
+        "button-primary-hover",
+        "button-tertiary",
+        "chip",
+        "page"
+      ],
+      "modified": [
+        "button-primary",
+        "card"
+      ]
+    },
+    "materials": {
+      "added": [],
+      "removed": [
+        "default",
+        "accent",
+        "glow"
+      ],
+      "modified": [
+        "primary"
+      ]
+    },
+    "lighting": {
+      "added": [],
+      "removed": [
+        "key",
+        "fill",
+        "rim"
+      ],
+      "modified": []
+    }
+  },
+  "meta": [
+    "name",
+    "description"
+  ],
+  "prose": {
+    "added": [],
+    "removed": [
+      "Typography",
+      "Elevation & Depth",
+      "Voice & Content Strategy",
+      "Do's and Don'ts",
+      "Materials (3D)",
+      "Lighting (3D)"
+    ],
+    "changed": [
+      "Overview",
+      "Colors",
+      "Shapes",
+      "Motion & Micro-interaction",
+      "Components",
+      "Layout"
+    ]
+  },
+  "findings": {
+    "before": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 6
+    },
+    "after": {
+      "errors": 7,
+      "warnings": 8,
+      "infos": 5
+    },
+    "delta": {
+      "errors": 7,
+      "warnings": 8
+    }
+  },
+  "regression": true
+}

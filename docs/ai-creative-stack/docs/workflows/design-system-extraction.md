@@ -1,4 +1,4 @@
-# Workflow 8: Design-system extraction
+# Workflow 4: Design-system extraction
 
 Turn authorized references into visual principles and an original `DESIGN.md`, build components against it, and audit the rendered pages.
 

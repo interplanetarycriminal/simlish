@@ -64,3 +64,9 @@ Run these on the representative fixture before batch rendering. `render.mjs` imp
 Pixel equality is expected only for the same machine, browser build and graphics backend. Across machines, compare `digest()` values instead. Run headless renders with a software backend such as SwiftShader when byte-identical frames matter more than speed.
 
 [Diagram source](../diagrams/time-contract.mmd) · [Interactive learning workflow](../workflows/interactive-learning.md)
+
+## Lessons from the V15 fixtures
+
+- **Test a fresh page load, not only seeks on one page.** In the [character studio](../../fixtures/character-studio/README.md), frames matched in order and out of order, yet two edge pixels differed after a reload. A three.js `AnimationMixer` interpolant remembers its last key and, at a time exactly on a key, may use either neighbor. The fix is to reset that index before every pose.
+- **Byte equality can be too strict for SVG.** Identical SVG DOM differed by 1 to 7 antialiasing pixels between captures in Chrome in [kit/lessonkit](../../kit/lessonkit/README.md). Compare state digests first and allow a declared pixel tolerance.
+- **Save a scene only after an update.** `Object3D.toJSON` stores local matrices that are stale until the first render; the [door fixture](../../fixtures/runtime-door/README.md) caught a build that behaved correctly and saved wrong.

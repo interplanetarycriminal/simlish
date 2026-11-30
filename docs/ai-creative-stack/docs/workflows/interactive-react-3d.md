@@ -1,4 +1,4 @@
-# Interactive React 3D
+# Workflow 10: Interactive React 3D
 
 Ship a 3D scene inside a React app: a validated GLB from Blender or Blockbench, rendered with React Three Fiber on Three.js, with an optional Theatre.js camera sequence a person can edit, and a fixed-frame capture route when the same scene must also become a film.
 

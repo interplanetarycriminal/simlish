@@ -1,0 +1,390 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/interplanetarycriminal/simlish/docs/ai-creative-stack/registry/contracts/character-manifest.schema.json",
+ "title": "Character manifest",
+ "description": "One versioned character identity. Proposed by this catalogue from the V8 and V9 contracts; unmeasured numbers are null, never invented.",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "character_id",
+  "version",
+  "approved_references",
+  "mesh_source",
+  "topology",
+  "body_rig",
+  "facial_rig",
+  "material_maps",
+  "rights"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string",
+   "minLength": 1
+  },
+  "character_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "approved_references": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "path",
+     "sha256"
+    ],
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 1
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "prompt": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "seed": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "model": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "license_note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "mesh_source": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "hand",
+      "generated",
+      "scan",
+      "mixed"
+     ]
+    },
+    "tool": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "version": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "input_reference": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "seed": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   }
+  },
+  "topology": {
+   "type": "object",
+   "required": [
+    "source_triangles",
+    "delivered_triangles",
+    "uv_sets"
+   ],
+   "properties": {
+    "source_triangles": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    },
+    "delivered_triangles": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "delivered_vertices": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    },
+    "uv_sets": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "deformation_loops_checked": {
+     "type": "boolean"
+    }
+   }
+  },
+  "body_rig": {
+   "type": "object",
+   "required": [
+    "skeleton_id",
+    "root",
+    "deform_bones",
+    "rest_pose"
+   ],
+   "properties": {
+    "skeleton_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "root": {
+     "type": "string",
+     "minLength": 1
+    },
+    "deform_bones": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "control_bones": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0
+    },
+    "max_influences": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    },
+    "rest_pose": {
+     "enum": [
+      "A",
+      "T",
+      "other"
+     ]
+    },
+    "report": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "facial_rig": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "shape_keys",
+      "joints",
+      "none"
+     ]
+    },
+    "channels": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "report": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "secondary_chains": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "authority"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "authority": {
+      "enum": [
+       "baked",
+       "engine",
+       "cloth"
+      ]
+     },
+     "bake_range": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "rate": {
+      "anyOf": [
+       {
+        "type": "object",
+        "required": [
+         "num",
+         "den"
+        ],
+        "properties": {
+         "num": {
+          "type": "integer",
+          "minimum": 1
+         },
+         "den": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "additionalProperties": false
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "material_maps": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "slot",
+     "file",
+     "color_space"
+    ],
+    "properties": {
+     "slot": {
+      "type": "string",
+      "minLength": 1
+     },
+     "file": {
+      "type": "string",
+      "minLength": 1
+     },
+     "color_space": {
+      "enum": [
+       "sRGB",
+       "Non-Color",
+       "Linear",
+       "ACEScg"
+      ]
+     }
+    }
+   }
+  },
+  "target": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "engine": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "device": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "budget": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "measured": {
+     "type": "object",
+     "required": [],
+     "properties": {
+      "draw_calls": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "frame_ms_p95": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "texture_mb": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "rights": {
+   "type": "object",
+   "required": [
+    "source_images",
+    "distribution_scope"
+   ],
+   "properties": {
+    "source_images": {
+     "type": "string",
+     "minLength": 1
+    },
+    "generator_licenses": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "distribution_scope": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  }
+ }
+}

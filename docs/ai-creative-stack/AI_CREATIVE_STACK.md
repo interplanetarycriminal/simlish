@@ -4,7 +4,7 @@ Agents use the [operating manual](AI_CREATIVE_STACK_VISUAL.md). This page is for
 
 ## The source of truth
 
-[registry/repositories.json](registry/repositories.json) holds every fact about every tool, validated by [registry/schema.json](registry/schema.json). The 75 guides, [REPOSITORIES.md](REPOSITORIES.md), the URL lists in `registry/*.txt` and the capability matrix are generated from it. Never edit a generated file by hand.
+[registry/repositories.json](registry/repositories.json) holds every fact about every tool, validated by [registry/schema.json](registry/schema.json). The 133 guides, [REPOSITORIES.md](REPOSITORIES.md), the URL lists in `registry/*.txt` and the capability matrix are generated from it. Never edit a generated file by hand.
 
 | Generated file | Generator |
 | --- | --- |
@@ -28,9 +28,10 @@ python scripts/render-matrix.py
 python scripts/render-diagrams.py
 python scripts/validate-registry.py
 python scripts/validate-documentation.py
+python scripts/check-contracts.py
 ```
 
-Update [SOURCES.md](SOURCES.md) if the counts change. The validator holds the expected counts and fails until both agree.
+Numbers are the manual's stable ones; [id-migration.json](registry/id-migration.json) records what moved. 132 to 149 stay reserved for the opt-in module. Update [SOURCES.md](SOURCES.md) if the counts change. Projects hosted outside GitHub (such as the Blender Lab MCP Server and the 3D-Print Toolbox named by source H) are described in the guide areas and SOURCES.md, not added to the registry. The validator holds the expected counts and fails until both agree.
 
 ## Recheck drift
 
@@ -42,5 +43,7 @@ Update [SOURCES.md](SOURCES.md) if the counts change. The validator holds the ex
 node fixtures/seekable-scene/render.mjs
 cd fixtures/blender-glb && blender --background --factory-startup --python-exit-code 1 --python make_asset.py -- out && node check.mjs
 ```
+
+The [character-studio](fixtures/character-studio/README.md) and [runtime-door](fixtures/runtime-door/README.md) fixtures have their own run instructions; the Unreal part of the door reports NOT RUN where Unreal is absent and keeps its dated record.
 
 Commit the new evidence files. The documentation validator fails when a committed `evidence.json` records a failed check.

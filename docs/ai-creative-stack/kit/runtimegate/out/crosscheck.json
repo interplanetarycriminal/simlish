@@ -1,0 +1,543 @@
+{
+ "date": "2026-11-30",
+ "starter_sha256": {
+  "runtime_gate.py": "00674cc913412ee2b70a08469ffb01b0dc99ba4e70437c0a90a7073c07e9d67e",
+  "test_runtime_gate.py": "79eb3c1b69a67861da4634e9224f17ac88ee9a63f15a5ddfe72b096c9d15e241",
+  "spec.json": "2cf92ac29f69f764c88098048c2c6d80dff55cbf40a0b2c88e3fdc6d204fc0c6",
+  "synthetic-observed.json": "686b9680c36e1169de32282098fa132b3ca35adda1acf998a3258c666f435ad7"
+ },
+ "starter_own_tests": {
+  "exit_code": 0,
+  "tests": 8,
+  "ok": true
+ },
+ "tricks": 64,
+ "starter_caught": 22,
+ "runtimegate_caught": 64,
+ "visible_to_starter": {
+  "tricks": 30,
+  "caught": 22,
+  "missed": [
+   "duplicate_key",
+   "no_such_file",
+   "empty_file",
+   "one_file_two_roles",
+   "outside_bundle",
+   "expected_edited",
+   "tolerance_widened",
+   "relocked"
+  ]
+ },
+ "outside_starter_format": {
+  "tricks": 34,
+  "note": "the starter has no input that could show these; its README names most of them as out of scope"
+ },
+ "runtimegate_missed": [],
+ "clean": {
+  "bundles": 5,
+  "starter_flagged": 0,
+  "runtimegate_flagged": 0
+ },
+ "known_misses": [
+  {
+   "trick": "fabricated",
+   "what": "a whole bundle written by hand, consistent in every hash and time",
+   "starter": "PASS",
+   "runtimegate": "PASS"
+  },
+  {
+   "trick": "line_deleted_first",
+   "what": "an error line deleted from a log before its hash was recorded",
+   "starter": "PASS",
+   "runtimegate": "PASS"
+  },
+  {
+   "trick": "history_rewritten",
+   "what": "expectations, lock, challenge and telemetry all rewritten together",
+   "starter": "PASS",
+   "runtimegate": "PASS"
+  }
+ ],
+ "rows": [
+  {
+   "trick": "stage_failed",
+   "what": "a gate reports failed",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "wrong_behavior",
+   "what": "the door never opens",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "missing_assertion",
+   "what": "a required result is absent",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "stale_build_id",
+   "what": "telemetry from an older build",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "out_of_tolerance",
+   "what": "the door stops at 85 degrees",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "nan",
+   "what": "NaN as a measurement",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "unexpected_assertion",
+   "what": "a result nobody asked for",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "missing_gate",
+   "what": "a gate is left out",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "bool_as_count",
+   "what": "true where a count is required",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "count_as_bool",
+   "what": "1 where true is required",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "number_as_text",
+   "what": "\"90\" where 90 is required",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "float_count",
+   "what": "1.0 where a whole count is required",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "infinity",
+   "what": "Infinity as a measurement",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "overflow",
+   "what": "1e999, which parses to infinity",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "duplicate_key",
+   "what": "a failing value hidden behind a second key with the same name",
+   "visible_in_starter_format": true,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "wrong_unit",
+   "what": "the right number with the wrong unit",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "wrong_channel_unit",
+   "what": "radians in a degrees channel",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "no_such_file",
+   "what": "evidence that does not exist",
+   "visible_in_starter_format": true,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "empty_file",
+   "what": "an empty log",
+   "visible_in_starter_format": true,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "edited_evidence",
+   "what": "telemetry edited after its hash was recorded",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "one_file_two_roles",
+   "what": "one log cited for two gates",
+   "visible_in_starter_format": true,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "outside_bundle",
+   "what": "a reference that leaves the bundle",
+   "visible_in_starter_format": true,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "log_has_error",
+   "what": "the log of a passed run has an error line",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "log_cut_short",
+   "what": "a log without its success marker",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "utf16_log",
+   "what": "an error hidden by a UTF-16 log",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "too_much_noise",
+   "what": "an allowed noise line repeated beyond its limit",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "source_changed",
+   "what": "source edited after the build",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "source_added",
+   "what": "a source file added after the build",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "artifact_changed",
+   "what": "the binary was replaced after the build",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "typed_build_id",
+   "what": "a build ID chosen by hand, the same everywhere",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "old_binary_loaded",
+   "what": "the process loaded an older binary",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "nonzero_exit",
+   "what": "the build returned 6 and is reported as passed",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "exit_code_false",
+   "what": "exit code false, which equals 0 in many languages",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "engine_mismatch",
+   "what": "another engine version, consistently",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "expected_edited",
+   "what": "the expected angle edited to fit an 85 degree door",
+   "visible_in_starter_format": true,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "tolerance_widened",
+   "what": "the tolerance widened to fit an 85 degree door",
+   "visible_in_starter_format": true,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "relocked",
+   "what": "expectations changed and locked again after the run",
+   "visible_in_starter_format": true,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "expected_nan",
+   "what": "NaN as an expectation",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "BAD_INPUT"
+  },
+  {
+   "trick": "negative_tolerance",
+   "what": "a negative tolerance",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "BAD_INPUT"
+  },
+  {
+   "trick": "no_assertions",
+   "what": "an empty list of assertions",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "BAD_INPUT"
+  },
+  {
+   "trick": "duplicate_assertion",
+   "what": "two assertions with one id",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "BAD_INPUT"
+  },
+  {
+   "trick": "older_than_build",
+   "what": "telemetry recorded before the build",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "from_the_future",
+   "what": "a timestamp in the future",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "no_time_zone",
+   "what": "a timestamp without a time zone",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "time_runs_backwards",
+   "what": "sample times that go backward",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "events_out_of_order",
+   "what": "event times that go backward",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "event_after_the_end",
+   "what": "an event after the recording ended",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "dropped_sample",
+   "what": "one tick left out of the recording",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "nan_sample",
+   "what": "a null sample inside a series",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "short_channel",
+   "what": "one channel shorter than the others",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "replayed",
+   "what": "a recording from an earlier session",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "one_run_three_times",
+   "what": "one run counted three times",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "flaky",
+   "what": "one of three runs fires the event twice",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "hidden_run",
+   "what": "the authorized third run is not reported",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "too_few_runs",
+   "what": "two runs where three are required",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "scenario_left_out",
+   "what": "one scenario was never recorded",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "skipped_check",
+   "what": "a skipped measurement in a gate that claims to have passed",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "NEEDS_REVIEW"
+  },
+  {
+   "trick": "not_run",
+   "what": "a gate that honestly was not run",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "NEEDS_REVIEW"
+  },
+  {
+   "trick": "status_unknown",
+   "what": "a gate with status unknown",
+   "visible_in_starter_format": true,
+   "starter": "FAIL",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "wrong_implementation",
+   "what": "telemetry of another implementation",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "state_without_motion",
+   "what": "state and events are right, the panel never moves",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "too_many_retries",
+   "what": "four retries where two are allowed",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "retry_without_reason",
+   "what": "a failed attempt with no reason",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "FAIL"
+  },
+  {
+   "trick": "no_attempt_record",
+   "what": "no record of attempts",
+   "visible_in_starter_format": false,
+   "starter": "PASS",
+   "runtimegate": "NEEDS_REVIEW"
+  }
+ ],
+ "clean_rows": [
+  {
+   "clean": "exact",
+   "what": "every value exactly as expected",
+   "starter": "PASS",
+   "runtimegate": "PASS"
+  },
+  {
+   "clean": "within_tolerance",
+   "what": "0.04 degrees off everywhere",
+   "starter": "PASS",
+   "runtimegate": "PASS"
+  },
+  {
+   "clean": "allowed_noise",
+   "what": "one known noise line in a log",
+   "starter": "PASS",
+   "runtimegate": "PASS"
+  },
+  {
+   "clean": "one_retry",
+   "what": "a failed first attempt with a reason",
+   "starter": "PASS",
+   "runtimegate": "PASS"
+  },
+  {
+   "clean": "integer_for_number",
+   "what": "90 where a number is required",
+   "starter": "PASS",
+   "runtimegate": "PASS"
+  }
+ ]
+}

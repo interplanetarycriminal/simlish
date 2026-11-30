@@ -1,0 +1,32 @@
+%% render: auto
+%% title: Technical artistry
+%% desc: One versioned character feeds a game export and a showcase; each is proven by a different check.
+flowchart TD
+    A["Brief • engine and budget"]:::purple
+    B["Source • generated, kept"]:::slate
+    C["Geometry • retopo, ornament, assembly"]:::amber
+    D["Surface • UVs, layers, bakes"]:::amber
+    E["Rig and cloak • bones, clips"]:::amber
+    F["Asset • one versioned character"]:::green
+    G["Game export • GLB, FBX or PSK"]:::blue
+    H["Showcase • lights, turntable"]:::teal
+    I["Bridge and skill • one writer"]:::rose
+    J["Proof • census, engine run, frames"]:::green
+    A --> B
+    B --> C
+    C --> D
+    C --> E
+    D --> F
+    E --> F
+    F --> G
+    F --> H
+    G --> J
+    H --> J
+    I -.->|writes| C
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

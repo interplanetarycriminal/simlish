@@ -27,15 +27,15 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="836" y="455" width="26" height="20" rx="5" class="lab"/><text x="842" y="469" font-size="12.5" font-weight="560" class="sub">No</text>
 <rect x="984" y="121" width="48" height="20" rx="5" class="lab"/><text x="990" y="135" font-size="12.5" font-weight="560" class="sub">stops</text>
 <rect x="1024" y="1099" width="118" height="20" rx="5" class="lab"/><text x="1030" y="1113" font-size="12.5" font-weight="560" class="sub">No, budget left</text>
-<rect x="1172" y="1128" width="48" height="20" rx="5" class="lab"/><text x="1178" y="1142" font-size="12.5" font-weight="560" class="sub">retry</text>
+<rect x="1172" y="1159" width="48" height="20" rx="5" class="lab"/><text x="1178" y="1173" font-size="12.5" font-weight="560" class="sub">retry</text>
 <rect x="272" y="1099" width="33" height="20" rx="5" class="lab"/><text x="278" y="1113" font-size="12.5" font-weight="560" class="sub">Yes</text>
-<rect x="648" y="1083" width="62" height="20" rx="5" class="lab"/><text x="654" y="1097" font-size="12.5" font-weight="560" class="sub">blocked</text>
+<rect x="648" y="1098" width="62" height="20" rx="5" class="lab"/><text x="654" y="1112" font-size="12.5" font-weight="560" class="sub">blocked</text>
 <rect x="304" y="108" width="300" height="72" rx="13" class="panel"/><rect x="316" y="132" width="7" height="24" rx="3.5" fill="#596b84"/>
 <text x="332" y="150" font-size="17" font-weight="720">Brief and constraints</text>
 <rect x="680" y="108" width="300" height="72" rx="13" class="panel"/><rect x="692" y="132" width="7" height="24" rx="3.5" fill="#bf315c"/>
-<text x="708" y="140" font-size="16.5" font-weight="720">Deterministic monitor</text><text x="708" y="160" font-size="13" font-weight="450" class="sub">repeated failure, no progress, scope change</text>
+<text x="708" y="140" font-size="16.5" font-weight="720">Deterministic monitor</text><text x="708" y="160" font-size="11.8" font-weight="450" class="sub">repeated failure, no progress, scope change</text>
 <rect x="492" y="244" width="300" height="54" rx="13" class="panel"/><rect x="504" y="259" width="7" height="24" rx="3.5" fill="#596b84"/>
-<text x="520" y="277" font-size="17" font-weight="720">Specification and acceptance tests</text>
+<text x="520" y="277" font-size="13.9" font-weight="720">Specification and acceptance tests</text>
 <rect x="492" y="362" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M508 380 L517 389 L508 398 L499 389Z" fill="#596b84"/>
 <text x="520" y="395" font-size="17" font-weight="720">Small, reversible task?</text>
 <rect x="304" y="480" width="300" height="72" rx="13" class="panel"/><rect x="316" y="504" width="7" height="24" rx="3.5" fill="#2363cf"/>
@@ -43,7 +43,7 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="680" y="480" width="300" height="72" rx="13" class="panel"/><rect x="692" y="504" width="7" height="24" rx="3.5" fill="#733ed0"/>
 <text x="708" y="512" font-size="16.5" font-weight="720">Bounded work packages</text><text x="708" y="532" font-size="13" font-weight="450" class="sub">id, scope, checks, budget</text>
 <rect x="492" y="616" width="300" height="72" rx="13" class="panel"/><rect x="504" y="640" width="7" height="24" rx="3.5" fill="#733ed0"/>
-<text x="520" y="648" font-size="16.5" font-weight="720">Assign owners and tools</text><text x="520" y="668" font-size="13" font-weight="450" class="sub">waves: parallel only if scopes do not overlap</text>
+<text x="520" y="648" font-size="16.5" font-weight="720">Assign owners and tools</text><text x="520" y="668" font-size="11.2" font-weight="450" class="sub">waves: parallel only if scopes do not overlap</text>
 <rect x="492" y="752" width="300" height="72" rx="13" class="panel"/><rect x="504" y="776" width="7" height="24" rx="3.5" fill="#2363cf"/>
 <text x="520" y="784" font-size="16.5" font-weight="720">Execute within limits</text><text x="520" y="804" font-size="13" font-weight="450" class="sub">time, retries, scope</text>
 <rect x="492" y="888" width="300" height="54" rx="13" class="panel"/><rect x="504" y="903" width="7" height="24" rx="3.5" fill="#198047"/>
@@ -51,11 +51,11 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="492" y="1006" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M508 1024 L517 1033 L508 1042 L499 1033Z" fill="#198047"/>
 <text x="520" y="1039" font-size="17" font-weight="720">Acceptance gates passed?</text>
 <rect x="116" y="1124" width="300" height="54" rx="13" class="panel"/><rect x="128" y="1139" width="7" height="24" rx="3.5" fill="#198047"/>
-<text x="144" y="1157" font-size="17" font-weight="720">Deliver or publish with authorization</text>
+<text x="144" y="1157" font-size="12.8" font-weight="720">Deliver or publish with authorization</text>
 <rect x="492" y="1124" width="300" height="54" rx="13" class="panel"/><rect x="504" y="1139" width="7" height="24" rx="3.5" fill="#bf315c"/>
-<text x="520" y="1157" font-size="17" font-weight="720">Checkpoint and report the blocker</text>
+<text x="520" y="1157" font-size="14.3" font-weight="720">Checkpoint and report the blocker</text>
 <rect x="868" y="1124" width="300" height="54" rx="13" class="panel"/><rect x="880" y="1139" width="7" height="24" rx="3.5" fill="#2363cf"/>
 <text x="896" y="1157" font-size="17" font-weight="720">Diagnose and refine</text>
 <rect x="492" y="1242" width="300" height="54" rx="13" class="panel"/><rect x="504" y="1257" width="7" height="24" rx="3.5" fill="#733ed0"/>
-<text x="520" y="1275" font-size="17" font-weight="720">Record approved evidence and decisions</text>
+<text x="520" y="1275" font-size="12.5" font-weight="720">Record approved evidence and decisions</text>
 </svg>

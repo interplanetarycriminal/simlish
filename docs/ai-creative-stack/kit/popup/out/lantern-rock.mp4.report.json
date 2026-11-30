@@ -1,0 +1,38 @@
+{
+  "tool": "framecap",
+  "input": "out/lantern-rock.html",
+  "url": "http://127.0.0.1:50890/lantern-rock.html",
+  "chrome": "Chrome/158.0.8127.37",
+  "width": 1200,
+  "height": 800,
+  "fps": 24,
+  "duration": 6.5,
+  "frames": 156,
+  "format": "mp4",
+  "alpha": false,
+  "audio": null,
+  "output": "out/lantern-rock.mp4",
+  "mode": "scene",
+  "animations": 0,
+  "settleCaptures": 156,
+  "captureSeconds": 1269.614,
+  "pass": true,
+  "checks": {
+    "frames": true,
+    "size": true,
+    "fps": true,
+    "duration": true
+  },
+  "probe": {
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "width": 1200,
+    "height": 800,
+    "fps": "24/1",
+    "frames": 156,
+    "videoDuration": 6.5,
+    "containerDuration": 6.5,
+    "audio": null
+  },
+  "totalSeconds": 1274.077
+}

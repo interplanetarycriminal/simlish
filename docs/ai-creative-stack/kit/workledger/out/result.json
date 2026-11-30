@@ -36,22 +36,22 @@
   ],
   "baseline": {
     "attempts": 16,
-    "command_seconds": 2.892,
+    "command_seconds": 3.252,
     "stopped_early": 0,
     "scope_deviations": 0,
     "blocked": 0,
-    "wall_seconds": 3.465,
-    "total_seconds": 3.465
+    "wall_seconds": 3.962,
+    "total_seconds": 3.962
   },
   "governed": {
     "attempts": 8,
-    "command_seconds": 1.328,
+    "command_seconds": 1.385,
     "stopped_early": 1,
     "scope_deviations": 1,
     "blocked": 1,
-    "wall_seconds": 1.888,
-    "total_seconds": 1.888
+    "wall_seconds": 1.887,
+    "total_seconds": 1.887
   },
-  "snapshot_ms": 6.25,
+  "snapshot_ms": 2.97,
   "pass": true
 }

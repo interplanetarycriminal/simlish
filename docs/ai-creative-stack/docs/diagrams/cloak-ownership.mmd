@@ -1,0 +1,30 @@
+%% render: auto
+%% title: Cloak ownership
+%% desc: One authority drives each cloak chain: baked offline motion, or an engine-side system for live response.
+flowchart TD
+    A["Skeleton • cloak anchors set"]:::slate
+    B{"Motion needed?"}:::slate
+    C["Offline tool • constraints, cloth"]:::amber
+    D["Engine system • springs, cloth"]:::blue
+    E["Test poses • collision, overshoot"]:::teal
+    F["Bake • to deform bones"]:::amber
+    G["Export • round trip"]:::blue
+    H{"Clip, jitter, budget pass?"}:::slate
+    I["Validated character • clips, report"]:::green
+    A --> B
+    B -->|fixed clips| C
+    B -->|live response| D
+    C --> E
+    E --> F
+    F --> G
+    D --> G
+    G --> H
+    H -->|yes| I
+    H -.->|no| A
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

@@ -1,0 +1,7 @@
+{
+  "tool": "oraclegate",
+  "cases_file": "srgb_tol.json",
+  "sha256": "2f9111861f0b624a9800a661603b676b0d2c45a41f3cae152f3b78cdd909bdf1",
+  "locked": "2026-11-29T11:14:10+00:00",
+  "relock_history": []
+}

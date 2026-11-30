@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Illustration and motion spec",
+  "description": "One manifest for a drawn, paper or cutout motion piece: style, clock, render settings, outputs, rights and what was actually checked. A valid file describes a plan or a result; it is never proof that a tool ran. Spell the color space field color_space. The older spelling colour_space is still accepted so earlier files validate; a file must carry exactly one of the two.",
+  "type": "object",
+  "required": ["project_id", "status", "style", "timeline", "render", "outputs", "rights", "validation"],
+  "properties": {
+    "project_id": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["planned_not_executed", "in_progress", "validated", "failed"] },
+    "style": {
+      "type": "object",
+      "required": ["name", "palette", "source_asset_id", "seed"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "palette": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+        },
+        "source_asset_id": { "type": "string", "minLength": 1 },
+        "seed": { "type": "integer" }
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "required": ["fps_numerator", "fps_denominator", "frames", "loop", "duplicate_terminal_frame"],
+      "properties": {
+        "fps_numerator": { "type": "integer", "minimum": 1 },
+        "fps_denominator": { "type": "integer", "minimum": 1 },
+        "frames": { "type": "integer", "minimum": 1 },
+        "loop": { "type": "boolean" },
+        "duplicate_terminal_frame": { "type": "boolean" }
+      },
+      "if": { "properties": { "loop": { "const": false } } },
+      "then": { "properties": { "duplicate_terminal_frame": { "const": false } } }
+    },
+    "render": {
+      "type": "object",
+      "required": ["renderer", "width", "height", "alpha", "runtime_version"],
+      "properties": {
+        "renderer": { "type": "string", "minLength": 1 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "alpha": { "enum": ["straight", "premultiplied", "opaque"] },
+        "color_space": { "type": "string", "minLength": 1, "description": "Preferred spelling, for example sRGB or Display P3." },
+        "colour_space": { "type": "string", "minLength": 1, "description": "Deprecated alias of color_space, accepted so files written to the first version of this schema still validate." },
+        "matte": {
+          "type": ["string", "null"],
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Optional. The color the alpha is composited over when an opaque output is flattened. Null when no output is flattened. Name it whenever alpha is not opaque and an opaque format is delivered."
+        },
+        "runtime_version": { "type": ["string", "null"] }
+      },
+      "oneOf": [
+        { "required": ["color_space"], "not": { "required": ["colour_space"] } },
+        { "required": ["colour_space"], "not": { "required": ["color_space"] } }
+      ]
+    },
+    "outputs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "rights": { "type": "string", "minLength": 1 },
+    "validation": {
+      "type": "object",
+      "required": ["frame_seeking", "loop_seam", "edge_inspection", "playback"],
+      "additionalProperties": { "enum": ["not_run", "pass", "fail", "not_applicable"] }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "validated" } } },
+      "then": {
+        "properties": {
+          "validation": { "additionalProperties": { "enum": ["pass", "not_applicable"] } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "timeline": { "properties": { "loop": { "const": false } } } } },
+      "then": {
+        "properties": {
+          "validation": { "properties": { "loop_seam": { "enum": ["not_applicable", "not_run"] } } }
+        }
+      }
+    }
+  ]
+}

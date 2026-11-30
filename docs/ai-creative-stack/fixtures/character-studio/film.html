@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>The Ninth Light</title>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+<style>
+  html, body { margin: 0; background: #05070b; overflow: hidden; }
+  #c { display: block; width: 1280px; height: 720px; }
+  #cap, #title { position: absolute; color: #f4e7cf; font-family: Georgia, 'Times New Roman', serif; opacity: 0; text-shadow: 0 1px 14px rgba(0, 0, 0, .55); }
+  #cap { left: 72px; bottom: 60px; font-size: 27px; font-style: italic; letter-spacing: .01em; }
+  #title { right: 92px; top: 300px; text-align: left; font-size: 46px; letter-spacing: .3em; white-space: nowrap; }
+  #title span { display: block; margin-top: 16px; font-size: 20px; font-style: italic; letter-spacing: .06em; color: #f0c48a; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<div id="cap">The Ninth Light is dark.</div>
+<div id="title">SKERRY VANE<span>Keeper of the Ninth Light</span></div>
+<script>window.__ready = false; window.__MODE = 'film';</script>
+<script type="module" src="web/main.js"></script>
+</body>
+</html>

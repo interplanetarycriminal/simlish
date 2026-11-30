@@ -37,5 +37,5 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="304" y="652" width="300" height="72" rx="13" class="panel"/><rect x="316" y="676" width="7" height="24" rx="3.5" fill="#198047"/>
 <text x="332" y="684" font-size="16.5" font-weight="720">Contract and learning checks</text><text x="332" y="704" font-size="13" font-weight="450" class="sub">seek, repeat, pause to play</text>
 <rect x="304" y="788" width="300" height="72" rx="13" class="panel"/><rect x="316" y="812" width="7" height="24" rx="3.5" fill="#bf315c"/>
-<text x="332" y="820" font-size="16.5" font-weight="720">Learner test</text><text x="332" y="840" font-size="13" font-weight="450" class="sub">prediction, explanation, sticking points</text>
+<text x="332" y="820" font-size="16.5" font-weight="720">Learner test</text><text x="332" y="840" font-size="12.6" font-weight="450" class="sub">prediction, explanation, sticking points</text>
 </svg>

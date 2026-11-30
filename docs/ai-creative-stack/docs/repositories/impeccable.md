@@ -2,7 +2,7 @@
 
 Use for design critique or deterministic checks.
 
-> #02 · Creative direction and design intelligence · Sources A and B · smoke test: **not run**
+> #02 · Creative direction and design intelligence · Sources A and B, also listed in Source G (visual and spatial production) · smoke test: **not run**
 
 ## Evidence and maintenance
 
@@ -50,7 +50,7 @@ npx impeccable detect --json .
 | Primary | Design critique |
 | Supporting | Creative direction, Frontend implementation |
 
-Skip URL scanning without a supported browser or authorized target. Consider [hallmark](hallmark.md). Complementary tools include [taste-skill](taste-skill.md), [mengto-skills](mengto-skills.md), [magic-mcp](magic-mcp.md), [magic-ui](magic-ui.md), [dream-loop](dream-loop.md).
+Skip URL scanning without a supported browser or authorized target. Consider [hallmark](hallmark.md), [unslop](unslop.md). Complementary tools include [taste-skill](taste-skill.md), [mengto-skills](mengto-skills.md), [magic-mcp](magic-mcp.md), [magic-ui](magic-ui.md), [dream-loop](dream-loop.md).
 
 No native integration with catalogue peers is asserted. Examples using another tool are proposed handoffs.
 

@@ -1,0 +1,30 @@
+%% render: auto
+%% title: Five-role character studio
+%% desc: One writer per stage. A failed gate returns the defect to the role that owns it, within a retry limit.
+flowchart TD
+    A["Brief • bible, budget, runtime"]:::purple
+    B["Model • mesh, attachment points"]:::amber
+    C["Rig • bone map, bind pose, sockets"]:::amber
+    D["Animate • baked clips, event times"]:::amber
+    E["Effects • socket-bound, event-timed"]:::purple
+    F["Integrate • GLB, manifests, build"]:::teal
+    G{"Every gate passes?"}:::slate
+    H["Release • playable build and film"]:::green
+    I["Return defect • to its owner, capped"]:::rose
+    A --> B
+    B -->|mesh v1| C
+    C -->|rig v1| D
+    C -->|sockets| E
+    D -->|event times| E
+    E -->|effect assets| F
+    F --> G
+    G -->|yes| H
+    G -->|no| I
+    I -.->|rework| B
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

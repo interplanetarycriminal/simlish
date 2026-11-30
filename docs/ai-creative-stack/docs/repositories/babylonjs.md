@@ -55,7 +55,7 @@ npm install @babylonjs/core @babylonjs/loaders
 | Primary | 3D rendering, Game engine |
 | Supporting | Physics, Visual effects, Animation |
 
-Skip when you need a native desktop/console engine with an editor-centered workflow; Godot fits better. Consider [three-js](three-js.md), [react-three-fiber](react-three-fiber.md), [godot](godot.md), [phaser](phaser.md), [bevy](bevy.md). Complementary tools include [blender-mcp](blender-mcp.md), [rapier](rapier.md), [jolt-physics](jolt-physics.md), [howler](howler.md), [colyseus](colyseus.md), [trellis-2](trellis-2.md), [blockbench](blockbench.md).
+Skip when you need a native desktop/console engine with an editor-centered workflow; Godot fits better. Consider [three-js](three-js.md), [react-three-fiber](react-three-fiber.md), [godot](godot.md), [phaser](phaser.md), [bevy](bevy.md), [unreal-engine](unreal-engine.md). Complementary tools include [blender-mcp](blender-mcp.md), [rapier](rapier.md), [jolt-physics](jolt-physics.md), [howler](howler.md), [colyseus](colyseus.md), [trellis-2](trellis-2.md), [blockbench](blockbench.md), [gltf-blender-io](gltf-blender-io.md).
 
 - README warns the Babylon CDN should not be used in production.
 

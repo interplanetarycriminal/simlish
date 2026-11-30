@@ -43,7 +43,7 @@ Review the source and pin the version before running the upstream-documented com
 | Primary | Design-system extraction |
 | Supporting | Creative direction, Discovery |
 
-Skip when you need your own brand's design system or a license-clean identity; every file describes another company's brand. Consider [designlang](designlang.md). Complementary tools include [stitch-skills](stitch-skills.md), [react-bits](react-bits.md), [anthropic-frontend](anthropic-frontend.md).
+Skip when you need your own brand's design system or a license-clean identity; every file describes another company's brand. Consider [designlang](designlang.md). Complementary tools include [stitch-skills](stitch-skills.md), [react-bits](react-bits.md), [anthropic-frontend](anthropic-frontend.md), [design-md](design-md.md).
 
 No native integration with catalogue peers is asserted. Examples using another tool are proposed handoffs.
 

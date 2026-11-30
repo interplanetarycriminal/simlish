@@ -2,14 +2,14 @@
 
 Use for having Claude Code or Codex turn real product page captures into an editable Remotion promo film with shot recipes, beat sync and sound design.
 
-> #64 · Supplementary research candidates · Supplementary · smoke test: **not run**
+> #64 · Code-driven cinema · Source L (code-driven cinema, V10) · smoke test: **not run**
 
 ## Evidence and maintenance
 
 - [Canonical reference](https://github.com/Vincentwei1021/video-shotcraft)
 - Verified 2026-11-26 against default branch `main` at [`1152363da5c8`](https://github.com/Vincentwei1021/video-shotcraft/commit/1152363da5c824b32dba6d8a2ef7f935b677e445).
 - GitHub reports archive state **false** and a repository push at `2026-11-25T10:01:07Z`. Push activity is a maintenance signal, not a quality rating.
-- Attribution: Not attributable to any source post. Identified during related research.
+- Attribution: Supplementary until V10, then promoted: the code-driven cinema post (source L, user-supplied transcript, URL not supplied) lists it.
 
 - [README.md](https://github.com/Vincentwei1021/video-shotcraft/blob/1152363da5c824b32dba6d8a2ef7f935b677e445/README.md)
 - [SKILL.md](https://github.com/Vincentwei1021/video-shotcraft/blob/1152363da5c824b32dba6d8a2ef7f935b677e445/SKILL.md)
@@ -48,7 +48,7 @@ ln -s "$(pwd)" ~/.codex/skills/video-shotcraft    # Codex
 | Primary | Video composition, Shot planning, Animation |
 | Supporting | Video editing, Media processing, Creative direction |
 
-Skip if you want generated footage; it is not a video generator and every frame is drawn by code from your screenshots and copy. Consider [remotion](remotion.md), [hyperframes](hyperframes.md), [motion-canvas](motion-canvas.md). Complementary tools include [ffmpeg](ffmpeg.md), [video-use](video-use.md).
+Skip if you want generated footage; it is not a video generator and every frame is drawn by code from your screenshots and copy. Consider [remotion](remotion.md), [hyperframes](hyperframes.md), [motion-canvas](motion-canvas.md), [cinetic](cinetic.md), [marketing-videos](marketing-videos.md), [video-motion-craft](video-motion-craft.md). Complementary tools include [ffmpeg](ffmpeg.md), [video-use](video-use.md), [tldraw](tldraw.md).
 
 Outputs an editable Remotion project alongside the MP4, so Remotion is a documented handoff.
 
@@ -57,7 +57,7 @@ Outputs an editable Remotion project alongside the MP4, so Remotion is a documen
 
 ## Craft notes
 
-- 124 recipe cards / 150 shots across 10 categories (e.g. Typography 25, Light & Emphasis 23, UI Entrance 22, Transitions 19), each with a Remotion demo in demos/<category>/<card>/.
+- 124 recipe cards / 150 shots across 10 categories (e.g. by shot count: by shot count: by shot count: Typography 25, Light & Emphasis 23, UI Entrance 22, Transitions 19), each with a Remotion demo in demos/<category>/<card>/.
 - Delivers editable output rather than a flat render: Motion Workbench splits shot, transition, caption and SFX tracks, and preview equals render frame for frame.
 - Beat sync uses librosa-measured BPM; headless Linux renders need --concurrency=1, chrome-headless-shell and --browser-executable where remotion.media is blocked.
 

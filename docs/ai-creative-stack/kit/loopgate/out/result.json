@@ -1,0 +1,390 @@
+{
+ "pass": true,
+ "checks": [
+  {
+   "name": "clean_seamless",
+   "pass": true,
+   "detail": "6 PASS, 9 N/A; ran seam, seamVelocity, terminalDuplicate, repeats, dropped, sequence"
+  },
+  {
+   "name": "truth_seam_step",
+   "pass": true,
+   "detail": "seam flow 6.40 px, first step 6.45 px (equal by construction of the loop)"
+  },
+  {
+   "name": "clean_eased_rest_at_seam",
+   "pass": true,
+   "detail": "6 PASS, 9 N/A; ran seam, seamVelocity, terminalDuplicate, repeats, dropped, sequence"
+  },
+  {
+   "name": "clean_fast_motion_loop",
+   "pass": true,
+   "detail": "6 PASS, 9 N/A; ran seam, seamVelocity, terminalDuplicate, repeats, dropped, sequence"
+  },
+  {
+   "name": "clean_grain_loop",
+   "pass": true,
+   "detail": "6 PASS, 9 N/A; ran seam, seamVelocity, terminalDuplicate, repeats, dropped, sequence"
+  },
+  {
+   "name": "clean_hard_cut_film",
+   "pass": true,
+   "detail": "3 PASS, 12 N/A; ran repeats, dropped"
+  },
+  {
+   "name": "truth_cuts",
+   "pass": true,
+   "detail": "hard cuts found after frames [15, 31] (shots are 16 frames long)"
+  },
+  {
+   "name": "clean_hard_cut_loop_declared",
+   "pass": true,
+   "detail": "5 PASS, 10 N/A; ran seam, repeats, dropped"
+  },
+  {
+   "name": "clean_pan",
+   "pass": true,
+   "detail": "3 PASS, 12 N/A; ran repeats, dropped"
+  },
+  {
+   "name": "truth_pan_speed",
+   "pass": true,
+   "detail": "measured 3.003 analysis px per frame, drawn 3.000"
+  },
+  {
+   "name": "clean_on_twos_declared",
+   "pass": true,
+   "detail": "3 PASS, 12 N/A; ran repeats"
+  },
+  {
+   "name": "clean_declared_hold",
+   "pass": true,
+   "detail": "3 PASS, 12 N/A; ran repeats"
+  },
+  {
+   "name": "clean_declared_duplicate_end",
+   "pass": true,
+   "detail": "duplicate terminal frame, declared by the spec"
+  },
+  {
+   "name": "planted_seam_jump",
+   "pass": true,
+   "detail": "seam FAIL: last to first differs by 8.379; steps next to the seam 3.613 to 3.984, all ordinary steps median 3.830, p95 4.001; limit 6.016; flow 13.78 px against "
+  },
+  {
+   "name": "planted_velocity_jump",
+   "pass": true,
+   "detail": "seamVelocity FAIL: velocity change at the seam 12.83 px per frame (ordinary p98 4.20, limit 6.86); difference-energy change 6.713 (limit 1.094); flow explains 88% of ord"
+  },
+  {
+   "name": "planted_duplicate_terminal",
+   "pass": true,
+   "detail": "terminalDuplicate FAIL: last and first frames differ by 0.000 (byte-identical); neighbouring steps 4.123: the loop plays that frame twice"
+  },
+  {
+   "name": "planted_eased_seam_jump",
+   "pass": true,
+   "detail": "seamVelocity FAIL: velocity change at the seam 9.86 px per frame (ordinary p98 1.41, limit 2.41); difference-energy change 4.657 (limit 1.041); flow explains 92% of ordi"
+  },
+  {
+   "name": "planted_cut_at_undeclared_seam",
+   "pass": true,
+   "detail": "seam FAIL: last to first differs by 26.963; steps next to the seam 1.740 to 2.208, all ordinary steps median 2.051, p95 2.261; limit 3.351; flow 4.67 px against "
+  },
+  {
+   "name": "planted_frozen_run",
+   "pass": true,
+   "detail": "repeats FAIL: motion stops dead at frames 18 to 21"
+  },
+  {
+   "name": "planted_one_repeated_frame",
+   "pass": true,
+   "detail": "repeats FAIL: motion stops dead at frames 22 to 23"
+  },
+  {
+   "name": "planted_broken_cadence",
+   "pass": true,
+   "detail": "repeats FAIL: declared cadence 2: 22 steps break it, first at frame 16"
+  },
+  {
+   "name": "planted_undeclared_twos",
+   "pass": true,
+   "detail": "repeats UNKNOWN: frames repeat on a steady cadence of 2: pass --cadence 2 if the animation is on twos"
+  },
+  {
+   "name": "planted_undeclared_hold",
+   "pass": true,
+   "detail": "repeats UNKNOWN: undeclared hold at frames 0 to 12: pass --hold if intended"
+  },
+  {
+   "name": "planted_dropped_frame",
+   "pass": true,
+   "detail": "dropped FAIL: 1 step(s) about 2.06 times as long as steady neighbours, first into frame 20"
+  },
+  {
+   "name": "planted_dropped_frame_pan",
+   "pass": true,
+   "detail": "dropped FAIL: 1 step(s) about 2.00 times as long as steady neighbours, first into frame 20"
+  },
+  {
+   "name": "truth_drop",
+   "pass": true,
+   "detail": "one suspect, into frame 20, 2.001 times the neighbours (exactly 2 by construction)"
+  },
+  {
+   "name": "planted_missing_number",
+   "pass": true,
+   "detail": "sequence FAIL: missing frame number(s) [11]"
+  },
+  {
+   "name": "planted_mixed_size",
+   "pass": true,
+   "detail": "frame 7 is 160x96, not 320x192"
+  },
+  {
+   "name": "clean_alpha_straight",
+   "pass": true,
+   "detail": "11 PASS, 4 N/A; ran alphaPresent, alphaConvention, alphaFringe, matteHoles, maskFlicker"
+  },
+  {
+   "name": "clean_alpha_fast_spinning_star",
+   "pass": true,
+   "detail": "8 PASS, 7 N/A; ran alphaPresent, alphaConvention, alphaFringe, matteHoles, maskFlicker"
+  },
+  {
+   "name": "clean_alpha_premultiplied",
+   "pass": true,
+   "detail": "8 PASS, 7 N/A; ran alphaPresent, alphaConvention, alphaFringe, matteHoles, maskFlicker"
+  },
+  {
+   "name": "clean_alpha_donut",
+   "pass": true,
+   "detail": "8 PASS, 7 N/A; ran alphaPresent, alphaConvention, alphaFringe, matteHoles, maskFlicker"
+  },
+  {
+   "name": "truth_donut",
+   "pass": true,
+   "detail": "holes per sampled frame {1}"
+  },
+  {
+   "name": "planted_premultiplied_as_straight",
+   "pass": true,
+   "detail": "alphaConvention FAIL: declared straight, stored premultiplied. edge color against the inside color: straight error 0.284, premultiplied error 0.002; 0% of edge pixels excee"
+  },
+  {
+   "name": "planted_straight_as_premultiplied",
+   "pass": true,
+   "detail": "alphaConvention FAIL: declared premultiplied, but colors exceed alpha, so it is stored straight. edge color against the inside color: straight error 0.004, premultiplied er"
+  },
+  {
+   "name": "planted_dark_fringe",
+   "pass": true,
+   "detail": "alphaFringe FAIL: dark fringe: edge color drifts 0.526 toward (0.08, 0.06, 0.10) as alpha falls (limit 0.100, fit 1.00); mean shift -0.089 on black, -0.089 on white"
+  },
+  {
+   "name": "truth_dark_fringe",
+   "pass": true,
+   "detail": "measured color drift [-0.77, -0.427, -0.234], background minus foreground [-0.78, -0.44, -0.24]"
+  },
+  {
+   "name": "planted_white_halo",
+   "pass": true,
+   "detail": "alphaFringe FAIL: light halo: edge color drifts 0.493 toward (1.00, 1.00, 1.00) as alpha falls (limit 0.100, fit 1.00); mean shift +0.083 on black, +0.083 on white"
+  },
+  {
+   "name": "truth_white_halo",
+   "pass": true,
+   "detail": "measured color drift [0.15, 0.513, 0.666], background minus foreground [0.14, 0.5, 0.66]"
+  },
+  {
+   "name": "planted_green_spill",
+   "pass": true,
+   "detail": "alphaFringe FAIL: color bleed: edge color drifts 0.487 toward (0.10, 0.85, 0.20) as alpha falls (limit 0.100, fit 1.00); mean shift -0.032 on black, -0.032 on white"
+  },
+  {
+   "name": "truth_green_spill",
+   "pass": true,
+   "detail": "measured color drift [-0.75, 0.363, -0.134], background minus foreground [-0.76, 0.35, -0.14]"
+  },
+  {
+   "name": "names_the_kind",
+   "pass": true,
+   "detail": "['dark fringe', 'light halo', 'color bleed']"
+  },
+  {
+   "name": "planted_pinholes",
+   "pass": true,
+   "detail": "matteHoles FAIL: 72 pinhole(s) in 24 of 24 sampled frames, first in frame 0"
+  },
+  {
+   "name": "truth_pinholes",
+   "pass": true,
+   "detail": "3 holes of 2 x 2 px drawn per frame, found {'frame': 0, 'count': 3, 'largest': 4}"
+  },
+  {
+   "name": "planted_hole_comes_and_goes",
+   "pass": true,
+   "detail": "matteHoles FAIL: holes come and go: usually 0, but frame(s) [7, 8, 15] differ"
+  },
+  {
+   "name": "truth_hole_frames",
+   "pass": true,
+   "detail": "holes come and go: usually 0, but frame(s) [7, 8, 15] differ"
+  },
+  {
+   "name": "planted_edge_flicker",
+   "pass": true,
+   "detail": "maskFlicker FAIL: edge jitter: boundary departs 1.43 px from smooth motion (frame-to-frame correlation -0.66); area second difference 0.28% (correlation -0.61)"
+  },
+  {
+   "name": "planted_area_flicker",
+   "pass": true,
+   "detail": "maskFlicker FAIL: edge jitter: boundary departs 2.49 px from smooth motion (frame-to-frame correlation -1.00); area second difference 17.29% (correlation -0.95)"
+  },
+  {
+   "name": "planted_mask_pops_once",
+   "pass": true,
+   "detail": "maskFlicker FAIL: the mask pops near frame(s) [8, 9, 10]: boundary departs 0.05 px from smooth motion (frame-to-frame correlation -0.59); area second difference 0.00% ("
+  },
+  {
+   "name": "planted_no_alpha_in_png",
+   "pass": true,
+   "detail": "alphaPresent FAIL: alpha was declared but the pixel format has no alpha channel"
+  },
+  {
+   "name": "planted_opaque_alpha",
+   "pass": true,
+   "detail": "alphaPresent FAIL: the alpha channel exists but every pixel is opaque"
+  },
+  {
+   "name": "planted_undeclared_alpha",
+   "pass": true,
+   "detail": "alphaPresent UNKNOWN: alpha is in use (70.9% transparent) but the spec does not say how: pass --alpha straight or premultiplied"
+  },
+  {
+   "name": "planted_mask_folder_flicker",
+   "pass": true,
+   "detail": "maskFlicker FAIL: edge jitter: boundary departs 1.43 px from smooth motion (frame-to-frame correlation -0.66); area second difference 0.28% (correlation -0.61)"
+  },
+  {
+   "name": "clean_mask_folder",
+   "pass": true,
+   "detail": "4 PASS, 11 N/A; ran maskFlicker"
+  },
+  {
+   "name": "clean_mp4_tagged",
+   "pass": true,
+   "detail": "8 PASS, 7 N/A; ran container, timestamps, colorTags, seam, seamVelocity, repeats, dropped"
+  },
+  {
+   "name": "clean_mp4_untagged",
+   "pass": true,
+   "detail": "colorTags UNKNOWN is optional by default, verdict PASS"
+  },
+  {
+   "name": "planted_wrong_fps",
+   "pass": true,
+   "detail": "container FAIL: frame rate 24.000, spec says 30"
+  },
+  {
+   "name": "planted_wrong_frame_count",
+   "pass": true,
+   "detail": "container FAIL: 40 frames, spec says 48; duration 1.667 s, spec says 2.0"
+  },
+  {
+   "name": "planted_wrong_pixel_format",
+   "pass": true,
+   "detail": "container FAIL: pixel format yuv420p, spec says yuv444p"
+  },
+  {
+   "name": "planted_wrong_color",
+   "pass": true,
+   "detail": "colorTags FAIL: matrix bt709, spec says bt2020nc"
+  },
+  {
+   "name": "planted_timestamp_gap",
+   "pass": true,
+   "detail": "timestamps FAIL: 1 irregular interval(s), first before frame 15 (83.3 ms against 41.7 ms)"
+  },
+  {
+   "name": "truth_gap",
+   "pass": true,
+   "detail": "gap before decoded frame [15] (source frame 15 was removed)"
+  },
+  {
+   "name": "planted_frozen_mp4",
+   "pass": true,
+   "detail": "repeats FAIL: motion stops dead at frames 18 to 22"
+  },
+  {
+   "name": "clean_prores_4444",
+   "pass": true,
+   "detail": "9 PASS, 5 N/A; ran container, alphaPresent, alphaFringe, matteHoles, maskFlicker"
+  },
+  {
+   "name": "clean_vp9_alpha",
+   "pass": true,
+   "detail": "alphaPresent alpha in use: 70.9% transparent, 1.54% partial; ['colorTags'] unknown"
+  },
+  {
+   "name": "planted_alpha_lost_in_h264",
+   "pass": true,
+   "detail": "alphaPresent FAIL: alpha was declared but the pixel format has no alpha channel"
+  },
+  {
+   "name": "planted_prores_opaque_alpha",
+   "pass": true,
+   "detail": "alphaPresent FAIL: the alpha channel exists but every pixel is opaque"
+  },
+  {
+   "name": "planted_truncated_file",
+   "pass": true,
+   "detail": "exit 1: header says 40 frames, 19 decode; duration 1.667 s does not match 19 frames at 24.000"
+  },
+  {
+   "name": "clean_page_seekable",
+   "pass": true,
+   "detail": "7 PASS, 8 N/A; ran seek, seam, seamVelocity, terminalDuplicate, repeats, dropped, sequence"
+  },
+  {
+   "name": "truth_page_frames",
+   "pass": true,
+   "detail": "12 frames from window.duration = 1 at 12 fps, 5 probes"
+  },
+  {
+   "name": "planted_page_stepped",
+   "pass": true,
+   "detail": "5 of 5 frames change when visited out of order, 5 after a fresh load"
+  },
+  {
+   "name": "planted_page_random",
+   "pass": true,
+   "detail": "5 of 5 frames change when visited out of order, 5 after a fresh load"
+  },
+  {
+   "name": "planted_page_fresh",
+   "pass": true,
+   "detail": "0 of 5 frames change when visited out of order, 5 after a fresh load"
+  },
+  {
+   "name": "planted_page_noseek",
+   "pass": true,
+   "detail": "the page exposes no seek function (window.seek or window.__scene)"
+  },
+  {
+   "name": "exit_codes",
+   "pass": true,
+   "detail": "{'pass': 0, 'fail': 1, 'unknown': 2, 'hold_declared': 0, 'require_tags': 2, 'missing': 3, 'empty_folder': 3, 'bad_option': 3}"
+  },
+  {
+   "name": "json_valid",
+   "pass": true,
+   "detail": "15 checks, no NaN, input name without a path"
+  },
+  {
+   "name": "real_film",
+   "pass": true,
+   "detail": "verdict PASS; container PASS, timestamps PASS, colorTags UNKNOWN, repeats PASS, dropped PASS"
+  }
+ ]
+}
