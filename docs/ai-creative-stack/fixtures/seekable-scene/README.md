@@ -35,7 +35,7 @@ python -m http.server 8000
 | `seekable` | Render all frames in order, then jump to frames out of order in the same page and compare PNG bytes | State depends on what was rendered before, e.g. `phase += dt` |
 | `repeatable` | Render the probe frames again in a fresh browser and page load | Unseeded randomness, wall-clock reads, load-order effects |
 | `pauseToPlay` | Open the live page at each beat's `#t=` link and compare its state digest with the film frame | The live page and the film disagree about the same moment |
-| `stream` | ffprobe the MP4 for size, frame rate, decoded frame count and duration | The encode drops, duplicates or retimes frames |
+| `stream` | ffprobe the MP4 for size, frame rate, decoded frame count, duration and BT.709 tags | The encode drops, duplicates or retimes frames, or leaves its color to a guess |
 
 Recorded on 2026-11-26: Chrome 158 headless with SwiftShader WebGL, three r187, FFmpeg 7.1. 600 frames at 1280×720 rendered in about 60 seconds, and all four checks passed. Byte-identical frames are expected only on the same machine, browser build and renderer. Across machines, compare `digest()` values, which are rounded scene state, not pixels.
 

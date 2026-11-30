@@ -246,6 +246,32 @@ try {
   const same = (X, Y) => T.filter((t) => X[t].png !== Y[t].png || X[t].digest !== Y[t].digest);
   add('film: frames are byte-identical in order and out of order', same(A, B).length === 0, { differ: same(A, B) });
   add('film: frames are byte-identical in a fresh browser', same(A, C).length === 0, { differ: same(A, C) });
+  // A reload decodes the GLB's textures in another order, so materials get other ids. Draw order must not follow them.
+  const D = {}, ids = [];
+  {
+    const c = await page('film.html');
+    const idOrder = () => evaluate(c, "Object.values(__studio.ch.materials).sort((a, b) => a.id - b.id).map((m) => m.name).join(' ')");
+    try {
+      ids.push(await idOrder());
+      for (let k = 0; k < 2; k++) {
+        await evaluate(c, 'window.__ready = false').catch(() => {});
+        await c.send('Page.reload');
+        for (let i = 0; i < 600; i++) { if (await evaluate(c, 'window.__ready === true').catch(() => false)) break; await new Promise((r) => setTimeout(r, 100)); }
+        ids.push(await idOrder());
+        D[k] = {};
+        for (const t of T) D[k][t] = await shot(c, t);
+      }
+    } finally { await shut(c); }
+  }
+  add('film: frames are byte-identical after a reload, whatever order the textures decode in', same(A, D[0]).length === 0 && same(A, D[1]).length === 0, { first: same(A, D[0]), second: same(A, D[1]), material_orders_seen: new Set(ids).size });
+  const reordered = await (async () => {
+    await evaluate(cdp, '__studio.drawOrder(-1)');
+    const out = {};
+    for (const t of T) out[t] = await shot(cdp, t);
+    await evaluate(cdp, '__studio.drawOrder(1)');
+    return out;
+  })();
+  add('planted: the same meshes drawn in the reverse order change pixels and not the digest', T.some((t) => reordered[t].png !== A[t].png) && T.every((t) => reordered[t].digest === A[t].digest), { frames_changed: T.filter((t) => reordered[t].png !== A[t].png) });
   add('film: a #t= link opens on the same state digest', link === A[T[2]].digest, { link: link?.slice(0, 80) });
   add('planted: 2 mm of unseeded actor jitter changes the digest', jitter === true, jitter);
   const err = await evaluate(cdp, 'JSON.stringify(window.__err)');
@@ -254,7 +280,7 @@ try {
   // Cue list for the score and the shot manifest.
   const cues = await evaluate(cdp, `(() => { const S = __studio, D = S.vfx.durations, ev = [], pt = [], pv = [];
     for (const s of S.SHOTS) for (const x of S.eventTimes(S.manifest, s.track, D, s.t1)) if (x.at >= s.t0 - 1e-9 && x.at < s.t1) ev.push({ id: x.e.id, t: x.at, shot: s.id });
-    for (let i = 0; i <= 900; i++) { const t = i / 50, s = S.SHOTS.find(q => t < q.t1) || S.SHOTS.at(-1); pt.push(t); pv.push(S.levelOf(S.eventTimes(S.manifest, s.track, D, t), 'plume', t)); }
+    for (let i = 0; i <= Math.ceil(__scene.duration * 50); i++) { const t = i / 50, s = S.SHOTS.find(q => t < q.t1) || S.SHOTS.at(-1); pt.push(t); pv.push(S.levelOf(S.eventTimes(S.manifest, s.track, D, t), 'plume', t)); }
     const T = (id) => ev.filter(e => e.id === id).map(e => e.t);
     return { duration: __scene.duration, events: ev, plume: { t: pt, v: pv }, shots: S.SHOTS.map(({ id, t0, t1, note, cues }) => ({ id, t0, t1, note, cues })), lens_ticks: S.FILM.LENS_TICKS, unfold: S.SHOTS.find(s => s.id === 'S2').t0 + 0.14,
       launches: T('liftoff.launch.plume'), touchdowns: T('landing.touchdown.dust_ring'), blinks: T('hover.blink.lens_blink').filter(t => t > 11), stows: T('landing.stow.lens'), answers: S.FILM.LIT_AT, tower: S.FILM.TOWER_AT, beats: __scene.beats }; })()`);
@@ -320,9 +346,10 @@ if (flag('--film')) {
   const fc = spawnSync(process.execPath, [FRAMECAP, 'film.html', '--duration', String(cues.duration), '--fps', String(fps), '--size', '1280x720', '--audio', `${TMP}/score.wav`, '--crf', '12', '--out', `${TMP}/master.mp4`], { encoding: 'utf8', maxBuffer: 1 << 26 });
   console.log(fc.stdout.slice(-600), fc.stderr.slice(-400));
   const rep = J(`${TMP}/master.mp4.report.json`);
-  // Delivery encode: two passes at a fixed size target, so the committed file stays small.
-  const vb = '690k';
-  for (const pass of ['1', '2']) run('ffmpeg', ['-nostdin', '-hide_banner', '-loglevel', 'error', '-y', '-i', `${TMP}/master.mp4`, '-c:v', 'libx264', '-preset', 'veryslow', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-b:v', vb, '-pass', pass, '-passlogfile', `${TMP}/pass`, ...(pass === '1' ? ['-an', '-f', 'null', '-'] : ['-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', 'out/teaser.mp4'])]);
+  // Delivery encode: two passes at a fixed size target, so the committed file stays small. The picture keeps the master's
+  // BT.709 and its tags; the sound is encoded once, from the score itself, so its peaks stay where the master put them.
+  const vb = '690k', COLOR = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
+  for (const pass of ['1', '2']) run('ffmpeg', ['-nostdin', '-hide_banner', '-loglevel', 'error', '-y', '-i', `${TMP}/master.mp4`, '-i', `${TMP}/score.wav`, '-map', '0:v:0', ...(pass === '2' ? ['-map', '1:a:0'] : []), '-c:v', 'libx264', '-preset', 'veryslow', '-profile:v', 'high', '-pix_fmt', 'yuv420p', ...COLOR, '-b:v', vb, '-pass', pass, '-passlogfile', `${TMP}/pass`, ...(pass === '1' ? ['-an', '-f', 'null', '-'] : ['-c:a', 'aac', '-b:a', '128k', '-t', String(cues.duration), '-movflags', '+faststart', 'out/teaser.mp4'])]);
   const hr = blender(['film/hero.py', '--', `${TMP}/hero.jpg`, '--samples', '128', '--frame', '27']);
   console.log(hr.stdout.trim().slice(0, 200));
   copyFileSync(`${TMP}/hero.jpg`, 'out/hero.jpg');
@@ -339,7 +366,7 @@ if (existsSync(`${TMP}/film.json`)) { // write the shot render manifest from the
   const rev = 'sha256:' + createHash('sha256').update(src.map((f) => `${f} ${sha(f)}`).join('\n')).digest('hex');
   const assets = [{ id: 'character', path: 'out/skerry.glb', sha256: sha('out/skerry.glb'), license_ref: 'original work' }, { id: 'vfx-events', path: 'vfx-event-manifest.json', sha256: sha('vfx-event-manifest.json'), license_ref: 'original work' }, { id: 'score', path: 'film/score.py', sha256: sha('film/score.py'), license_ref: 'original work, synthesized' }];
   const host = { platform: platform(), cpu: cpus()[0].model.trim(), threads: cpus().length, gpu: 'not used (software WebGL, Cycles CPU)' };
-  const common = { schema_version: '1.0', rational_fps: anim.frame_rate, width: 1280, height: 720, assets, color_transform: 'linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p', alpha_mode: 'none' };
+  const common = { schema_version: '1.0', rational_fps: anim.frame_rate, width: 1280, height: 720, assets, color_transform: 'linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged', alpha_mode: 'none' };
   const chk = (n) => checks.find((c) => c.name.startsWith(n))?.status ?? 'UNKNOWN';
   const film = { name: 'framecap', version: F.report.chrome, build: null, clock: 'seek(t)' };
   const out = [{ kind: 'video', path: 'out/teaser.mp4', sha256: sha('out/teaser.mp4'), frame_count: F.report.frames }];
@@ -348,14 +375,21 @@ if (existsSync(`${TMP}/film.json`)) { // write the shot render manifest from the
   const shots = cues.shots.map((s) => ({ ...common, shot_id: s.id, route: 'code', note: s.note, frame_start: Math.round(s.t0 * fps), frame_end: Math.round(s.t1 * fps), handles: [0, 0], renderer: film, scene_revision: rev, seed: seeds[0], seeds, cache_policy: 'none', outputs: out.map((o) => ({ ...o, frame_count: Math.round(s.t1 * fps) - Math.round(s.t0 * fps), film_frame_start: Math.round(s.t0 * fps) })), audio_cue_ids: s.cues, tolerance: { kind: 'byte', scope: 'same host, same browser build', value: null }, render_evidence: evidence }));
   const hero = { ...common, shot_id: 'HERO', route: 'offline3d', note: 'Cycles still, same source character and event levels', frame_start: F.hero.frame, frame_end: F.hero.frame + 1, handles: [0, 0], renderer: { name: 'Cycles', version: `Blender ${F.hero.blender}`, build: F.hero.build, clock: 'blender-frame' },
     scene_revision: `sha256:${createHash('sha256').update(`${sha('film/hero.py')} ${anim.blend_sha256}`).digest('hex')}`, assets: [{ id: 'character-source', path: anim.blend, sha256: anim.blend_sha256, license_ref: 'original work, rebuilt by run.mjs' }, assets[1]], seed: F.hero.seed, cache_policy: 'none', color_transform: `Blender ${F.hero.view}, sRGB JPEG`, outputs: [{ kind: 'still', path: 'out/hero.jpg', sha256: sha('out/hero.jpg'), frame_count: 1 }], audio_cue_ids: [], tolerance: { kind: 'psnr', scope: 'same host', value: null }, render_evidence: { command: 'python roles/blender.py film/hero.py', samples: F.hero.samples, denoiser: F.hero.denoiser, device: F.hero.device, seconds: F.hero.seconds, host, clip: F.hero.clip } };
-  save('shot-render-manifest.json', { ...common, shot_id: 'FILM', route: 'code', note: 'The Ninth Light, 18 s teaser. shots[] holds one manifest per shot and the offline still.', frame_start: 0, frame_end: F.report.frames, renderer: film, scene_revision: rev, seed: seeds[0], seeds, cache_policy: 'none', outputs: out, audio_cue_ids: [...new Set(cues.shots.flatMap((s) => s.cues))], tolerance: { kind: 'byte', scope: 'same host, same browser build', value: null }, render_evidence: evidence,
+  save('shot-render-manifest.json', { ...common, shot_id: 'FILM', route: 'code', note: 'The Ninth Light, 19.25 s teaser. shots[] holds one manifest per shot and the offline still.', frame_start: 0, frame_end: F.report.frames, renderer: film, scene_revision: rev, seed: seeds[0], seeds, cache_policy: 'none', outputs: out, audio_cue_ids: [...new Set(cues.shots.flatMap((s) => s.cues))], tolerance: { kind: 'byte', scope: 'same host, same browser build', value: null }, render_evidence: evidence,
     comparison: { question: 'Code-only shot against offline 3D, same character and event levels', code: { seconds_per_frame: F.code.per_frame_seconds, frames: F.report.frames }, offline3d: { seconds_per_frame: F.hero.seconds, frames: 1, samples: F.hero.samples }, note: 'One machine under shared load. A full offline film was not rendered.' }, shots: [...shots, hero] });
 }
 if (existsSync('out/teaser.mp4') && existsSync('shot-render-manifest.json')) {
-  const p = JSON.parse(run('ffprobe', ['-v', 'error', '-count_frames', '-show_entries', 'stream=codec_type,codec_name,width,height,r_frame_rate,nb_read_frames,pix_fmt:format=duration,size', '-of', 'json', 'out/teaser.mp4']));
+  const p = JSON.parse(run('ffprobe', ['-v', 'error', '-count_frames', '-show_entries', 'stream=codec_type,codec_name,width,height,r_frame_rate,nb_read_frames,pix_fmt,color_range,color_space,color_transfer,color_primaries:format=duration,size', '-of', 'json', 'out/teaser.mp4']));
   const v = p.streams.find((s) => s.codec_type === 'video'), a = p.streams.find((s) => s.codec_type === 'audio'), size = Number(p.format.size);
   measured.teaser = { frames: +v.nb_read_frames, size: [v.width, v.height], fps: v.r_frame_rate, seconds: +p.format.duration, bytes: size, audio: a?.codec_name };
   add('teaser: 1280x720, 24 fps, 15 to 20 s, with sound, under 2.5 MB', v.width === 1280 && v.height === 720 && v.r_frame_rate === '24/1' && +v.nb_read_frames >= 360 && +v.nb_read_frames <= 480 && !!a && size < 2.5e6, measured.teaser);
+  const meter = spawnSync('ffmpeg', ['-nostdin', '-hide_banner', '-nostats', '-i', 'out/teaser.mp4', '-map', '0:a:0', '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
+  const summary = meter.slice(meter.lastIndexOf('Summary:'));
+  measured.teaser.loudness = { integrated_lufs: Number(summary.match(/I:\s+(-?[\d.]+) LUFS/)?.[1]), true_peak_dbtp: Number(summary.match(/True peak:\s+Peak:\s+(-?[\d.]+) dBFS/)?.[1]) };
+  measured.teaser.color = { matrix: v.color_space, primaries: v.color_primaries, transfer: v.color_transfer, range: v.color_range };
+  const okColor = (c) => c.matrix === 'bt709' && c.primaries === 'bt709' && c.transfer === 'bt709' && c.range === 'tv';
+  const okLoud = (l) => Math.abs(l.integrated_lufs + 14) <= 1 && l.true_peak_dbtp <= -2;
+  add('teaser: BT.709 and tagged, -14 LUFS within 1 and true peak at or under -2 dBTP after AAC', okColor(measured.teaser.color) && okLoud(measured.teaser.loudness), { ...measured.teaser.loudness, ...measured.teaser.color });
   const M = J('shot-render-manifest.json');
   add('teaser: manifest hashes match the files', M.outputs[0].sha256 === sha('out/teaser.mp4') && M.shots.at(-1).outputs[0].sha256 === sha('out/hero.jpg') && M.assets[0].sha256 === sha('out/skerry.glb'), { teaser: M.outputs[0].sha256.slice(0, 12) });
   const cover = M.shots.filter((s) => s.route === 'code').sort((x, y) => x.frame_start - y.frame_start);

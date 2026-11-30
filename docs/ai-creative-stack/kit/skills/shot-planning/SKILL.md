@@ -11,13 +11,15 @@ Our own stand-in for Video Shotcraft's shot planning, HyperFrames and Remotion r
 
 Fill the [shot list](../../../templates/shot-list.md) before rendering anything: resolution, frame rate, duration, then one row per shot with framing, camera move and curve, assets, transition and audio cue. Every asset row names its version.
 
+When the film tells a story, fill the [director contract](../../../templates/director-contract.json) as well and run `python scripts/check-director-contract.py` on it. It adds what a row cannot hold: the change in each shot, visible subject size, lens with its sensor, moving and held intervals per region, and the one event list that picture and sound share.
+
 Rules of thumb:
 
 - One idea per shot.
 - A shot under 1.5 s needs a reason.
 - Cut on action, or on a word.
 - Never cut mid-motion of the subject.
-- Hold the final frame at least 1 s.
+- Hold the final frame 1 to 1.4 s, as a declared hold. Longer needs text to read or something alive in the frame.
 
 ## 2. Build each shot as a seekable page
 
@@ -48,6 +50,14 @@ Use one timeline authority. Concatenate in shot-list order with FFmpeg, overlayi
 ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames:format=duration -of json final.mp4
 ```
 
+Then measure what the encoder did to the sound, and compare with the target in the contract. The WAV is not the delivered sound:
+
+```sh
+ffmpeg -nostdin -hide_banner -i final.mp4 -map 0:a:0 -af ebur128=peak=true:framelog=quiet -f null -
+```
+
+If you copy the streams into another container, check sync again: a stream copy from MP4 to MKV made the sound 1,025 samples late in the [probes](../../../docs/examples/film-evidence/probes.py).
+
 ## 6. Review
 
-Watch the full film at full speed once, and step through every cut frame by frame. Fill the [execution report](../../../templates/execution-report.md).
+Watch the full film at full speed once, with sound and at phone size, and step through every cut frame by frame. If you cannot watch and hear it, leave human playback pending and say so. [Evidence](../../../docs/directing/evidence.md) lists what each check cannot see. Fill the [execution report](../../../templates/execution-report.md).

@@ -1,0 +1,2546 @@
+{
+ "status": "PASS",
+ "manifest": "world.json",
+ "manifest_sha256": "3215345e1146a83d64005feb47d91d0959c429b30d98d0377499fe39dfc5294c",
+ "validate": {
+  "status": "PASS",
+  "items": []
+ },
+ "build": {
+  "glb": {
+   "file": "world.glb",
+   "bytes": 528172,
+   "sha256": "bede7943bb23a7d26262e9b7e99d3a6afe207e37753155084b69df13b04680eb"
+  },
+  "unbuilt": []
+ },
+ "measure": {
+  "status": "PASS",
+  "stats": {
+   "triangles": 22176,
+   "draw_calls": 120,
+   "materials": 21,
+   "nodes": 68,
+   "glb_bytes": 528172,
+   "texture_bytes": 108859
+  },
+  "checks": [
+   {
+    "name": "file matches build record",
+    "status": "PASS"
+   },
+   {
+    "name": "finite coordinates",
+    "status": "PASS"
+   },
+   {
+    "name": "world id",
+    "status": "PASS"
+   },
+   {
+    "name": "buildings: extent, scale and axes",
+    "status": "PASS",
+    "error_m": 0.0,
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "hint": null
+   },
+   {
+    "name": "building:0: closed shell",
+    "status": "PASS",
+    "boundary": 0,
+    "over_connected": 0,
+    "inconsistent": 0,
+    "volume_m3": 38.493,
+    "triangles": 160
+   },
+   {
+    "name": "room living: floor area",
+    "status": "PASS",
+    "measured_m2": 16.0,
+    "expected_m2": 16.0
+   },
+   {
+    "name": "opening south-window on living",
+    "status": "PASS",
+    "offset_m": 1.35,
+    "width_m": 1.7,
+    "sill_m": 0.85,
+    "height_m": 1.15,
+    "error_m": 0.0
+   },
+   {
+    "name": "opening front-door on living",
+    "status": "PASS",
+    "offset_m": 0.75,
+    "width_m": 1.0,
+    "sill_m": 0.0,
+    "height_m": 2.05,
+    "error_m": 0.0
+   },
+   {
+    "name": "opening bay-window on living",
+    "status": "PASS",
+    "offset_m": 0.45,
+    "width_m": 0.8,
+    "sill_m": 0.85,
+    "height_m": 1.15,
+    "error_m": 0.0
+   },
+   {
+    "name": "opening inner-door on living",
+    "status": "PASS",
+    "offset_m": 1.7,
+    "width_m": 0.9,
+    "sill_m": 0.0,
+    "height_m": 2.05,
+    "error_m": 0.0
+   },
+   {
+    "name": "room living: wall faces",
+    "status": "PASS",
+    "error_m": 0.0,
+    "worst": "edge 4 at 3.3302 m"
+   },
+   {
+    "name": "room living: wall thickness",
+    "status": "PASS",
+    "error_m": 0.0,
+    "measured_m": [
+     [
+      0.18,
+      0.18
+     ],
+     [
+      0.18,
+      0.18
+     ],
+     [
+      0.18,
+      0.18
+     ],
+     [
+      0.18,
+      0.18
+     ],
+     [
+      0.18,
+      0.18
+     ]
+    ],
+    "rays": 154
+   },
+   {
+    "name": "room living: wall lengths and areas",
+    "status": "PASS",
+    "worst_area_error_m2": 0.0,
+    "worst_length_error_m": 0.0
+   },
+   {
+    "name": "passage front-door",
+    "status": "PASS",
+    "free_width_m": 0.9532,
+    "free_height_m": 2.05,
+    "required_width_m": 0.85,
+    "required_height_m": 2.0
+   },
+   {
+    "name": "door leaf front-door",
+    "status": "PASS",
+    "open_deg": 88.0,
+    "declared_deg": 88.0,
+    "reach_m": 0.9912
+   },
+   {
+    "name": "room bedroom: floor area",
+    "status": "PASS",
+    "measured_m2": 11.21,
+    "expected_m2": 11.21
+   },
+   {
+    "name": "opening inner-door on bedroom",
+    "status": "PASS",
+    "offset_m": 1.2,
+    "width_m": 0.9,
+    "sill_m": 0.0,
+    "height_m": 2.05,
+    "error_m": 0.0
+   },
+   {
+    "name": "opening west-window on bedroom",
+    "status": "PASS",
+    "offset_m": 1.65,
+    "width_m": 1.2,
+    "sill_m": 0.85,
+    "height_m": 1.15,
+    "error_m": 0.0
+   },
+   {
+    "name": "room bedroom: wall faces",
+    "status": "PASS",
+    "error_m": 0.0,
+    "worst": "edge 3 at 0.152 m"
+   },
+   {
+    "name": "room bedroom: wall thickness",
+    "status": "PASS",
+    "error_m": 0.0,
+    "measured_m": [
+     [
+      0.18,
+      0.18
+     ],
+     [
+      0.18,
+      0.18
+     ],
+     [
+      0.18,
+      0.18
+     ],
+     [
+      0.18,
+      0.18
+     ]
+    ],
+    "rays": 134
+   },
+   {
+    "name": "room bedroom: wall lengths and areas",
+    "status": "PASS",
+    "worst_area_error_m2": 0.0,
+    "worst_length_error_m": 0.0
+   },
+   {
+    "name": "passage inner-door",
+    "status": "PASS",
+    "free_width_m": 0.8514,
+    "free_height_m": 2.05,
+    "required_width_m": 0.8,
+    "required_height_m": null
+   },
+   {
+    "name": "door leaf inner-door",
+    "status": "PASS",
+    "open_deg": 86.0,
+    "declared_deg": 86.0,
+    "reach_m": 0.8915
+   },
+   {
+    "name": "terrain west: post heights",
+    "status": "PASS",
+    "posts": 385,
+    "error_m": 0.0,
+    "missing": 0,
+    "pad_error_m": 0.0,
+    "vertical_exaggeration": 1.0
+   },
+   {
+    "name": "terrain west: faces up",
+    "status": "PASS",
+    "down_facing": 0
+   },
+   {
+    "name": "terrain east: post heights",
+    "status": "PASS",
+    "posts": 854,
+    "error_m": 0.0,
+    "missing": 0,
+    "pad_error_m": 0.0,
+    "vertical_exaggeration": 1.0
+   },
+   {
+    "name": "terrain east: faces up",
+    "status": "PASS",
+    "down_facing": 0
+   },
+   {
+    "name": "seam west-east",
+    "status": "PASS",
+    "gap_m": 0.0,
+    "open_m": 0.0,
+    "t_junctions": 0,
+    "worst_at": -9.0,
+    "posts_checked": 37,
+    "tolerance_m": 0.001
+   },
+   {
+    "name": "room living: sits on the ground",
+    "status": "PASS",
+    "gap_under_walls_m": -0.8,
+    "ground_above_floor_m": -0.1,
+    "no_ground_under": 0,
+    "reason": null
+   },
+   {
+    "name": "room bedroom: sits on the ground",
+    "status": "PASS",
+    "gap_under_walls_m": -0.8,
+    "ground_above_floor_m": -0.1,
+    "no_ground_under": 0,
+    "reason": null
+   },
+   {
+    "name": "placements: position, rotation and scale after the axis change",
+    "status": "PASS",
+    "error_m": 0.0,
+    "placements": 50,
+    "problems": []
+   },
+   {
+    "name": "support dining-table (floor)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 0.0,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 256,
+    "reason": null
+   },
+   {
+    "name": "support chair-a (floor)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 0.0,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 256,
+    "reason": null
+   },
+   {
+    "name": "support chair-b (floor)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 0.0,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 256,
+    "reason": null
+   },
+   {
+    "name": "support rug (floor)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 8.0,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 125,
+    "reason": null
+   },
+   {
+    "name": "support sofa (floor)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 0.0,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 121,
+    "reason": null
+   },
+   {
+    "name": "support stool (surface)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 0.0,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 225,
+    "reason": null
+   },
+   {
+    "name": "support stool-books (surface)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 0.0,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 300,
+    "reason": null
+   },
+   {
+    "name": "support book-shelf (floor)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 0.0,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 242,
+    "reason": null
+   },
+   {
+    "name": "support floor-lamp (floor)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 0.0,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 225,
+    "reason": null
+   },
+   {
+    "name": "support plant (floor)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 0.0,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 246,
+    "reason": null
+   },
+   {
+    "name": "support picture (wall)",
+    "status": "PASS",
+    "gap_mm": -0.0,
+    "edge": 3,
+    "reason": null
+   },
+   {
+    "name": "support table-plant (surface)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 0.0,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 246,
+    "reason": null
+   },
+   {
+    "name": "support bed (floor)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 0.0,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 121,
+    "reason": null
+   },
+   {
+    "name": "support bed-stool (floor)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 0.0,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 225,
+    "reason": null
+   },
+   {
+    "name": "support bed-lamp (surface)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 8.4,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 249,
+    "reason": null
+   },
+   {
+    "name": "support bed-rug (floor)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 8.0,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 125,
+    "reason": null
+   },
+   {
+    "name": "support crate-in (floor)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 7.6,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 245,
+    "reason": null
+   },
+   {
+    "name": "support tree-1 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -200.0,
+    "highest_gap_mm": -26.46,
+    "embed_mm": 200.0,
+    "overhang": 0.0,
+    "feet": 232,
+    "reason": null
+   },
+   {
+    "name": "support tree-2 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -150.0,
+    "highest_gap_mm": -69.67,
+    "embed_mm": 150.0,
+    "overhang": 0.0,
+    "feet": 232,
+    "reason": null
+   },
+   {
+    "name": "support tree-3 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -150.0,
+    "highest_gap_mm": -66.46,
+    "embed_mm": 150.0,
+    "overhang": 0.0,
+    "feet": 232,
+    "reason": null
+   },
+   {
+    "name": "support pine-1 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -200.0,
+    "highest_gap_mm": -156.84,
+    "embed_mm": 200.0,
+    "overhang": 0.0,
+    "feet": 225,
+    "reason": null
+   },
+   {
+    "name": "support pine-2 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -160.0,
+    "highest_gap_mm": -115.13,
+    "embed_mm": 160.0,
+    "overhang": 0.0,
+    "feet": 225,
+    "reason": null
+   },
+   {
+    "name": "support pine-3 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -250.0,
+    "highest_gap_mm": -195.39,
+    "embed_mm": 250.0,
+    "overhang": 0.0,
+    "feet": 225,
+    "reason": null
+   },
+   {
+    "name": "support pine-4 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -200.0,
+    "highest_gap_mm": -157.82,
+    "embed_mm": 200.0,
+    "overhang": 0.0,
+    "feet": 225,
+    "reason": null
+   },
+   {
+    "name": "support bush-1 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -100.0,
+    "highest_gap_mm": -90.86,
+    "embed_mm": 100.0,
+    "overhang": 0.0,
+    "feet": 66,
+    "reason": null
+   },
+   {
+    "name": "support bush-2 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -100.0,
+    "highest_gap_mm": -92.22,
+    "embed_mm": 100.0,
+    "overhang": 0.0,
+    "feet": 66,
+    "reason": null
+   },
+   {
+    "name": "support bush-3 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -100.0,
+    "highest_gap_mm": -93.33,
+    "embed_mm": 100.0,
+    "overhang": 0.0,
+    "feet": 66,
+    "reason": null
+   },
+   {
+    "name": "support bush-4 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -120.0,
+    "highest_gap_mm": -87.29,
+    "embed_mm": 120.0,
+    "overhang": 0.0,
+    "feet": 2,
+    "reason": null
+   },
+   {
+    "name": "support rock-1 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -250.0,
+    "highest_gap_mm": -175.6,
+    "embed_mm": 250.0,
+    "overhang": 0.0,
+    "feet": 217,
+    "reason": null
+   },
+   {
+    "name": "support rock-2 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -150.0,
+    "highest_gap_mm": -114.82,
+    "embed_mm": 150.0,
+    "overhang": 0.0,
+    "feet": 217,
+    "reason": null
+   },
+   {
+    "name": "support rock-3 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -300.0,
+    "highest_gap_mm": -133.34,
+    "embed_mm": 300.0,
+    "overhang": 0.0,
+    "feet": 217,
+    "reason": null
+   },
+   {
+    "name": "support rock-4 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -200.0,
+    "highest_gap_mm": -79.92,
+    "embed_mm": 200.0,
+    "overhang": 0.0,
+    "feet": 217,
+    "reason": null
+   },
+   {
+    "name": "support rock-5 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -250.0,
+    "highest_gap_mm": -204.03,
+    "embed_mm": 250.0,
+    "overhang": 0.0,
+    "feet": 217,
+    "reason": null
+   },
+   {
+    "name": "support bench (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -60.0,
+    "highest_gap_mm": -10.19,
+    "embed_mm": 60.0,
+    "overhang": 0.0,
+    "feet": 242,
+    "reason": null
+   },
+   {
+    "name": "support lantern-1 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -80.0,
+    "highest_gap_mm": -42.3,
+    "embed_mm": 80.0,
+    "overhang": 0.0,
+    "feet": 121,
+    "reason": null
+   },
+   {
+    "name": "support lantern-2 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -80.0,
+    "highest_gap_mm": -59.93,
+    "embed_mm": 80.0,
+    "overhang": 0.0,
+    "feet": 121,
+    "reason": null
+   },
+   {
+    "name": "support planter-1 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -50.0,
+    "highest_gap_mm": -47.28,
+    "embed_mm": 50.0,
+    "overhang": 0.0,
+    "feet": 246,
+    "reason": null
+   },
+   {
+    "name": "support planter-2 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -50.0,
+    "highest_gap_mm": -48.01,
+    "embed_mm": 50.0,
+    "overhang": 0.0,
+    "feet": 246,
+    "reason": null
+   },
+   {
+    "name": "support crate-out (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -60.0,
+    "highest_gap_mm": -49.06,
+    "embed_mm": 60.0,
+    "overhang": 0.0,
+    "feet": 245,
+    "reason": null
+   },
+   {
+    "name": "support bush-5 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -100.0,
+    "highest_gap_mm": -88.45,
+    "embed_mm": 100.0,
+    "overhang": 0.0,
+    "feet": 66,
+    "reason": null
+   },
+   {
+    "name": "support bush-6 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -100.0,
+    "highest_gap_mm": -81.2,
+    "embed_mm": 100.0,
+    "overhang": 0.0,
+    "feet": 66,
+    "reason": null
+   },
+   {
+    "name": "support rock-6 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -150.0,
+    "highest_gap_mm": -105.55,
+    "embed_mm": 150.0,
+    "overhang": 0.0,
+    "feet": 217,
+    "reason": null
+   },
+   {
+    "name": "support rock-7 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -220.0,
+    "highest_gap_mm": -127.75,
+    "embed_mm": 220.0,
+    "overhang": 0.0,
+    "feet": 217,
+    "reason": null
+   },
+   {
+    "name": "support rock-8 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -120.0,
+    "highest_gap_mm": -46.68,
+    "embed_mm": 120.0,
+    "overhang": 0.0,
+    "feet": 253,
+    "reason": null
+   },
+   {
+    "name": "support fence-1 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -160.0,
+    "highest_gap_mm": -94.31,
+    "embed_mm": 160.0,
+    "overhang": 0.0,
+    "feet": 256,
+    "reason": null
+   },
+   {
+    "name": "support fence-2 (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -160.0,
+    "highest_gap_mm": -118.71,
+    "embed_mm": 160.0,
+    "overhang": 0.0,
+    "feet": 256,
+    "reason": null
+   },
+   {
+    "name": "support jetty (terrain)",
+    "status": "PASS",
+    "lowest_gap_mm": -1136.73,
+    "highest_gap_mm": -235.27,
+    "embed_mm": 1250.0,
+    "overhang": 0.0,
+    "feet": 256,
+    "reason": null
+   },
+   {
+    "name": "support jetty-crate (surface)",
+    "status": "PASS",
+    "lowest_gap_mm": 0.0,
+    "highest_gap_mm": 7.6,
+    "embed_mm": 0.0,
+    "overhang": 0.0,
+    "feet": 245,
+    "reason": null
+   },
+   {
+    "name": "support buoy (none)",
+    "status": "N/A",
+    "reason": "floats in the sea"
+   },
+   {
+    "name": "support sea (none)",
+    "status": "N/A",
+    "reason": "the water surface at z = 0"
+   },
+   {
+    "name": "no unintended intersections",
+    "status": "PASS",
+    "pairs_tested": 73,
+    "found": []
+   },
+   {
+    "name": "clearance chair-a",
+    "status": "PASS",
+    "required_m": 0.01,
+    "measured_m": null,
+    "nearest": null,
+    "at": null,
+    "note": "nothing within 0.01 m"
+   },
+   {
+    "name": "budget triangles",
+    "status": "PASS",
+    "measured": 22176,
+    "limit": 60000
+   },
+   {
+    "name": "budget draw_calls",
+    "status": "PASS",
+    "measured": 120,
+    "limit": 160
+   },
+   {
+    "name": "budget materials",
+    "status": "PASS",
+    "measured": 21,
+    "limit": 40
+   },
+   {
+    "name": "budget nodes",
+    "status": "PASS",
+    "measured": 68,
+    "limit": 120
+   },
+   {
+    "name": "budget glb_bytes",
+    "status": "PASS",
+    "measured": 528172,
+    "limit": 1500000
+   },
+   {
+    "name": "budget texture_bytes",
+    "status": "PASS",
+    "measured": 108859,
+    "limit": 700000
+   }
+  ]
+ },
+ "walk": {
+  "status": "PASS",
+  "agent": {
+   "radius_m": 0.25,
+   "height_m": 1.75,
+   "max_step_m": 0.2,
+   "max_slope_deg": 35
+  },
+  "cell_m": 0.05,
+  "grid_slack_m": 0.0354,
+  "columns": 119232,
+  "nodes": 120285,
+  "collision_triangles": 21696,
+  "routes": {
+   "living-outside": [
+    [
+     -1.025,
+     -0.9734,
+     1.36
+    ],
+    [
+     -0.98,
+     -0.9734,
+     1.36
+    ],
+    [
+     -0.935,
+     -0.9734,
+     1.36
+    ],
+    [
+     -0.89,
+     -0.9734,
+     1.36
+    ],
+    [
+     -0.845,
+     -0.9734,
+     1.36
+    ],
+    [
+     -0.8,
+     -0.9734,
+     1.26
+    ],
+    [
+     -0.755,
+     -0.9734,
+     1.26
+    ],
+    [
+     -0.71,
+     -0.9734,
+     1.26
+    ],
+    [
+     -0.665,
+     -0.9734,
+     1.26
+    ],
+    [
+     -0.62,
+     -0.9734,
+     1.26
+    ],
+    [
+     -0.575,
+     -0.9734,
+     1.26
+    ],
+    [
+     -0.53,
+     -0.9734,
+     1.26
+    ],
+    [
+     -0.485,
+     -0.9734,
+     1.2597
+    ],
+    [
+     -0.475,
+     -0.975,
+     1.2595
+    ],
+    [
+     -0.425,
+     -0.975,
+     1.2585
+    ],
+    [
+     -0.395,
+     -0.9734,
+     1.2579
+    ],
+    [
+     -0.35,
+     -0.9734,
+     1.2569
+    ],
+    [
+     -0.305,
+     -0.9734,
+     1.256
+    ],
+    [
+     -0.305,
+     -0.9734,
+     1.256
+    ]
+   ],
+   "living-bedroom": [
+    [
+     -5.38,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.425,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.47,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.515,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.56,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.605,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.605,
+     -0.5743,
+     1.36
+    ]
+   ],
+   "shore-path": [
+    [
+     5.025,
+     -4.075,
+     0.17
+    ],
+    [
+     4.925,
+     -3.975,
+     0.17
+    ],
+    [
+     4.825,
+     -3.875,
+     0.17
+    ],
+    [
+     4.725,
+     -3.775,
+     0.17
+    ],
+    [
+     4.625,
+     -3.675,
+     0.17
+    ],
+    [
+     4.525,
+     -3.625,
+     0.17
+    ],
+    [
+     4.425,
+     -3.575,
+     0.17
+    ],
+    [
+     4.325,
+     -3.525,
+     0.17
+    ],
+    [
+     4.225,
+     -3.425,
+     0.17
+    ],
+    [
+     4.125,
+     -3.325,
+     -0.0007
+    ],
+    [
+     4.025,
+     -3.225,
+     0.0108
+    ],
+    [
+     3.925,
+     -3.125,
+     0.0252
+    ],
+    [
+     3.825,
+     -3.025,
+     0.0387
+    ],
+    [
+     3.725,
+     -2.925,
+     0.0505
+    ],
+    [
+     3.6537,
+     -2.884,
+     0.0581
+    ],
+    [
+     3.575,
+     -2.875,
+     0.0665
+    ],
+    [
+     3.475,
+     -2.775,
+     0.0818
+    ],
+    [
+     3.375,
+     -2.675,
+     0.1004
+    ],
+    [
+     3.275,
+     -2.575,
+     0.1207
+    ],
+    [
+     3.175,
+     -2.475,
+     0.1413
+    ],
+    [
+     3.075,
+     -2.375,
+     0.1608
+    ],
+    [
+     2.975,
+     -2.275,
+     0.1814
+    ],
+    [
+     2.875,
+     -2.175,
+     0.2051
+    ],
+    [
+     2.775,
+     -2.175,
+     0.2251
+    ],
+    [
+     2.675,
+     -2.175,
+     0.2445
+    ],
+    [
+     2.575,
+     -2.175,
+     0.2639
+    ],
+    [
+     2.475,
+     -2.175,
+     0.2892
+    ],
+    [
+     2.375,
+     -2.075,
+     0.3325
+    ],
+    [
+     2.275,
+     -2.075,
+     0.3729
+    ],
+    [
+     2.175,
+     -2.075,
+     0.4132
+    ],
+    [
+     2.075,
+     -2.075,
+     0.4535
+    ],
+    [
+     1.975,
+     -1.975,
+     0.4975
+    ],
+    [
+     1.875,
+     -1.875,
+     0.5541
+    ],
+    [
+     1.775,
+     -1.775,
+     0.6106
+    ],
+    [
+     1.675,
+     -1.675,
+     0.667
+    ],
+    [
+     1.575,
+     -1.575,
+     0.7233
+    ],
+    [
+     1.475,
+     -1.475,
+     0.7783
+    ],
+    [
+     1.375,
+     -1.375,
+     0.8294
+    ],
+    [
+     1.275,
+     -1.275,
+     0.8805
+    ],
+    [
+     1.175,
+     -1.175,
+     0.9305
+    ],
+    [
+     1.075,
+     -1.075,
+     0.9801
+    ],
+    [
+     0.975,
+     -0.975,
+     1.0266
+    ],
+    [
+     0.875,
+     -0.975,
+     1.0589
+    ],
+    [
+     0.775,
+     -0.975,
+     1.0912
+    ],
+    [
+     0.675,
+     -0.975,
+     1.1235
+    ],
+    [
+     0.575,
+     -0.975,
+     1.1558
+    ],
+    [
+     0.475,
+     -0.975,
+     1.1827
+    ],
+    [
+     0.375,
+     -0.975,
+     1.1969
+    ],
+    [
+     0.275,
+     -0.975,
+     1.211
+    ],
+    [
+     0.175,
+     -0.975,
+     1.2251
+    ],
+    [
+     0.075,
+     -0.975,
+     1.2393
+    ],
+    [
+     -0.025,
+     -0.975,
+     1.2501
+    ],
+    [
+     -0.125,
+     -0.975,
+     1.2522
+    ],
+    [
+     -0.225,
+     -0.975,
+     1.2543
+    ],
+    [
+     -0.325,
+     -0.975,
+     1.2564
+    ],
+    [
+     -0.425,
+     -0.975,
+     1.2585
+    ],
+    [
+     -0.485,
+     -0.9734,
+     1.2597
+    ],
+    [
+     -0.575,
+     -0.9734,
+     1.26
+    ],
+    [
+     -0.665,
+     -0.9734,
+     1.26
+    ],
+    [
+     -0.755,
+     -0.9734,
+     1.26
+    ],
+    [
+     -0.845,
+     -0.9734,
+     1.36
+    ],
+    [
+     -1.025,
+     -0.9734,
+     1.36
+    ],
+    [
+     -1.025,
+     -0.9734,
+     1.36
+    ]
+   ],
+   "shore-path drawn": [
+    [
+     3.9,
+     -3.2,
+     0.0245
+    ],
+    [
+     3.8508,
+     -3.1368,
+     0.0326
+    ],
+    [
+     3.8015,
+     -3.0735,
+     0.0393
+    ],
+    [
+     3.7523,
+     -3.0103,
+     0.0461
+    ],
+    [
+     3.703,
+     -2.9471,
+     0.0522
+    ],
+    [
+     3.6537,
+     -2.884,
+     0.0581
+    ],
+    [
+     3.6044,
+     -2.8208,
+     0.0651
+    ],
+    [
+     3.5552,
+     -2.7576,
+     0.0725
+    ],
+    [
+     3.5059,
+     -2.6943,
+     0.08
+    ],
+    [
+     3.4567,
+     -2.6311,
+     0.0894
+    ],
+    [
+     3.4075,
+     -2.5678,
+     0.0993
+    ],
+    [
+     3.3584,
+     -2.5045,
+     0.1102
+    ],
+    [
+     3.3093,
+     -2.4412,
+     0.1203
+    ],
+    [
+     3.2602,
+     -2.3779,
+     0.1303
+    ],
+    [
+     3.2112,
+     -2.3145,
+     0.1403
+    ],
+    [
+     3.1632,
+     -2.2503,
+     0.1501
+    ],
+    [
+     3.116,
+     -2.1855,
+     0.1599
+    ],
+    [
+     3.0702,
+     -2.1198,
+     0.1694
+    ],
+    [
+     3.0252,
+     -2.0535,
+     0.1789
+    ],
+    [
+     2.9806,
+     -1.9869,
+     0.1887
+    ],
+    [
+     2.9364,
+     -1.92,
+     0.1987
+    ],
+    [
+     2.8923,
+     -1.8532,
+     0.2087
+    ],
+    [
+     2.8481,
+     -1.7863,
+     0.2187
+    ],
+    [
+     2.8036,
+     -1.7197,
+     0.2287
+    ],
+    [
+     2.7587,
+     -1.6533,
+     0.238
+    ],
+    [
+     2.7132,
+     -1.5873,
+     0.2472
+    ],
+    [
+     2.6672,
+     -1.5217,
+     0.2565
+    ],
+    [
+     2.62,
+     -1.457,
+     0.2665
+    ],
+    [
+     2.5722,
+     -1.3927,
+     0.2776
+    ],
+    [
+     2.5224,
+     -1.3299,
+     0.2905
+    ],
+    [
+     2.472,
+     -1.2676,
+     0.3088
+    ],
+    [
+     2.4189,
+     -1.2076,
+     0.3322
+    ],
+    [
+     2.3643,
+     -1.149,
+     0.3561
+    ],
+    [
+     2.3075,
+     -1.0925,
+     0.3802
+    ],
+    [
+     2.2472,
+     -1.0398,
+     0.4054
+    ],
+    [
+     2.1851,
+     -0.9892,
+     0.4318
+    ],
+    [
+     2.1201,
+     -0.9422,
+     0.4608
+    ],
+    [
+     2.0535,
+     -0.8977,
+     0.4905
+    ],
+    [
+     1.9858,
+     -0.855,
+     0.5231
+    ],
+    [
+     1.9164,
+     -0.8148,
+     0.5654
+    ],
+    [
+     1.8454,
+     -0.7778,
+     0.6083
+    ],
+    [
+     1.7733,
+     -0.7429,
+     0.6516
+    ],
+    [
+     1.7,
+     -0.7104,
+     0.6944
+    ],
+    [
+     1.6252,
+     -0.6818,
+     0.7376
+    ],
+    [
+     1.5494,
+     -0.6557,
+     0.7811
+    ],
+    [
+     1.4729,
+     -0.6319,
+     0.8228
+    ],
+    [
+     1.3953,
+     -0.612,
+     0.8611
+    ],
+    [
+     1.317,
+     -0.5949,
+     0.8969
+    ],
+    [
+     1.2383,
+     -0.5802,
+     0.9325
+    ],
+    [
+     1.159,
+     -0.5687,
+     0.9683
+    ],
+    [
+     1.0793,
+     -0.5604,
+     1.004
+    ],
+    [
+     0.9994,
+     -0.5541,
+     1.0397
+    ],
+    [
+     0.9194,
+     -0.5508,
+     1.0647
+    ],
+    [
+     0.8393,
+     -0.5517,
+     1.0878
+    ],
+    [
+     0.7593,
+     -0.5552,
+     1.1108
+    ],
+    [
+     0.6796,
+     -0.5638,
+     1.1336
+    ],
+    [
+     0.6003,
+     -0.5752,
+     1.1563
+    ],
+    [
+     0.5213,
+     -0.5887,
+     1.1789
+    ],
+    [
+     0.443,
+     -0.6055,
+     1.1928
+    ],
+    [
+     0.3648,
+     -0.6233,
+     1.2034
+    ],
+    [
+     0.2873,
+     -0.6434,
+     1.2134
+    ],
+    [
+     0.2099,
+     -0.6643,
+     1.2233
+    ],
+    [
+     0.1329,
+     -0.6865,
+     1.2331
+    ],
+    [
+     0.0561,
+     -0.7094,
+     1.2429
+    ],
+    [
+     -0.0205,
+     -0.7328,
+     1.2505
+    ],
+    [
+     -0.097,
+     -0.7568,
+     1.2521
+    ],
+    [
+     -0.1734,
+     -0.7809,
+     1.2536
+    ],
+    [
+     -0.2498,
+     -0.805,
+     1.2552
+    ],
+    [
+     -0.3262,
+     -0.8291,
+     1.2567
+    ],
+    [
+     -0.4028,
+     -0.8526,
+     1.2582
+    ],
+    [
+     -0.4795,
+     -0.876,
+     1.2596
+    ],
+    [
+     -0.5565,
+     -0.8981,
+     1.26
+    ],
+    [
+     -0.6337,
+     -0.9198,
+     1.26
+    ],
+    [
+     -0.7112,
+     -0.9399,
+     1.26
+    ],
+    [
+     -0.75,
+     -0.95,
+     1.26
+    ]
+   ],
+   "jetty-walk": [
+    [
+     6.425,
+     -5.325,
+     0.17
+    ],
+    [
+     6.375,
+     -5.275,
+     0.17
+    ],
+    [
+     6.325,
+     -5.225,
+     0.17
+    ],
+    [
+     6.275,
+     -5.225,
+     0.17
+    ],
+    [
+     6.225,
+     -5.175,
+     0.17
+    ],
+    [
+     6.175,
+     -5.125,
+     0.17
+    ],
+    [
+     6.125,
+     -5.075,
+     0.17
+    ],
+    [
+     6.075,
+     -5.025,
+     0.17
+    ],
+    [
+     6.025,
+     -4.975,
+     0.17
+    ],
+    [
+     5.975,
+     -4.925,
+     0.17
+    ],
+    [
+     5.925,
+     -4.875,
+     0.17
+    ],
+    [
+     5.875,
+     -4.825,
+     0.17
+    ],
+    [
+     5.825,
+     -4.775,
+     0.17
+    ],
+    [
+     5.775,
+     -4.725,
+     0.17
+    ],
+    [
+     5.725,
+     -4.675,
+     0.17
+    ],
+    [
+     5.675,
+     -4.625,
+     0.17
+    ],
+    [
+     5.625,
+     -4.575,
+     0.17
+    ],
+    [
+     5.575,
+     -4.525,
+     0.17
+    ],
+    [
+     5.525,
+     -4.475,
+     0.17
+    ],
+    [
+     5.475,
+     -4.425,
+     0.17
+    ],
+    [
+     5.425,
+     -4.375,
+     0.17
+    ],
+    [
+     5.375,
+     -4.325,
+     0.17
+    ],
+    [
+     5.325,
+     -4.275,
+     0.17
+    ],
+    [
+     5.275,
+     -4.225,
+     0.17
+    ],
+    [
+     5.225,
+     -4.175,
+     0.17
+    ],
+    [
+     5.175,
+     -4.125,
+     0.17
+    ],
+    [
+     5.125,
+     -4.075,
+     0.17
+    ],
+    [
+     5.075,
+     -4.025,
+     0.17
+    ],
+    [
+     5.025,
+     -3.975,
+     0.17
+    ],
+    [
+     4.975,
+     -3.925,
+     0.17
+    ],
+    [
+     4.925,
+     -3.875,
+     0.17
+    ],
+    [
+     4.875,
+     -3.825,
+     0.17
+    ],
+    [
+     4.825,
+     -3.775,
+     0.17
+    ],
+    [
+     4.775,
+     -3.725,
+     0.17
+    ],
+    [
+     4.725,
+     -3.675,
+     0.17
+    ],
+    [
+     4.675,
+     -3.625,
+     0.17
+    ],
+    [
+     4.625,
+     -3.575,
+     0.17
+    ],
+    [
+     4.575,
+     -3.525,
+     0.17
+    ],
+    [
+     4.525,
+     -3.475,
+     0.17
+    ],
+    [
+     4.475,
+     -3.425,
+     0.17
+    ],
+    [
+     4.425,
+     -3.375,
+     0.17
+    ],
+    [
+     4.375,
+     -3.325,
+     0.17
+    ],
+    [
+     4.325,
+     -3.275,
+     0.17
+    ],
+    [
+     4.275,
+     -3.225,
+     0.17
+    ],
+    [
+     4.225,
+     -3.175,
+     -0.0008
+    ],
+    [
+     4.175,
+     -3.125,
+     0.005
+    ],
+    [
+     4.125,
+     -3.075,
+     0.0107
+    ],
+    [
+     4.075,
+     -3.075,
+     0.0142
+    ],
+    [
+     4.025,
+     -3.025,
+     0.0199
+    ],
+    [
+     3.975,
+     -3.025,
+     0.0244
+    ],
+    [
+     3.925,
+     -2.975,
+     0.0305
+    ],
+    [
+     3.875,
+     -2.925,
+     0.0362
+    ],
+    [
+     3.825,
+     -2.875,
+     0.042
+    ],
+    [
+     3.775,
+     -2.825,
+     0.0477
+    ],
+    [
+     3.725,
+     -2.775,
+     0.0535
+    ],
+    [
+     3.675,
+     -2.725,
+     0.0606
+    ],
+    [
+     3.625,
+     -2.675,
+     0.0677
+    ],
+    [
+     3.575,
+     -2.625,
+     0.0748
+    ],
+    [
+     3.525,
+     -2.575,
+     0.0819
+    ],
+    [
+     3.475,
+     -2.525,
+     0.0901
+    ],
+    [
+     3.425,
+     -2.475,
+     0.1002
+    ],
+    [
+     3.375,
+     -2.425,
+     0.1099
+    ],
+    [
+     3.325,
+     -2.375,
+     0.1197
+    ],
+    [
+     3.275,
+     -2.325,
+     0.1294
+    ],
+    [
+     3.225,
+     -2.275,
+     0.1392
+    ],
+    [
+     3.175,
+     -2.225,
+     0.149
+    ],
+    [
+     3.1393,
+     -2.2181,
+     0.155
+    ],
+    [
+     3.116,
+     -2.1855,
+     0.1599
+    ],
+    [
+     3.075,
+     -2.175,
+     0.167
+    ],
+    [
+     3.025,
+     -2.125,
+     0.1767
+    ],
+    [
+     2.975,
+     -2.075,
+     0.1875
+    ],
+    [
+     2.925,
+     -2.025,
+     0.1988
+    ],
+    [
+     2.875,
+     -1.975,
+     0.2095
+    ],
+    [
+     2.825,
+     -1.925,
+     0.2202
+    ],
+    [
+     2.775,
+     -1.875,
+     0.231
+    ],
+    [
+     2.725,
+     -1.825,
+     0.2417
+    ],
+    [
+     2.675,
+     -1.775,
+     0.252
+    ],
+    [
+     2.625,
+     -1.775,
+     0.2613
+    ],
+    [
+     2.575,
+     -1.775,
+     0.2705
+    ],
+    [
+     2.525,
+     -1.775,
+     0.2798
+    ],
+    [
+     2.475,
+     -1.725,
+     0.2951
+    ],
+    [
+     2.425,
+     -1.675,
+     0.3158
+    ],
+    [
+     2.375,
+     -1.625,
+     0.3366
+    ],
+    [
+     2.325,
+     -1.575,
+     0.3561
+    ],
+    [
+     2.275,
+     -1.525,
+     0.3756
+    ],
+    [
+     2.225,
+     -1.475,
+     0.3962
+    ],
+    [
+     2.175,
+     -1.425,
+     0.4179
+    ],
+    [
+     2.125,
+     -1.375,
+     0.4397
+    ],
+    [
+     2.075,
+     -1.325,
+     0.4608
+    ],
+    [
+     2.025,
+     -1.275,
+     0.482
+    ],
+    [
+     1.975,
+     -1.225,
+     0.5077
+    ],
+    [
+     1.925,
+     -1.175,
+     0.5378
+    ],
+    [
+     1.875,
+     -1.125,
+     0.568
+    ],
+    [
+     1.825,
+     -1.075,
+     0.5974
+    ],
+    [
+     1.775,
+     -1.025,
+     0.6268
+    ],
+    [
+     1.725,
+     -0.975,
+     0.6577
+    ],
+    [
+     1.675,
+     -0.925,
+     0.6901
+    ],
+    [
+     1.625,
+     -0.875,
+     0.7224
+    ],
+    [
+     1.625,
+     -0.875,
+     0.7224
+    ]
+   ],
+   "to-bed": [
+    [
+     -3.925,
+     -0.125,
+     1.36
+    ],
+    [
+     -3.925,
+     -0.175,
+     1.36
+    ],
+    [
+     -3.925,
+     -0.225,
+     1.36
+    ],
+    [
+     -3.975,
+     -0.275,
+     1.36
+    ],
+    [
+     -4.025,
+     -0.325,
+     1.36
+    ],
+    [
+     -4.075,
+     -0.375,
+     1.368
+    ],
+    [
+     -4.125,
+     -0.425,
+     1.36
+    ],
+    [
+     -4.175,
+     -0.475,
+     1.36
+    ],
+    [
+     -4.225,
+     -0.525,
+     1.36
+    ],
+    [
+     -4.275,
+     -0.575,
+     1.36
+    ],
+    [
+     -4.325,
+     -0.575,
+     1.36
+    ],
+    [
+     -4.375,
+     -0.575,
+     1.36
+    ],
+    [
+     -4.425,
+     -0.575,
+     1.36
+    ],
+    [
+     -4.475,
+     -0.575,
+     1.36
+    ],
+    [
+     -4.525,
+     -0.575,
+     1.36
+    ],
+    [
+     -4.575,
+     -0.575,
+     1.36
+    ],
+    [
+     -4.625,
+     -0.575,
+     1.36
+    ],
+    [
+     -4.675,
+     -0.575,
+     1.36
+    ],
+    [
+     -4.725,
+     -0.575,
+     1.36
+    ],
+    [
+     -4.775,
+     -0.575,
+     1.36
+    ],
+    [
+     -4.825,
+     -0.575,
+     1.36
+    ],
+    [
+     -4.84,
+     -0.5743,
+     1.36
+    ],
+    [
+     -4.875,
+     -0.575,
+     1.36
+    ],
+    [
+     -4.885,
+     -0.5743,
+     1.36
+    ],
+    [
+     -4.925,
+     -0.575,
+     1.36
+    ],
+    [
+     -4.975,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.02,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.025,
+     -0.575,
+     1.36
+    ],
+    [
+     -5.065,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.075,
+     -0.575,
+     1.36
+    ],
+    [
+     -5.11,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.125,
+     -0.575,
+     1.36
+    ],
+    [
+     -5.155,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.175,
+     -0.575,
+     1.36
+    ],
+    [
+     -5.2,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.225,
+     -0.575,
+     1.36
+    ],
+    [
+     -5.245,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.275,
+     -0.575,
+     1.36
+    ],
+    [
+     -5.29,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.335,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.38,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.425,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.56,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.605,
+     -0.5743,
+     1.36
+    ],
+    [
+     -5.605,
+     -0.5743,
+     1.36
+    ]
+   ]
+  },
+  "seconds": 20.8,
+  "checks": [
+   {
+    "name": "connection living-outside",
+    "status": "PASS",
+    "length_m": 0.7849,
+    "tightest_width_m": 0.9532,
+    "needed_width_m": 0.85,
+    "tightest_at": [
+     -0.845,
+     -0.9734,
+     1.36
+    ],
+    "tightest_between": "room living",
+    "least_head_room_m": 2.05,
+    "largest_step_m": 0.1,
+    "steepest_deg": 1.2088,
+    "climb_m": 0.104,
+    "reason": null,
+    "widest_m": 0.9532,
+    "slack": false
+   },
+   {
+    "name": "connection living-bedroom",
+    "status": "PASS",
+    "length_m": 0.225,
+    "tightest_width_m": 0.8514,
+    "needed_width_m": 0.8,
+    "tightest_at": [
+     -5.425,
+     -0.5743,
+     1.36
+    ],
+    "tightest_between": "room bedroom",
+    "least_head_room_m": 2.05,
+    "largest_step_m": 0.0,
+    "steepest_deg": 0.0,
+    "climb_m": 0.0,
+    "reason": null,
+    "widest_m": 0.8514,
+    "slack": false
+   },
+   {
+    "name": "all connected rooms reach each other",
+    "status": "PASS",
+    "cut_off": []
+   },
+   {
+    "name": "path shore-path",
+    "status": "PASS",
+    "length_m": 7.6934,
+    "tightest_width_m": 0.9532,
+    "needed_width_m": 0.8,
+    "tightest_at": [
+     -0.845,
+     -0.9734,
+     1.36
+    ],
+    "tightest_between": "room living",
+    "least_head_room_m": 2.05,
+    "largest_step_m": 0.1707,
+    "steepest_deg": 29.5208,
+    "climb_m": 1.5314,
+    "reason": null,
+    "widest_m": 0.9532,
+    "slack": false
+   },
+   {
+    "name": "path shore-path: as drawn",
+    "status": "PASS",
+    "length_m": 5.8896,
+    "narrowest_m": 0.9551,
+    "narrowest_at": [
+     -0.1352,
+     -0.7688
+    ],
+    "beside": "planter-2",
+    "steepest_deg": 29.4503,
+    "largest_step_m": 0.0218,
+    "samples": 148,
+    "reason": null,
+    "slack": false
+   },
+   {
+    "name": "path jetty-walk",
+    "status": "PASS",
+    "length_m": 6.8516,
+    "tightest_width_m": 1.5,
+    "needed_width_m": 0.5,
+    "tightest_at": [
+     6.425,
+     -5.325,
+     0.17
+    ],
+    "tightest_between": "jetty-crate",
+    "least_head_room_m": null,
+    "largest_step_m": 0.1708,
+    "steepest_deg": 29.5281,
+    "climb_m": 0.894,
+    "reason": null,
+    "widest_m": 1.5,
+    "slack": false
+   },
+   {
+    "name": "path to-bed",
+    "status": "PASS",
+    "length_m": 1.9261,
+    "tightest_width_m": 0.8514,
+    "needed_width_m": 0.5,
+    "tightest_at": [
+     -5.425,
+     -0.5743,
+     1.36
+    ],
+    "tightest_between": "room bedroom",
+    "least_head_room_m": 2.05,
+    "largest_step_m": 0.008,
+    "steepest_deg": 0.0,
+    "climb_m": 0.016,
+    "reason": null,
+    "widest_m": 0.8514,
+    "slack": false
+   },
+   {
+    "name": "door swing front-door",
+    "status": "PASS",
+    "swing_deg": 95.0,
+    "leaf_radius_m": 0.99,
+    "blocked_at_deg": null,
+    "blocked_by": null,
+    "at": null,
+    "reason": null
+   },
+   {
+    "name": "door swing inner-door",
+    "status": "PASS",
+    "swing_deg": 90.0,
+    "leaf_radius_m": 0.89,
+    "blocked_at_deg": null,
+    "blocked_by": null,
+    "at": null,
+    "reason": null
+   }
+  ]
+ },
+ "visual_review": "pending"
+}

@@ -10,7 +10,7 @@ The reusable part, the **spec and oracle loop**, is not opt-in: it needs no anal
 
 ## Where this comes from
 
-Source I in [SOURCES.md](../../../SOURCES.md): the V12+ edition of the user's collection, carried unchanged into V15+, which lists 18 GitHub repositories and two methods from a user-supplied transcript of an X post by @cabbitar (the post itself could not be fetched). The post's claims of universal app reconstruction and automatic rebuilding are promotional and are not repeated here. Decompilation is a lossy interpretation, not recovery of the original source.
+Source I in [SOURCES.md](../../../SOURCES.md): the V12+ edition of the user's collection, carried unchanged into V16.3+, which lists 18 GitHub repositories and two methods from a user-supplied transcript of an X post by @cabbitar (the post itself could not be fetched). The post's claims of universal app reconstruction and automatic rebuilding are promotional and are not repeated here. Decompilation is a lossy interpretation, not recovery of the original source.
 
 This guide, the scope and evidence contracts, workflows 38 and 39, and kit/oraclegate are this catalogue's own.
 

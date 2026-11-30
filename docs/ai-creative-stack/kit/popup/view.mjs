@@ -1,7 +1,7 @@
 // popup view: draws a compiled spec as cut paper in Three.js. The page owns no clock; call setTime(t).
 // Lighting is accumulated: many passes, each with one jittered light and one shadow map, so shadows are soft
 // and contact shading is real. The sample sequence is fixed, so a frame depends only on t.
-import { compile, solve, solveAnchored, at } from './core.mjs';
+import { compile, solve, solveAnchored, moveTabs, at } from './core.mjs';
 import { stageAt, filmOf } from './stage.mjs';
 import { panelMesh, artBox } from './mesh.mjs';
 
@@ -283,6 +283,7 @@ export async function createPopupScene(THREE, canvas, spec, art, opts = {}) {
     const st = stageAt(K.spec, t);
     if (override !== undefined) st.deg = override;
     const s = solveAnchored(K, st.deg);
+    if (override === undefined) moveTabs(K, s.frames, st.tabs);
     for (const [id, node] of Object.entries(nodes)) setFrame(node, s.frames[id]);
     if (board) {
       for (const k of ['A', 'B']) {

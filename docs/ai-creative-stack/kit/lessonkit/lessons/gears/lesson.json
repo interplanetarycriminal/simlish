@@ -82,20 +82,26 @@
     "layers": ["lap", "count", "contact", "speed"],
     "stages": [
       { "id": "meet", "title": "Red turns, blue follows", "seconds": 5, "rate": 1, "show": ["speed"],
-        "caption": "Red has {driver.teeth} teeth and a motor. Blue has {driven.teeth} and nothing but red to push it. Each arrow shows how far its wheel turns in one second." },
+        "caption": "Red has {driver.teeth} teeth and a motor. Blue has {driven.teeth} and nothing but red to push it. Each arrow shows how far its wheel turns in one second.",
+        "film_caption": "Red has {driver.teeth} teeth, blue has {driven.teeth}." },
       { "id": "count", "title": "Tooth for tooth", "seconds": 6, "rate": 1, "show": ["count"],
-        "caption": "Every red tooth that crosses the middle pushes exactly one blue tooth. No tooth can be skipped, so both wheels have passed the same number: {mesh.passed|0}." },
+        "caption": "Every red tooth that crosses the middle pushes exactly one blue tooth. No tooth can be skipped, so both wheels have passed the same number: {mesh.passed|0}.",
+        "film_caption": "Every red tooth pushes one blue tooth. Both wheels have passed the same number: {mesh.passed|0}." },
       { "id": "rim", "title": "The same length of rim", "seconds": 6, "rate": 1.72, "show": ["lap"],
-        "caption": "So the same length of rim goes by on both sides. For red that length is one whole turn. For blue it is {ratio|2} of a turn." },
+        "caption": "So the same length of rim goes by on both sides. For red that length is one whole turn. For blue it is {ratio|2} of a turn.",
+        "film_caption": "Both rims pass the same length: one red turn, {ratio|2} blue turns." },
       { "id": "predict", "title": "Swap the wheels", "seconds": 8, "rate": 1, "show": ["speed"], "set": { "driver_teeth": { "to": 36, "over": 1.2 }, "driven_teeth": { "to": 18, "over": 1.2 } },
         "caption": "Same motor, different wheels. Red has {driver.teeth} teeth, still at {driver.rpm|0} rpm. Blue has {driven.teeth}.",
+        "film_caption": "Red {driver.teeth} teeth, blue {driven.teeth}.",
         "predict": { "after": 3.2, "question": "How fast will blue turn?", "answer": "driven.speed", "hide": ["driven.rpm", "driven.speed", "driven.turns", "driven.turn", "ratio"],
           "options": [ { "label": "3 rpm", "value": 3 }, { "label": "6 rpm", "value": 6 }, { "label": "12 rpm", "value": 12 } ],
-          "reveal": "Blue turns at {driven.speed|1} rpm. {driver.teeth} teeth against {driven.teeth} make {ratio|2} blue turns for each red one." } },
+          "film_reveal": "Blue turns at {driven.speed|1} rpm.", "reveal": "Blue turns at {driven.speed|1} rpm. {driver.teeth} teeth against {driven.teeth} make {ratio|2} blue turns for each red one." } },
       { "id": "touch", "title": "Where they touch", "seconds": 7, "rate": 0.35, "show": ["contact"], "set": { "driver_teeth": { "to": 20, "over": 1.2 }, "driven_teeth": { "to": 40, "over": 1.2 } }, "camera": { "x": 0, "y": 0, "zoom": 3, "pull": 1 },
-        "caption": "Close up, the push slides along one straight line and its direction always passes the middle point. That is why the speeds keep the same ratio from tooth to tooth." },
+        "caption": "Close up, the push slides along one straight line and its direction always passes the middle point. That is why the speeds keep the same ratio from tooth to tooth.",
+        "film_caption": "The push stays on one line through the middle point, so the speed ratio never changes." },
       { "id": "try", "title": "Your turn", "seconds": 4, "rate": 1, "show": ["speed", "count"], "open": true,
-        "caption": "Change the teeth and the speed. Can you make blue turn exactly one third as fast as red? Say what you expect before you press play." }
+        "caption": "Change the teeth and the speed. Can you make blue turn exactly one third as fast as red? Say what you expect before you press play.",
+        "film_caption": "Make blue turn one third as fast as red. What do you expect?" }
     ]
   },
   "verification": {

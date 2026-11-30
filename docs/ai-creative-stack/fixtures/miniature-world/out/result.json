@@ -1,0 +1,886 @@
+{
+ "pass": true,
+ "platform": "win32, 12th Gen Intel(R) Core(TM) i9-12900KF",
+ "node": "v24.14.0",
+ "manifest_sha256": "6a3547835f07346ccdc81fe93a24f06d7746517359377024cc18e75396a60639",
+ "checks": [
+  {
+   "group": "world",
+   "name": "terrain posts are exactly what the recipe gives",
+   "status": "PASS",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "group": "world",
+   "name": "tile seams meet",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "worst_m": 0
+   }
+  },
+  {
+   "group": "world",
+   "name": "timing.json and filmgate.json are compiled from their sources",
+   "status": "PASS",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "group": "world",
+   "name": "beats land on their frames and samples (independent arithmetic)",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "frames_per_beat": "20"
+   }
+  },
+  {
+   "group": "world",
+   "name": "asset files are what the page builds now",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "assets": 24,
+    "stale": []
+   }
+  },
+  {
+   "group": "world",
+   "name": "worldkit validate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "status": "PASS",
+    "not_passed": []
+   }
+  },
+  {
+   "group": "world",
+   "name": "worldkit measure",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "status": "PASS",
+    "not_passed": []
+   }
+  },
+  {
+   "group": "world",
+   "name": "worldkit walk",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "status": "PASS",
+    "not_passed": []
+   }
+  },
+  {
+   "group": "world",
+   "name": "page and worldkit agree on every placement",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "placements": 29,
+    "worst_m": 0
+   }
+  },
+  {
+   "group": "world",
+   "name": "the kite lies on its easel",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "lowest_gap_mm": 4.279
+   }
+  },
+  {
+   "group": "world",
+   "name": "the doorway as built: shut it is closed, open it is wide and tall enough",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "shut": 0.015,
+    "open": 0.97,
+    "tall": 2.03,
+    "declared": [
+     1,
+     2.05
+    ],
+    "need": [
+     0.85,
+     2
+    ]
+   }
+  },
+  {
+   "group": "world",
+   "name": "one red: the scarf and the patch, nothing else",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "kite-heron:patch": 27,
+    "tilly:scarf:cloth": 1760,
+    "tilly:": 54
+   }
+  },
+  {
+   "group": "world",
+   "name": "room first against terrain first: both measured on this world",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "rewritten": 702,
+    "of": 4745,
+    "moved": 5
+   }
+  },
+  {
+   "group": "play",
+   "name": "rules: from the gate, every interaction can be reached on foot and used",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "ok": [
+     {
+      "id": "door",
+      "arrived": true,
+      "near": "door",
+      "did": "door-open"
+     },
+     {
+      "id": "lamp",
+      "arrived": true,
+      "near": "lamp",
+      "did": "lamp-on"
+     },
+     {
+      "id": "kite",
+      "arrived": true,
+      "near": "kite",
+      "did": "kite-taken"
+     },
+     {
+      "id": "kite-then",
+      "arrived": true,
+      "near": "kite-then",
+      "did": "kite-flying"
+     },
+     {
+      "id": "chime",
+      "arrived": true,
+      "near": "chime",
+      "did": "chime"
+     }
+    ],
+    "seconds": 23.85
+   }
+  },
+  {
+   "group": "play",
+   "name": "rules: the closed door stops you, the open one lets you in",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "closed_at": -2.44,
+    "open_at": 0.45
+   }
+  },
+  {
+   "group": "play",
+   "name": "rules: 80 random walks never enter a solid, leave the hill or jump a step",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "steps": 72000,
+    "inside": 0,
+    "outside": 0,
+    "largest_step_m": 0.089
+   }
+  },
+  {
+   "group": "play",
+   "name": "rules: the same inputs give the same state",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "dt": 0.017
+   }
+  },
+  {
+   "group": "play",
+   "name": "page: a held W key walks up the path (real key events, real time)",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "from": [
+     -8.6,
+     -13.2
+    ],
+    "to": [
+     -7.676,
+     -12.36
+    ]
+   }
+  },
+  {
+   "group": "play",
+   "name": "page: E at the door opens it, and the prompt says so",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "prompt": [
+     false,
+     "E Open the door"
+    ]
+   }
+  },
+  {
+   "group": "play",
+   "name": "page: keyboard alone reaches the controls and walks to the lamp",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "order": [
+     "Look around",
+     "Open the house",
+     "Sound off",
+     "Start again",
+     "The door",
+     "The lamp",
+     "The kite",
+     "The chime",
+     "E Close the door"
+    ]
+   }
+  },
+  {
+   "group": "play",
+   "name": "page: O gives an orbit that the keys turn",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "mode": "orbit",
+    "turned_rad": 0.02
+   }
+  },
+  {
+   "group": "play",
+   "name": "page: every control has a name, the scene has a description, news is announced",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "focusWithoutOutline": 5
+   }
+  },
+  {
+   "group": "play",
+   "name": "page: no errors",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "group": "play",
+   "name": "page at 390x844: controls fit, do not overlap and are at least 44 px",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "scroll": false,
+    "off": [],
+    "small": [],
+    "hit": [],
+    "info": {
+     "calls": 295,
+     "triangles": 492815
+    }
+   }
+  },
+  {
+   "group": "play",
+   "name": "page at 844x390: controls fit, do not overlap and are at least 44 px",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "scroll": false,
+    "off": [],
+    "small": [],
+    "hit": [],
+    "info": {
+     "calls": 319,
+     "triangles": 511499
+    }
+   }
+  },
+  {
+   "group": "play",
+   "name": "page at 1280x720: controls fit, do not overlap and are at least 44 px",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "scroll": false,
+    "off": [],
+    "small": [],
+    "hit": [],
+    "info": {
+     "calls": 319,
+     "triangles": 673082
+    }
+   }
+  },
+  {
+   "group": "play",
+   "name": "reduced motion: the camera cuts instead of gliding and the breeze is calm",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "jump": 24.42645282015778,
+    "drift": 9.930136612989092e-16,
+    "base": 0.05
+   }
+  },
+  {
+   "group": "play",
+   "name": "the film changes nothing in the game: state, manifest and the next game picture are identical",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "state": true,
+    "manifest": true,
+    "picture": true,
+    "frozen": true
+   }
+  },
+  {
+   "group": "play",
+   "name": "instancing: thousands of draws saved for the same triangles",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "instanced": {
+     "calls": 325,
+     "triangles": 512511
+    },
+    "separate": {
+     "calls": 7495,
+     "triangles": 512539
+    },
+    "instances": 6246,
+    "draws_saved": 7170,
+    "ms_instanced": 1587.5,
+    "ms_separate": 1047.5249999761581
+   }
+  },
+  {
+   "group": "planted",
+   "name": "planted: blocked doorway",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "caught": [
+     "FAIL     connection workroom-outside: too narrow: 0.0707 m at [-1.075, -2.075, 0.0] beside room workroom, 0.85 m needed",
+     "FAIL     path garden-path: too narrow: 0.0707 m at [-1.075, -2.075, 0.0] beside room workroom, 0.9 m needed",
+     "FAIL     path mender-route: too narrow: 0.0707 m at [-1.075, -2.075, 0.0] beside room workroom, 0.6 m needed"
+    ],
+    "exit": 1
+   }
+  },
+  {
+   "group": "planted",
+   "name": "planted: floating chair",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "caught": [
+     "FAIL     support armchair (floor): floats 80.0 mm above its support"
+    ],
+    "exit": 1
+   }
+  },
+  {
+   "group": "planted",
+   "name": "planted: tree through the wall",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "caught": [
+     "FAIL     no unintended intersections: {'pairs_tested': 34, 'found': [{'a': 'hawthorn', 'b': 'stove', 'depth_mm': 1026.7, 'at': [-2.4701, 1.295, 2.0623], 'triangle_pairs': 431}, {'a': 'hawthorn', 'b': 'building:0', 'depth_mm': 747.4, 'at': [-2.9, 1.1821, 1.6113], 'triangle_pairs': 238}, {'a': 'hawthorn', 'b': 'window west-window', 'depth_mm': 292.6, 'at': [-2.796, -0.0441, 1.6789], 'triangle_pairs': 48}]}"
+    ],
+    "exit": 1
+   }
+  },
+  {
+   "group": "planted",
+   "name": "planted: seam crack",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "caught": [
+     "SEAM_HEIGHT: seam nw to ne: heights differ by up to 0.1200 m, tolerance 0.001 m"
+    ],
+    "exit": 1
+   }
+  },
+  {
+   "group": "planted",
+   "name": "planted: path too steep",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "caught": [
+     "FAIL     path garden-path: no route from start to workroom-outside within 25 degrees and steps of 0.2 m (a steeper stretch is in the way)"
+    ],
+    "exit": 1
+   }
+  },
+  {
+   "group": "planted",
+   "name": "control: the clean clip passes size, motion and page match",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "subjectSize": "visible width measured in 1 shots: S3 224 px",
+    "freezeSubject": "subjects keep moving apart from the camera in 1 shots",
+    "pageMatch": "14 frames drawn by the page match the film within 1.37 gray levels (worst 1.51), best at no time shift in 13 of 13 moving samples"
+   }
+  },
+  {
+   "group": "planted",
+   "name": "planted: frozen inhabitant",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "freezeSubject": "S3: tilly does not move from frame 0 to 60 (2.00 s) while the camera does",
+    "subjectSize": "PASS"
+   }
+  },
+  {
+   "group": "planted",
+   "name": "planted: tiny subject",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "subjectSize": "S3: tilly is 46 px wide (median, 100% of samples under 56.7 px)"
+   }
+  },
+  {
+   "group": "planted",
+   "name": "planted: a hand that reads the last frame",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "differing_frames": 4,
+    "clean": 0
+   }
+  },
+  {
+   "group": "planted",
+   "name": "planted: late sound",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "eventSound": "lamp: 199 ms late (tolerance 23 ms, 6.0 frames); stitch-1: 140 ms early (tolerance 23 ms, 4.2 frames); stitch-2: 200 ms late (tolerance 23 ms, 6.0 frames); stitch-3: no onset within 250 ms of 4.667 s, the nearest is 200 ms away; snip: 133 ms early (tolerance 23 ms, 4.0 frames); chime: 200 ms late (tolerance 23 ms, 6.0 frames); smile: 33 ms early (tolerance 23 ms, 1.0 frames); latch: 199 ms late (tolerance 23 ms, 6.0 frames); wind: 200 ms late (tolerance 23 ms, 6.0 frames); rise: 125 ms early (tolerance 23 ms, 3.7 frames); home: 200 ms late (tolerance 23 ms, 6.0 frames)"
+   }
+  },
+  {
+   "group": "film",
+   "name": "seek: same frames in order and out of order",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "differ": []
+   }
+  },
+  {
+   "group": "film",
+   "name": "seek: same frames after a fresh browser load",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "differ": []
+   }
+  },
+  {
+   "group": "film",
+   "name": "pause to play: a #t= link opens on the same state",
+   "status": "PASS",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "group": "film",
+   "name": "staging: the door leaf clears her and the kite, and both clear the jambs",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "leafBody": 0.275,
+    "leafKite": 0.012,
+    "jamb": 0.16
+   }
+  },
+  {
+   "group": "film",
+   "name": "staging: boots stay on the floor, the step and the grass",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "lowest_mm": -6.321,
+    "highest_mm": 2,
+    "rays": 2240
+   }
+  },
+  {
+   "group": "film",
+   "name": "staging: a standing boot stays where it landed",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "slide_mm": 0.778
+   }
+  },
+  {
+   "group": "film",
+   "name": "staging: her hands reach the needle, the kite and the string",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "S2": "17.489 mm",
+    "S4": "0 mm",
+    "S5": "0 mm"
+   }
+  },
+  {
+   "group": "film",
+   "name": "film scene stays inside the manifest budget (drawn twice: picture and shadow)",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "calls": 285,
+    "triangles": 653134,
+    "budget": {
+     "triangles": 420000,
+     "draw_calls": 260,
+     "glb_bytes": 3000000
+    }
+   }
+  },
+  {
+   "group": "film",
+   "name": "committed media stay under 4 MB",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "film_kb": 2512,
+    "media_kb": 3961
+   }
+  },
+  {
+   "group": "film",
+   "name": "filmgate: every measured check passes",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "exit": 0,
+    "fail": [],
+    "unknown": []
+   }
+  },
+  {
+   "group": "film",
+   "name": "director contract: valid for its status, evidence bound to this film, human playback pending",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "out": "VALID as in_review: evidence PASS 6, FAIL 0, UNKNOWN 7, N/A 2; human playback pending"
+   }
+  }
+ ],
+ "measured": {
+  "worldkit": {
+   "status": "PASS",
+   "nodes": 139018,
+   "cell_m": 0.05,
+   "collision_triangles": 11416,
+   "walk_checks": [
+    {
+     "name": "connection workroom-outside",
+     "status": "PASS",
+     "length_m": 0.742,
+     "tightest_width_m": 0.9556,
+     "needed_width_m": 0.85,
+     "least_head_room_m": 2.05,
+     "largest_step_m": 0.02,
+     "steepest_deg": 0,
+     "climb_m": 0.02,
+     "widest_m": 0.9556
+    },
+    {
+     "name": "path garden-path",
+     "status": "PASS",
+     "length_m": 16.5935,
+     "tightest_width_m": 0.9556,
+     "needed_width_m": 0.9,
+     "least_head_room_m": 2.05,
+     "largest_step_m": 0.0888,
+     "steepest_deg": 24.0923,
+     "climb_m": 4.4512,
+     "widest_m": 0.9556
+    },
+    {
+     "name": "path garden-path: as drawn",
+     "status": "PASS",
+     "length_m": 15.8609,
+     "narrowest_m": 1.077,
+     "steepest_deg": 21.0195,
+     "largest_step_m": 0.0884,
+     "samples": 397
+    },
+    {
+     "name": "path mender-route",
+     "status": "PASS",
+     "length_m": 5.6169,
+     "tightest_width_m": 0.9556,
+     "needed_width_m": 0.6,
+     "least_head_room_m": 2.05,
+     "largest_step_m": 0.0879,
+     "steepest_deg": 4.2994,
+     "climb_m": 0.146,
+     "widest_m": 0.9556
+    },
+    {
+     "name": "path mender-route: as drawn",
+     "status": "PASS",
+     "length_m": 6.0509,
+     "narrowest_m": 0.8525,
+     "steepest_deg": 5.5774,
+     "largest_step_m": 0.0879,
+     "samples": 152
+    },
+    {
+     "name": "door swing front-door",
+     "status": "PASS",
+     "swing_deg": 100,
+     "leaf_radius_m": 0.99
+    }
+   ]
+  },
+  "order": {
+   "assumption": "the natural hill is the same hill with a rounded top 0.45 m higher, its bumps left in, and no graded path",
+   "terrain_first": {
+    "posts_total": 4745,
+    "posts_rewritten": 702,
+    "share": 0.148,
+    "raised": 162,
+    "lowered": 540,
+    "largest_change_m": 1.215,
+    "outdoor_placements": 9,
+    "outdoor_placements_moved": 5,
+    "moved": [
+     {
+      "id": "doorstep",
+      "by": -0.21
+     },
+     {
+      "id": "barrel",
+      "by": -0.245
+     },
+     {
+      "id": "woodpile",
+      "by": -0.185
+     },
+     {
+      "id": "gate-west",
+      "by": 0.046
+     },
+     {
+      "id": "gate-east",
+      "by": 0.044
+     }
+    ],
+    "room_values_changed": 0,
+    "or_else": {
+     "relief_under_room_m": 0.408,
+     "door_step_m": -0.109,
+     "path_steepest_deg": 34.801
+    }
+   },
+   "room_first": {
+    "posts_rewritten": 0,
+    "outdoor_placements_moved": 0,
+    "indoor_placements_moved": 0,
+    "indoor_placements": 14,
+    "needs": "the hill to be authored after the house, with a level top and a graded path in its recipe",
+    "result": {
+     "relief_under_room_m": 0.024,
+     "door_step_m": 0.102,
+     "path_steepest_deg": 19.378
+    }
+   },
+   "limits": {
+    "door_step_m": 0.2,
+    "path_slope_deg": 25
+   }
+  },
+  "walkthrough_seconds": 23.85,
+  "play": {
+   "390x844": {
+    "calls": 295,
+    "triangles": 492815
+   },
+   "844x390": {
+    "calls": 319,
+    "triangles": 511499
+   },
+   "1280x720": {
+    "calls": 319,
+    "triangles": 673082
+   }
+  },
+  "instancing": {
+   "instanced": {
+    "calls": 325,
+    "triangles": 512511
+   },
+   "separate": {
+    "calls": 7495,
+    "triangles": 512539
+   },
+   "instances": 6246,
+   "draws_saved": 7170,
+   "ms_instanced": 1038,
+   "ms_separate": 589
+  },
+  "film_scene": {
+   "calls": 285,
+   "triangles": 653134,
+   "at": 9.549999999999999,
+   "per": {
+    "S1": {
+     "calls": 241,
+     "triangles": 617186
+    },
+    "S2": {
+     "calls": 218,
+     "triangles": 613794
+    },
+    "S3": {
+     "calls": 219,
+     "triangles": 606118
+    },
+    "S4": {
+     "calls": 259,
+     "triangles": 647966
+    },
+    "S5": {
+     "calls": 285,
+     "triangles": 653134
+    }
+   }
+  },
+  "filmgate": {
+   "passed": 26,
+   "not_applicable": [
+    "soundExtra",
+    "readingTime",
+    "textContrast",
+    "loopSeam"
+   ],
+   "human_pending": [
+    "humanWatch",
+    "humanListen",
+    "humanPhone"
+   ],
+   "subjectSize": {
+    "status": "PASS",
+    "detail": "visible width measured in 4 shots: S2 498 px, S3 672 px, S4 232 px, S5 198 px",
+    "shots": {
+     "S2": {
+      "subject": "tilly",
+      "source": "page mask",
+      "need": 170,
+      "wide": false,
+      "samples": 15,
+      "minWidth": 460,
+      "p10": 464.4,
+      "median": 498,
+      "maxWidth": 574,
+      "medianHeight": 832,
+      "areaShare": 0.1091,
+      "shareBelow": 0,
+      "widestPiece": 498,
+      "status": "PASS",
+      "outsideSafe": 0
+     },
+     "S3": {
+      "subject": "tilly",
+      "source": "page mask",
+      "need": 170,
+      "wide": false,
+      "samples": 11,
+      "minWidth": 604,
+      "p10": 618,
+      "median": 672,
+      "maxWidth": 732,
+      "medianHeight": 678,
+      "areaShare": 0.1228,
+      "shareBelow": 0,
+      "widestPiece": 686,
+      "status": "PASS",
+      "outsideSafe": 0
+     },
+     "S4": {
+      "subject": "tilly",
+      "source": "page mask",
+      "need": 170,
+      "wide": false,
+      "samples": 9,
+      "minWidth": 190,
+      "p10": 204.4,
+      "median": 232,
+      "maxWidth": 292,
+      "medianHeight": 620,
+      "areaShare": 0.0481,
+      "shareBelow": 0,
+      "widestPiece": 236,
+      "status": "PASS",
+      "outsideSafe": 0
+     },
+     "S5": {
+      "subject": "kite",
+      "source": "page mask",
+      "need": 170,
+      "wide": false,
+      "samples": 15,
+      "minWidth": 172,
+      "p10": 172.8,
+      "median": 198,
+      "maxWidth": 238,
+      "medianHeight": 244,
+      "areaShare": 0.0124,
+      "shareBelow": 0,
+      "widestPiece": 198,
+      "status": "PASS",
+      "outsideSafe": 0
+     }
+    }
+   },
+   "eventSound": {
+    "status": "PASS",
+    "detail": "11 sounds start at their events, worst 3.2 ms"
+   },
+   "eventPicture": {
+    "status": "PASS",
+    "detail": "6 picture events seen at their frames"
+   },
+   "loudness": "-15.0 LUFS after encode (target -15 within 1), range 2.8 LU",
+   "truePeak": "-3.10 dBTP after encode (limit -2; ffmpeg -3.1, ours -3.13)",
+   "seek": "loopgate, 12 times spread over the film: 12 frames byte-identical in shuffled order and after a fresh load (window.seek)",
+   "pageMatch": "10 frames drawn by the page match the film within 2.59 gray levels (worst 2.92), best at no time shift in 8 of 8 moving samples",
+   "freezeSubject": "subjects keep moving apart from the camera in 4 shots",
+   "film_sha256": "b1699ff59fc0aae2fb66fbd2846dc87c7076f79c390255c2bb24c7fa7d1397f7"
+  }
+ }
+}

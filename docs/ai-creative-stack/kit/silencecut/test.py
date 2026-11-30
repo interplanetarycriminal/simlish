@@ -61,6 +61,32 @@ def make_fixture(path: Path):
         raise RuntimeError(p.stderr.decode())
 
 
+def tags(path: Path) -> list:
+    p = sh(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_space,color_primaries,color_transfer,color_range", "-of", "json", str(path)])
+    s = json.loads(p.stdout)["streams"][0]
+    return [s.get(k) for k in ("color_space", "color_primaries", "color_transfer", "color_range")]
+
+
+def planes(path: Path) -> np.ndarray:
+    """Mean of each plane in each frame, as stored: the same before and after a cut when nothing was converted."""
+    raw = sh(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(path), "-f", "rawvideo", "-pix_fmt", "yuv444p", "-"]).stdout
+    return np.frombuffer(raw, dtype=np.uint8).reshape(-1, 3, 120 * 160).mean(axis=2)
+
+
+def color_case(tool: list, name: str, params: str | None) -> dict:
+    """A source with given tags goes in; the cut must come out with the same tags and the same stored colors."""
+    src, cut = OUT / f"color-{name}.mp4", OUT / f"color-{name}-cut.mp4"
+    vf = "format=yuv420p" + (f",{params}" if params else "")
+    sh(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=c=0xE61414:s=160x120:r=30:d=5", "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000:duration=5",
+        "-af", "volume='if(between(t,2,3.5),0,1)':eval=frame", "-vf", vf, "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(src)])
+    r = sh(tool + [str(src), "--out", str(cut)])
+    before, after = tags(src), tags(cut)
+    drift = float(np.abs(planes(src)[0] - planes(cut)[0]).max())
+    for f in OUT.glob(f"color-{name}*"):
+        f.unlink()
+    return {"pass": r.returncode == 0 and before == after and drift < 1.0, "source": before, "cut": after, "planeDrift": round(drift, 3)}
+
+
 def runs(flags: np.ndarray) -> list[tuple[int, int]]:
     edges, start = [], None
     for i, f in enumerate(flags):
@@ -140,6 +166,14 @@ def main() -> int:
                           "exitCode": pc.returncode, "boundaries": crep["boundaries"]}
     for f in ["control.mp4", "control.edl.json", "control.report.json", "fixture.mp4"]:
         (OUT / f).unlink(missing_ok=True)
+
+    # Color: the source's matrix and tags come through, whatever they are. Nothing is forced to BT.709.
+    cases = {name: color_case(tool, name, params) for name, params in (
+        ("bt709", "setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709"),
+        ("bt601", "setparams=range=tv:color_primaries=smpte170m:color_trc=smpte170m:colorspace=smpte170m"),
+        ("untagged", None))}
+    distinct = cases["bt709"]["cut"][0] == "bt709" and cases["bt601"]["cut"][0] == "smpte170m" and cases["untagged"]["cut"][0] in (None, "unknown")
+    C["colorTags"] = {"pass": all(c["pass"] for c in cases.values()) and distinct, **cases}
 
     result["outBytes"] = sum(f.stat().st_size for f in OUT.iterdir() if f.is_file())
     result["pass"] = all(c["pass"] for c in C.values())

@@ -1,6 +1,6 @@
 # Code-driven cinema
 
-How to make a film where code describes the frames, the edit or the 3D render, and how to pick the method shot by shot. The step-by-step path is [workflow 27, code-driven film](../workflows/code-driven-film.md). Shot and timeline ownership, engines and masters are already covered in the [cinematic pipeline](../cinematic-pipeline/README.md); this section adds the method router, the frame contract between shots and the render manifest.
+How to make a film where code describes the frames, the edit or the 3D render, and how to pick the method shot by shot. The step-by-step path is [workflow 27, code-driven film](../workflows/code-driven-film.md). Shot and timeline ownership, engines and masters are already covered in the [cinematic pipeline](../cinematic-pipeline/README.md); this section adds the method router, the frame contract between shots and the render manifest. What a shot is for, and the evidence that the film did it, are in [directing](../directing/README.md).
 
 ![Four questions route each shot to one method: sourced claims, real screens, real footage, lit 3D, otherwise a code-drawn page](../diagrams/production-method-router.svg)
 
@@ -40,11 +40,11 @@ Ask in order, and stop at the first yes: do claims need sources, must the shot s
 
 | Artifact | One owner | Rule |
 | --- | --- | --- |
-| Brief and shot list | A person, using the [shot list template](../../templates/shot-list.md) | Stable shot IDs. Each shot names its route. |
+| Brief and shot list | A person, using the [shot list template](../../templates/shot-list.md), and the [director contract](../../templates/director-contract.json) when the film tells a story | Stable shot IDs, the same in both. Each shot names its route. |
 | Scene timeline | One engine per scene | See [one composition engine per scene](../cinematic-pipeline/README.md#one-composition-engine-per-scene). |
 | Frame clock | The driver, from a frame index | No wall clock in a scene. See [deterministic frames](deterministic-frames.md). |
 | Animated property | One animator | See [property and clock ownership](../expressive-motion/ownership.md). |
-| Audio cues | The event list the picture also reads | Sample rate and duration recorded. Cues are never retyped by hand. |
+| Audio cues | The event list the picture also reads: `events` in the director contract when there is one | Integer frames and samples, rounded once. Sample rate and duration recorded. Cues are never retyped by hand. |
 | Claims | A source ledger (documentary route) | Each on-screen date or number has a source URL and a checked date. |
 | Assets and rights | An asset ledger with hashes | Code, model, media, font and sample terms recorded separately. |
 | Render evidence | One shot render manifest per shot | See the contract below. |
@@ -78,7 +78,7 @@ One `shot-render-manifest.json` per shot. This catalogue proposes it; no tool wr
 | `color_transform` | Working space, display transform and output tag. |
 | `alpha_mode` | `none`, `straight` or `premultiplied`. |
 | `outputs` | List of `{ kind, path, sha256, frame_count }` for frames, clips or alpha files. |
-| `audio_cue_ids` | IDs from the cue list this shot uses. |
+| `audio_cue_ids` | Event IDs from the director contract, or IDs from the cue list, that this shot uses. |
 | `tolerance` | The declared pixel or digest tolerance for the repeat checks. |
 | `render_evidence` | Command, tool versions, host class, timings and the check results with their evidence files. |
 
@@ -103,3 +103,7 @@ Review code, model, media, font, sample and asset terms separately for every too
 - [ESCAPEMENT as a case study](escapement-case-study.md): production lessons, no copying.
 - [Workflow 27: code-driven film](../workflows/code-driven-film.md)
 - [Cinematic pipeline](../cinematic-pipeline/README.md) and the [time contract](../contracts/time-contract.md)
+
+## Filming a world, and proving a film
+
+A film of a built world follows [workflow 45](../workflows/miniature-film-showcase.md). Any film can be directed and checked with [directing](../directing/README.md), [workflow 46](../workflows/directed-short.md) and [kit/filmgate](../../kit/filmgate/README.md).

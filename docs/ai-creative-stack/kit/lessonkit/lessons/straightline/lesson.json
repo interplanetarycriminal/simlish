@@ -84,20 +84,26 @@
     "layers": ["trace", "ruler", "dist", "area", "circle"],
     "stages": [
       { "id": "meet", "title": "Swing one, watch the other", "seconds": 6, "rate": 1, "show": [],
-        "caption": "Two pins are fixed. Everything else hangs from hinges. You swing the red crank. The blue pen can only go where the rods let it." },
+        "caption": "Two pins are fixed. Everything else hangs from hinges. You swing the red crank. The blue pen can only go where the rods let it.",
+        "film_caption": "Red swings. Blue goes where the rods let it." },
       { "id": "line", "title": "Red goes round, blue goes straight", "seconds": 7, "rate": 1, "show": ["trace", "ruler", "circle"],
-        "caption": "The red joint runs on part of a circle. The pen's whole path bows by {path.bow|2} mm. With equal crank and base, that is not close to a line. It is one." },
+        "caption": "The red joint runs on part of a circle. The pen's whole path bows by {path.bow|2} mm. With equal crank and base, that is not close to a line. It is one.",
+        "film_caption": "With crank and base equal, the pen's path bows by {path.bow|2} mm: a line." },
       { "id": "product", "title": "One thing never changes", "seconds": 8, "rate": 0.8, "show": ["dist", "area"],
-        "caption": "Red and blue stay on one ray from pin O. When red comes closer, blue goes farther, and the two distances always multiply to {dist.product|0}. The rectangle changes shape but not area." },
+        "caption": "Red and blue stay on one ray from pin O. When red comes closer, blue goes farther, and the two distances always multiply to {dist.product|0}. The rectangle changes shape but not area.",
+        "film_caption": "Red closer, blue farther: the two distances always multiply to {dist.product|0}. The rectangle keeps its area." },
       { "id": "predict", "title": "Stretch the base", "seconds": 10, "rate": 1, "show": ["circle"], "set": { "base": { "to": 36, "over": 1.2 } },
         "caption": "The crank stays {crank.length|0} mm. The base from O to M is now {rods.base|0} mm, so the red circle misses pin O by {circle.gap|0} mm.",
+        "film_caption": "The circle misses O by {circle.gap|0} mm.",
         "predict": { "after": 4, "question": "What will the pen draw?", "answer": "path.bend", "hide": ["path", "pen.off"], "show": ["trace", "ruler"],
-          "options": [ { "label": "Still a straight line", "value": "straight" }, { "label": "An arc with its ends up", "value": "up" }, { "label": "An arc with its ends down", "value": "down" } ],
-          "reveal": "The pen moves {path.ends}. Its whole path bows by {path.bow|1} mm." } },
+          "options": [ { "label": "A straight line", "value": "straight" }, { "label": "An arc, ends up", "value": "up" }, { "label": "An arc, ends down", "value": "down" } ],
+          "film_reveal": "It bows by {path.bow|1} mm.", "reveal": "The pen moves {path.ends}. Its whole path bows by {path.bow|1} mm." } },
       { "id": "through", "title": "The circle must pass through O", "seconds": 7, "rate": 1, "show": ["trace", "ruler", "circle"], "set": { "base": { "to": 32, "over": 1.2 } },
-        "caption": "Make crank and base equal and the red circle passes through O. Nearer and nearer to O means farther and farther for the pen, with no end. An arc with no end is a line." },
+        "caption": "Make crank and base equal and the red circle passes through O. Nearer and nearer to O means farther and farther for the pen, with no end. An arc with no end is a line.",
+        "film_caption": "Closer to O sends the pen farther, without end. An endless arc is a line." },
       { "id": "try", "title": "Your turn", "seconds": 4, "rate": 1, "show": ["trace", "ruler", "circle"], "open": true,
-        "caption": "Change the rods. Find another pair of lengths that draws a straight line. What do the short rods change?" }
+        "caption": "Change the rods. Find another pair of lengths that draws a straight line. What do the short rods change?",
+        "film_caption": "Find another pair of lengths that draws a straight line." }
     ]
   },
   "verification": {

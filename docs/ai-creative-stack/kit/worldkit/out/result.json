@@ -1,0 +1,271 @@
+{
+ "pass": true,
+ "seconds": 499.5,
+ "checks": [
+  {
+   "name": "the template, the cove and the test world match the schema",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "our schema checker agrees with the jsonschema package",
+   "pass": true,
+   "detail": "31 edited manifests, 25 invalid, disagreements []"
+  },
+  {
+   "name": "NaN in the file is refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "control: the small world is clean",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "every planted manifest defect is refused for its own reason",
+   "pass": true,
+   "detail": "74 defects"
+  },
+  {
+   "name": "clean variations are not flagged",
+   "pass": true,
+   "detail": "11 controls"
+  },
+  {
+   "name": "a shared wall thinner than declared is pointed out",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "declared exaggeration is pointed out",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a generator of another runtime is unknown, not passed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a splat or point cloud passed off as a mesh is found in the file",
+   "pass": true,
+   "detail": "[{'REP_SPLAT_AS_MESH'}, {'REP_POINTS_AS_MESH'}, {'REP_NOT_A_SPLAT'}, {'FILE_HASH', 'REP_POINTS_AS_MESH'}]"
+  },
+  {
+   "name": "an upgraded package manifest keeps its content and admits what it lacks",
+   "pass": true,
+   "detail": "['RIGHTS_LICENSE']"
+  },
+  {
+   "name": "north wall offsets count from the west end",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a package seam defect is still caught after the upgrade",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a package manifest given to validate is sent to upgrade",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "rectangle sugar builds the same file as the polygon",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "shells are closed, clean under meshgate, and have the closed-form volume",
+   "pass": true,
+   "detail": "12 plans"
+  },
+  {
+   "name": "a room with a door and a window takes few triangles",
+   "pass": true,
+   "detail": "68 triangles"
+  },
+  {
+   "name": "windows close to both sides of a corner stay closed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "another reader sees Y-up meters",
+   "pass": true,
+   "detail": "[-5.0, -0.5, -7.0] to [9.0, 2.5, 6.0]"
+  },
+  {
+   "name": "nodes are named and carry their identity",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "repeated assets share one mesh",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "the same manifest builds the same bytes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "the seed changes generated assets",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "every part of every generator is a closed solid, right side out",
+   "pass": true,
+   "detail": "24 generators"
+  },
+  {
+   "name": "free-standing generators stand on z = 0",
+   "pass": true,
+   "detail": "{'bush': np.float64(-0.0548)}"
+  },
+  {
+   "name": "a 3 x 3 x 3 voxel block is a 0.75 m cube with 54 quads",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "GLB (Y-up), STL (mm, Z-up) and voxels arrive at the right size and stand on the floor",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "an STL read in the wrong unit is caught by its declared bounds",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "control: the small world measures clean",
+   "pass": true,
+   "detail": "24 checks"
+  },
+  {
+   "name": "measured numbers are the closed-form ones",
+   "pass": true,
+   "detail": "{'name': 'passage door', 'status': 'PASS', 'free_width_m': 0.855, 'free_height_m': 2.05, 'required_width_m': None, 'required_height_m': None}"
+  },
+  {
+   "name": "clean scenes that boxes would flag are not flagged",
+   "pass": true,
+   "detail": "9 controls"
+  },
+  {
+   "name": "every planted geometry defect is measured by the check that owns it",
+   "pass": true,
+   "detail": "48 defects"
+  },
+  {
+   "name": "the numbers are right: 30.0 mm of air, 50.0 mm of overlap",
+   "pass": true,
+   "detail": "(30.0, 50.0)"
+  },
+  {
+   "name": "a wrong unit is named as a scale problem",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "exaggeration is applied once, before pads, and measured",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "a nodata hole stays a hole in the file",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a splat is unknown to the mesh checks, never passed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "control: the small world can be walked",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "tightest point of the doorway is its free width",
+   "pass": true,
+   "detail": "{'tightest_width_m': 0.855, 'tightest_at': [1.9725, 0.025, 0.0], 'tightest_between': 'door door', 'largest_step_m': 0.1}"
+  },
+  {
+   "name": "every planted walking defect is found, and the close calls pass",
+   "pass": true,
+   "detail": "23 defects, 10 close calls"
+  },
+  {
+   "name": "the gap between two crates is measured exactly",
+   "pass": true,
+   "detail": "0.63 m for 0.63 m"
+  },
+  {
+   "name": "the stair riser is measured",
+   "pass": true,
+   "detail": "0.1667 m for 0.1667 m"
+  },
+  {
+   "name": "a proxy collider blocks where its splat cannot",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "what is declared not to collide does not block",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a wider agent is refused the same door",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "cells too coarse for the agent give no verdict",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "exit codes: pass 0, fail 1, unknown 2, bad input 3",
+   "pass": true,
+   "detail": "[0, 1, 1, 2, 2, 3, 3, 3, 3]"
+  },
+  {
+   "name": "the report binds manifest and file hashes and leaves looking to a person",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "the template manifest passes all four stages",
+   "pass": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "the cove script writes the committed files again",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "the cove passes all four stages",
+   "pass": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "Three.js places everything where the manifest says",
+   "pass": true,
+   "detail": "45 placements, worst 0.0e+00 m; 44340 triangles, 239 calls"
+  },
+  {
+   "name": "the picture is not blank",
+   "pass": true,
+   "detail": "9904 colors"
+  }
+ ]
+}

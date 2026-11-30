@@ -4,12 +4,12 @@
   {
    "name": "clean_lantern-rock",
    "pass": true,
-   "detail": "exit 0, 14 PASS, 1 N/A, rigidity 5.7e-14 mm, hinges 6.9e-07 mm, flat 5.5e-07 mm, tightest gap 0.463 mm"
+   "detail": "exit 0, 15 PASS, 1 N/A, rigidity 5.7e-14 mm, hinges 6.9e-07 mm, flat 5.5e-07 mm, tightest gap 0.463 mm"
   },
   {
    "name": "clean_stage-card-90",
    "pass": true,
-   "detail": "exit 0, 12 PASS, 3 N/A, rigidity 2.8e-14 mm, hinges 2.8e-08 mm, flat 1.4e-08 mm, tightest gap 1.478 mm"
+   "detail": "exit 0, 12 PASS, 4 N/A, rigidity 2.8e-14 mm, hinges 2.8e-08 mm, flat 1.4e-08 mm, tightest gap 1.478 mm"
   },
   {
    "name": "independent_kinematics",
@@ -30,6 +30,11 @@
    "name": "glb_pose",
    "pass": true,
    "detail": "open pose differs 4.0e-06 mm from the solver; assembly is 306.0 x 206.0 mm (two 150 x 200 pages plus 3 mm board overhang)"
+  },
+  {
+   "name": "tab_motion",
+   "pass": true,
+   "detail": "60 film times: boat and whale stay rigid within 2.8e-14 mm and in their layer within 1.3e-12 mm, pin within 9.7e-13 mm and turn within 8.0e-13 deg of the tracks, at rest before the book is open; in every quarter second one of them moves"
   },
   {
    "name": "pattern_geometry",
@@ -102,6 +107,21 @@
    "detail": "exit 1, clearance: FAIL (v.A / w.A gap 0.034 mm, 30 to 180 deg; v.A / w.B gap 0.034 mm, 30 to 180 deg; v.B / w.A gap 0.034 mm, 30 to 18)"
   },
   {
+   "name": "planted_tab_pulled_early",
+   "pass": true,
+   "detail": "exit 1, tabs: FAIL (boat is pulled while the book is still opening, before 170 deg)"
+  },
+  {
+   "name": "planted_tab_off_its_panel",
+   "pass": true,
+   "detail": "exit 1, tabs: FAIL (boat cuts through wave2.A; boat pin leaves wave2.B; boat comes within 0.397 mm of wave3.A; boat comes within 0)"
+  },
+  {
+   "name": "planted_tab_swings_into_the_page",
+   "pass": true,
+   "detail": "exit 1, tabs: FAIL (boat comes within 0.15 mm of page.A; boat comes within 0.15 mm of page.B; boat comes within 0 mm of page.A; bo)"
+  },
+  {
    "name": "planted_bowtie_outline",
    "pass": true,
    "detail": "exit 1, outlines: FAIL (v.A outline crosses itself 1x; v.A has no area; v.A touches its hinge v.ridge along only 0 mm)"
@@ -129,7 +149,7 @@
   {
    "name": "bad_input",
    "pass": true,
-   "detail": "unknown crease 3, missing file 3, broken JSON 3"
+   "detail": "unknown crease 3, tab on a fixed panel 3, missing file 3, broken JSON 3"
   },
   {
    "name": "collision_onset",
@@ -169,7 +189,7 @@
   {
    "name": "page_picture",
    "pass": true,
-   "detail": "open frame: {'vivid': 0.22721354166666666, 'tones': 146}, closed frame: {'vivid': 0.21207682291666666, 'tones': 33}"
+   "detail": "open frame: {'vivid': 0.228515625, 'tones': 142}, closed frame: {'vivid': 0.21207682291666666, 'tones': 33}"
   },
   {
    "name": "framecap_clip",
@@ -179,17 +199,17 @@
   {
    "name": "film",
    "pass": true,
-   "detail": "1200x800, 156 frames at 24/1, every step from 0.5 to 4 s moves (smallest 1.226)"
+   "detail": "1200x800, 156 frames at 24/1, tagged bt709, bt709, bt709, tv, every step from 0.5 to 4 s moves (smallest 1.131)"
   },
   {
    "name": "html_portable",
    "pass": true,
-   "detail": "123 KB, pinned Three.js, no local path, no Math.random or Date.now"
+   "detail": "126 KB, pinned Three.js, no local path, no Math.random or Date.now"
   },
   {
    "name": "size",
    "pass": true,
-   "detail": "1887 KB in out/"
+   "detail": "1867 KB in out/"
   }
  ]
 }

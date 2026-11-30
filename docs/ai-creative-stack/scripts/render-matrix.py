@@ -25,13 +25,15 @@ CAPS = [
     ("Procedural geometry", "PG", "#a05212"), ("UV unwrapping", "UV", "#a05212"), ("Lighting and camera", "LC", "#a05212"), ("Interchange", "IX", "#596b84"),
     ("Audio generation", "AG", "#bf315c"), ("Color management", "CM", "#bf315c"), ("Frame interpolation", "FI", "#bf315c"), ("Background removal", "BR", "#bf315c"),
     ("Runtime verification", "RV", "#198047"),
+    ("Architecture", "AR", "#2363cf"), ("Geodata and terrain", "GT", "#a05212"), ("Asset library", "AL", "#596b84"), ("Solid CAD", "SC", "#a05212"),
+    ("Shaders", "SD", "#087d73"),
 ]
 GROUPS = {"A": "Creative direction", "B": "Design and prototyping", "C": "Frontend and creative coding", "D": "Illustration and animation",
           "E": "Core 3D", "F": "Video and post-production", "G": "AI-assisted 3D", "H": "Supplementary candidates",
           "I": "Motion films, explainers and engines (source D)", "J": "Game development (source E)", "K": "Expressive motion (source F)",
           "L": "Visual direction and spatial production",
           "N": "Character performance and filmmaking", "O": "Blender technical artistry", "P": "Code-driven cinema",
-          "Q": "Illustration, paper and delivery"}
+          "Q": "Illustration, paper and delivery", "R": "World building and environments"}
 STYLE = """<style>
 svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:#152137} .sub{fill:#465773} .grid{stroke:#e3e8f0;stroke-width:1} .band{fill:#f1f4f9} .na{fill:#b8c2d3}
 @media(prefers-color-scheme:dark){.bg{fill:#101829} text{fill:#f2f5fb} .sub{fill:#c2cee1} .grid{stroke:#2a3850} .band{fill:#16223a} .na{fill:#52627c}}

@@ -8,7 +8,7 @@
   "gltf": "Y up, character faces +Z, character left is +X"
  },
  "blend": "handoff/modeler/model.blend",
- "blend_sha256": "83049b34026eb3efb8488db1ac9ea8e4b0fb4af034b495e87751812151ec19be",
+ "blend_sha256": "686e2543f695fe05d4e2bd8c84e211b69940ef908690f647c3e89c3008ebd7da",
  "blender": "5.2.2 LTS",
  "bounds_m": {
   "min": [

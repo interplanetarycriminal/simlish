@@ -46,15 +46,15 @@ svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:
 <rect x="116" y="516" width="300" height="72" rx="13" class="panel"/><rect x="128" y="540" width="7" height="24" rx="3.5" fill="#2363cf"/>
 <text x="144" y="548" font-size="16.5" font-weight="720">Design, frontend, lessons</text><text x="144" y="568" font-size="13" font-weight="450" class="sub">Motion · R3F · Anatomy · lessonkit</text>
 <rect x="492" y="516" width="300" height="72" rx="13" class="panel"/><rect x="504" y="540" width="7" height="24" rx="3.5" fill="#a05212"/>
-<text x="520" y="548" font-size="16.5" font-weight="720">3D, characters, illustration</text><text x="520" y="568" font-size="13" font-weight="450" class="sub">generators · rigs · paper · capture</text>
+<text x="520" y="548" font-size="16.5" font-weight="720">3D, characters, worlds</text><text x="520" y="568" font-size="13" font-weight="450" class="sub">generators · rigs · rooms · terrain</text>
 <rect x="116" y="652" width="300" height="72" rx="13" class="panel"/><rect x="128" y="676" width="7" height="24" rx="3.5" fill="#087d73"/>
-<text x="144" y="684" font-size="16.5" font-weight="720">Film and performance</text><text x="144" y="704" font-size="13" font-weight="450" class="sub">Remotion · Blender · retarget · sound</text>
+<text x="144" y="684" font-size="16.5" font-weight="720">Film and performance</text><text x="144" y="704" font-size="13" font-weight="450" class="sub">shot contract · Remotion · Blender</text>
 <rect x="492" y="652" width="300" height="72" rx="13" class="panel"/><rect x="504" y="676" width="7" height="24" rx="3.5" fill="#2363cf"/>
 <text x="520" y="684" font-size="16.5" font-weight="720">Game development</text><text x="520" y="704" font-size="13" font-weight="450" class="sub">Godot · Phaser · Babylon.js · Unreal</text>
 <rect x="304" y="788" width="300" height="72" rx="13" class="panel"/><rect x="316" y="812" width="7" height="24" rx="3.5" fill="#198047"/>
 <text x="332" y="820" font-size="16.5" font-weight="720">Runtime proof</text><text x="332" y="840" font-size="13" font-weight="450" class="sub">build, asset and runtime gates</text>
 <rect x="304" y="924" width="300" height="72" rx="13" class="panel"/><rect x="316" y="948" width="7" height="24" rx="3.5" fill="#198047"/>
-<text x="332" y="956" font-size="16.5" font-weight="720">Quality gates and delivery</text><text x="332" y="976" font-size="13" font-weight="450" class="sub">meshgate, charbudget, loopgate, ffprobe</text>
+<text x="332" y="956" font-size="16.5" font-weight="720">Quality gates and delivery</text><text x="332" y="976" font-size="13" font-weight="450" class="sub">meshgate, worldkit, filmgate, ffprobe</text>
 <rect x="304" y="1060" width="300" height="72" rx="13" class="panel"/><rect x="316" y="1084" width="7" height="24" rx="3.5" fill="#733ed0"/>
 <text x="332" y="1092" font-size="15.8" font-weight="720">Versioned source and decisions</text><text x="332" y="1112" font-size="13" font-weight="450" class="sub">manifests, ledger</text>
 </svg>

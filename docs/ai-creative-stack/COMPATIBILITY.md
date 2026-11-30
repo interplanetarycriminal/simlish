@@ -7,7 +7,7 @@ A tool's type decides how it is integrated and what counts as evidence. A skill,
 | Agent skill | Taste Skill, Impeccable, Blender Skills, Anatomy, Dream Loop, cinetic, 3D Model Anything's scan-to-threejs, CineCode, Video Motion Craft, anidoodle, unslop | Upstream documents the host and discovery location | Load one skill and confirm its scope and the files it touches. |
 | MCP server | Blender MCP, Figma Context MCP, 21st MCP, Designlang | Host, transport, auth and permission scope are documented | Configure it in a scoped test project and perform one approved read. |
 | Library or framework | trimesh, Three.js, Rough.js, Remotion, HyperFrames, Motion, React Three Fiber, tldraw, Tweakpane, Phaser, Babylon.js, Matter.js, Rapier | Runtime and peer dependencies match | Build a fixture with the project's package manager and render it. |
-| Game engine or editor | Godot, Bevy, Unreal Engine, Unreal Engine, Pixelorama, Blockbench, LDtk | Engine or editor version, export targets and importer versions match | Import one asset or level and play it in a disposable project. |
+| Game engine or editor | Godot, Bevy, Unreal Engine, Pixelorama, Blockbench, LDtk | Engine or editor version, export targets and importer versions match | Import one asset or level and play it in a disposable project. |
 | Game server | Colyseus, Nakama | Server, schema and client SDK versions match | Run a room on loopback with two clients, invalid input and a reconnect. |
 | Model and inference code | SAM 3D Objects, Stable Fast 3D, TRELLIS.2, MeshAnything V2, UniRig | GPU, VRAM, CUDA, PyTorch and weights access match | Run one authorized image in an isolated environment and validate the output. |
 | Blender add-on or extension | Dream Textures, Blender MCP's add-on, and the V9 and V10 add-ons in the [compatibility matrix](docs/blender-technical-artistry/addon-compatibility.md); outside the registry, the 3D-Print Toolbox extension | Blender version matches | Open a disposable copy and export one asset. |
@@ -38,6 +38,14 @@ A tool's type decides how it is integrated and what counts as evidence. A skill,
 | Unreal editor Python → Blueprint graph nodes | Not possible in 5.7.3: no node, pin or link API | [fixtures/runtime-door](fixtures/runtime-door/README.md#what-57-lets-python-do-to-a-blueprint) |
 | FreeMoCap → Blender | Documented: a keypoint skeleton mesh for MediaPipe only, so retargeting is required | [Motion sources](docs/character-studio/motion-sources.md) |
 | Blender glTF export → effects | Not carried; needs a runtime or Effekseer's own exporter and loader | [Export and effects](docs/character-studio/export-and-effects.md) |
+| Worldkit manifest → GLB → meshgate and Three.js | Tested | [fixtures/miniature-world](fixtures/miniature-world/README.md) |
+| EZ-Tree, model-viewer and KayKit GLTF in headless Chrome | Tested | [fixtures/world-tools](fixtures/world-tools/README.md) |
+| Elevation grid → metric tiles → printable solid, read back | Tested on synthetic grids | [kit/terrainkit](kit/terrainkit/README.md) |
+| Pascal Editor MCP → GLB | Not available headless: `export_glb` throws `not_implemented`; the browser editor exports | [Pascal guide](docs/repositories/pascal-editor.md) |
+| Arcada plan → 3D | Not available: pixel JSON with no heights; needs a reviewed adapter | [Arcada guide](docs/repositories/arcada.md) |
+| BlenderGIS or Blosm scene → Blender → GLB | Documented import, proposed export | [Workflow 42](docs/workflows/terrain-diorama.md) |
+| Google 3D Tiles → exported mesh | Not allowed by the Map Tiles policy as read | [Geodata and terrain](docs/world-building/geodata-and-terrain.md) |
+| Gaussian PLY → SuperSplat → SOG, SPZ or an HTML viewer | Documented | [SuperSplat guide](docs/repositories/supersplat.md) |
 | Phaser → bundled Matter.js | Documented | [Phaser guide](docs/repositories/phaser.md) |
 | Godot → built-in Jolt | Documented | [Jolt guide](docs/repositories/jolt-physics.md) |
 | Bevy → bevy_rapier (version-matched) | Documented | [Rapier guide](docs/repositories/rapier.md) |

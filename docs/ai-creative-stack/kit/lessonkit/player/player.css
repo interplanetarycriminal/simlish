@@ -162,19 +162,22 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 va
 
 /* Film: the same page as a frame. Controls leave; the sheet fills the picture. */
 .film body { overflow: hidden; }
-.film .lk { max-width: none; width: 100vw; height: 100vh; padding: 3.4vh 3vw 3vh; display: flex; flex-direction: column; }
-.film .lk-head { flex-wrap: nowrap; margin-bottom: 2.2vh; }
-.film .lk-head h1 { font-size: 5.2vh; white-space: nowrap; }
-.film .lk-key { font-size: 2.2vh; flex: none; gap: 0 1.4vw; }
-.film .lk-body { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr) 29vw; grid-template-areas: "plate rail"; grid-template-rows: minmax(0, 1fr); gap: 2.4vw; align-items: stretch; }
+/* Everything that must be read stays inside the 5% safe area. */
+.film .lk { max-width: none; width: 100vw; height: 100vh; padding: 5.2vh 5.2vw; display: flex; flex-direction: column; }
+.film .lk-head { flex-wrap: nowrap; margin-bottom: 2vh; gap: 0 2vw; }
+.film .lk-head h1 { font-size: 4.9vh; white-space: nowrap; }
+.film .lk-key { font-size: 2.6vh; line-height: 1.15; flex: 0 1 auto; justify-content: flex-end; gap: 0 1.2vw; margin: 0; }
+.film .lk-key li { gap: 0.6vw; }
+.film .lk-body { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr) 27vw; grid-template-areas: "plate rail"; grid-template-rows: minmax(0, 1fr); gap: 2vw; align-items: stretch; }
 .film .lk-plate { display: flex; flex-direction: column; min-height: 0; }
 .film .lk-figure { flex: 1; min-height: 0; display: flex; }
 .film .lk-stagebox { flex: 1; aspect-ratio: auto; }
 .film .lk-inputs, .film .lk-inwords, .film .lk-notes, .film .lk-transport, .film .lk-row { display: none; }
-.film .lk-cell dt { font-size: 2.15vh; }
+.film .lk-cell { flex: 1 1 auto; width: 0; min-width: 0; padding: 1.2vh 1vw 1.3vh; }
+.film .lk-cell dt { font-size: 2.8vh; line-height: 1.16; color: var(--ink); }
 .film .lk-cell dd { font-size: 4.2vh; }
 .film .lk-cell .lk-unit { font-size: 2.4vh; }
-.film .lk-scale { font-size: 1.95vh; }
+.film .lk-scale { font-size: 2.2vh; padding: 0.7vh 1vw; }
 .film .lk-stages ol { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-bottom: 0; }
 .film .lk-stages li { border: 0; }
 .film .lk-stages button { justify-content: center; min-height: 0; padding: 0.9vh 0; font-size: 2.4vh; }
@@ -183,9 +186,9 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 va
 .film .lk-t { display: none; }
 .film .lk-caption { padding-top: 3.2vh; min-height: 0; }
 .film .lk-captitle { font-size: 5.2vh; line-height: 1.1; margin-bottom: 1.8vh; }
-.film .lk-captext { font-size: 3.6vh; line-height: 1.4; }
+.film .lk-captext { font-size: 4.2vh; line-height: 1.34; }
 .film .lk-predict { margin-top: 2.6vh; }
 .film .lk-predict legend { font-size: 3.3vh; }
 .film .lk-option { font-size: 3.1vh; min-height: 5.8vh; }
 .film .lk-option input { display: none; }
-.film .lk-verdict { font-size: 3.4vh; line-height: 1.35; }
+.film .lk-verdict { font-size: 4.2vh; line-height: 1.34; }

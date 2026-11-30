@@ -2,9 +2,9 @@
  "schema_version": "1.0",
  "role": "animator",
  "blend": "handoff/animator/anim.blend",
- "blend_sha256": "95dbf0a0c7073c93ada199cdea817e419d7506cecf42b6ff14d212fced0a11c9",
+ "blend_sha256": "379dee3b2a2441cc1b9818ca02e8292be55af406fc0c0e715c2d193aa9d3986c",
  "input": {
-  "rig_blend_sha256": "9ed05e7b1c6dc93666a64f096708a37451d53c6b4ece11877fa1aa6f724b3f9a"
+  "rig_blend_sha256": "88b32ab2796e27eb87f191cf99360e1dc804ce42873a2c801f0741c51cb1a715"
  },
  "time_unit": "seconds from action start; frame = seconds x frame_rate",
  "frame_rate": {

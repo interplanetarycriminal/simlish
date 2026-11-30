@@ -51,7 +51,7 @@ Run these on one representative shot before batch rendering. Declare the toleran
 | After a later frame | Render `n`, then `n+k`, then `n` again | The two copies of `n` match | Seekable fixture `seekable` |
 | Seek to transitions | Capture at the start, middle and end of each transition, plus one frame either side | A measured probe sits where the formula says | framecap `cssPosition`, `timeContract`, `gsapTimeline` |
 | Stream | ffprobe: size, rate, decoded frame count, duration | All equal the manifest | framecap verify, fixture `stream` |
-| Audio cue timing | Cue frame is `round(t * fps)`; audio stream length is within one frame of the video | Both within one frame | framecap `audioMux` covers length only |
+| Audio cue timing | Cue frame is the event's integer frame. If only a time is known, one owner computes `floor(t * fps + 1/2)` once (Python and JavaScript round halves differently); audio stream length is within one frame of the video | Both within one frame | framecap `audioMux` covers length only |
 | Contact sheet and playback | A person looks at a sheet and plays the shot at delivery size | Nothing flickers, clips or stalls | Not automatable |
 | Loops and alpha | Seam, seek determinism, alpha edge and flicker on loops and keyed output | Per the tool's own report | [kit/loopgate](../../kit/loopgate/README.md) |
 

@@ -2,7 +2,7 @@
 
 Use for giving a coding agent Remotion's official best practices for creating, previewing, rendering and upgrading React-based video projects.
 
-> #41 · Motion films, explainers and engines · Source D (cinema) · smoke test: **not run**
+> #41 · Motion films, explainers and engines · Source D (cinema), also listed in Source R (directing article, V16.1) · smoke test: **not run**
 
 ## Evidence and maintenance
 

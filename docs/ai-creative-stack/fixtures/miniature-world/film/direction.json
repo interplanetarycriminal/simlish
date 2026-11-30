@@ -1,0 +1,54 @@
+{
+ "schema": "lull-hill-direction/1",
+ "title": "A Good Wind",
+ "intent": "Nobody is awake and no wind blows on Lull Hill. Tilly Skein mends a torn kite with a piece of her own red scarf. The wind comes back to carry it.",
+ "response": "A small kindness is enough to wake a whole hill. The last picture is the first picture, with everything moving.",
+ "audience": "People who have not seen the playable hill yet, on a phone, sound on",
+ "identity": "An original kite mender, an original kite and an original hill, built for this fixture",
+ "ending": "Not a loop. The film returns to its first frame's place, the kite hangs for one second and the last chord rings out.",
+ "forbidden": ["red on anything but the scarf and the patch", "words on screen", "lens flare", "camera shake", "existing characters or brands"],
+ "controls": { "size": [1920, 1080], "fps": "30", "seconds": 12, "bpm": "90", "min_subject_px": 170, "springs": { "thread pull": "1.9 Hz, damping 0.72", "patch": "2.4 Hz, damping 0.62", "head lift": "1.7 Hz, damping 0.66", "door": "1.15 Hz, damping 0.62", "kite take": "1.35 Hz, damping 0.55", "kite climb": "0.36 Hz, damping 0.72" } },
+ "deviations": [
+  { "control": "frame rate", "starting": "60 fps", "used": "30 fps", "why": "Software WebGL draws a 1080p frame in about two seconds, and a toy world does not need more. A beat is exactly 20 frames." },
+  { "control": "length", "starting": "8 s", "used": "12 s", "why": "Six bars of a waltz: stillness, work, listening, leaving, flying need a bar each and one more to breathe." },
+  { "control": "loudness", "starting": "-14 LUFS", "used": "-15 LUFS", "why": "A quiet film with a soft opening. One unit lower keeps the music box under the true peak limit without a hard limiter." },
+  { "control": "lenses", "starting": "35, 50, 85 mm", "used": "33, 29, 94 to 98, 41 to 38, 38 to 34 mm", "why": "Full-frame equivalents of the vertical angles below. The room shot and the hill shots are wide because the place is half the story." }
+ ],
+ "shots": {
+  "S1": {
+   "camera": { "from": { "position": [-5.65, -11.05, -0.12], "target": [-3.35, -3.0, 2.0], "fov": 39.6 }, "to": { "position": [-5.25, -10.5, -0.08], "target": [-3.3, -3.1, 2.1], "fov": 39.6 } },
+   "move": "slow push", "ease": "linear",
+   "before": "No one is awake and nothing moves but the smoke", "after": "A lamp is lit: someone has work to do",
+   "action": "Hush before sunrise. The smoke goes straight up, the bunting hangs limp, and the south window lights up",
+   "subject": null, "wide": "The hill, the house, the limp bunting and the empty sky have to be read once, before they change", "axis": null
+  },
+  "S2": {
+   "camera": { "from": { "position": [2.56, -1.08, 1.52], "target": [1.85, -0.04, 0.965], "fov": 45 }, "to": { "position": [2.52, -1.00, 1.48], "target": [1.85, -0.03, 0.985], "fov": 44.5 } },
+   "move": "slow push", "ease": "smooth",
+   "before": "A kite with a tear, and one corner of a patch still loose", "after": "Three pulls on three beats, and the patch lies flat",
+   "action": "Tilly sews the last corner of a red patch cut from her own scarf, presses it and cuts the thread",
+   "subject": "tilly", "wide": null, "allow": { "clip": ["bottom"], "outsideSafe": true, "why": "a close working shot: the bench crosses her waist and the frame ends at her lap" }
+  },
+  "S3": {
+   "camera": { "from": { "position": [5.1, -0.34, 1.20], "target": [1.6, 0.02, 1.185], "fov": 14.5 }, "to": { "position": [4.85, -0.30, 1.20], "target": [1.6, 0.03, 1.185], "fov": 14 } },
+   "move": "still until she lifts her head, then a slow push", "ease": "smooth", "hold": 0.4,
+   "before": "Head down, listening to nothing", "after": "She has heard the wind",
+   "action": "Seen through the open window over the flower box. The chime answers the first breath of wind, she lifts her head and smiles",
+   "subject": "tilly", "wide": null, "allow": { "clip": ["bottom"], "outsideSafe": true, "why": "a face behind a window sill: the flowers cover her from the chin down" }
+  },
+  "S4": {
+   "camera": { "from": { "position": [-2.42, -6.5, 0.30], "target": [-1.60, -2.6, 0.95], "fov": 33 }, "to": { "position": [-2.36, -6.85, 0.30], "target": [-1.95, -2.9, 0.90], "fov": 35.5 } },
+   "move": "slow pull back", "ease": "smooth",
+   "before": "A closed door", "after": "The kite is out of her hand",
+   "action": "The door swings in, she hurries out with the kite at her side, and the wind takes it",
+   "subject": "tilly", "wide": null, "allow": { "outsideSafe": true, "why": "she steps down toward the low camera, so her boots reach the bottom of the frame" }
+  },
+  "S5": {
+   "camera": { "from": { "position": [-4.9, -10.2, 0.0], "target": [-2.9, -3.4, 1.95], "fov": 35.4 }, "to": { "position": [-5.15, -10.4, -0.08], "target": [-3.45, -3.2, 2.28], "fov": 39.1 } },
+   "move": "tilt up and widen into the first frame", "ease": "smooth",
+   "before": "The kite is an arm's length away", "after": "The kite hangs in the sun and the hill is awake",
+   "action": "The kite climbs, the trees bow as the gust crosses the hill, the bunting streams, and the red patch turns to the light",
+   "subject": "kite", "wide": null
+  }
+ }
+}

@@ -78,15 +78,15 @@
    ],
    "input_refs": [
     "roles/rigger.py@sha256:7f192bcaa7e131539446cc35795906908d75d3247fbadfd04ee246982fa39391",
-    "handoff/modeler/model.blend@sha256:83049b34026eb3efb8488db1ac9ea8e4b0fb4af034b495e87751812151ec19be",
-    "handoff/modeler/handoff.json@sha256:88ce573245f4072c2fa0e6e4b4a96c239338fd52bb952e922527d27f94615f92",
+    "handoff/modeler/model.blend@sha256:686e2543f695fe05d4e2bd8c84e211b69940ef908690f647c3e89c3008ebd7da",
+    "handoff/modeler/handoff.json@sha256:40a6c969b7348382ec63c94ba9f6ea92c4e9d9e175f8f1d76777ee5ddcd18d08",
     "roles/lib/common.py@sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
     "bible.json@sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
    ],
    "input_revisions": {
     "roles/rigger.py": "sha256:7f192bcaa7e131539446cc35795906908d75d3247fbadfd04ee246982fa39391",
-    "handoff/modeler/model.blend": "sha256:83049b34026eb3efb8488db1ac9ea8e4b0fb4af034b495e87751812151ec19be",
-    "handoff/modeler/handoff.json": "sha256:88ce573245f4072c2fa0e6e4b4a96c239338fd52bb952e922527d27f94615f92",
+    "handoff/modeler/model.blend": "sha256:686e2543f695fe05d4e2bd8c84e211b69940ef908690f647c3e89c3008ebd7da",
+    "handoff/modeler/handoff.json": "sha256:40a6c969b7348382ec63c94ba9f6ea92c4e9d9e175f8f1d76777ee5ddcd18d08",
     "roles/lib/common.py": "sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
     "bible.json": "sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
    },
@@ -146,15 +146,15 @@
    ],
    "input_refs": [
     "roles/animator.py@sha256:8bbc398b7d0039192d3570dfb6ec032ca1fd7a992d64ceb3e71466fe4b8e0c23",
-    "handoff/rigger/rig.blend@sha256:9ed05e7b1c6dc93666a64f096708a37451d53c6b4ece11877fa1aa6f724b3f9a",
-    "handoff/rigger/handoff.json@sha256:dd3d0fc0b8056d9248bd318a67511be5501735c40e6413bb5782e0fe3316ba34",
+    "handoff/rigger/rig.blend@sha256:88b32ab2796e27eb87f191cf99360e1dc804ce42873a2c801f0741c51cb1a715",
+    "handoff/rigger/handoff.json@sha256:c6aee23e9d7cdd61de9d7de5e675e3c88a9e37ac1fa360f2127f62d38f5ac25c",
     "roles/lib/common.py@sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
     "bible.json@sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
    ],
    "input_revisions": {
     "roles/animator.py": "sha256:8bbc398b7d0039192d3570dfb6ec032ca1fd7a992d64ceb3e71466fe4b8e0c23",
-    "handoff/rigger/rig.blend": "sha256:9ed05e7b1c6dc93666a64f096708a37451d53c6b4ece11877fa1aa6f724b3f9a",
-    "handoff/rigger/handoff.json": "sha256:dd3d0fc0b8056d9248bd318a67511be5501735c40e6413bb5782e0fe3316ba34",
+    "handoff/rigger/rig.blend": "sha256:88b32ab2796e27eb87f191cf99360e1dc804ce42873a2c801f0741c51cb1a715",
+    "handoff/rigger/handoff.json": "sha256:c6aee23e9d7cdd61de9d7de5e675e3c88a9e37ac1fa360f2127f62d38f5ac25c",
     "roles/lib/common.py": "sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
     "bible.json": "sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
    },
@@ -214,15 +214,15 @@
    ],
    "input_refs": [
     "roles/export_glb.py@sha256:fb295368570990082e0817a88716c37235eb24648a0a00d30287c259fad27964",
-    "handoff/animator/anim.blend@sha256:95dbf0a0c7073c93ada199cdea817e419d7506cecf42b6ff14d212fced0a11c9",
-    "handoff/animator/handoff.json@sha256:f7b618fb835036a37383726b4449075c59427b922c1cbc00e264149e097385da",
+    "handoff/animator/anim.blend@sha256:379dee3b2a2441cc1b9818ca02e8292be55af406fc0c0e715c2d193aa9d3986c",
+    "handoff/animator/handoff.json@sha256:33043d714215300eec17182badd25166b9da81182a8692bc5ec0267df16793d2",
     "roles/lib/common.py@sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
     "bible.json@sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
    ],
    "input_revisions": {
     "roles/export_glb.py": "sha256:fb295368570990082e0817a88716c37235eb24648a0a00d30287c259fad27964",
-    "handoff/animator/anim.blend": "sha256:95dbf0a0c7073c93ada199cdea817e419d7506cecf42b6ff14d212fced0a11c9",
-    "handoff/animator/handoff.json": "sha256:f7b618fb835036a37383726b4449075c59427b922c1cbc00e264149e097385da",
+    "handoff/animator/anim.blend": "sha256:379dee3b2a2441cc1b9818ca02e8292be55af406fc0c0e715c2d193aa9d3986c",
+    "handoff/animator/handoff.json": "sha256:33043d714215300eec17182badd25166b9da81182a8692bc5ec0267df16793d2",
     "roles/lib/common.py": "sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
     "bible.json": "sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
    },
@@ -290,18 +290,18 @@
    "input_refs": [
     "roles/vfx.py@sha256:6656c5f4dd7f74f5d69fbad0591b5be4b7424dc0348b71a8fa0f49a5b6618e9d",
     "web/vfx.js@sha256:1449233c75716cdcbf2ea0d543e32eb1724b6b0abf0e5360b11347d8e35bd374",
-    "handoff/rigger/handoff.json@sha256:dd3d0fc0b8056d9248bd318a67511be5501735c40e6413bb5782e0fe3316ba34",
-    "handoff/animator/handoff.json@sha256:f7b618fb835036a37383726b4449075c59427b922c1cbc00e264149e097385da",
-    "handoff/export/handoff.json@sha256:fa1f155ca2781a35baa1c633a779135f285e37ddb24448110ea616216d6b741b",
+    "handoff/rigger/handoff.json@sha256:c6aee23e9d7cdd61de9d7de5e675e3c88a9e37ac1fa360f2127f62d38f5ac25c",
+    "handoff/animator/handoff.json@sha256:33043d714215300eec17182badd25166b9da81182a8692bc5ec0267df16793d2",
+    "handoff/export/handoff.json@sha256:babf5536442d23cc818f3d59fd41cf89bcf443fab2c4a34c81445164567ca288",
     "roles/lib/common.py@sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
     "bible.json@sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
    ],
    "input_revisions": {
     "roles/vfx.py": "sha256:6656c5f4dd7f74f5d69fbad0591b5be4b7424dc0348b71a8fa0f49a5b6618e9d",
     "web/vfx.js": "sha256:1449233c75716cdcbf2ea0d543e32eb1724b6b0abf0e5360b11347d8e35bd374",
-    "handoff/rigger/handoff.json": "sha256:dd3d0fc0b8056d9248bd318a67511be5501735c40e6413bb5782e0fe3316ba34",
-    "handoff/animator/handoff.json": "sha256:f7b618fb835036a37383726b4449075c59427b922c1cbc00e264149e097385da",
-    "handoff/export/handoff.json": "sha256:fa1f155ca2781a35baa1c633a779135f285e37ddb24448110ea616216d6b741b",
+    "handoff/rigger/handoff.json": "sha256:c6aee23e9d7cdd61de9d7de5e675e3c88a9e37ac1fa360f2127f62d38f5ac25c",
+    "handoff/animator/handoff.json": "sha256:33043d714215300eec17182badd25166b9da81182a8692bc5ec0267df16793d2",
+    "handoff/export/handoff.json": "sha256:babf5536442d23cc818f3d59fd41cf89bcf443fab2c4a34c81445164567ca288",
     "roles/lib/common.py": "sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
     "bible.json": "sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
    },
@@ -366,16 +366,16 @@
    "input_refs": [
     "roles/integrate.py@sha256:bfe42f3af26bf058e927739bd149b4f961b84d821f1adce2e58f14b9d3cf56bd",
     "out/skerry.glb@sha256:7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d",
-    "vfx-event-manifest.json@sha256:effa6ed6b6062b42278555d14cdba13faca7daa60d86530ca1ed82bb7ff9c486",
-    "handoff/rigger/handoff.json@sha256:dd3d0fc0b8056d9248bd318a67511be5501735c40e6413bb5782e0fe3316ba34",
+    "vfx-event-manifest.json@sha256:2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
+    "handoff/rigger/handoff.json@sha256:c6aee23e9d7cdd61de9d7de5e675e3c88a9e37ac1fa360f2127f62d38f5ac25c",
     "roles/lib/common.py@sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
     "bible.json@sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
    ],
    "input_revisions": {
     "roles/integrate.py": "sha256:bfe42f3af26bf058e927739bd149b4f961b84d821f1adce2e58f14b9d3cf56bd",
     "out/skerry.glb": "sha256:7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d",
-    "vfx-event-manifest.json": "sha256:effa6ed6b6062b42278555d14cdba13faca7daa60d86530ca1ed82bb7ff9c486",
-    "handoff/rigger/handoff.json": "sha256:dd3d0fc0b8056d9248bd318a67511be5501735c40e6413bb5782e0fe3316ba34",
+    "vfx-event-manifest.json": "sha256:2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
+    "handoff/rigger/handoff.json": "sha256:c6aee23e9d7cdd61de9d7de5e675e3c88a9e37ac1fa360f2127f62d38f5ac25c",
     "roles/lib/common.py": "sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
     "bible.json": "sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
    },

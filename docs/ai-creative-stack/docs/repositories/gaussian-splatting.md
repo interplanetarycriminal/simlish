@@ -57,7 +57,7 @@ conda activate gaussian_splatting
 | Primary | Spatial reconstruction, 3D rendering |
 | Supporting | Media processing |
 
-Skip if the work is commercial and you have no Inria license; the code is research and evaluation only. Consider [comfyui-3d-pack](comfyui-3d-pack.md). Complementary tools include [blender-skills](blender-skills.md), [three-js](three-js.md), [sam-3d-objects](sam-3d-objects.md).
+Skip if the work is commercial and you have no Inria license; the code is research and evaluation only. Consider [comfyui-3d-pack](comfyui-3d-pack.md), [meshroom](meshroom.md). Complementary tools include [blender-skills](blender-skills.md), [three-js](three-js.md), [sam-3d-objects](sam-3d-objects.md), [supersplat](supersplat.md).
 
 Input comes from COLMAP; output is a Gaussian PLY for splat viewers. ComfyUI-3D-Pack has its own separate 3DGS nodes.
 

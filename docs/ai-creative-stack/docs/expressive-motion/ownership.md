@@ -79,7 +79,7 @@ Two fields are easy to forget:
 ## Clock rules in practice
 
 - **Seek, don't step, when a film is possible.** A stepped clock (`phase += dt`, `mixer.update(delta)`, pixelfx's `update(1/fps)` export loop) can only reach time `t` by replaying from zero. Convert to closed form where you can, or cache keyframes and replay from the nearest one. See the [time contract](../contracts/time-contract.md).
-- **Index fixed frame sets by time.** A sprite sheet or numbered frame sequence is selected with `floor(t * fps)` at the asset's own fps, wrapped by the loop policy (tested on pixelfx output, see [pixel effects](pixel-effects.md)).
+- **Index fixed frame sets by time.** A sprite sheet or numbered frame sequence is selected with `floor(t * fps + 1e-6)` at the asset's own fps (a bare floor picks the wrong frame for some times, see [time and sound](../directing/timebase-and-sound.md#whole-frames)), wrapped by the loop policy (tested on pixelfx output, see [pixel effects](pixel-effects.md)).
 - **Wait for the write before capture.** Motion's DOM write lands one animation frame after `controls.time = t` (tested). [framecap](../../kit/framecap/README.md) waits two frames, then captures until two consecutive captures match.
 - **Unhook the default ticker for offline renders.** GSAP advances on `requestAnimationFrame` unless you remove `gsap.updateRoot` from its ticker and step it yourself (documented). framecap pauses `gsap.globalTimeline` and sets its time instead (tested in the kit).
 - **Engines own their own step.** A game engine runs a fixed simulation step. Record a replay or capture at a fixed rate; do not let a video renderer seek the engine's live state.

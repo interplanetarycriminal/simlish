@@ -23,7 +23,7 @@ pixelfx's export steps each effect with a fixed `update(1/fps)` per frame. That 
 
 ```js
 // t in seconds since the effect started; fps from meta.pixelfx.fps
-const i = Math.floor(t * fps);
+const i = Math.floor(t * fps + 1e-6);  // a bare floor misses 32 of 3,600 frames for a 30 fps sheet in a 24 fps film
 const frame = loop ? i % frameCount : Math.min(i, frameCount - 1);
 ```
 

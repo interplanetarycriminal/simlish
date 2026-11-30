@@ -46,4 +46,8 @@ Compare desktop and mobile visuals, verify controls out of canvas and poster fal
 
 Editable scene, optimized GLB, web integration, fallback, device results. Record tool versions, preview evidence and any blocked checks using the [quality gates](../../QUALITY_GATES.md).
 
+## One model with AR
+
+[model-viewer](../repositories/model-viewer.md) shows a single GLB with a poster, alt text and AR. At its pinned commit it accepts three 0.183 only, so it does not share a page bundle with the newer three used elsewhere here; its default decoders load from a Google host unless you serve your own.
+
 [Editable diagram](../diagrams/interactive-3d.mmd)

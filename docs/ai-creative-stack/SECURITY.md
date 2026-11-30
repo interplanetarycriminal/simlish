@@ -79,6 +79,28 @@ Read from each pinned tree; nothing here was installed. Blender MCP Bridge and t
 
 **Biometric data.** FreeMoCap recordings, Rokoko streams, and footage or motion taken from a person for MoMask, 4D-Humans or Audio2Face are biometric. Get consent first, keep raw takes and calibration out of public repositories, and publish only synthetic or authorized clips.
 
+## Installers and runtimes added in V16
+
+Read from each pinned tree. Only EZ-Tree, model-viewer and the KayKit files were fetched and run, in the [world-tools fixture](fixtures/world-tools/README.md).
+
+| Tool | What installing or running it can do | Mitigation |
+| --- | --- | --- |
+| Pascal Editor | `npx @pascal-app/cli editor` installs a CLI, downloads a runtime (about 126 MiB, SHA-256 checked) and starts background editor and MCP processes on loopback ports. MCP tools can run authored Three.js or bpy modules. Local service shares scene state across clients. | Review modules; one agent client per service; set PASCAL_ADMIN_PASSWORD on a network host; remove the duplicate MCP registration. |
+| Arcada | React dev server plus a separate Node and MongoDB backend. | Run both locally, bind to loopback, never expose the backend. |
+| Blosm | Add-on with network, files and clipboard permissions; fetches OSM, Google or Cesium ion, ArcGIS and Mapbox (http); custom setup scripts run as Python. | Install only from the author's page or your own build; project-scoped keys; no setup scripts you did not read. |
+| BlenderGIS | Requests to OpenTopography (key in URL), GMRT over http, Overpass and tile servers; log under the home folder; replaces `sys.excepthook`. | Keep keys out of repos and logs; review before a shared machine. |
+| TouchTerrain | Earth Engine authentication and tokens; Flask server version; polyURL fetch. | Use local DEM mode; run in a container or notebook. |
+| Meshroom | Python plugins with your rights; weights downloaded from manifest URLs; local farm and submit tools. | Install reviewed plugins only; do not expose the farm. |
+| SuperSplat | WebMCP tools (32) in the browser tab; import_url fetch; publish uploads with a token; sandboxed generators. | Do not publish confidential scenes; read agent edits in the undo history. |
+| model-viewer | Loads model, texture and decoder URLs; default decoders from gstatic.com; Scene Viewer intent to the Google app. | Self-host decoders for locked-down pages. |
+| Goxel, OpenSCAD, Material Maker | Desktop apps that parse files; OpenSCAD scripts can read and write files; Material Maker projects carry shaders. | Open files from unknown sources in a disposable session. |
+| KayKit packs | Static art; a Patreon.url shortcut file in each repository. | Do not open the shortcut; import through the engine. |
+| GLSL Studies | Shaders run on the graphics driver. A heavy or endless one can hang a tab or reset a driver | Timeout and software WebGL first; kit/shaderkit does both |
+
+**Places and people.** Scans, floor plans, addresses and photographs of a home or a person are private. Get permission before processing them, keep raw captures out of public repositories, and check every shared capture for faces, plates and documents. Keys for map and elevation services stay out of files and URLs you share.
+
+**Map data has its own terms.** Google's Map Tiles policy does not allow storing tiles or building terrain models from them; OpenStreetMap data is under the ODbL; Earth Engine's free use is non-commercial. An add-on's license does not change that. See [geodata and terrain](docs/world-building/geodata-and-terrain.md).
+
 ## Optional software-analysis tools
 
 The 18 references in the opt-in [software-analysis module](docs/optional/software-analysis/README.md) (Ghidra, GhidraMCP, IDA Pro MCP, REA, jadx, Apktool, Frida, ILSpy, dnSpyEx, radare2, Rizin, x64dbg, RAD Debugger, ImHex, angr, mitmproxy and two discovery lists) are dual-use. The catalogue installs and runs none of them.
@@ -213,5 +235,27 @@ Read from the license files at the pinned commits, not from GitHub's label. Six 
 | [unslop](docs/repositories/unslop.md) | CC BY 4.0 (LICENSE; skill metadata and CITATION.cff say CC-BY-4.0). Credit Damir Sokolovsky (@heydamir) and link to https://github.com/heydamir/unslop. | Not a model |
 | [Unreal Engine](docs/repositories/unreal-engine.md) | Unreal Engine EULA (proprietary; source available only to linked accounts). Not open source. | Not a model |
 | [CraftBench-UE](docs/repositories/craftbench-ue.md) | MIT for the harness, tasks, references and tests. 87 Epic template source files in UE-projects/ThirdPerson stay under the Unreal Engine EULA. | Not a model |
+
+## Licenses of the V16 references
+
+Read from the license files at the pinned commits. Terms are facts to plan around and do not steer the catalogue's recommendations.
+
+| Reference | License | Notes |
+| --- | --- | --- |
+| [Arcada](docs/repositories/arcada.md) | Apache-2.0 (LICENSE at the pinned commit) | Apache-2.0 code. Furniture images come from the backend's catalog, whose asset terms were not read; check them before reusing any sprite. The separate arcada-backend (see guide) |
+| [Pascal Editor](docs/repositories/pascal-editor.md) | MIT (Copyright 2026 Pascal Group Inc.); packages/core/LICENSE adds a credit for rock-form adaptations. The Pascal Next demo videos are CC BY 4.0. | Code is MIT. Hosted services at editor.pascal.app are separate and have their own account terms (README FAQ). The bundled item library (145 GLB models under (see guide) |
+| [KayKit Furniture Bits](docs/repositories/kaykit-furniture-bits.md) | CC0 1.0 (LICENSE.txt reads "Creative Commons Zero, CC0"). GitHub shows NOASSERTION because LICENSE.txt is a notice, not the standard license text. | CC0: free for personal, educational and commercial projects; credit to Kay Lousberg is requested, not required (LICENSE.txt). The repository holds the free 1.0 pack. The (see guide) |
+| [KayKit City Builder Bits](docs/repositories/kaykit-city-builder-bits.md) | CC0 1.0 (LICENSE.txt reads "Creative Commons Zero, CC0"). GitHub shows NOASSERTION because LICENSE.txt is a notice, not the standard license text. | CC0: free for personal, educational and commercial projects; credit to Kay Lousberg is requested, not required (LICENSE.txt). The repository holds the free 1.0 pack. The (see guide) |
+| [Blosm](docs/repositories/blosm.md) | GPL-3.0-or-later on the release branch (blender_manifest.toml; LICENSE is GPLv3). The pinned default branch has no license file: its README says the source is under GPL, (see guide) | The add-on is GPL; the data you import is not. OpenStreetMap, Google 3D Tiles and imagery providers each have their own terms, which survive the add-on's license; see (see guide) |
+| [BlenderGIS](docs/repositories/blendergis.md) | GPL-3.0 (LICENSE is GPLv3; __init__.py headers say version 3 or any later version). | The add-on is GPL. DEM, imagery and OSM data have separate terms. The built-in basemap list includes Google, Bing, Esri and OSM tile URLs; using those tiles is governed (see guide) |
+| [TouchTerrain](docs/repositories/touchterrain.md) | GPL-3.0 (the LICENSE file is a two-line statement that the project falls under GPL v3, without the full text or an 'or later' clause). | The code is GPL-3.0. Earth Engine is a separate service: Google's terms as read on 2026-11-30 limit use to non-commercial or government research unless you pay under (see guide) |
+| [EZ-Tree](docs/repositories/ez-tree.md) | MIT (Copyright 2024 Daniel Greenheck). Bark textures in the demo app are CC0 from ambientCG, stored with Git LFS; leaf textures are under the project's own license (see guide) | Code MIT. The demo app's bark textures are CC0 and its leaf textures follow the project license. The library itself bundles no textures since the 2.0.0 changelog entry, (see guide) |
+| [Goxel](docs/repositories/goxel.md) | GPL-3.0 (COPYING is GPLv3; README: a commercial license is available on request). | The program is GPL-3.0; models you make are yours in the usual way for editor output, but the README does not say so, so confirm if it matters. The author offers a (see guide) |
+| [OpenSCAD](docs/repositories/openscad.md) | GPL-2.0-or-later with a special exception allowing linking with CGAL (COPYING; source headers say version 2 or any later version). | GPL covers the program, not the models you make with it. The CGAL linking exception is for distributors of the executable. |
+| [Meshroom](docs/repositories/meshroom.md) | MPL-2.0 (COPYING.md and LICENSE-MPL2.md). AliceVision and QtAliceVision are also MPL-2.0 per COPYING.md. GitHub shows NOASSERTION because the repository carries several (see guide) | MPL-2.0 is file-level copyleft: changes to MPL files you distribute must be shared, while your own separate files can stay under other terms. Photos you feed in carry (see guide) |
+| [SuperSplat](docs/repositories/supersplat.md) | MIT (Copyright 2011-2026 PlayCanvas Ltd). | The editor is MIT. The splat data you open carries its capture rights: people, places and private interiors baked into a splat stay there after editing. Published scenes (see guide) |
+| [Material Maker](docs/repositories/material-maker.md) | MIT (LICENSE.md, Copyright 2018-present Rodolphe Suescun and contributors; files are MIT unless otherwise specified). | App and node library are MIT unless a file says otherwise. The pinned tree has no per-material license metadata in library/base.json, and the bundled HDRIs have no (see guide) |
+| [model-viewer](docs/repositories/model-viewer.md) | Apache-2.0 (LICENSE; package.json). | Apache-2.0. Your models and textures carry their own rights. The default Draco and KTX2 decoders load from Google-hosted URLs unless you set your own locations. |
+| [GLSL Studies](docs/repositories/glsl-studies.md) | MIT (Copyright (c) 2026 Gökay Aydoğan), covering source, documentation and rendered previews; licensed on 2026-11-29. Some helpers carry their own notices: David Hoskins (see guide) | MIT permits commercial use. Keep the project license and every third-party notice that applies to the file you copy: upstream lists them per file in (see guide) |
 
 Inventory rights for fonts, images, soundtrack, trained weights and copied code in every delivery's [execution report](templates/execution-report.md).

@@ -1,0 +1,32 @@
+%% render: auto
+%% title: World production pipeline
+%% desc: Plan, raise, shape, fill and scan feed one manifest; numbers pass before the live scene or film.
+flowchart TD
+    A["Intent • scale, target, rights"]:::slate
+    B{"Room or terrain first?"}
+    C["Plan and raise • room scene"]:::purple
+    D["Shape • heightfield, DEM"]:::teal
+    E["World manifest • ids, units, axes"]:::amber
+    F["Fill • props, trees, materials"]:::blue
+    G["Scan • optional, authorized"]:::rose
+    H["Assemble • one target runtime"]:::amber
+    I["Gates • numbers, then runtime"]:::green
+    J["Show • live scene or film"]:::teal
+    A --> B
+    B -->|interior rules| C
+    B -->|land rules| D
+    C --> E
+    D --> E
+    E -->|asset ids| F
+    E -->|capture ids| G
+    F --> H
+    G -->|collider kept apart| H
+    H --> I
+    I -->|all pass| J
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

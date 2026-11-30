@@ -1,0 +1,58 @@
+{
+ "fixture": "world-tools",
+ "date": "2026-11-30",
+ "chrome": "Chrome/158.0.8127.37",
+ "summary": {
+  "gate": {
+   "PASS": 0,
+   "FAIL": 0,
+   "UNKNOWN": 0
+  },
+  "control": {
+   "PASS": 0,
+   "FAIL": 0,
+   "UNKNOWN": 0
+  },
+  "property": {
+   "PASS": 0,
+   "FAIL": 0,
+   "UNKNOWN": 0
+  }
+ },
+ "checks": [],
+ "not_run": [
+  {
+   "tool": "ez-tree",
+   "optional": false,
+   "reason": "Error: CDN unreachable: https://cdn.jsdelivr.net/npm/@dgreenheck/ez-tree@1.1.0/build/ez-tree.es.js (Failed to fetch)"
+  },
+  {
+   "tool": "model-viewer",
+   "optional": false,
+   "reason": "Error: CDN unreachable: https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js (Failed to fetch)"
+  },
+  {
+   "tool": "kaykit",
+   "optional": false,
+   "reason": "unreachable: https://data.jsdelivr.com/v1/packages/gh/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0@63976910ca04d16f0fc531b9c614244be8128713?structure=flat (offline mode)"
+  },
+  {
+   "tool": "splat",
+   "optional": true,
+   "reason": "Error: CDN unreachable: https://cdn.jsdelivr.net/npm/playcanvas@2.24.3/build/playcanvas.min.mjs (Failed to fetch)"
+  },
+  {
+   "tool": "SuperSplat editor (163)",
+   "optional": true,
+   "reason": "The editor is a web application without a pinned CDN build, and building it needs npm installs. Only the PlayCanvas engine it pins (2.24.3) was run, on a PLY from kit/splatview."
+  },
+  {
+   "tool": "OpenSCAD WASM (161)",
+   "optional": true,
+   "reason": "No official pinned CDN build: the openscad organization publishes no npm package and its WebAssembly releases are zip files on GitHub. The npm copies are third-party repackages with no link to the pinned commit, so running one would be evidence about the repackage."
+  }
+ ],
+ "findings": [],
+ "meaning": "pass = every gate and planted control passed for EZ-Tree, model-viewer and KayKit. A FAIL of kind property is a measured upstream limit, listed in findings.",
+ "verdict": "NOT RUN, as required offline"
+}

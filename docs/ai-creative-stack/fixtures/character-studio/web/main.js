@@ -45,6 +45,19 @@ for (const s of [1, -1]) {
 towerBeams.position.set(WORLD.tower.x, 14.75, WORLD.tower.z);
 scene.add(towerBeams);
 
+// Draw order. Three.js sorts opaque objects by material id, and ids follow the order in which the GLB's textures happen to
+// decode, which changes from load to load. Where two surfaces share a depth, the last one drawn wins, so a few edge pixels
+// changed with every reload. Sort by name instead, which is the same on every load.
+let drawSign = 1; // the checks draw once in reverse, to show that order is visible
+{
+  const rank = new Map(), all = [];
+  scene.traverse((o) => { if (o.isMesh || o.isLine || o.isPoints) all.push([ch.root.getObjectById(o.id) ? `1 ${o.material.name} ${o.name}` : `0 ${String(all.length).padStart(5, '0')}`, o.id]); });
+  all.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).forEach(([, id], i) => rank.set(id, i));
+  const key = (it) => drawSign * (rank.get(it.object.id) ?? 1e6);
+  renderer.setOpaqueSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || key(a) - key(b) || a.z - b.z || a.id - b.id);
+  renderer.setTransparentSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || b.z - a.z || key(a) - key(b));
+}
+
 const rootYAt = (track, q) => {
   let s = track[0];
   for (const x of track) if (x.start <= q + 1e-9) s = x;
@@ -74,7 +87,7 @@ function draw(st) {
   const { t, track, actorAt, actor } = st;
   placeActor(ch, actor);
   const weights = weightsAt(track, t);
-  ch.pose(weights, st.idle || 0, t);
+  ch.pose(weights, st.idle || 0, t, st.act || null);
   const fx = vfx.update(t, track, actorAt, { beam: st.beam || 0, lensGain: st.lensGain ?? 1 });
   const up = fx.thr[0].p.clone().add(fx.thr[1].p).multiplyScalar(0.5), lo = fx.thr[2].p.clone().add(fx.thr[3].p).multiplyScalar(0.5);
   up.y -= 0.35;
@@ -213,6 +226,7 @@ function wirePlay() {
 
 // ------------------------------------------------------------------ surface used by the checks
 window.__studio = {
+  drawOrder(sign) { drawSign = sign; },
   THREE, ch, vfx, world, sim, manifest, renderer, post, camera, scene, info, digest, drawSim, filmState, rootYAt, weightsAt, levelOf, eventTimes, SHOTS, FILM: { LIT_AT, TOWER_AT, LENS_TICKS },
   socketWorld(action, time) {
     placeActor(ch, { x: 0, z: 0, h: 0, p: 0, r: 0 });

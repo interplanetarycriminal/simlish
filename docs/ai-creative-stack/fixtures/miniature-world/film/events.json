@@ -1,0 +1,31 @@
+{
+ "schema": "lull-hill-events/1",
+ "title": "A Good Wind",
+ "bpm": "90",
+ "meter": "3/4",
+ "fps": "30",
+ "sample_rate": 48000,
+ "beats": "18",
+ "size": [1920, 1080],
+ "shots": [
+  { "id": "S1", "from": "0", "to": "4" },
+  { "id": "S2", "from": "4", "to": "8" },
+  { "id": "S3", "from": "8", "to": "11" },
+  { "id": "S4", "from": "11", "to": "14" },
+  { "id": "S5", "from": "14", "to": "18" }
+ ],
+ "events": [
+  { "id": "lamp", "beat": "2", "what": "The south window lights up", "voice": "lamp" },
+  { "id": "stitch-1", "beat": "5", "what": "First pull of the thread", "voice": "stitch", "note": "G4" },
+  { "id": "stitch-2", "beat": "6", "what": "Second pull", "voice": "stitch", "note": "B4" },
+  { "id": "stitch-3", "beat": "7", "what": "Third pull, the patch lies flat", "voice": "stitch", "note": "D5" },
+  { "id": "snip", "beat": "15/2", "what": "The thread is cut", "voice": "snip" },
+  { "id": "chime", "beat": "9", "what": "The chime answers the first breath of wind", "voice": "chime" },
+  { "id": "look-up", "beat": "19/2", "what": "She looks up", "voice": null },
+  { "id": "smile", "beat": "41/4", "what": "She smiles", "voice": "warm" },
+  { "id": "latch", "beat": "45/4", "what": "The door opens", "voice": "door" },
+  { "id": "wind", "beat": "53/4", "what": "The wind takes the kite from her hand", "voice": "lift" },
+  { "id": "rise", "beat": "29/2", "what": "The kite climbs and the trees bow", "voice": "rise" },
+  { "id": "home", "beat": "17", "what": "The kite hangs in the sun, the patch to the light", "voice": "home" }
+ ]
+}

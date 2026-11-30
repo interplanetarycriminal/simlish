@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 IMG = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}
 VID = {".mp4", ".mov", ".webm", ".mkv", ".m4v", ".gif", ".apng", ".avi"}
 ANALYSIS_W = 320
-CHECKS = ["container", "timestamps", "colorTags", "alphaPresent", "sequence", "seam", "seamVelocity", "terminalDuplicate",
+CHECKS = ["container", "timestamps", "colorTags", "alphaPresent", "sequence", "seam", "seamVelocity", "terminalDuplicate", "overrun",
           "repeats", "dropped", "seek", "alphaConvention", "alphaFringe", "matteHoles", "maskFlicker"]
 
 
@@ -336,6 +336,45 @@ def check_terminal(mo, frames, cuts, spec):
     if not dup and spec.get("duplicateTerminal"):
         return res("FAIL", f"the spec declares a duplicate terminal frame but the last and first frames differ by {mo.seam:.3f}", seam=mo.seam, local=ref)
     return res("FAIL" if dup else "PASS", f"last and first frames differ by {mo.seam:.3f}{' (byte-identical)' if same else ''}; neighbouring steps {ref:.3f}" + (": the loop plays that frame twice" if dup else ""), seam=mo.seam, local=ref, identical=same)
+
+
+def check_overrun(mo, frames, cuts, spec):
+    """The loop runs past its own period: its last m frames replay its first m, and the frame after those is not frame 0.
+
+    The wrap then jumps back m frames. On a symmetric subject that jump is as long as an ordinary step, so the seam checks pass it.
+    """
+    if spec["loop"] == "none":
+        return res("N/A", "not declared as a loop")
+    if spec["loop"] == "cut":
+        return res("N/A", "the seam is a declared cut")
+    n = mo.n
+    if n < 8:
+        return res("UNKNOWN", "fewer than 8 frames: too short to look for a repeated start")
+    if len(set(frames.hashes)) == 1:
+        return res("N/A", "the film does not move")
+    # only the part of the picture that ever changes: a small subject on a still field would vanish in a whole-frame mean
+    lo, hi = mo.low[0].copy(), mo.low[0].copy()
+    for x in mo.low[1:]:
+        np.minimum(lo, x, out=lo)
+        np.maximum(hi, x, out=hi)
+    active = (hi - lo).max(axis=-1) > 6
+    if active.sum() < 12:
+        return res("UNKNOWN", f"only {int(active.sum())} analysis pixels ever change by more than 6 levels: too little to judge")
+    part = [x[active] for x in mo.low]
+    steps = [diff(part[i], part[i + 1]) for i in range(n - 1)]
+    found = []
+    for m in range(2, n - 1):
+        step = float(np.median(steps[: m - 1]))
+        if step < 0.3:  # the head must really move, or a still opening and a still ending would count as a replay
+            continue
+        tol = 0.25 * step
+        if all(diff(part[n - m + j], part[j]) <= tol for j in range(m)) and diff(part[m], part[0]) > tol:
+            found.append((m, step, diff(part[m], part[0])))  # frame m is the honest next frame, and the wrap shows frame 0
+    if not found:
+        return res("PASS", "no run of the last frames replays the first ones")
+    m, step, gap = found[0]
+    return res("FAIL", f"the last {m} frames repeat the first {m}, so the wrap jumps back {m - 1} frame{'s' if m > 2 else ''}: frame {m} should follow and differs from frame 0 by {gap:.3f} in the moving region (ordinary step {step:.3f}). A loop of {n - m} frames would close",
+               overrun=m, suggestedFrames=n - m, ordinaryStep=step, gap=gap, movingShare=float(active.mean()))
 
 
 # ------------------------------------------------------------------ checks: cadence
@@ -915,6 +954,7 @@ def check(source, spec=None, name=None):
         out["seam"] = check_seam(mo, cuts, spec)
         out["seamVelocity"] = check_velocity(mo, cuts, spec)
         out["terminalDuplicate"] = check_terminal(mo, frames, cuts, spec)
+        out["overrun"] = check_overrun(mo, frames, cuts, spec)
         out["repeats"] = check_repeats(mo, frames, cuts, spec)
         out["dropped"] = check_dropped(mo, frames, cuts, spec, out["repeats"])
         out["seek"] = check_seek(frames, spec)

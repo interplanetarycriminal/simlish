@@ -45,19 +45,37 @@ function parseArgs(argv) {
 
 const run = (cmd, args) => execFileSync(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 28 }).toString();
 
+/**
+ * Page pixels are RGB. H.264 and ProRes store luma and chroma, and a player turns them back with the matrix the file
+ * names, or with a guess when it names none. FFmpeg's default writes BT.601 and no tags, which HD players read as BT.709.
+ * This converts to BT.709 limited range and says so in the file.
+ */
+export const colorFilter = (pixFmt) => `scale=in_range=pc:out_color_matrix=bt709:out_range=tv,format=${pixFmt},setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709`;
+
+/** True when the first, middle or last frame really has a pixel that is not opaque. */
+function hasTransparency(input, frames) {
+  for (const i of new Set([0, Math.floor(frames / 2), Math.max(0, frames - 1)])) {
+    const raw = execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-i', input, '-vf', `select=eq(n\\,${i}),format=rgba,alphaextract,format=gray`, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 28 });
+    if (raw.some((v) => v < 255)) return true;
+  }
+  return false;
+}
+
 /** Probe a rendered file (or PNG folder) and compare it with what was asked for. */
-export function verify(file, { width, height, fps, frames, duration, audio }) {
+export function verify(file, { width, height, fps, frames, duration, audio, alpha = false }) {
   const tol = 1 / fps + 1e-6;
   if (statSync(file).isDirectory()) {
     const pngs = readdirSync(file).filter((f) => f.endsWith('.png')).sort();
     const head = readFileSync(join(file, pngs[0]));
     // PNG IHDR: width and height are big-endian at bytes 16 and 20; color type at byte 25 (6 = RGBA).
     const w = head.readUInt32BE(16), h = head.readUInt32BE(20), colorType = head[25];
-    const checks = { frames: pngs.length === frames, size: w === width && h === height, alpha: colorType === 6 || colorType === 4 };
+    const checks = { frames: pngs.length === frames, size: w === width && h === height };
+    // An opaque sequence is a fine result unless transparency was asked for; then the pixels must show it.
+    if (alpha) checks.alpha = (colorType === 6 || colorType === 4) && hasTransparency(join(file, pngs[0].replace(/\d+(?=\.png$)/, (m) => `%0${m.length}d`)), frames);
     return { pass: Object.values(checks).every(Boolean), checks, probe: { kind: 'png-sequence', frames: pngs.length, width: w, height: h, colorType } };
   }
   const p = JSON.parse(run('ffprobe', ['-v', 'error', '-count_frames', '-show_entries',
-    'stream=index,codec_type,codec_name,width,height,r_frame_rate,nb_read_frames,pix_fmt,duration,sample_rate,channels:format=duration', '-of', 'json', file]));
+    'stream=index,codec_type,codec_name,width,height,r_frame_rate,nb_read_frames,pix_fmt,color_range,color_space,color_transfer,color_primaries,duration,sample_rate,channels:format=duration', '-of', 'json', file]));
   const v = p.streams.find((s) => s.codec_type === 'video');
   const a = p.streams.find((s) => s.codec_type === 'audio');
   const [num, den] = v.r_frame_rate.split('/').map(Number);
@@ -68,13 +86,17 @@ export function verify(file, { width, height, fps, frames, duration, audio }) {
     fps: Math.abs(num / den - fps) < 1e-6,
     duration: Math.abs(vdur - duration) <= tol,
   };
+  // MOV names matrix, primaries and transfer for ProRes but has no place for the range, which ProRes fixes as limited.
+  const color = { matrix: v.color_space, primaries: v.color_primaries, transfer: v.color_transfer, range: v.color_range };
+  checks.color = color.matrix === 'bt709' && color.primaries === 'bt709' && color.transfer === 'bt709' && (v.codec_name === 'prores' || color.range === 'tv');
+  if (alpha) checks.alpha = /yuva|rgba|bgra/.test(v.pix_fmt) && hasTransparency(file, frames);
   if (audio) {
     checks.audioStream = !!a;
     checks.audioDuration = !!a && Math.abs(Number(a.duration ?? p.format.duration) - duration) <= tol;
   }
   return {
     pass: Object.values(checks).every(Boolean), checks,
-    probe: { codec: v.codec_name, pix_fmt: v.pix_fmt, width: v.width, height: v.height, fps: v.r_frame_rate, frames: Number(v.nb_read_frames), videoDuration: vdur, containerDuration: Number(p.format.duration), audio: a ? { codec: a.codec_name, duration: Number(a.duration ?? NaN), sampleRate: Number(a.sample_rate), channels: a.channels } : null },
+    probe: { codec: v.codec_name, pix_fmt: v.pix_fmt, width: v.width, height: v.height, fps: v.r_frame_rate, color, frames: Number(v.nb_read_frames), videoDuration: vdur, containerDuration: Number(p.format.duration), audio: a ? { codec: a.codec_name, duration: Number(a.duration ?? NaN), sampleRate: Number(a.sample_rate), channels: a.channels } : null },
   };
 }
 
@@ -198,9 +220,11 @@ export async function render(opts) {
     const args = ['-hide_banner', '-loglevel', 'error', '-y', '-framerate', String(fps), '-i', join(work, 'f%05d.png')];
     if (opts.audio) args.push('-i', opts.audio);
     args.push('-map', '0:v:0');
-    if (format === 'mp4') args.push('-c:v', 'libx264', '-preset', 'medium', '-crf', String(opts.crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart');
-    else if (opts.alpha) args.push('-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le', '-alpha_bits', '16', '-vendor', 'apl0');
-    else args.push('-c:v', 'prores_ks', '-profile:v', '3', '-pix_fmt', 'yuv422p10le');
+    const pixFmt = format === 'mp4' ? 'yuv420p' : opts.alpha ? 'yuva444p10le' : 'yuv422p10le';
+    args.push('-vf', colorFilter(pixFmt));
+    if (format === 'mp4') args.push('-c:v', 'libx264', '-preset', 'medium', '-crf', String(opts.crf), '-pix_fmt', pixFmt, '-movflags', '+faststart');
+    else if (opts.alpha) args.push('-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', pixFmt, '-alpha_bits', '16', '-vendor', 'apl0');
+    else args.push('-c:v', 'prores_ks', '-profile:v', '3', '-pix_fmt', pixFmt);
     if (opts.audio) {
       // Pad or trim the audio so it ends exactly with the picture.
       args.push('-map', '1:a:0', '-af', `apad,atrim=0:${duration}`, '-c:a', format === 'mp4' ? 'aac' : 'pcm_s16le');
@@ -213,7 +237,7 @@ export async function render(opts) {
     report.note = 'PNG sequence output has no audio; the --audio file was not used.';
   }
 
-  const v = verify(out, { width, height, fps, frames, duration, audio: !!opts.audio && format !== 'png' });
+  const v = verify(out, { width, height, fps, frames, duration, audio: !!opts.audio && format !== 'png', alpha: !!opts.alpha });
   Object.assign(report, { pass: v.pass, checks: v.checks, probe: v.probe, totalSeconds: (Date.now() - t0) / 1000 });
   writeFileSync(`${out}.report.json`, JSON.stringify(report, null, 2) + '\n');
   return report;

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Who looks back</title>
+<style>html, body { margin: 0; background: #000; overflow: hidden } canvas { display: block }</style>
+<canvas id="c" role="img" aria-label="One endless zoom: an eye, the sun, a sunflower, an insect's eye, a star, the eye"></canvas>
+<script type="module">
+  // Studies by Gokay Aydogan, GLSL Studies, MIT License. Film by this kit. Serve the catalogue root.
+  window.__ready = false;
+  const { makeFilm } = await import('./film.js');
+  const q = new URLSearchParams(location.search);
+  window.__scene = await makeFilm(document.getElementById('c'), { width: Number(q.get('w') || 1280), height: Number(q.get('h') || 720), quality: Number(q.get('q') || 1) });
+  window.duration = window.__scene.duration;
+  window.seek = (t) => window.__scene.seek(t);
+  window.__scene.seek(Number(q.get('t') || 0));
+  window.__ready = true;
+</script>
+</html>

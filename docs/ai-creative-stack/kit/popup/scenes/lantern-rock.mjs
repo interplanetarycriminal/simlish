@@ -124,8 +124,8 @@ export function buildSpec() {
       { id: 'jetty', type: 'parallel', on: 'cliff.outerB', a: 5, b: 11, wA: 11, wB: 5, s0: 14, s1: 30, face: 'outside', fold: 'mountain', panels: { } },
       { id: 'skerry', type: 'parallel', on: 'cliff.outerA', a: 10, b: 12, wA: 9, wB: 7, s0: 14, s1: 30, face: 'outside', fold: 'mountain', panels: { A: { outline: pts([[14, 0], [30, 0], [28.6, 9], [22, 9], [16.4, 9]]) }, B: { outline: pts([[12.4, 0], [33, 0], [31.2, 3.4], [28.6, 7], [22, 7], [16.4, 7], [14, 3]]) } } },
       wave('wave1'), wave('wave2'), wave('wave3'),
-      { id: 'boat', type: 'arm', panel: 'wave2.B', layer: -1, outline: boat },
-      { id: 'whale', type: 'arm', panel: 'wave2.A', layer: -1, outline: fluke(74, 3, 1.02) },
+      { id: 'boat', type: 'arm', panel: 'wave2.B', layer: -1, outline: boat, tab: { pin: [77, 4] } },
+      { id: 'whale', type: 'arm', panel: 'wave2.A', layer: -1, outline: fluke(74, 3, 1.02), tab: { pin: [74, 5] } },
     ],
     contacts: [],
     stage: { table: '#2f2937', far: '#120f18' },
@@ -140,6 +140,11 @@ export function buildSpec() {
       },
       lamp: [[0, 0], [4.3, 0], [5.3, 1, 'smooth'], [6.5, 1]],
       dim: [[0, 1], [4.0, 1], [5.5, 0.66, 'smooth'], [6.5, 0.66]],
+      // Once the book stands open a hand pulls two tabs: the boat sails home towards the light and the whale waves its tail.
+      tabs: {
+        boat: { dx: [[4.05, 0], [6.95, -17, 'inOut']], deg: [[4.05, 0], [4.5, 4.5, 'sine'], [5.1, -5, 'sine'], [5.7, 5.5, 'sine'], [6.3, -5, 'sine'], [6.9, 5, 'sine']] },
+        whale: { deg: [[4.05, 0], [4.4, -7, 'sine'], [4.95, 11, 'sine'], [5.55, -11, 'sine'], [6.15, 11, 'sine'], [6.75, -9, 'sine']] },
+      },
       beats: [{ t: 0, id: 'closed', caption: 'A closed book.' }, { t: 4.2, id: 'open', caption: 'The island stands up.' }, { t: 5.4, id: 'lit', caption: 'The lamp is lit.' }],
     },
   };

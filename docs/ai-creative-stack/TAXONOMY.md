@@ -1,6 +1,6 @@
 # Taxonomy
 
-The [capability matrix](docs/diagrams/capability-matrix.svg) says what each reference does. This page sorts all 133 references by how they behave in a workflow, which predicts how they combine and where the gaps are.
+The [capability matrix](docs/diagrams/capability-matrix.svg) says what each reference does. This page sorts all 148 references by how they behave in a workflow, which predicts how they combine and where the gaps are.
 
 ## Four questions
 
@@ -144,6 +144,21 @@ The [capability matrix](docs/diagrams/capability-matrix.svg) says what each refe
 | [unslop](docs/repositories/unslop.md) | Narrows | Flat | Before and after renders, a checklist | — |
 | [Unreal Engine](docs/repositories/unreal-engine.md) | Makes | Space and time | Automation tests | Stepped; fixed step with `-deterministic -FPS` |
 | [CraftBench-UE](docs/repositories/craftbench-ue.md) | Narrows (a verdict) | Space and time | Plays the submission | Stepped at one or two rates |
+| [Arcada](docs/repositories/arcada.md) | Makes | Flat | Measure tool only | — |
+| [Pascal Editor](docs/repositories/pascal-editor.md) | Makes and narrows (a source of truth) | Space | verify_scene and check_collisions through MCP | — |
+| [KayKit Furniture Bits](docs/repositories/kaykit-furniture-bits.md) | Makes (assets) | Space | — | — |
+| [KayKit City Builder Bits](docs/repositories/kaykit-city-builder-bits.md) | Makes (assets) | Space | — | — |
+| [Blosm](docs/repositories/blosm.md) | Makes | Space | — | — |
+| [BlenderGIS](docs/repositories/blendergis.md) | Makes | Space | — | — |
+| [TouchTerrain](docs/repositories/touchterrain.md) | Makes | Space | Writes a log, no watertight claim | — |
+| [EZ-Tree](docs/repositories/ez-tree.md) | Makes | Space | — | Wall for wind, seeded for geometry |
+| [Goxel](docs/repositories/goxel.md) | Makes | Space | — | — |
+| [OpenSCAD](docs/repositories/openscad.md) | Makes | Space | Rendering errors only | — |
+| [Meshroom](docs/repositories/meshroom.md) | Makes | Space | Per-node logs | — |
+| [SuperSplat](docs/repositories/supersplat.md) | Makes and edits | Space | Histograms, previews | Seekable camera timeline |
+| [Material Maker](docs/repositories/material-maker.md) | Makes | Flat and space | Preview | Animation export |
+| [model-viewer](docs/repositories/model-viewer.md) | Shows | Space | — | Wall |
+| [GLSL Studies](docs/repositories/glsl-studies.md) | Makes | Space and time | Upstream review sheets for some collections | Seekable: a function of `uTime` |
 
 ## What the sort shows
 
@@ -172,3 +187,7 @@ The [capability matrix](docs/diagrams/capability-matrix.svg) says what each refe
 **Evidence starts to judge space.** The V11 references add a check this catalogue lacked: 3D Model Anything's skill compares camera views of the rebuilt room against the photographs it was built from, and kit/roomkit does the same from measurements and points at the element that disagrees. With DESIGN.md as a lint-checked contract and frozen parameter presets, a 3D shot can now be judged against evidence (the place), a contract (the style) and itself (repeatable renders), not only by how the picture looks.
 
 **The checker finally sits outside the maker.** Until V12, every 3D check in the catalogue ran inside the tool that made the asset: Blender MCP's `look`, a lighting scorecard, `validate_asset.py` inside Blender. trimesh is the first reference that only measures, and it reads the exported file rather than the scene. The source H article's point is that this matters: the defects that break a part (non-manifold edges, thin walls, self-intersections) do not show in a render, and a script written for the wrong Blender can fail quietly. kit/meshgate turns that into gates with an explicit UNKNOWN, so a check that did not run can no longer pass by silence.
+
+**Worlds bring assets, and the manifest does the narrowing.** Of the fourteen V16 references, none narrows a choice by itself except Pascal Editor, whose scene graph can be a source of truth. The others make ground, rooms, props, trees and captures, and almost none checks what it made. That is why this area's authority is the manifest, and why its checks live in kit/worldkit and kit/terrainkit rather than in the tools.
+
+**A film can pass every picture check and still be frozen.** Until V16.1 the film gates looked at streams, seams and single frames. The directing article's most useful report is that stills hide stopped motion. [kit/filmgate](kit/filmgate/README.md) measures the subject apart from the camera, so a moving camera no longer hides a still actor.

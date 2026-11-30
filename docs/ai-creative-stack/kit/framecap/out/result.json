@@ -1,6 +1,6 @@
 {
   "tool": "framecap",
-  "date": "2026-11-30T05:08:36.579Z",
+  "date": "2026-11-30T09:06:43.429Z",
   "checks": {
     "cssPosition": {
       "pass": true,
@@ -8,12 +8,13 @@
         "frames": true,
         "size": true,
         "fps": true,
-        "duration": true
+        "duration": true,
+        "color": true
       },
       "mode": "animations",
       "animations": 1,
       "frames": 60,
-      "worstErrorPx": 0.274,
+      "worstErrorPx": 0.253,
       "samples": [
         {
           "frame": 0,
@@ -23,36 +24,36 @@
         {
           "frame": 10,
           "expected": 246.67,
-          "measured": 246.69
+          "measured": 246.75
         },
         {
           "frame": 20,
           "expected": 443.33,
-          "measured": 443.37
+          "measured": 443.34
         },
         {
           "frame": 30,
           "expected": 640,
-          "measured": 640.01
+          "measured": 639.99
         },
         {
           "frame": 40,
           "expected": 836.67,
-          "measured": 836.66
+          "measured": 836.61
         },
         {
           "frame": 50,
           "expected": 1033.33,
-          "measured": 1033.39
+          "measured": 1033.31
         },
         {
           "frame": 59,
           "expected": 1210.33,
-          "measured": 1210.22
+          "measured": 1210.21
         }
       ],
-      "mp4Bytes": 9748,
-      "captureSeconds": 11.614
+      "mp4Bytes": 9710,
+      "captureSeconds": 147.596
     },
     "alphaMov": {
       "pass": true,
@@ -60,14 +61,16 @@
         "frames": true,
         "size": true,
         "fps": true,
-        "duration": true
+        "duration": true,
+        "color": true,
+        "alpha": true
       },
       "codec": "prores",
       "pix_fmt": "yuva444p12le",
       "maxCornerAlpha": 0,
       "centerAlphaFirst": 255,
       "centerAlphaLast": 130,
-      "movBytes": 170553
+      "movBytes": 174145
     },
     "alphaPng": {
       "pass": true,
@@ -89,6 +92,7 @@
         "size": true,
         "fps": true,
         "duration": true,
+        "color": true,
         "audioStream": true,
         "audioDuration": true
       },
@@ -110,7 +114,8 @@
         "frames": true,
         "size": true,
         "fps": true,
-        "duration": true
+        "duration": true,
+        "color": true
       }
     },
     "gsapTimeline": {
@@ -122,10 +127,73 @@
         "frames": true,
         "size": true,
         "fps": true,
-        "duration": true
+        "duration": true,
+        "color": true
+      }
+    },
+    "colorMp4": {
+      "pass": true,
+      "tags": {
+        "color_range": "tv",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709"
+      },
+      "worstLevels": 1.29,
+      "control": {
+        "tags": {},
+        "worstAs709": 26.4,
+        "worstAs601": 1.66,
+        "checks": {
+          "frames": true,
+          "size": true,
+          "fps": true,
+          "duration": true,
+          "color": false
+        }
+      }
+    },
+    "colorProres": {
+      "pass": true,
+      "tags": {
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709"
+      },
+      "worstLevels": 0.34,
+      "note": "MOV has no range field for ProRes"
+    },
+    "opaquePng": {
+      "pass": true,
+      "opaque": {
+        "exit": 0,
+        "checks": {
+          "frames": true,
+          "size": true
+        }
+      },
+      "opaqueWithAlpha": {
+        "exit": 1,
+        "checks": {
+          "frames": true,
+          "size": true,
+          "alpha": false
+        },
+        "pngColorType": 2
+      },
+      "opaqueMovWithAlpha": {
+        "exit": 1,
+        "checks": {
+          "frames": true,
+          "size": true,
+          "fps": true,
+          "duration": true,
+          "color": true,
+          "alpha": false
+        }
       }
     }
   },
-  "outBytes": 241362,
+  "outBytes": 250064,
   "pass": true
 }

@@ -2,7 +2,7 @@
 
 Use for giving a coding agent tested Blender 5.x bpy workflows for modeling, UVs, PBR, baking, rigging, animation, export, rendering and asset QA.
 
-> #66 · Supplementary research candidates · Supplementary · smoke test: **not run**
+> #66 · Supplementary research candidates · Supplementary, also listed in Source R (directing article, V16.1) · smoke test: **not run**
 
 ## Evidence and maintenance
 

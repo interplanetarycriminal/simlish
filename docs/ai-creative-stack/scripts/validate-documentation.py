@@ -4,6 +4,7 @@
   python scripts/validate-documentation.py
 """
 import importlib.util
+import hashlib
 import json
 import re
 import sys
@@ -46,6 +47,12 @@ docs/character-studio/README.md docs/character-studio/export-and-effects.md docs
 docs/illustration-paper/README.md docs/illustration-paper/paper-and-loops.md docs/illustration-paper/cutouts-and-alpha.md
 docs/interactive-learning/README.md docs/interactive-learning/collections.md
 docs/runtime-verification/README.md docs/runtime-verification/unreal.md docs/runtime-verification/benchmarks.md
+docs/world-building/README.md docs/world-building/representations.md docs/world-building/geodata-and-terrain.md
+docs/directing/README.md docs/directing/timebase-and-sound.md docs/directing/evidence.md
+registry/contracts/world-manifest.schema.json templates/director-contract.schema.json templates/director-contract.json prompts/film-director.md
+docs/shaders/README.md library/README.md library/glsl-studies/README.md library/glsl-studies/PIN.json
+scripts/check-director-contract.py docs/examples/film-evidence/probes.py docs/examples/film-evidence/result.json
+fixtures/miniature-world/README.md fixtures/world-tools/README.md
 docs/manual-corrections.md docs/pattern-crosswalk.md registry/id-migration.json scripts/check-contracts.py
 registry/contracts/character-manifest.schema.json registry/contracts/performance-manifest.schema.json registry/contracts/shot-manifest.schema.json
 registry/contracts/edit-manifest.schema.json registry/contracts/shot-render-manifest.schema.json registry/contracts/vfx-event-manifest.schema.json
@@ -61,12 +68,16 @@ comfyui-asset-processing surreal-cinematic-3d interactive-learning web-2d-game s
 expressive-motion-production interactive-react-3d sketch-to-premiere measured-blender-part generated-mesh-hardening
 character-performance animated-short game-ready-character character-showcase code-driven-film character-studio
 hand-drawn-loop paper-world style-study-short cutout-explainer product-ui-motion
-model-first-exhibit exhibit-film tested-gameplay-feature unreal-content-delivery""".split()
+model-first-exhibit exhibit-film tested-gameplay-feature unreal-content-delivery
+furnished-room toy-city terrain-diorama printable-terrain captured-environment miniature-film-showcase directed-short procedural-shader""".split()
 
 if (ROOT / "registry/optional").is_dir():  # the V15+ edition carries the opt-in module
     REQUIRED += """docs/optional/software-analysis/README.md docs/optional/software-analysis/REPOSITORIES.md
 registry/optional/software-analysis.json registry/optional/software-analysis.txt kit/oraclegate/README.md""".split()
     WORKFLOWS += ["spec-oracle-conformance", "owned-build-diagnostics"]
+
+# 38 and 39 belong to the opt-in module, so published workflow numbers never move.
+NUMBERED = [n for n in range(1, 48) if (ROOT / "registry/optional").is_dir() or n not in (38, 39)]
 
 DIAGRAMS = """collection-provenance creative-architecture 3d-asset-production mesh-vs-gaussian rigging-and-skinning
 comfyui-orchestration agent-decision-loop design-system-intelligence persistent-intelligence cinematic-video
@@ -76,12 +87,14 @@ reference-comparison react-3d-architecture cinema-ownership strategy-governance 
 verification-loop measured-blender-part generated-mesh-hardening
 performance-pipeline performance-retarget sound-picture-finishing technical-artistry cloak-ownership material-delivery
 production-method-router deterministic-frames five-role-studio character-export-contract draw-to-post style-loop-contract alpha-delivery
-model-first-learning learning-delivery runtime-gates representation-routing""".split()
+model-first-learning learning-delivery runtime-gates representation-routing
+world-pipeline world-representations room-or-terrain-first directing-loop film-evidence shader-routes""".split()
 
 EMBEDS = {
     "README.md": ["collection-provenance", "creative-architecture", "3d-asset-production", "mesh-vs-gaussian", "capability-matrix", "compatibility-overlap",
                   "game-engine-selection", "expressive-motion-selector", "strategy-governance", "verification-loop",
-                  "performance-pipeline", "five-role-studio", "draw-to-post", "model-first-learning", "runtime-gates"],
+                  "performance-pipeline", "five-role-studio", "draw-to-post", "model-first-learning", "runtime-gates",
+                  "world-pipeline", "directing-loop", "shader-routes"],
     "AI_CREATIVE_STACK_VISUAL.md": ["agent-decision-loop", "creative-architecture", "3d-asset-production", "mesh-vs-gaussian", "asset-handoffs"],
 }
 
@@ -113,7 +126,8 @@ def main():
             fail(f"{rel} looks like a placeholder ({p.stat().st_size} bytes)")
 
     files = [p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts and "node_modules" not in p.parts]
-    md = [p for p in files if p.suffix == ".md"]
+    # vendored third-party documentation keeps its own links to files that are not included
+    md = [p for p in files if p.suffix == ".md" and "upstream" not in p.parts]
 
     def anchors(doc):
         heads = re.findall(r"^#+\s+(.+)$", doc.read_text(encoding="utf-8"), re.M)
@@ -136,6 +150,16 @@ def main():
     for p in files:
         if p.suffix == ".json":
             json.loads(p.read_text(encoding="utf-8"))
+
+    # vendored sources must be exactly the pinned bytes
+    for pin in sorted(ROOT.glob("library/*/PIN.json")):
+        data = json.loads(pin.read_text(encoding="utf-8"))
+        have = {p.relative_to(pin.parent / "upstream").as_posix() for p in (pin.parent / "upstream").rglob("*") if p.is_file()}
+        if have != set(data["files"]):
+            fail(f"{pin.relative_to(ROOT)}: files differ from the pin: {sorted(have ^ set(data['files']))[:3]}")
+        for rel, meta in data["files"].items():
+            if hashlib.sha256((pin.parent / "upstream" / rel).read_bytes()).hexdigest() != meta["sha256"]:
+                fail(f"{pin.relative_to(ROOT)}: {rel} is not the pinned file")
 
     svgs = sorted((ROOT / "docs/diagrams").glob("*.svg"))
     mmds = sorted((ROOT / "docs/diagrams").glob("*.mmd"))
@@ -189,8 +213,8 @@ def main():
             fail(f"workflow {w} does not reference the quality gates")
     extra = sorted(p.stem for p in (ROOT / "docs/workflows").glob("*.md") if p.stem not in WORKFLOWS)
     listed = re.findall(r"^(\d+)\. \[[^\]]+\]\(docs/workflows/([\w-]+)\.md\)", index, re.M)
-    if sorted(slug for _, slug in listed) != sorted(WORKFLOWS) or [int(n) for n, _ in listed] != list(range(1, len(WORKFLOWS) + 1)):
-        fail("WORKFLOWS.md must list every workflow once, numbered 1 to N in order")
+    if sorted(slug for _, slug in listed) != sorted(WORKFLOWS) or [int(n) for n, _ in listed] != NUMBERED:
+        fail(f"WORKFLOWS.md must list every workflow once, numbered in order; expected {NUMBERED}")
     for n, slug in listed:
         if not (ROOT / f"docs/workflows/{slug}.md").read_text(encoding="utf-8").startswith(f"# Workflow {n}: "):
             fail(f"workflow {slug}: heading must start with '# Workflow {n}: ', as in WORKFLOWS.md")
@@ -204,9 +228,9 @@ def main():
             evidence += 1
             if data["pass"] is not True:
                 fail(f"recorded fixture evidence {f.relative_to(ROOT)} shows a failed check")
-    if evidence < 8:
+    if evidence < 10:
         fail(f"expected passing evidence from every fixture, found {evidence} files")
-    for fx in ("game-dev", "expressive-motion", "character-studio", "runtime-door"):
+    for fx in ("game-dev", "expressive-motion", "character-studio", "runtime-door", "miniature-world", "world-tools"):
         if not (ROOT / f"fixtures/{fx}/out/result.json").is_file():
             fail(f"fixtures/{fx} has no recorded result")
     kit_tools = sorted(p.parent for p in ROOT.glob("kit/*/README.md") if p.parent.name != "skills")

@@ -1,0 +1,449 @@
+{
+ "schema_version": "1.0",
+ "world_id": "hill-studio",
+ "title": "One room on a small hill",
+ "units": "m",
+ "axes": "ENU",
+ "target": {
+  "runtime": "three.js",
+  "axes": "Y-up",
+  "transform": "(x,y,z)->(east,up,-north)"
+ },
+ "origin": {
+  "kind": "fictional",
+  "note": "An invented place. Local frame only."
+ },
+ "seed": 7,
+ "palette": {
+  "plaster": "#efe6d6",
+  "oak": "#b98a5a",
+  "brick": "#b5654a",
+  "grass": "#8fa86a",
+  "rock": "#9a9284",
+  "sand": "#d9c39a",
+  "leaf": "#6f8f4e",
+  "teal": "#4f7f86"
+ },
+ "materials": {
+  "plaster": {
+   "color": "plaster",
+   "roughness": 0.9
+  },
+  "boards": {
+   "color": "oak",
+   "roughness": 0.6
+  },
+  "brick": {
+   "color": "brick",
+   "roughness": 0.85
+  },
+  "grass": {
+   "color": "grass",
+   "roughness": 1.0
+  },
+  "rock": {
+   "color": "rock",
+   "roughness": 0.95
+  },
+  "sand": {
+   "color": "sand",
+   "roughness": 1.0
+  },
+  "leaf": {
+   "color": "leaf",
+   "roughness": 0.9
+  },
+  "oak": {
+   "color": "oak",
+   "roughness": 0.6
+  },
+  "teal": {
+   "color": "teal",
+   "roughness": 0.7
+  }
+ },
+ "agent": {
+  "radius_m": 0.25,
+  "height_m": 1.75,
+  "max_step_m": 0.2,
+  "max_slope_deg": 35
+ },
+ "levels": [
+  {
+   "id": "ground-floor",
+   "elevation": 0.0
+  }
+ ],
+ "rooms": [
+  {
+   "id": "studio",
+   "level": "ground-floor",
+   "origin": [-2.0, -1.5],
+   "polygon": [
+    [0, 0],
+    [4.2, 0],
+    [4.2, 3.4],
+    [0, 3.4]
+   ],
+   "wall_thickness": 0.15,
+   "height": 2.5,
+   "floor_thickness": 0.12,
+   "foundation_depth": 0.8,
+   "ceiling": false,
+   "materials": {
+    "floor": "boards",
+    "wall": "plaster",
+    "exterior": "brick"
+   },
+   "openings": [
+    {
+     "id": "front-door",
+     "kind": "door",
+     "edge": 0,
+     "offset": 1.2,
+     "width": 0.95,
+     "height": 2.05,
+     "hinge": "start",
+     "swing": "in",
+     "swing_deg": 90,
+     "min_clear_width": 0.8,
+     "min_clear_height": 2.0
+    },
+    {
+     "id": "east-window",
+     "kind": "window",
+     "edge": 1,
+     "offset": 1.0,
+     "width": 1.4,
+     "height": 1.1,
+     "sill": 0.95
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "studio-outside",
+   "from": "studio",
+   "to": "outside",
+   "via": "front-door",
+   "min_width": 0.8
+  }
+ ],
+ "terrain": {
+  "id": "ground",
+  "representation": "heightfield",
+  "tiles": [
+   {
+    "id": "west",
+    "origin": [-8.0, -7.0],
+    "spacing": [1.0, 1.0],
+    "size": [8, 15],
+    "row_order": "south_first",
+    "heights": [
+     [-0.242, -0.242, -0.242, -0.242, -0.242, -0.242, -0.242, -0.242],
+     [-0.207, -0.207, -0.207, -0.207, -0.207, -0.207, -0.207, -0.207],
+     [-0.172, -0.172, -0.172, -0.172, -0.172, -0.172, -0.172, -0.172],
+     [-0.136, -0.135, -0.135, -0.135, -0.135, -0.136, -0.136, -0.137],
+     [-0.097, -0.095, -0.093, -0.093, -0.095, -0.097, -0.099, -0.1],
+     [-0.05, -0.044, -0.041, -0.041, -0.044, -0.05, -0.056, -0.061],
+     [-0.006, 0.009, 0.018, 0.018, 0.009, -0.006, -0.021, -0.034],
+     [0.047, 0.079, 0.098, 0.098, 0.079, 0.047, 0.013, -0.014],
+     [0.134, 0.194, 0.232, 0.232, 0.194, 0.134, 0.07, 0.018],
+     [0.253, 0.353, 0.415, 0.415, 0.353, 0.253, 0.147, 0.061],
+     [0.383, 0.526, 0.614, 0.614, 0.526, 0.383, 0.232, 0.109],
+     [0.486, 0.664, 0.773, 0.773, 0.664, 0.486, 0.299, 0.147],
+     [0.526, 0.716, 0.834, 0.834, 0.716, 0.526, 0.325, 0.162],
+     [0.486, 0.664, 0.773, 0.773, 0.664, 0.486, 0.299, 0.147],
+     [0.383, 0.526, 0.614, 0.614, 0.526, 0.383, 0.232, 0.109]
+    ]
+   },
+   {
+    "id": "east",
+    "origin": [-1.0, -7.0],
+    "spacing": [1.0, 1.0],
+    "size": [9, 15],
+    "row_order": "south_first",
+    "heights": [
+     [-0.242, -0.242, -0.242, -0.242, -0.242, -0.262, -0.282, -0.302, -0.322],
+     [-0.207, -0.207, -0.207, -0.207, -0.207, -0.227, -0.247, -0.267, -0.287],
+     [-0.172, -0.172, -0.172, -0.172, -0.172, -0.192, -0.212, -0.232, -0.252],
+     [-0.137, -0.137, -0.137, -0.137, -0.137, -0.157, -0.177, -0.197, -0.217],
+     [-0.1, -0.101, -0.102, -0.102, -0.102, -0.122, -0.142, -0.162, -0.182],
+     [-0.061, -0.064, -0.066, -0.067, -0.067, -0.087, -0.107, -0.127, -0.147],
+     [-0.034, -0.042, -0.047, -0.049, -0.05, -0.07, -0.09, -0.11, -0.13],
+     [-0.014, -0.033, -0.043, -0.047, -0.049, -0.07, -0.09, -0.11, -0.13],
+     [0.018, -0.017, -0.036, -0.045, -0.048, -0.07, -0.09, -0.11, -0.13],
+     [0.061, 0.005, -0.027, -0.041, -0.047, -0.069, -0.09, -0.11, -0.13],
+     [0.109, 0.028, -0.017, -0.038, -0.046, -0.069, -0.09, -0.11, -0.13],
+     [0.147, 0.047, -0.009, -0.035, -0.045, -0.069, -0.09, -0.11, -0.13],
+     [0.162, 0.054, -0.006, -0.034, -0.045, -0.069, -0.09, -0.11, -0.13],
+     [0.147, 0.047, -0.009, -0.035, -0.045, -0.069, -0.09, -0.11, -0.13],
+     [0.109, 0.028, -0.017, -0.038, -0.046, -0.069, -0.09, -0.11, -0.13]
+    ]
+   }
+  ],
+  "seams": [
+   {
+    "a": "west",
+    "b": "east",
+    "a_edge": "east",
+    "b_edge": "west",
+    "tolerance_m": 0.001
+   }
+  ],
+  "nodata": {
+   "policy": "fail",
+   "value": null
+  },
+  "vertical_exaggeration": 1.0,
+  "pads": [
+   {
+    "id": "house-pad",
+    "polygon": [
+     [-2.9, -3.2],
+     [3.1, -3.2],
+     [3.1, 2.8],
+     [-2.9, 2.8]
+    ],
+    "z": -0.08,
+    "blend_m": 2.0,
+    "reason": "level ground under the studio"
+   }
+  ],
+  "materials": {
+   "ground": "grass",
+   "steep": "rock",
+   "path": "sand"
+  },
+  "skirt_m": 0.8,
+  "source": {
+   "kind": "procedural",
+   "name": "one Gaussian hill",
+   "license": "original, same license as the catalogue",
+   "redistribution": true
+  }
+ },
+ "assets": [
+  {
+   "id": "table",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit built-in generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "pivot": "base_center",
+   "procedural": {
+    "generator": "table",
+    "params": {
+     "size": [1.2, 0.7, 0.74],
+     "material": "oak"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "chair",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit built-in generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "pivot": "base_center",
+   "procedural": {
+    "generator": "chair",
+    "params": {
+     "size": [0.42, 0.44, 0.86],
+     "material": "teal"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "shelf",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit built-in generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "pivot": "base_center",
+   "procedural": {
+    "generator": "shelf",
+    "params": {
+     "size": [1.0, 0.28, 1.6],
+     "shelves": 4,
+     "material": "oak"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "tree",
+   "representation": "procedural",
+   "role": "vegetation",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit built-in generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "pivot": "base_center",
+   "procedural": {
+    "generator": "tree",
+    "params": {
+     "height": 3.4,
+     "crown_radius": 1.1,
+     "trunk": "oak",
+     "leaves": "leaf"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  }
+ ],
+ "placements": [
+  {
+   "id": "work-table",
+   "asset": "table",
+   "parent": "studio",
+   "position": [3.35, 2.7, 0.0],
+   "rotation_deg": 0,
+   "support": "floor"
+  },
+  {
+   "id": "work-chair",
+   "asset": "chair",
+   "parent": "studio",
+   "position": [3.3, 1.95, 0.0],
+   "rotation_deg": 180,
+   "support": "floor",
+   "clearance_m": 0.02,
+   "allowed_contacts": [
+    "work-table"
+   ]
+  },
+  {
+   "id": "book-shelf",
+   "asset": "shelf",
+   "parent": "studio",
+   "position": [0.9, 3.22, 0.0],
+   "rotation_deg": 0,
+   "support": "floor"
+  },
+  {
+   "id": "tree-1",
+   "asset": "tree",
+   "parent": "world",
+   "position": [-5.2, 1.0, 0.0],
+   "support": "terrain",
+   "snap": true,
+   "embed_m": 0.12
+  },
+  {
+   "id": "tree-2",
+   "asset": "tree",
+   "parent": "world",
+   "position": [5.2, 3.4, 0.0],
+   "rotation_deg": 70,
+   "scale": 0.85,
+   "support": "terrain",
+   "snap": true,
+   "embed_m": 0.12
+  }
+ ],
+ "paths": [
+  {
+   "id": "garden-path",
+   "from": [-1.2, -6.4, 0.0],
+   "to": "studio",
+   "width": 0.8,
+   "max_slope_deg": 25,
+   "max_step": 0.2,
+   "points": [
+    [-1.2, -6.4],
+    [-0.6, -4.6],
+    [-0.33, -3.0],
+    [-0.33, -1.75]
+   ],
+   "through": [
+    "studio-outside"
+   ]
+  }
+ ],
+ "cameras": [
+  {
+   "id": "orbit",
+   "kind": "perspective",
+   "position": [9.5, -11.0, 8.5],
+   "target": [0.2, -0.4, 0.6],
+   "fov_deg": 32,
+   "size": [1280, 720],
+   "use": "cinematic",
+   "orbit": {
+    "center": [0.2, -0.2, 0.6],
+    "radius": 15.0,
+    "height": 8.0,
+    "frames": 120,
+    "start_deg": -50,
+    "sweep_deg": 360
+   }
+  },
+  {
+   "id": "plan",
+   "kind": "orthographic",
+   "position": [0.1, 0.2, 20.0],
+   "target": [0.1, 0.2, 0.0],
+   "height_m": 16.0,
+   "size": [900, 900],
+   "use": "inspection"
+  }
+ ],
+ "lights": [
+  {
+   "id": "sun",
+   "kind": "sun",
+   "direction": [0.55, 0.6, -0.75],
+   "color": "#fff1d8",
+   "intensity": 3.0,
+   "casts_shadow": true
+  },
+  {
+   "id": "sky",
+   "kind": "sky",
+   "color": "#cfe0ee",
+   "ground_color": "#b9a98c",
+   "intensity": 1.8
+  }
+ ],
+ "budgets": {
+  "triangles": 20000,
+  "draw_calls": 80,
+  "glb_bytes": 2000000
+ },
+ "rights": {
+  "license": "original, same license as the catalogue",
+  "redistribution": true,
+  "attribution": [],
+  "private_data": false
+ }
+}

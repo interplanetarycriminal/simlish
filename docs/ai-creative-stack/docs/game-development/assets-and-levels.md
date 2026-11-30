@@ -65,4 +65,16 @@ For 3D assets, run the [asset validator](../3d-pipeline/asset-validation.md) on 
 
 Floor: every runtime asset comes from a recorded export of a kept source; pixel sprites use nearest filtering; scale, pivots, collisions and clip names checked in the engine. Reflex: level entity counts match the editor; no hand edits to exported files. Record evidence with the [quality gates](../../QUALITY_GATES.md).
 
+## World assets (added in V16)
+
+| Source | What you get | Watch |
+| --- | --- | --- |
+| [KayKit Furniture Bits](../repositories/kaykit-furniture-bits.md) and [City Builder Bits](../repositories/kaykit-city-builder-bits.md) | 53 and 41 CC0 glTF models on one atlas each | One unit is not one meter; scale from one measured reference |
+| [EZ-Tree](../repositories/ez-tree.md) or [kit/treeforge](../../kit/treeforge/README.md) | Seeded trees | EZ-Tree's LOD functions are not in the published package; canopy overdraw is the cost |
+| [Goxel](../repositories/goxel.md) | Voxel props | Not for collision or smooth surfaces |
+| [OpenSCAD](../repositories/openscad.md) | Exact, parametric parts | No artistic modeling |
+| [Material Maker](../repositories/material-maker.md) | Procedural materials for Godot, Unity and Unreal | The Blender target exports images only |
+
+A grid town follows [workflow 41](../workflows/toy-city.md): roads must connect before anything is dressed.
+
 Back to [game development](README.md).

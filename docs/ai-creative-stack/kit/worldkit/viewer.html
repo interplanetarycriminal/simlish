@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #dfe7ea; font: 14px/1.4 system-ui, sans-serif; color: #2b2a27; }
+  canvas { display: block; }
+  #bar { position: fixed; left: 16px; bottom: 12px; right: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; pointer-events: none; }
+  #bar > * { pointer-events: auto; }
+  button { font: inherit; padding: 6px 12px; border: 1px solid #0003; border-radius: 6px; background: #fffc; color: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #1d5c8a; outline-offset: 2px; }
+  #note { margin-left: auto; font-size: 12px; background: #fffc; padding: 2px 8px; border-radius: 6px; }
+</style>
+<div id="bar"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script id="config" type="application/json">__CONFIG__</script>
+<script id="glb" type="text/plain">__GLB__</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const cfg = JSON.parse(document.getElementById('config').textContent);
+const q = new URLSearchParams(location.search);
+const still = q.has('camera');                                   // a fixed camera and frame: no controls, one render
+const up = ([x, y, z]) => new THREE.Vector3(x, z, -y);           // ENU meters to Y-up: (east, up, -north)
+document.title = cfg.title;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(cfg.background);
+
+let data;
+const inline = document.getElementById('glb').textContent.trim();
+if (inline) data = Uint8Array.from(atob(inline), (c) => c.charCodeAt(0)).buffer;
+else data = await (await fetch('world.glb')).arrayBuffer();
+const gltf = await new GLTFLoader().parseAsync(data, '');
+scene.add(gltf.scene);
+gltf.scene.traverse((o) => {
+  if (!o.isMesh) return;
+  const clear = o.material.transparent;
+  o.castShadow = !clear; o.receiveShadow = true;
+  if (clear) o.material.depthWrite = false;
+});
+const box = new THREE.Box3().setFromObject(gltf.scene);
+const center = box.getCenter(new THREE.Vector3()), radius = box.getSize(new THREE.Vector3()).length() / 2;
+
+for (const l of cfg.lights) {
+  if (l.kind === 'sun') {
+    const s = new THREE.DirectionalLight(l.color, l.intensity);
+    const dir = up(l.direction).normalize();
+    s.target.position.copy(center); s.position.copy(center).addScaledVector(dir, -radius * 2);
+    s.castShadow = l.casts_shadow !== false;
+    Object.assign(s.shadow.camera, { left: -radius, right: radius, top: radius, bottom: -radius, near: 0.1, far: radius * 4 });
+    s.shadow.mapSize.set(4096, 4096); s.shadow.normalBias = 0.02; s.shadow.radius = 2.5;
+    scene.add(s, s.target);
+  } else if (l.kind === 'sky') scene.add(new THREE.HemisphereLight(l.color, l.ground_color || '#8c8372', l.intensity));
+  else if (l.kind === 'point' || l.kind === 'area') { const p = new THREE.PointLight(l.color, l.intensity, l.range_m || 0); p.position.copy(up(l.position)); scene.add(p); }
+  else if (l.kind === 'spot') { const p = new THREE.SpotLight(l.color, l.intensity, l.range_m || 0, 0.6, 0.4); p.position.copy(up(l.position)); p.target.position.copy(up(l.position)).add(up(l.direction)); scene.add(p, p.target); }
+}
+if (!cfg.lights.length) scene.add(new THREE.HemisphereLight('#ffffff', '#998877', 2));
+
+const cams = Object.fromEntries(cfg.cameras.map((c) => [c.id, c]));
+const first = cfg.cameras[0] || { id: 'auto', kind: 'perspective', position: [center.x + radius * 1.6, -center.z - radius * 1.8, center.y + radius * 1.2], target: [center.x, -center.z, center.y], fov_deg: 32 };
+let def = cams[q.get('camera')] || first, camera, frame = Number(q.get('frame') || 0);
+const seekable = q.has('frame');
+function pose(c, f) {
+  if (!c.orbit || !seekable) return [c.position, c.target];
+  const o = c.orbit, a = THREE.MathUtils.degToRad((o.start_deg ?? -90) + (o.sweep_deg ?? 360) * f / o.frames);
+  return [[o.center[0] + o.radius * Math.cos(a), o.center[1] + o.radius * Math.sin(a), o.center[2] + o.height], c.target];
+}
+function setup() {
+  const w = innerWidth, h = innerHeight, asp = w / h;
+  camera = def.kind === 'orthographic'
+    ? new THREE.OrthographicCamera(-def.height_m * asp / 2, def.height_m * asp / 2, def.height_m / 2, -def.height_m / 2, 0.05, 500)
+    : new THREE.PerspectiveCamera(asp < 1 ? Math.min(def.fov_deg * 1.4 / Math.sqrt(asp), 80) : def.fov_deg, asp, 0.05, 1000);
+  const [p, t] = pose(def, frame);
+  camera.position.copy(up(p));
+  const down = Math.abs(p[0] - t[0]) < 1e-6 && Math.abs(p[1] - t[1]) < 1e-6;
+  camera.up.copy(down ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(0, 1, 0));
+  camera.lookAt(up(t));
+  renderer.setPixelRatio(still ? 1 : Math.min(devicePixelRatio, 2));
+  renderer.setSize(w, h);
+}
+setup();
+let controls;
+const render = () => renderer.render(scene, camera);
+if (!still) {
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.copy(up(def.target)); controls.update(); controls.addEventListener('change', render);
+  const bar = document.getElementById('bar');
+  for (const c of cfg.cameras) { const b = document.createElement('button'); b.textContent = c.id; b.onclick = () => { def = c; setup(); controls.object = camera; controls.target.copy(up(c.target)); controls.update(); render(); }; bar.append(b); }
+  const bits = [...cfg.credit, ...(cfg.exaggeration !== 1 ? [`Heights x${cfg.exaggeration}`] : [])];
+  if (bits.length) { const n = document.createElement('span'); n.id = 'note'; n.textContent = bits.join(' | '); bar.append(n); }
+}
+addEventListener('resize', () => { const p = camera.position.clone(); setup(); if (controls) { controls.object = camera; camera.position.copy(p); controls.update(); } render(); });
+window.__seek = (f) => { frame = f; setup(); render(); };
+window.__nodes = () => { const out = []; gltf.scene.updateMatrixWorld(true); gltf.scene.traverse((o) => { const k = o.userData && o.userData.worldkit; if (k) out.push({ name: o.name, kind: k.kind, id: k.id, m: o.matrixWorld.elements }); }); return out; };
+render(); render();
+window.__info = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+window.__ready = true;
+</script>
+</html>

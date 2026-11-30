@@ -2,7 +2,7 @@
 
 This manual works on its own: paste it into an agent's instructions. Links add detail but are not needed to follow it.
 
-The catalogue holds 133 optional tools. None is mandatory. The best result is the smallest coherent toolchain that produces an excellent, validated artifact. Follow the user's brief and the host project's instructions first, always.
+The catalogue holds 148 optional tools. None is mandatory. The best result is the smallest coherent toolchain that produces an excellent, validated artifact. Follow the user's brief and the host project's instructions first, always.
 
 ![Agent decision loop from requirements to recorded decisions](docs/diagrams/agent-decision-loop.svg)
 
@@ -55,13 +55,18 @@ The catalogue holds 133 optional tools. None is mandatory. The best result is th
 | Blender access | Blender MCP (1.6.5 or later), with Blender Skills as guidance, or a reviewed headless script. One write authority per scene. Dream Loop only if its fal.ai, non-Blender approach is wanted. |
 | Proving geometry | kit/meshgate against a spec, with trimesh or `validate_asset.py` as an independent check. Measure before you look; a render never proves dimensions or topology. |
 | Batch 3D | ComfyUI-3D-Pack for its native models (SF3D, TRELLIS v1, Hunyuan3D, TripoSG, 3DGS) in its own install. |
-| Real places | Gaussian Splatting (research-only license; 24 GB for training). |
+| Real places | Gaussian Splatting (research-only license; 24 GB for training), then SuperSplat to edit it; Meshroom when you need a mesh. A capture is never a collider. |
+| Rooms and towns | A manifest first. kit/worldkit builds, measures and walks rooms; Pascal Editor when people edit in a browser; KayKit packs for stylized props and a grid town. |
+| Ground and trees | A licensed elevation grid or a seeded function through kit/terrainkit; BlenderGIS or Blosm inside Blender; TouchTerrain for prints. EZ-Tree or kit/treeforge for trees. |
+| A picture or surface with no model | A study from the included GLSL Studies library through kit/shaderkit: a still, film frames, or a plate. It draws its own lit world, so it never becomes geometry. |
+| One model on a page | model-viewer, with a poster, alt text and AR tried on real devices. |
 | Interactive delivery | Three.js with a validated GLB, or React Three Fiber in a React project (it is Three.js, not a second engine). Write time-driven scenes to the time contract. |
 | Game runtime | One of Godot (editor-driven 2D and 3D), Phaser (browser 2D), Bevy (Rust ECS) or Babylon.js (browser 3D). Godot MCP only to run and debug Godot projects. |
 | Game physics | The engine's own solver: Godot Physics or Jolt, Phaser Arcade or its bundled Matter.js, Rapier through bevy_rapier, Babylon.js Havok. Fixed step; one solver per world. |
 | Game art and levels | Pixelorama for sprites, Blockbench for blocky low-poly models, Blender for the rest, LDtk for levels through a reviewed loader. |
 | Game audio and story | jsfxr for retro effects, engine audio or Howler.js for playback, Ink for branching dialogue with one story runtime. |
 | Multiplayer | Colyseus for authoritative rooms in Node.js, or Nakama for a full backend. One authority per responsibility. |
+| Directing a film | Before any method: one change and one subject per shot, an approved style frame and storyboard, one event list for picture and sound, caps on stills, renders and revisions. [Director contract](templates/director-contract.json), [workflow 46](docs/workflows/directed-short.md). Not for interface motion. |
 | Film method | Huashu Motion for launch films, Anything2Explainer for narrated lessons, OpenScreen for real walkthroughs, Onetake for one continuous camera, Lemo-Opuscar for one look, EffectCraft for specialist compositing. |
 | Composition | One of HyperFrames, Remotion (with Remotion Skills) or Motion Canvas. Video Shotcraft for films made from real web pages. ComfyUI supplies generated images, not edits. |
 | Editing | Scarlet or Video Use, not both. |
@@ -107,6 +112,17 @@ The catalogue holds 133 optional tools. None is mandatory. The best result is th
 - **Two owners of one property fail silently.** In the fixture, GSAP and Motion both animating `x` gave last-writer-wins with no error and stale state in GSAP. Give each property and each clock one owner.
 - **Pixel art stays nearest-neighbor.** Check frame rectangles, pivots and timing after import; a visual hit never decides damage.
 
+## Worlds and films
+
+![One scene manifest feeds a room or terrain source, props and vegetation, checks, and then the runtime, the film or the print](docs/diagrams/world-pipeline.svg)
+
+- **Keep the world semantic.** Rooms, openings, props and tiles have stable ids, units and parents. Flattened GLBs, tiles and films are rebuilt from them, never edited.
+- **Scale from one measured reference.** In the [world-tools fixture](fixtures/world-tools/README.md) a city pack needed about 4.25x to reach meters, and no single factor fitted a furniture pack.
+- **Terrain seams are numbers.** Tiles share edge samples and one datum; a 0.001 unit shift showed as one pixel. Degrees are not meters, and map providers' terms outlive an add-on's license.
+- **A film can look right and be frozen.** A moving camera hides a still actor from every whole-frame check. Measure inside the subject's own region, on the encoded file.
+- **Frames are integers.** `floor(t * fps)` picks wrong frames for some times; index by frame, or add a small epsilon.
+- **Playback by a person is pending until it happens.** Stills, meters and transcripts do not watch or listen.
+
 ## Characters, lessons and runtime proof
 
 - **Keep identity, motion, face and presentation apart** until a bone map joins them. A mesh is not a rig, a body take is not a face, a render is not a film.
@@ -134,6 +150,7 @@ Each gate has three tiers. Floor failures block delivery. Reflex failures need a
 - **Motion:** one owner per property and clock; seek gives the same frame as playback; reduced motion honored (Motion's is opt-in).
 - **Gaussian reconstruction:** coverage, pose convergence, held-out views, target-device performance.
 - **Media:** ffprobe for codec, size, frame rate, frame count and duration; sync, captions, safe areas.
+- **Directed film:** measure the delivered file against its director contract: visible subject size, motion inside an aligned subject region, sync, loudness and peak after the encode. Stills cannot show a freeze and meters cannot listen. Playback by a person stays pending until it happens.
 - **Characters:** delivered file inside its budget; contacts planted; every clip, socket and event works in the running target.
 - **Loops, paper and alpha:** the seam matches the loop's own motion; folds rigid and clear; edges clean on light and dark.
 - **Runtime behavior:** build, asset and runtime gates on one hashed build; every planted wrong version rejected; UNKNOWN is never a pass.

@@ -2,14 +2,14 @@
 
 Use for high-fidelity single-image to PBR-textured GLB generation, and for PBR texturing of an existing mesh from a reference image.
 
-> #67 · Supplementary research candidates · Supplementary, also listed in Source H (verifiable Blender engineering) · smoke test: **not feasible here**
+> #67 · AI-assisted 3D asset production · Source Q (world building, V16), also listed in Source H (verifiable Blender engineering) · smoke test: **not feasible here**
 
 ## Evidence and maintenance
 
 - [Canonical reference](https://github.com/microsoft/TRELLIS.2)
 - Verified 2026-11-26 against default branch `main` at [`75fbf0183001`](https://github.com/microsoft/TRELLIS.2/commit/75fbf0183001ed9876c8dbb35de6b68552ee08bd).
 - GitHub reports archive state **false** and a repository push at `2026-07-10T12:34:32Z`. Push activity is a maintenance signal, not a quality rating.
-- Attribution: Not attributable to sources A to F; identified during related research. Named in the recovered @0xCodio article (source H) as a generator whose output can have non-manifold geometry and open surfaces, where it keeps its supplementary group and stable number.
+- Attribution: Supplementary until V16, then promoted: the V16 world-building list (source Q, user-supplied transcript) names it. Also named in the recovered @0xCodio article (source H) as a generator whose output can have non-manifold geometry and open surfaces.
 
 - [README.md](https://github.com/microsoft/TRELLIS.2/blob/75fbf0183001ed9876c8dbb35de6b68552ee08bd/README.md)
 - [LICENSE](https://github.com/microsoft/TRELLIS.2/blob/75fbf0183001ed9876c8dbb35de6b68552ee08bd/LICENSE)

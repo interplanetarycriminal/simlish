@@ -16,10 +16,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = {"total": 133, "post_associated": 121, "article_derived": 2, "supplementary": 10, "A_only": 10, "B_only": 10, "A+B": 5, "C": 7, "D": 9, "E": 16, "F": 6,
-            "G": 7, "H": 1, "J": 12, "K": 13, "L": 8, "M": 10, "N": 7, "P": 2}
-# The manual's stable numbers: 132 to 149 belong to the opt-in module, in both editions.
-NUMBERS = list(range(1, 132)) + [150, 151]
+EXPECTED = {"total": 148, "post_associated": 136, "article_derived": 2, "direct": 1, "supplementary": 9, "A_only": 10, "B_only": 10, "A+B": 5, "C": 7, "D": 9, "E": 16, "F": 6,
+            "G": 7, "H": 1, "J": 12, "K": 13, "L": 8, "M": 10, "N": 7, "P": 2, "Q": 15}
+# The manual's stable numbers: 132 to 149 belong to the opt-in module, in both editions; 150 to 165 are shared.
+NUMBERS = list(range(1, 132)) + list(range(150, 166)) + [901]  # 901 onwards: added directly, outside the manual
 OPTIONAL_NUMBERS = list(range(132, 150))
 # Source G (V11) lists 17 references: six new, Anatomy promoted from the supplementary list, and these ten existing ones.
 G_REPEATS = sorted(["rough-js", "lemo-opuscar", "impeccable", "hallmark", "comfyui", "blender-mcp", "three-js", "video-use", "hyperframes", "remotion"])
@@ -30,6 +30,8 @@ L_REPEATS = []  # eight listed: seven new, Video Shotcraft promoted from the sup
 M_REPEATS = sorted(["blender-mcp", "blender", "godot", "three-js"])
 N_REPEATS = sorted(["real-esrgan", "hallmark", "open-design", "comfyui", "three-js", "blender-mcp", "hyperframes", "remotion"])
 O_REPEATS = ["anatomy"]  # the V14 article adds no reference
+Q_REPEATS = ["blockbench"]  # 16 listed: 14 new, TRELLIS.2 promoted from the supplementary list
+R_REPEATS = sorted(["excalidraw", "tldraw", "penpot", "remotion", "remotion-skills", "hyperframes", "blender-skills"])  # the directing article adds no reference
 
 
 def require(condition, message):
@@ -103,19 +105,19 @@ def main():
             require(r["id"] in by[x]["overlapping_tools"], f"{r['id']} -> {x}: overlap link not mirrored")
 
     groups = [r["source_group"] for r in records]
-    counts = {"total": len(records), "post_associated": sum(g not in ("supplementary", "P") for g in groups), "article_derived": groups.count("P"),
+    counts = {"total": len(records), "post_associated": sum(g not in ("supplementary", "P", "S") for g in groups), "article_derived": groups.count("P"), "direct": groups.count("S"),
               "supplementary": groups.count("supplementary"), "A_only": groups.count("A"), "B_only": groups.count("B"), "A+B": groups.count("A+B")}
-    counts |= {g: groups.count(g) for g in "CDEFGHJKLMNP"}
+    counts |= {g: groups.count(g) for g in "CDEFGHJKLMNPQ"}
     require(counts == EXPECTED, f"source counts {counts} differ from {EXPECTED}")
     nums = sorted(r["num"] for r in records)
-    require(nums == NUMBERS, "numeric IDs must be 1 to 131, 150 and 151, once each")
+    require(nums == NUMBERS, "numeric IDs must be 1 to 131, 150 to 165 and 901, once each")
     require([r["num"] for r in records] == nums, "records must be in numeric order")
     for r in records:
         first = {"A+B": ["A", "B"]}.get(r["source_group"], [r["source_group"]])
         require(all(g in r["source_associations"] for g in first), f"{r['id']}: source_associations must include its source group")
     repeats = sorted(r["id"] for r in records if "F" in r["source_associations"] and r["source_group"] != "F")
     require(len(repeats) == 6, f"source F repeats six existing references, found {repeats}")
-    for g, want in (("G", G_REPEATS), ("H", H_REPEATS), ("J", J_REPEATS), ("K", []), ("L", L_REPEATS), ("M", M_REPEATS), ("N", N_REPEATS), ("O", O_REPEATS), ("P", [])):
+    for g, want in (("G", G_REPEATS), ("H", H_REPEATS), ("J", J_REPEATS), ("K", []), ("L", L_REPEATS), ("M", M_REPEATS), ("N", N_REPEATS), ("O", O_REPEATS), ("P", []), ("Q", Q_REPEATS), ("R", R_REPEATS)):
         found = sorted(r["id"] for r in records if g in r["source_associations"] and r["source_group"] != g)
         require(found == want, f"source {g} repeats {want}, found {found}")
     migration = json.loads((ROOT / "registry/id-migration.json").read_text(encoding="utf-8"))
@@ -154,8 +156,8 @@ def main():
     for r in records:
         smoke[r["smoke_test"]["status"]] = smoke.get(r["smoke_test"]["status"], 0) + 1
     print(f"Validated {len(records)} records ({mode} schema check): {counts['post_associated']} post-associated "
-          f"(A {counts['A_only']}, B {counts['B_only']}, shared {counts['A+B']}, C {counts['C']}, D {counts['D']}, E {counts['E']}, F {counts['F']}, G {counts['G']}, H {counts['H']}, J {counts['J']}, K {counts['K']}, L {counts['L']}, M {counts['M']}, N {counts['N']}), "
-          f"{counts['article_derived']} article-derived (P) and {counts['supplementary']} supplementary; "
+          f"(A {counts['A_only']}, B {counts['B_only']}, shared {counts['A+B']}, C {counts['C']}, D {counts['D']}, E {counts['E']}, F {counts['F']}, G {counts['G']}, H {counts['H']}, J {counts['J']}, K {counts['K']}, L {counts['L']}, M {counts['M']}, N {counts['N']}, Q {counts['Q']}), "
+          f"{counts['article_derived']} article-derived (P), {counts['direct']} added directly (S) and {counts['supplementary']} supplementary; "
           f"{sum(r['verification_status'] == 'verified' for r in records)} verified, {sum(r['verification_status'] == 'redirected' for r in records)} redirected, {sum(r['verification_status'] == 'unavailable' for r in records)} gated; "
           f"smoke tests {smoke}; {len(compat['pairs'])} compatibility pairs; guides and index current; {optional_note}")
 

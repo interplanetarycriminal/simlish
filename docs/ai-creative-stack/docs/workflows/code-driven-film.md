@@ -46,7 +46,7 @@ Make a short film in which each shot uses the cheapest sufficient method: a code
 
 ## Execution
 
-1. **Brief and shot list.** Fill the template: intent, length, target device, rights owner. Give every shot an ID, duration and one sentence on what it must show.
+1. **Brief and shot list.** Fill the template: intent, length, target device, rights owner. Give every shot an ID, duration and one sentence on what it must show. A film with a story also gets a [director contract](../../templates/director-contract.json) with the same shot IDs ([workflow 46](directed-short.md)).
 2. **Route each shot.** Ask in order: sourced claims, real screens, real footage, lit 3D cameras, else code. Write the route, the authority tool and the cheaper route rejected. Add a compute, token and credit budget per shot.
 3. **One authority per route.** Do not load competing skills. Note licenses and hosted calls (narration, footage, music) as optional and approve each.
 4. **Cheap draft.** Render stills, a contact sheet and a half-size draft of every shot. Judge pacing and framing here, never final quality.
@@ -58,7 +58,7 @@ Make a short film in which each shot uses the cheapest sufficient method: a code
    - **E. Procedural Blender.** Write original scenes and a shot list with handles. Render test stills at low percent first, then one GPU job at a time, only cut range plus handles. Output numbered frames.
 6. **Gate and record.** Write one manifest per shot, then run the [repeat checks](../code-driven-cinema/deterministic-frames.md#repeat-checks). A shot that fails goes back to its route, not to the assembly.
 7. **Assemble once.** Hand all shots to one compositor. Page shots enter as seekable pages, composition shots as compositions, Blender shots as frames. Place audio from the shared cue list and keep each file's sample rate and duration.
-8. **Sound, grade, QA.** Check loudness, cut points, captions inside safe areas and a consistent grade. Look at full-size frames at delivery size and play the film through.
+8. **Sound, grade, QA.** Check cut points, captions inside safe areas and a consistent grade. Measure loudness and true peak on the encoded file, not on the mix. Look at full-size frames at delivery size and play the film through, or record playback as pending.
 9. **Master and log.** Encode the master with FFmpeg, verify it with ffprobe against the shot list, and keep the editable source. Log actual tool versions, render times, credits and revision effort. Proposed experiment: build a code-only teaser and a Blender-shot-plus-code-assembly teaser from one brief and compare time, revisions, cost and quality.
 
 ## Handoff contracts
@@ -76,7 +76,7 @@ Make a short film in which each shot uses the cheapest sufficient method: a code
 
 ## Quality gates
 
-Apply the [quality gates](../../QUALITY_GATES.md): **Time contract** for every scene that plays live and renders, **Motion and video** for the master, **Expressive motion** for property and clock owners, **Code-driven film** for the manifests, claims and route record, and **Delivery** for rights and reproducible commands. Floor: a manifest and passing repeat checks for every shot, a source for every on-screen claim, rights recorded, and an ffprobe report that matches. Reflex: a cost log and a rejected-route record. Finish: an equivalent-task comparison across routes. Blocked checks are marked, never passed.
+Apply the [quality gates](../../QUALITY_GATES.md): **Time contract** for every scene that plays live and renders, **Motion and video** for the master, **Expressive motion** for property and clock owners, **Code-driven film** for the manifests, claims and route record, **Directed film** when there is a director contract, and **Delivery** for rights and reproducible commands. Floor: a manifest and passing repeat checks for every shot, a source for every on-screen claim, rights recorded, and an ffprobe report that matches. Reflex: a cost log and a rejected-route record. Finish: an equivalent-task comparison across routes. Blocked checks are marked, never passed.
 
 ## Deliverables
 

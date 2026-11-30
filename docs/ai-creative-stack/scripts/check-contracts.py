@@ -7,6 +7,7 @@ Needs the jsonschema package. Each defect below must be rejected; each example a
 Cross-field rules that a schema cannot state (an event's socket exists, a clip's range is ordered) are checked here too.
 """
 import copy
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -17,17 +18,19 @@ MANIFESTS = ROOT / "templates/manifests"
 
 PAIRS = {  # schema -> example
     **{f"registry/contracts/{n}.schema.json": f"templates/manifests/{n}.json" for n in
-       ("character-manifest", "performance-manifest", "shot-manifest", "edit-manifest", "shot-render-manifest", "vfx-event-manifest")},
+       ("character-manifest", "performance-manifest", "shot-manifest", "edit-manifest", "shot-render-manifest", "vfx-event-manifest", "world-manifest")},
     "registry/contracts/work-packages.schema.json": "templates/manifests/character-work-packages.json",
     "templates/illustration-motion-spec.schema.json": "templates/illustration-motion-spec.json",
     "templates/interactive-lesson.schema.json": "templates/interactive-lesson.json",
     "templates/runtime-contract.schema.json": "templates/unreal-runtime-contract.example.json",
+    "templates/director-contract.schema.json": "templates/director-contract.json",
 }
 FIXTURES = {  # schema -> files written by running fixtures
     "registry/contracts/vfx-event-manifest.schema.json": ["fixtures/character-studio/vfx-event-manifest.json"],
     "registry/contracts/work-packages.schema.json": ["fixtures/character-studio/character-work-packages.json"],
     "registry/contracts/shot-render-manifest.schema.json": ["fixtures/character-studio/shot-render-manifest.json"],
     "registry/contracts/performance-manifest.schema.json": ["kit/retarget/out/bean_walk.performance-manifest.json"],
+    "registry/contracts/world-manifest.schema.json": ["kit/worldkit/examples/cove/world.json", "fixtures/miniature-world/world/manifest.json"],
 }
 
 
@@ -61,6 +64,9 @@ DEFECTS = {
                              ("no evidence", change("render_evidence", to={}))],
     "vfx-event-manifest": [("frames as the unit", change("time", "unit", to="frames")), ("negative time", change("events", 0, "time", to=-0.1)), ("event without a socket", drop("events", 0, "socket")),
                            ("lifecycle word", change("events", 0, "lifecycle", to="on"))],
+    "world-manifest": [("feet as the unit", change("units", to="ft")), ("Y-up source axes", change("axes", to="YUP")), ("a room with two corners", change("rooms", 0, "polygon", to=[[0, 0], [1, 0]])),
+                       ("a prop without a license", drop("assets", 0, "source", "license")), ("unknown representation", change("assets", 0, "representation", to="hologram")),
+                       ("a placement of nothing", drop("placements", 0, "asset")), ("a mistyped field", change("rooms", 0, "heigth", to=2.4)), ("no rights", drop("rights"))],
     "character-work-packages": [("no edit scope", drop("packages", 0, "edit_scope")), ("no acceptance checks", drop("packages", 0, "acceptance_checks"))],
 }
 
@@ -148,6 +154,10 @@ def main():
             rejected += 1
         else:
             problems.append(f"{name}: planted cross-field defect accepted: {label}")
+    spec = importlib.util.spec_from_file_location("check_director_contract", ROOT / "scripts/check-director-contract.py")
+    director = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(director)
+    problems += director.selftest()  # its own clean contracts and planted defects
     for p in problems:
         print("FAIL", p)
     print(f"{len(validators)} schemas, {accepted} files accepted, {rejected} planted defects rejected, {len(problems)} problems"

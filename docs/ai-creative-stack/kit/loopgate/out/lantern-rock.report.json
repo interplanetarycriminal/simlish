@@ -67,6 +67,10 @@
    "status": "N/A",
    "detail": "not declared as a loop"
   },
+  "overrun": {
+   "status": "N/A",
+   "detail": "not declared as a loop"
+  },
   "repeats": {
    "status": "PASS",
    "detail": "only declared holds: 154 to 155",

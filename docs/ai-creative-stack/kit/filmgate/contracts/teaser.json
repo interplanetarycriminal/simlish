@@ -1,0 +1,317 @@
+{
+ "schema": "filmgate-contract/1",
+ "title": "The Ninth Light",
+ "intent": "A lantern-headed keeper wakes, flies, finds three beacons answering her, lands and lights the dark tower. From dark to lit.",
+ "notes": [
+  "Shots, cues and times come from fixtures/character-studio/web/film.js and film/score.py. The film now cuts on whole frames, so each declared frame is the film's own.",
+  "Loudness -14 LUFS and true peak -2 dBTP are V16.1's starting values for a social deliverable; film/score.py now masters to them.",
+  "Changed with the film on 2026-11-30: 462 frames and 19.25 s, because the last shot was lengthened so its title can be read; color tags are now declared; caption, title and subtitle boxes and frames follow the new layout.",
+  "Stricter than before: the last shot lost its wide exception, which it no longer needs, and color is required instead of left open.",
+  "The hook poses the film's acting layer (st.act), which did not exist before. Limits, tolerances, holds and allowances are unchanged."
+ ],
+ "film": "../../../fixtures/character-studio/out/teaser.mp4",
+ "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
+ "page": {
+  "file": "../../../fixtures/character-studio/film.html",
+  "size": [
+   1280,
+   720
+  ],
+  "inject": "hooks/teaser.js",
+  "maskEvery": 3,
+  "seekSamples": 16
+ },
+ "media": {
+  "fps": "24",
+  "frames": 462,
+  "size": [
+   1280,
+   720
+  ],
+  "duration": "19.25",
+  "codec": "h264",
+  "profile": "High",
+  "pixFmt": "yuv420p",
+  "color": {
+   "matrix": "bt709",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "range": "tv"
+  }
+ },
+ "subjects": {
+  "skerry": {
+   "kind": "character",
+   "mask": {
+    "hook": "skerry"
+   }
+  }
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "start": 0,
+   "end": 72,
+   "subject": "skerry",
+   "action": "waits with her head down, lifts it, looks along the water, starts as her lens wakes",
+   "camera": "slow push",
+   "lens": "fov 43",
+   "wide": "Shows the dark lighthouse and how small she is beside it"
+  },
+  {
+   "id": "S2",
+   "start": 72,
+   "end": 96,
+   "subject": "skerry",
+   "action": "lens opens, pods unfold, thrusters light",
+   "camera": "close, slow push",
+   "lens": "fov 32",
+   "allow": {
+    "clip": [
+     "bottom"
+    ],
+    "why": "a close shot from the hips up"
+   }
+  },
+  {
+   "id": "S3",
+   "start": 96,
+   "end": 135,
+   "subject": "skerry",
+   "action": "crouch, hold and launch",
+   "camera": "low, tips up late so she outruns the frame",
+   "lens": "fov 43 to 48"
+  },
+  {
+   "id": "S4",
+   "start": 135,
+   "end": 185,
+   "subject": "skerry",
+   "action": "rises, overshoots, settles",
+   "camera": "rising arc",
+   "lens": "fov 33"
+  },
+  {
+   "id": "S5",
+   "start": 185,
+   "end": 267,
+   "subject": "skerry",
+   "action": "turns her beam along the sea, three beacons answer",
+   "camera": "behind and to the side, slow pan",
+   "lens": "fov 41"
+  },
+  {
+   "id": "S6",
+   "start": 267,
+   "end": 298,
+   "subject": "skerry",
+   "action": "blinks",
+   "camera": "close, slow push",
+   "lens": "fov 28",
+   "allow": {
+    "clip": [
+     "bottom",
+     "top"
+    ],
+    "outsideSafe": true,
+    "why": "a close portrait of the lantern head"
+   }
+  },
+  {
+   "id": "S7",
+   "start": 298,
+   "end": 354,
+   "subject": "skerry",
+   "action": "comes down, touches, absorbs, folds her pods",
+   "camera": "low",
+   "lens": "fov 41 to 42.5"
+  },
+  {
+   "id": "S8",
+   "start": 354,
+   "end": 462,
+   "subject": "skerry",
+   "action": "turns to the tower behind her, opens up as it lights, comes back to us; title",
+   "camera": "slow pull back",
+   "lens": "fov 48.5"
+  }
+ ],
+ "events": [
+  {
+   "id": "lens-tick-1",
+   "frame": 48,
+   "picture": {
+    "kind": "light",
+    "subject": "skerry",
+    "tolerance": 3
+   },
+   "sound": {
+    "offset": 0
+   }
+  },
+  {
+   "id": "lens-tick-2",
+   "frame": 58,
+   "sound": {
+    "offset": 0
+   }
+  },
+  {
+   "id": "unfold",
+   "frame": 75,
+   "sound": {
+    "offset": 0,
+    "burst": 0.6
+   },
+   "why": "a ratchet of eleven clicks, so a burst"
+  },
+  {
+   "id": "ignite",
+   "frame": 82,
+   "sound": {
+    "offset": 0,
+    "burst": 0.35
+   }
+  },
+  {
+   "id": "launch",
+   "frame": 113,
+   "picture": {
+    "kind": "start",
+    "subject": "skerry",
+    "tolerance": 2
+   },
+   "sound": {
+    "offset": 0
+   }
+  },
+  {
+   "id": "answer-1",
+   "frame": 203,
+   "picture": {
+    "kind": "state",
+    "expr": "+__scene.digest().split('|')[11].split('/')[0] > 0"
+   },
+   "sound": {
+    "offset": 0
+   }
+  },
+  {
+   "id": "answer-2",
+   "frame": 227,
+   "picture": {
+    "kind": "state",
+    "expr": "+__scene.digest().split('|')[11].split('/')[1] > 0"
+   },
+   "sound": {
+    "offset": 0
+   }
+  },
+  {
+   "id": "answer-3",
+   "frame": 251,
+   "picture": {
+    "kind": "state",
+    "expr": "+__scene.digest().split('|')[11].split('/')[2] > 0"
+   },
+   "sound": {
+    "offset": 0
+   }
+  },
+  {
+   "id": "blink",
+   "frame": 281,
+   "picture": {
+    "kind": "light",
+    "subject": "skerry",
+    "tolerance": 3
+   },
+   "sound": {
+    "offset": 0,
+    "burst": 0.3
+   }
+  },
+  {
+   "id": "touchdown",
+   "frame": 321,
+   "picture": {
+    "kind": "hit",
+    "subject": "skerry",
+    "tolerance": 2
+   },
+   "sound": {
+    "offset": 0
+   }
+  },
+  {
+   "id": "stow",
+   "frame": 334,
+   "sound": {
+    "offset": 0,
+    "burst": 0.45
+   },
+   "why": "a ratchet of ten clicks, so a burst"
+  },
+  {
+   "id": "tower",
+   "frame": 384,
+   "picture": {
+    "kind": "state",
+    "expr": "+__scene.digest().split('|')[12] > 0"
+   },
+   "sound": {
+    "offset": 0
+   }
+  }
+ ],
+ "audio": {
+  "codec": "aac",
+  "rate": 48000,
+  "channels": 2,
+  "loudness": [
+   -14,
+   1.0
+  ],
+  "truePeak": -2.0,
+  "maxSilence": 1.0
+ },
+ "text": [
+  {
+   "id": "caption",
+   "words": "The Ninth Light is dark.",
+   "from": 7,
+   "to": 71,
+   "box": [
+    70,
+    620,
+    340,
+    46
+   ]
+  },
+  {
+   "id": "title",
+   "words": "SKERRY VANE",
+   "from": 386,
+   "to": 462,
+   "box": [
+    716,
+    300,
+    474,
+    54
+   ]
+  },
+  {
+   "id": "subtitle",
+   "words": "Keeper of the Ninth Light",
+   "from": 386,
+   "to": 462,
+   "box": [
+    716,
+    362,
+    360,
+    36
+   ]
+  }
+ ],
+ "loop": "none"
+}

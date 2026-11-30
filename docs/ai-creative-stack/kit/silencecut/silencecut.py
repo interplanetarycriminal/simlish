@@ -118,6 +118,14 @@ def build_filter(segments, sr: int, fps: Fraction, fade: float, has_video: bool)
     return ";\n".join(lines)
 
 
+COLOR = {"color_space": "-colorspace", "color_primaries": "-color_primaries", "color_transfer": "-color_trc", "color_range": "-color_range"}
+
+
+def color_tags(stream: dict | None) -> dict:
+    """The color a stream names, without the parts it leaves open."""
+    return {k: stream[k] for k in COLOR if stream and stream.get(k) not in (None, "", "unknown", "reserved")}
+
+
 def decode_pcm(path: Path, sr: int, channels: int) -> np.ndarray:
     raw = run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(path), "-map", "0:a:0",
                "-f", "f32le", "-ac", str(channels), "-ar", str(sr), "-"], binary=True).stdout
@@ -201,6 +209,9 @@ def main(argv=None) -> int:
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-filter_complex_script", str(graph_path)]
     if v:
         cmd += ["-map", "[vout]", "-c:v", "libx264", "-preset", "medium", "-crf", str(args.crf), "-pix_fmt", "yuv420p", "-r", str(fps)]
+        # The cut keeps the source's pixels, so it keeps the source's matrix and tags too. Nothing is converted, and an untagged source stays untagged.
+        for k, value in color_tags(v).items():
+            cmd += [COLOR[k], value]
     cmd += ["-map", "[aout]", "-c:a", "aac", "-b:a", "192k", "-ar", str(sr), "-movflags", "+faststart", str(out)]
     try:
         run(cmd)
@@ -216,6 +227,8 @@ def main(argv=None) -> int:
         vdur = vframes / float(fps)
         checks["videoDuration"] = abs(vdur - total) <= tol
         details["videoFrames"], details["videoDuration"] = vframes, vdur
+        details["colorTags"] = color_tags(p["video"])
+        checks["colorTags"] = details["colorTags"] == color_tags(v)
     adur = float(p["audio"].get("duration") or p["duration"])
     checks["audioDuration"] = abs(adur - total) <= tol
     details["audioDuration"] = adur

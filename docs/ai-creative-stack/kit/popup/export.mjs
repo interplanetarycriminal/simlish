@@ -1,6 +1,6 @@
 // popup export: GLB with the fold baked as rigid node animation, and a printable cut-and-fold SVG.
 import { solveAnchored, solve, at, toLocal } from './core.mjs';
-import { stageAt, filmOf } from './stage.mjs';
+import { stageAt, filmOf, tabsAt } from './stage.mjs';
 import { panelMesh, artBox } from './mesh.mjs';
 
 const r2 = (v) => { const n = Math.round(v * 100) / 100; return Object.is(n, -0) ? 0 : n; };
@@ -207,6 +207,11 @@ export function buildPattern(K, art, { sheet = [297, 210], gap = 8 } = {}) {
         g.guide.push({ seg, label: h.id });
       }
       for (const s of ref.straps) if (s.anchorPanel === c.panel || s.carrier === c.panel) { const w = toLocal(ref.frames[c.panel], s.anchorPanel === c.panel ? s.anchor : s.slot); g.guide.push({ seg: [apply(m, [w[0] - 2.5, w[1]]), apply(m, [w[0] + 2.5, w[1]])], label: s.anchorPanel === c.panel ? `${s.id} strip anchor` : `${s.id} strip guide` }); }
+    }
+    for (const P of Object.values(K.panels)) if (P.tab && M[P.rides]) { // where the pin of a hand-pulled sheet sits and slides
+      const film = filmOf(K.spec), q = (film.tabs || {})[P.mech], [px, py] = P.tab.pin;
+      const way = Array.from({ length: 13 }, (_, i) => { const s = q ? tabsAt(film, film.duration * i / 12)[P.mech] : { dx: 0, dy: 0 }; return apply(M[P.rides], [px + s.dx, py + s.dy]); });
+      g.guide.push({ seg: [apply(M[P.rides], [px + 0.8, py]), ...way], label: `${P.mech} pin and slot` });
     }
     if (piece.strap) { const y0 = box[1] - 6 - piece.strap.width, x0 = box[0]; const r = [[x0, y0], [x0 + piece.strap.length + 8, y0], [x0 + piece.strap.length + 8, y0 + piece.strap.width], [x0, y0 + piece.strap.width]]; r.forEach(grow); g.cut.push([...r, r[0]]); g.valley.push([[x0 + 8, y0], [x0 + 8, y0 + piece.strap.width]]); }
     pieces.push({ piece, g, box, w: box[2] - box[0], h: box[3] - box[1], size: [0, 0] });

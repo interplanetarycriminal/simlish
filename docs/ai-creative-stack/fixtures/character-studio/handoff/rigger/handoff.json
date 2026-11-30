@@ -2,9 +2,9 @@
  "schema_version": "1.0",
  "role": "rigger",
  "blend": "handoff/rigger/rig.blend",
- "blend_sha256": "9ed05e7b1c6dc93666a64f096708a37451d53c6b4ece11877fa1aa6f724b3f9a",
+ "blend_sha256": "88b32ab2796e27eb87f191cf99360e1dc804ce42873a2c801f0741c51cb1a715",
  "input": {
-  "model_blend_sha256": "83049b34026eb3efb8488db1ac9ea8e4b0fb4af034b495e87751812151ec19be"
+  "model_blend_sha256": "686e2543f695fe05d4e2bd8c84e211b69940ef908690f647c3e89c3008ebd7da"
  },
  "armature": "skerry_rig",
  "bone_map": {

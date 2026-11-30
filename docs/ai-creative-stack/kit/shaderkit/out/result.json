@@ -1,0 +1,210 @@
+{
+ "pass": true,
+ "checks": [
+  {
+   "name": "clean 01_disc passes every check",
+   "pass": true,
+   "detail": "hash PASS, assembles PASS, notices PASS, compiles PASS, draws PASS, finite PASS, repeats PASS"
+  },
+  {
+   "name": "clean 02_timed passes every check",
+   "pass": true,
+   "detail": "hash PASS, assembles PASS, notices PASS, compiles PASS, draws PASS, finite PASS, repeats PASS"
+  },
+  {
+   "name": "clean 03_hash_named passes every check",
+   "pass": true,
+   "detail": "hash PASS, assembles PASS, notices PASS, compiles PASS, draws PASS, finite PASS, repeats PASS"
+  },
+  {
+   "name": "planted 11_syntax is caught by compiles as FAIL",
+   "pass": true,
+   "detail": "hash PASS, assembles PASS, notices PASS, compiles FAIL, draws NOT RUN, finite NOT RUN, repeats NOT RUN"
+  },
+  {
+   "name": "planted 12_black is caught by draws as FAIL",
+   "pass": true,
+   "detail": "hash PASS, assembles PASS, notices PASS, compiles PASS, draws FAIL, finite PASS, repeats PASS"
+  },
+  {
+   "name": "planted 13_flat is caught by draws as FAIL",
+   "pass": true,
+   "detail": "hash PASS, assembles PASS, notices PASS, compiles PASS, draws FAIL, finite PASS, repeats PASS"
+  },
+  {
+   "name": "planted 14_nan is caught by finite as FAIL",
+   "pass": true,
+   "detail": "hash PASS, assembles PASS, notices PASS, compiles PASS, draws PASS, finite FAIL, repeats PASS"
+  },
+  {
+   "name": "planted 15_altered is caught by hash as FAIL",
+   "pass": true,
+   "detail": "hash FAIL, assembles PASS, notices PASS, compiles PASS, draws PASS, finite PASS, repeats PASS"
+  },
+  {
+   "name": "planted 16_hang is caught by draws as UNKNOWN",
+   "pass": true,
+   "detail": "hash PASS, assembles PASS, notices PASS, compiles PASS, draws UNKNOWN, finite NOT RUN, repeats NOT RUN"
+  },
+  {
+   "name": "a hung study does not stop the others",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "exit code is 1 when something fails",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "exit code is 2, not 0, when something did not run",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a host with unseeded randomness is caught by repeats",
+   "pass": true,
+   "detail": "two draws differ: 20736 of 20736 pixels, at most 48 of 255. Still differs without derivatives"
+  },
+  {
+   "name": "a host with a wall clock is caught by repeats",
+   "pass": true,
+   "detail": "two draws differ: 3628 of 20736 pixels, at most 2 of 255. Still differs without derivatives"
+  },
+  {
+   "name": "a hash found in code gets its notice",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a missing notice is caught",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a notice is still required when the index forgets it",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "drawsSomething: black, flat and a ramp",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "period 3 s is found",
+   "pass": true,
+   "detail": "period 3.000 s"
+  },
+  {
+   "name": "a period between sample times is found (2 pi / 1.7 = 3.696)",
+   "pass": true,
+   "detail": "period 3.696 s"
+  },
+  {
+   "name": "two rates with an irrational ratio are not called periodic",
+   "pass": true,
+   "detail": "no period under 15 s"
+  },
+  {
+   "name": "moving studies move and seek",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "time that is declared and unused is reported, not passed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "time that is read and changes nothing is not a pass",
+   "pass": true,
+   "detail": "uTime is read but nothing visible changed at 0.8, 3.1 and 7.45 s (at most 0 of 255)"
+  },
+  {
+   "name": "a stretched picture fails aspect",
+   "pass": true,
+   "detail": "stretched at 16:9 and 1:1 and 9:16"
+  },
+  {
+   "name": "short-side framing passes aspect and keeps the subject at 9:16",
+   "pass": true,
+   "detail": "{\"16:9\":\"kept\",\"1:1\":\"kept\",\"9:16\":\"kept\"}"
+  },
+  {
+   "name": "height framing passes and reports the cut at 9:16",
+   "pass": true,
+   "detail": "{\"16:9\":\"kept\",\"1:1\":\"kept\",\"9:16\":\"cut\"}"
+  },
+  {
+   "name": "its own preview is recognized",
+   "pass": true,
+   "detail": "structure 1, color gap 0.292, rank 1 of 3, best other -1.171"
+  },
+  {
+   "name": "a swapped preview is not",
+   "pass": true,
+   "detail": "{\"score\":-1.171,\"structure\":-0.077,\"gap\":70.008,\"bestOther\":-1.507,\"rank\":1,\"of\":2} bar -1.015"
+  },
+  {
+   "name": "a stepped clock is caught by seek and not by repeats",
+   "pass": true,
+   "detail": "20736 pixels differ after visiting other times, at most 64"
+  },
+  {
+   "name": "no previews folder means UNKNOWN",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "index holds every numbered file",
+   "pass": true,
+   "detail": "327"
+  },
+  {
+   "name": "230 files have main(), 97 do not",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "studies without a credit entry agree with credit.md",
+   "pass": true,
+   "detail": "20"
+  },
+  {
+   "name": "every file of every recipe matches PIN.json",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "every assembly names author, commit, license and its notices",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "four hand-read studies carry the notices that were read by eye",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "real subset: one standalone, one volume, one module",
+   "pass": true,
+   "detail": "construction/01_dovetail_joint PASS/PASS/PASS/PASS/PASS/PASS/PASS; materials/01_feather PASS/PASS/PASS/PASS/N/A/N/A/N/A; volumes/05_vortex_ring PASS/PASS/PASS/PASS/PASS/PASS/PASS"
+  },
+  {
+   "name": "upstream checks: 12, none fails, 11 or more are strictly clean, the negative control is caught",
+   "pass": true,
+   "detail": "geometry: attachment, inverse wind map, cylinder cut, coating 4096 pixels, failing per channel 0 1970 3918 0; none fail at 3e-4 instead of 2e-6, so this backend is less precise"
+  },
+  {
+   "name": "the recorded run covers all 327 and agrees with its own counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "the index covers all 327 under 400 kB and every study has a recipe in the pin",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

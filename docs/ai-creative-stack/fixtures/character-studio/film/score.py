@@ -3,7 +3,8 @@
   python film/score.py CUES_JSON OUT_WAV
 
 CUES_JSON comes from the film page (shot cuts, event times on the film clock, plume level at 50 Hz), so sound and
-picture share one set of times.
+picture share one set of times. The mix is mastered to TARGET_LUFS (ITU-R BS.1770, gated) with a true peak under
+CEILING_DB, low enough that the AAC encode stays under -2 dBTP. run.mjs measures both again on the delivered file.
 """
 import json
 import sys
@@ -13,6 +14,7 @@ from pathlib import Path
 import numpy as np
 
 SR = 48000
+TARGET_LUFS, CEILING_DB = -14.2, -3.2
 C = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 N = int(C["duration"] * SR)
 T = np.arange(N) / SR
@@ -98,8 +100,9 @@ for t in C["launches"]:
 for t in C["touchdowns"]:
     n = int(1.2 * SR)
     tt = np.arange(n) / SR
-    put(np.sin(2 * np.pi * np.cumsum(74 * np.exp(-tt * 6) + 38) / SR) * np.exp(-tt / 0.20) * 0.62, t)
-    put(band(RNG.standard_normal(n), 200, 2600) * env(n, 0.002, 0.07) * 0.30, t)
+    put(np.sin(2 * np.pi * np.cumsum(74 * np.exp(-tt * 6) + 38) / SR) * np.exp(-tt / 0.20) * 0.70, t)
+    put(band(RNG.standard_normal(n), 200, 2600) * env(n, 0.002, 0.07) * 0.70, t)
+    put(click(1500, 0.030), t, 0.34)  # bell boots on stone: the attack that says contact
     put(bell(233, 1.6, 1.4), t, 0.10, -0.15)
     put(bell(311, 1.4, 1.4), t + 0.012, 0.07, 0.2)
 for t in C["blinks"]:
@@ -107,24 +110,84 @@ for t in C["blinks"]:
     put(click(2300, 0.010), t + 0.26, 0.07)
 for t in C["stows"]:
     ratchet(t, 0.40, 10, 0.1, 0.09)
-for t, f, p in zip(C["answers"], (293.66, 349.23, 440.0), (-0.5, 0.1, 0.55)):
-    put(bell(f, 3.0), t, 0.30, p)
+for t, f, p, g in zip(C["answers"], (293.66, 349.23, 440.0), (-0.5, 0.1, 0.55), (0.38, 0.44, 0.54)):  # each answer a little stronger, over the ones still ringing
+    put(bell(f, 2.6), t, g, p)
     put(bell(f * 2, 2.2), t + 0.02, 0.06, p)
 put(bell(146.83, 3.2, 0.7), C["tower"], 0.42)
 put(bell(293.66, 3.0), C["tower"] + 0.02, 0.14, 0.2)
 # Pad: D minor opening to F major when the tower lights.
-for f, t0, t1, g in ((73.42, 0.6, 18, .020), (110.0, 3.0, 18, .014), (146.83, 8.2, 18, .018), (174.61, 8.6, 18, .014), (220.0, 9.6, 18, .013), (261.63, C["tower"] - 0.6, 18, .015), (349.23, C["tower"], 18, .014), (440.0, C["tower"] + 0.1, 18, .008)):
+END = C["duration"]
+for f, t0, t1, g in ((73.42, 0.6, END, .020), (110.0, 3.0, END, .014), (146.83, 8.2, END, .018), (174.61, 8.6, END, .014), (220.0, 9.6, END, .013), (261.63, C["tower"] - 0.6, END, .015), (349.23, C["tower"], END, .014), (440.0, C["tower"] + 0.1, END, .008)):
     e = np.clip((T - t0) / 1.4, 0, 1) * np.clip((t1 - T) / 0.9, 0, 1)
     for c, det in ((0, 0.998), (1, 1.002)):
         mix[:, c] += (np.sin(2 * np.pi * f * det * T) + 0.3 * np.sin(4 * np.pi * f * det * T + 0.5)) * e * e * (3 - 2 * e) * g * (0.85 + 0.15 * np.sin(2 * np.pi * 0.21 * T + f))
 
 fade = np.clip(T / 0.5, 0, 1) * np.clip((C["duration"] - T) / 0.7, 0, 1)
 mix = np.tanh(mix * 1.25) * fade[:, None]
-mix *= 0.82 / max(1e-9, np.abs(mix).max())
+
+
+# Master: gentle leveling, a true-peak limiter, and one gain found by measuring.
+def loudness(x):
+    """Integrated loudness in LUFS. The two K-weighting biquads are applied as magnitudes in the frequency domain."""
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    z = np.exp(-2j * np.pi * f / SR)
+    h = (1.53512485958697 - 2.69169618940638 * z + 1.19839281085285 * z ** 2) / (1 - 1.69065929318241 * z + 0.73248077421585 * z ** 2)
+    h = h * (1 - 2 * z + z ** 2) / (1 - 1.99004745483398 * z + 0.99007225036621 * z ** 2)
+    y = np.fft.irfft(np.fft.rfft(x, axis=0) * np.abs(h)[:, None], len(x), axis=0)
+    c = np.concatenate([[0], np.cumsum((y ** 2).sum(1))])
+    i = np.arange(0, len(x) - 19200 + 1, 4800)
+    e = (c[i + 19200] - c[i]) / 19200
+    lk = -0.691 + 10 * np.log10(np.maximum(e, 1e-12))
+    rel = -0.691 + 10 * np.log10(e[lk > -70].mean()) - 10
+    return -0.691 + 10 * np.log10(e[(lk > -70) & (lk > rel)].mean())
+
+
+def level(x, threshold=-25.0, ratio=1.6, attack=0.020, release=0.35):
+    """Stereo-linked compressor on a 30 ms RMS, so the quiet water and the launch sit closer together. Transients pass."""
+    k, hop = int(0.030 * SR), SR // 1000
+    c = np.concatenate([[0], np.cumsum((x ** 2).mean(1))])
+    i = np.arange(0, len(x), hop)
+    db = 10 * np.log10(np.maximum((c[np.minimum(i + k // 2, len(x))] - c[np.maximum(i - k // 2, 0)]) / k, 1e-10))
+    want = -np.maximum(0, db - threshold) * (1 - 1 / ratio)
+    g, out = 0.0, np.empty_like(want)
+    up, down = np.exp(-0.001 / release), np.exp(-0.001 / attack)
+    for n, w in enumerate(want):
+        a = down if w < g else up
+        g = a * g + (1 - a) * w
+        out[n] = g
+    return x * 10 ** (np.interp(np.arange(len(x)), i, out) / 20)[:, None]
+
+
+def upsample_peak(x, n=4):
+    """Largest absolute value between samples, per sample, over both channels."""
+    s = np.fft.rfft(x, axis=0)
+    y = np.fft.irfft(np.pad(s, ((0, (n - 1) * (len(x) // 2)), (0, 0))), n * len(x), axis=0) * n
+    return np.abs(y).max(1).reshape(-1, n).max(1)
+
+
+def limit(x, ceiling):
+    """Lookahead limiter: 4 ms of the smallest gain needed, smoothed, so it is never late and never over."""
+    from numpy.lib.stride_tricks import sliding_window_view
+    need = np.minimum(1, ceiling / np.maximum(upsample_peak(x), 1e-9))
+    w = 2 * (SR // 500) + 1
+    low = sliding_window_view(np.pad(need, w // 2, mode="edge"), w).min(1)
+    win = np.hanning(w + 2)[1:-1]
+    return x * np.convolve(np.pad(low, w // 2, mode="edge"), win / win.sum(), "valid")[:, None]
+
+
+mix = level(mix)
+gain, ceiling = 1.0, 10 ** (CEILING_DB / 20)
+for _ in range(8):
+    out = limit(mix * gain, ceiling)
+    off = TARGET_LUFS - loudness(out)
+    if abs(off) < 0.02:
+        break
+    gain *= 10 ** (off / 20)
+mix = out * min(1.0, ceiling / upsample_peak(out).max())
 with wave.open(sys.argv[2], "wb") as w:
     w.setnchannels(2)
     w.setsampwidth(2)
     w.setframerate(SR)
     w.writeframes((mix * 32767).astype("<i2").tobytes())
 rms = np.sqrt((mix ** 2).mean())
-print(f"SCORE {C['duration']} s peak {np.abs(mix).max():.3f} rms {rms:.4f}")
+print(f"SCORE {C['duration']} s peak {np.abs(mix).max():.3f} rms {rms:.4f} true peak {20 * np.log10(upsample_peak(mix).max()):.2f} dBTP loudness {loudness(mix):.2f} LUFS")

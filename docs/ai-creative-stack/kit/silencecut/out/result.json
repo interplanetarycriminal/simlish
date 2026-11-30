@@ -50,6 +50,7 @@
       "exitCode": 0,
       "checks": {
         "videoDuration": true,
+        "colorTags": true,
         "audioDuration": true,
         "clickFree": true
       }
@@ -118,8 +119,59 @@
           "click": false
         }
       ]
+    },
+    "colorTags": {
+      "pass": true,
+      "bt709": {
+        "pass": true,
+        "source": [
+          "bt709",
+          "bt709",
+          "bt709",
+          "tv"
+        ],
+        "cut": [
+          "bt709",
+          "bt709",
+          "bt709",
+          "tv"
+        ],
+        "planeDrift": 0.0
+      },
+      "bt601": {
+        "pass": true,
+        "source": [
+          "smpte170m",
+          "smpte170m",
+          "smpte170m",
+          "tv"
+        ],
+        "cut": [
+          "smpte170m",
+          "smpte170m",
+          "smpte170m",
+          "tv"
+        ],
+        "planeDrift": 0.0
+      },
+      "untagged": {
+        "pass": true,
+        "source": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "cut": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "planeDrift": 0.0
+      }
     }
   },
-  "outBytes": 288041,
+  "outBytes": 288085,
   "pass": true
 }

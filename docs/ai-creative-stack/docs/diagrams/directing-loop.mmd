@@ -1,0 +1,33 @@
+%% render: auto
+%% title: Directing loop
+%% desc: Cheap decisions first, capped revisions, the final file measured again, and a person last.
+%% rank: P 3
+flowchart TD
+    A["Story change • what each shot must do"]:::purple
+    B["Style frame • one look, approved"]:::purple
+    C["Director contract • numbers, events, caps"]:::slate
+    D["Layout stills • size, lens, staging"]:::blue
+    P["Revise one shot • within its cap"]:::rose
+    E["Motion draft • half size, half rate"]:::amber
+    F{"Draft evidence holds?"}:::slate
+    G["Encode and measure • the delivered file"]:::teal
+    H{"Every slot settled?"}:::slate
+    I["Playback by a person • pending until then"]:::green
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    P -.->|same shot| E
+    E --> F
+    F -->|yes| G
+    F -->|no| P
+    G --> H
+    H -->|yes| I
+    H -->|no| P
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

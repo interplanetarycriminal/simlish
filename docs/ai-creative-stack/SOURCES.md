@@ -1,8 +1,8 @@
 # Sources and provenance
 
-Where all 133 references came from, how sure that attribution is, and how each URL was checked. Attribution and verification are tracked separately: a repository can be fully verified while its source attribution stays provisional.
+Where all 148 references came from, how sure that attribution is, and how each URL was checked. Attribution and verification are tracked separately: a repository can be fully verified while its source attribution stays provisional.
 
-![Collection provenance from thirteen collections, a research-derived pair and a separate research list](docs/diagrams/collection-provenance.svg)
+![Collection provenance from fourteen collections, a research-derived pair and a separate research list](docs/diagrams/collection-provenance.svg)
 
 ## Counts
 
@@ -23,13 +23,16 @@ Where all 133 references came from, how sure that attribution is, and how each U
 | Source L: code-driven cinema post (V10) | 8: 7 new and Video Shotcraft promoted (8 listed) | User-supplied transcript |
 | Source M: character-studio post (V10) | 10 new (14 listed) | User-supplied transcript; 4 repeats recorded |
 | Source N: draw-to-post collection (V13) | 7 new (15 listed) | User-supplied transcript; 8 repeats recorded |
-| **Collection-associated** | **121** | |
+| Source Q: world-building collection (V16) | 15: 14 new and TRELLIS.2 promoted (16 listed) | User-supplied transcript; post URL not established; Blockbench recorded as a repeat |
+| **Collection-associated** | **136** | |
 | Source O: interactive learning article (V14) | 0 new | Read through an indexed mirror; deepens Anatomy |
 | Source P: Unreal runtime article (V15) | 2, research-derived | Unreal Engine (gated) and CraftBench-UE; not confirmed as links in the article |
-| Supplementary candidates | 10 | Not attributable to any post |
-| **Standard registry** | **133** | The manual's stable numbers: 1 to 131, 150 and 151 |
+| Source R: directing article (V16.1) | 0 new | Read in full through a mirror; seven repeats recorded |
+| Source S: added directly by the user | 1 | GLSL Studies, supplied with its link on 2026-11-30 |
+| Supplementary candidates | 9 | Not attributable to any post |
+| **Standard registry** | **148** | The manual's stable numbers, 1 to 131 and 150 to 165, and 901 |
 
-Not counted above: **source I**, the opt-in software-analysis module, 18 references kept in [their own registry](registry/optional/software-analysis.json) and numbered 132 to 149, which makes 151 in this edition. See [below](#source-i-optional-software-analysis-module-18-opt-in).
+Not counted above: **source I**, the opt-in software-analysis module, 18 references kept in [their own registry](registry/optional/software-analysis.json) and numbered 132 to 149, which makes 166 in this edition. See [below](#source-i-optional-software-analysis-module-18-opt-in).
 
 The validator recomputes these counts from [the registry](registry/repositories.json) and fails if they change without this page.
 
@@ -45,7 +48,7 @@ The validator recomputes these counts from [the registry](registry/repositories.
 | F | Not supplied | A transcript of an expressive-animation post supplied by the user: 12 names, 6 new. |
 | G | Not supplied | The V11 release (28 November 2026), from a user-supplied list of 17 references titled sketch, scan, style, animate, premiere: 6 new. Author and post URL not supplied. |
 | H | https://x.com/0xcodio/status/2109275834984915150 | The recovered @0xCodio article, read through an indexed mirror on 2026-11-28: 1 new GitHub reference. See below. |
-| I | https://x.com/cabbitar/status/2125997373507944531 | The V12+ edition (29 November 2026), carried into V15+, from a user-supplied transcript; the X page returned a cache miss. 18 GitHub references and two methods, kept as an opt-in module. |
+| I | https://x.com/cabbitar/status/2125997373507944531 | The V12+ edition (29 November 2026), carried into V16.3+, from a user-supplied transcript; the X page returned a cache miss. 18 GitHub references and two methods, kept as an opt-in module. |
 | J | Not supplied | V8: a transcript of a filmmaking post, 15 names, 12 new. |
 | K | Not supplied | V9: a transcript of a Blender technical-artistry post, 13 names, all new. Author not supplied. |
 | L | Not supplied | V10: a transcript of a code-driven cinema post, 8 names, 7 new. |
@@ -53,8 +56,11 @@ The validator recomputes these counts from [the registry](registry/repositories.
 | N | Not supplied | V13: a transcript titled "Loops. Paper. Styles. Cutouts. Upscale. Taste.", 15 names, 7 new. |
 | O | https://x.com/elvar_official/status/2111831136171151589 | V14: an article on interactive learning machines, read through an indexed mirror on 2026-11-30. No new reference. |
 | P | https://x.com/0xcodio/status/2114351428433011132 | V15: an article on Unreal C++ and Blueprints, read through a mirror on 2026-11-30. Two references added by research. |
+| Q | Not established | V16: a transcript of a world-building list supplied by the user, 16 names, 14 new. V16 gave a post ID that V16.1 found belongs to source R. |
+| R | https://x.com/0xclayo/status/2124125885632590224 | V16.1: an article on directing films with an agent, read in full through a mirror on 2026-11-30. No new reference. |
+| S | Not a post | 30 November 2026: a repository link supplied by the user. 1 reference. |
 
-Apart from sources H, O and P (read through mirrors), the posts themselves were not readable from this environment. The A/B split below follows the order of the seed list in the `simlish` README and catalogue v1, where the first 15 entries form one set. Treat which set belongs to which post as provisional until someone checks the posts.
+Apart from sources H, O, P and R (read through mirrors), the posts themselves were not readable from this environment. The A/B split below follows the order of the seed list in the `simlish` README and catalogue v1, where the first 15 entries form one set. Treat which set belongs to which post as provisional until someone checks the posts.
 
 ## Source A (15, provisional)
 
@@ -313,9 +319,54 @@ V15. "Opus 5.5 Writes Unreal C++ Well. It Writes Blueprints Thirty Points Worse.
 
 **Ours.** The three gates, the contracts, [kit/runtimegate](kit/runtimegate/README.md) and the [door fixture](fixtures/runtime-door/README.md), which runs in Unreal Engine 5.7.3 on the machine this catalogue was built on.
 
+## Source Q: world-building collection (15: 14 new, 1 promoted)
+
+V16, from a transcript supplied by the user: 16 names. Two were already here. [TRELLIS.2](docs/repositories/trellis-2.md) (67 in this catalogue's numbering) moves from the supplementary list to this collection, and [Blockbench](docs/repositories/blockbench.md) gains Q as a repeat. Every URL resolved on 2026-11-30 and is pinned to its head commit.
+
+**The post is not established.** V16 attributed this list to post 2124125885632590224. V16.1 found that ID belongs to the directing article (source R), and reading that article confirms it: it is about directing films and does not list these repositories. The list's own post URL stays unknown.
+
+| # | Reference | Original URL | Verification |
+| --- | --- | --- | --- |
+| 67 | [TRELLIS.2](docs/repositories/trellis-2.md) | https://github.com/microsoft/TRELLIS.2 | verified |
+| 152 | [Arcada](docs/repositories/arcada.md) | https://github.com/mehanix/arcada | verified |
+| 153 | [Pascal Editor](docs/repositories/pascal-editor.md) | https://github.com/pascalorg/editor | verified |
+| 154 | [KayKit Furniture Bits](docs/repositories/kaykit-furniture-bits.md) | https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0 | verified |
+| 155 | [KayKit City Builder Bits](docs/repositories/kaykit-city-builder-bits.md) | https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0 | verified |
+| 156 | [Blosm](docs/repositories/blosm.md) | https://github.com/vvoovv/blosm | verified |
+| 157 | [BlenderGIS](docs/repositories/blendergis.md) | https://github.com/domlysz/BlenderGIS | verified |
+| 158 | [TouchTerrain](docs/repositories/touchterrain.md) | https://github.com/ChHarding/TouchTerrain_for_CAGEO | verified |
+| 159 | [EZ-Tree](docs/repositories/ez-tree.md) | https://github.com/dgreenheck/ez-tree | verified |
+| 160 | [Goxel](docs/repositories/goxel.md) | https://github.com/guillaumechereau/goxel | verified |
+| 161 | [OpenSCAD](docs/repositories/openscad.md) | https://github.com/openscad/openscad | verified |
+| 162 | [Meshroom](docs/repositories/meshroom.md) | https://github.com/alicevision/Meshroom | verified |
+| 163 | [SuperSplat](docs/repositories/supersplat.md) | https://github.com/playcanvas/supersplat | verified |
+| 164 | [Material Maker](docs/repositories/material-maker.md) | https://github.com/RodZill4/material-maker | verified |
+| 165 | [model-viewer](docs/repositories/model-viewer.md) | https://github.com/google/model-viewer | verified |
+
+Repeated: [Blockbench](docs/repositories/blockbench.md). See [world building](docs/world-building/README.md).
+
+## Source R: directing article (no new reference)
+
+V16.1. "Directing Fable 5.2: How to Get a Real Film Out of One Prompt", by @0xclayo, 21 November: https://x.com/0xclayo/status/2124125885632590224. The X page was not readable; the teapaw.org mirror of the exact ID was read in full on 2026-11-30. The V16.1 package worked from indexed excerpts.
+
+- **Links already in this catalogue:** [Excalidraw](docs/repositories/excalidraw.md), [tldraw](docs/repositories/tldraw.md), [Penpot](docs/repositories/penpot.md), [Remotion](docs/repositories/remotion.md), [Remotion Skills](docs/repositories/remotion-skills.md), [HyperFrames](docs/repositories/hyperframes.md) and [Blender Skills](docs/repositories/blender-skills.md). Each gains R. The package said the blender-skills mention could not be identified; the page links EL4CTEO/blender-skills, number 66 here.
+- **Named or linked, not counted:** ChromeDevTools/chrome-devtools-mcp (Apache-2.0), bradautomates/claude-video (MIT), emollick/ai-portals (license label NOASSERTION), greensock/gsap-skills, and motion2code, which has no URL on the page (lovisdotio/motion2code matches its description but is unconfirmed).
+- **Author-reported, not reproduced:** the cost and score per effort level, forty loops made, about 100 of 160 seconds found frozen across five review sessions, and the effect of a "finishing work" block.
+- **Ours:** the shot contract, the evidence list and [kit/filmgate](kit/filmgate/README.md). The article's numbers are starting points; see [directing](docs/directing/README.md).
+
+## Source S: added directly (1)
+
+Supplied by the user on 2026-11-30 with the request to analyse, download, include and integrate it.
+
+| # | Reference | Original URL | Verification |
+| --- | --- | --- | --- |
+| 901 | [GLSL Studies](docs/repositories/glsl-studies.md) | https://github.com/gokayfem/glsl-studies | verified |
+
+Read and downloaded at commit 3afb59acf27c (2026-11-30). 366 text files (4.3 MB: every shader, the documentation, the license and the credits) are in [library/glsl-studies](library/glsl-studies/README.md), each checked against its git blob and recorded with its SHA-256. The preview and review images (about 62 MB) are not included. The README counts 327 studies, the numbered files agree, and the GitHub description still says 307. Numbers from 901 keep directly added references apart from the numbers the manual assigns.
+
 ## Source I: optional software-analysis module (18, opt-in)
 
-The V12+ edition branches from V12 and adds one module: 18 GitHub references for software analysis and interoperability, and two methods (REA guided investigations and a clean-room-style spec and oracle loop), from a user-supplied transcript of https://x.com/cabbitar/status/2125997373507944531. The package changed none of the V12 files. The V12+ package numbered these entries 125 to 142; V14+ and V15+ use 132 to 149, and so does this catalogue ([id-migration.json](registry/id-migration.json)).
+The V12+ edition branches from V12 and adds one module: 18 GitHub references for software analysis and interoperability, and two methods (REA guided investigations and a clean-room-style spec and oracle loop), from a user-supplied transcript of https://x.com/cabbitar/status/2125997373507944531. The package changed none of the V12 files. The V12+ package numbered these entries 125 to 142; V14+ to V16.3+ use 132 to 149, and so does this catalogue ([id-migration.json](registry/id-migration.json)).
 
 **Kept apart on purpose.** The references are opt-in: they sit in [registry/optional/software-analysis.json](registry/optional/software-analysis.json) with guides under [docs/optional/software-analysis/](docs/optional/software-analysis/REPOSITORIES.md), the validator forbids any core entry from linking to them, and [TOOL_SELECTION.md](TOOL_SELECTION.md) never offers them. Each guide records the default-branch commit and license inspected on 2026-11-29; none was installed or run.
 
@@ -326,7 +377,7 @@ The V12+ edition branches from V12 and adds one module: 18 GitHub references for
 - Ours: the [module guide](docs/optional/software-analysis/README.md) and its authorization questions, the scope and evidence contracts, workflows [38](docs/workflows/spec-oracle-conformance.md) and [39](docs/workflows/owned-build-diagnostics.md), and [kit/oraclegate](kit/oraclegate/README.md), which replaces the package's single synthetic unit test with a reusable conformance gate.
 - The two curated lists (Awesome AI Reverse Engineering and Awesome Reverse Engineering) are discovery catalogues; nothing they list is counted or vetted.
 
-## Supplementary candidates (10, not from any post)
+## Supplementary candidates (9, not from any post)
 
 Identified during related research. Kept as a separate collection: they are evaluated on their merits and never presented as part of the posts.
 
@@ -339,13 +390,12 @@ Identified during related research. Kept as a separate collection: they are eval
 | [Designlang (design-extract)](docs/repositories/designlang.md) | https://github.com/Manavarya09/designlang | redirected |
 | [Dream Loop](docs/repositories/dream-loop.md) | https://github.com/achimala/dream-loop | verified |
 | [Blender Skills](docs/repositories/blender-skills.md) | https://github.com/EL4CTEO/blender-skills | verified |
-| [TRELLIS.2](docs/repositories/trellis-2.md) | https://github.com/microsoft/TRELLIS.2 | verified |
 | [React Bits](docs/repositories/react-bits.md) | https://github.com/DavidHDev/react-bits | verified |
 | [Awesome Claude Skills](docs/repositories/awesome-claude-skills.md) | https://github.com/ComposioHQ/awesome-claude-skills | verified |
 
 ## Verification method
 
-On 2026-11-26 for the first 53 references, 2026-11-27 for the 22 from sources E and F, 2026-11-28 and 29 for the 7 from G and H, and 2026-11-30 for the 51 from J to P:
+On 2026-11-26 for the first 53 references, 2026-11-27 for the 22 from sources E and F, 2026-11-28 and 29 for the 7 from G and H, and 2026-11-30 for the 51 from J to P the 14 from Q and the 1 from S:
 
 1. Resolved the original URL through the GitHub API, recording the canonical owner and repository and the default branch.
 2. Recorded the head commit of the default branch as the inspected commit. Every documentation link in a guide is pinned to that commit, except a source read at a named release tag (Godot's 4.4-stable changelog), which the validator allows explicitly.
@@ -365,4 +415,4 @@ On 2026-11-26 for the first 53 references, 2026-11-27 for the 22 from sources E 
 | https://github.com/NiazMorshed2007/reanimate | The V7 draft says its GitHub page could not be fetched and confirms the path from the project site. | Unchanged, `verified` | The GitHub API resolves it; the pinned commit has `skills/reanimate/SKILL.md` and an MIT license. |
 | Godot's Jolt claims in the V7 draft | 4.4 introduced Jolt; 4.6 makes it the default. | Confirmed, with a nuance | 4.4-stable CHANGELOG adds Jolt; the pinned ProjectSettings.xml says new projects from 4.6 use Jolt, but the setting's DEFAULT still maps to GodotPhysics3D for older projects or ones made outside the editor. The pinned commit is 4.8 rc. |
 
-All other URLs resolved to themselves. 131 references are `verified`, 1 is `redirected` and 1 (Unreal Engine) is gated by Epic's account linkage and EULA, so no commit is pinned. Corrections to the V8 to V15 manual have [their own page](docs/manual-corrections.md). Where the [V7 draft](AI_CREATIVE_STACK_V7_DRAFT.md) and the registry differ, the registry is correct.
+All other URLs resolved to themselves. 146 references are `verified`, 1 is `redirected` and 1 (Unreal Engine) is gated by Epic's account linkage and EULA, so no commit is pinned. Corrections to the V8 to V16.1 manual have [their own page](docs/manual-corrections.md). Where the [V7 draft](AI_CREATIVE_STACK_V7_DRAFT.md) and the registry differ, the registry is correct.

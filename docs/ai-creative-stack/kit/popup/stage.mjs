@@ -6,6 +6,7 @@ const clamp01 = (v) => Math.min(1, Math.max(0, v));
 export const EASES = {
   linear: (x) => x,
   smooth: (x) => x * x * x * (x * (x * 6 - 15) + 10),
+  sine: (x) => (1 - Math.cos(Math.PI * x)) / 2, // a swing from one end to the other
   inOut: (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2),
   out: (x) => 1 - (1 - x) ** 3,
   // A hand opening a book: quick start, long soft landing.
@@ -33,11 +34,18 @@ export const DEFAULT_FILM = {
 };
 export const filmOf = (spec) => { const f = spec.film || {}; return { ...DEFAULT_FILM, ...f, camera: { ...DEFAULT_FILM.camera, ...(f.camera || {}) } }; };
 
-/** Everything time-dependent at story time t: opening angle in degrees, camera, lamp level. */
+/** Where each hand-pulled tab stands at time t: { id: { dx, dy, deg } } in mm and degrees. */
+export function tabsAt(film, t) {
+  const out = {};
+  for (const [id, q] of Object.entries(film.tabs || {})) out[id] = Object.fromEntries(['dx', 'dy', 'deg'].map((k) => [k, q[k] === undefined ? 0 : track(q[k], t)]));
+  return out;
+}
+
+/** Everything time-dependent at story time t: opening angle in degrees, camera, lamp level, tabs. */
 export function stageAt(spec, t) {
   const f = filmOf(spec);
   const open = (spec.open ?? 180) * clamp01(track(f.open, t));
-  return { t, deg: open, eye: track(f.camera.eye, t), target: track(f.camera.target, t), fov: track(f.camera.fov, t), lamp: clamp01(track(f.lamp, t)), dim: f.dim ? clamp01(track(f.dim, t)) : 1 };
+  return { t, deg: open, eye: track(f.camera.eye, t), target: track(f.camera.target, t), fov: track(f.camera.fov, t), lamp: clamp01(track(f.lamp, t)), dim: f.dim ? clamp01(track(f.dim, t)) : 1, tabs: tabsAt(f, t) };
 }
 
 /** Project a book-frame point (mm, z up) to normalized device coordinates [-1, 1] plus depth. */

@@ -44,7 +44,7 @@ pip install "trimesh[easy]"
 | Primary | Mesh validation |
 | Supporting | 3D authoring |
 
-Skip when you need to model or edit artistically; trimesh measures and converts geometry, it is not an authoring tool. Consider the existing project toolchain. Complementary tools include [blender-mcp](blender-mcp.md), [trellis-2](trellis-2.md), [three-js](three-js.md), [gltf-blender-io](gltf-blender-io.md), [hunyuan3d-2](hunyuan3d-2.md), [taichi](taichi.md), [trellis](trellis.md), [triposg](triposg.md), [triposr](triposr.md).
+Skip when you need to model or edit artistically; trimesh measures and converts geometry, it is not an authoring tool. Consider the existing project toolchain. Complementary tools include [blender-mcp](blender-mcp.md), [trellis-2](trellis-2.md), [three-js](three-js.md), [gltf-blender-io](gltf-blender-io.md), [hunyuan3d-2](hunyuan3d-2.md), [taichi](taichi.md), [trellis](trellis.md), [triposg](triposg.md), [triposr](triposr.md), [openscad](openscad.md).
 
 No native integration is asserted. TRELLIS.2's texturing example loads an existing mesh through trimesh; Blender and Three.js exchange GLB files with it as a file handoff. kit/meshgate uses it to load files and adds the checks it lacks.
 

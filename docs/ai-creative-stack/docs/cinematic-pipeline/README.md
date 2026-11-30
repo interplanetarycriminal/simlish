@@ -8,6 +8,8 @@ This section covers short produced films: launch trailers, explainers, product w
 
 Evidence on this page: the tools' behavior is **documented** from their pinned guides unless marked. The catalogue's own **tested** pieces are the [time contract](../contracts/time-contract.md) fixture, [framecap](../../kit/framecap/README.md) (frame-exact HTML to MP4, including GSAP pages) and the GSAP and Motion seek checks in [fixtures/expressive-motion](../../fixtures/expressive-motion/README.md). The step-by-step workflow is [cinematic promotional video](../workflows/cinematic-video.md).
 
+If the film tells a story, [directing](../directing/README.md) comes before this page: what each shot must change, the [director contract](../../templates/director-contract.json) and what counts as finished. This page then chooses the method, the engine and the delivery.
+
 ## Choose a method
 
 Pick the method from the deliverable. Each one below brings its own direction rules, and most bring their own renderer.
@@ -65,7 +67,7 @@ Each optional step needs a reason written in the shot list.
 
 [FFmpeg](../repositories/ffmpeg.md) is the delivery boundary. Encode numbered frames with an explicit `-framerate`, avoid re-encoding between steps where a stream copy works, and verify every master with ffprobe: codec, size, frame rate, decoded frame count (`-count_frames`) and duration. Build flags decide FFmpeg's license; enabling libx264 makes the build GPL.
 
-Apply the motion and video gate in the [quality gates](../../QUALITY_GATES.md): declared streams present, cuts on beats or words, no audio pops at cuts, captions inside safe areas.
+Apply the motion and video gate in the [quality gates](../../QUALITY_GATES.md): declared streams present, cuts on beats or words, no audio pops at cuts, captions inside safe areas. Measure loudness and true peak on the encoded file, write color tags (FFmpeg adds none by default), and check sync again after any remux; [time and sound](../directing/timebase-and-sound.md) has the measurements.
 
 ## Related pages
 
@@ -74,3 +76,4 @@ Apply the motion and video gate in the [quality gates](../../QUALITY_GATES.md): 
 - [Time contract](../contracts/time-contract.md)
 - [Expressive motion](../expressive-motion/README.md) and [property and clock ownership](../expressive-motion/ownership.md)
 - [Shot list template](../../templates/shot-list.md)
+- [Directing](../directing/README.md) and [workflow 46, directed short](../workflows/directed-short.md)

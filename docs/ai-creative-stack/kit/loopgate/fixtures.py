@@ -154,6 +154,38 @@ def on_twos(n=40):
     return [shown[i // 2] for i in range(n)]
 
 
+def spokes(n=48, period=48, plain=True, stop=None):
+    """A five-spoke wheel: it looks the same every 72 degrees, so its true period is `period` frames."""
+    out, dx, dy = [], _xx - W / 2, _yy - H / 2
+    r, a0 = np.hypot(dx, dy), np.arctan2(dy, dx)
+    bg = np.full(dx.shape + (3,), 200.0) if plain else background()
+    for i in range(n):
+        k = min(i, stop) if stop is not None else i
+        wave = np.cos(5 * (a0 - TAU / 5 * k / period))
+        cov = np.clip(wave * 4 + 0.5, 0, 1) * np.clip((80 - r) / 1.5 + 0.5, 0, 1)
+        m = cov[..., None]
+        out.append(to8(bg * (1 - m) + np.array([40.0, 60.0, 90.0]) * m))
+    return out
+
+
+def blink_at_both_ends(n=48):
+    """Rests, blinks, rests: the opening and the ending repeat the same small gesture, and that is fine."""
+    base = spokes(1)[0].astype(np.float32)
+    shut = [0.0, 0.4, 1.0, 0.4, 0.0] + [0.0] * (n - 10) + [0.0, 0.4, 1.0, 0.4, 0.0]
+    return [np.clip(np.rint(base * (1 - 0.6 * s)), 0, 255).astype(np.uint8) for s in shut]
+
+
+def small_hero(n=48, period=48):
+    """A 14 px five-spoke mark on a plain field: far too small for whole-frame differences."""
+    out, dx, dy = [], _xx - W * 0.3, _yy - H * 0.4
+    r, a0 = np.hypot(dx, dy), np.arctan2(dy, dx)
+    for i in range(n):
+        wave = np.cos(5 * (a0 - TAU / 5 * i / period))
+        m = (np.clip(wave * 4 + 0.5, 0, 1) * np.clip((7 - r) / 1.5 + 0.5, 0, 1))[..., None]
+        out.append(to8(np.full(dx.shape + (3,), 210.0) * (1 - m) + np.array([30.0, 40.0, 60.0]) * m))
+    return out
+
+
 def title_hold(n=40, hold=12):
     return [to8(loop_frame(0))] * hold + [to8(loop_frame(0.5 * (1 - math.cos(math.pi * i / n)))) for i in range(n)]
 

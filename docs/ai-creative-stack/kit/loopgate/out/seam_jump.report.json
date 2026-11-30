@@ -79,6 +79,10 @@
    "local": 3.804114,
    "identical": false
   },
+  "overrun": {
+   "status": "PASS",
+   "detail": "no run of the last frames replays the first ones"
+  },
   "repeats": {
    "status": "PASS",
    "detail": "no repeated frame in 40; smallest step 3.613, median moving step 3.830",

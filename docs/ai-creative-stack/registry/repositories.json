@@ -915,7 +915,8 @@
   "category": "B",
   "source_group": "A",
   "source_associations": [
-   "A"
+   "A",
+   "R"
   ],
   "attribution_status": "Provisional. Sources A and B were recovered from likely matching mirrored posts; the posts themselves were not readable here. The A/B split follows the order of the seed list (simlish README) and catalogue v1.",
   "original_url": "https://github.com/penpot/penpot",
@@ -1317,7 +1318,17 @@
    "papercraft",
    "taichi",
    "trellis",
-   "triposr"
+   "triposr",
+   "arcada",
+   "ez-tree",
+   "glsl-studies",
+   "goxel",
+   "kaykit-city-builder-bits",
+   "kaykit-furniture-bits",
+   "material-maker",
+   "model-viewer",
+   "pascal-editor",
+   "supersplat"
   ],
   "overlapping_tools": [
    "babylonjs",
@@ -1497,7 +1508,8 @@
    "A",
    "B",
    "G",
-   "N"
+   "N",
+   "R"
   ],
   "attribution_status": "Provisional. Sources A and B were recovered from likely matching mirrored posts; the posts themselves were not readable here. The A/B split follows the order of the seed list (simlish README) and catalogue v1.",
   "original_url": "https://github.com/heygen-com/hyperframes",
@@ -1567,7 +1579,8 @@
    "anidoodle",
    "mg-styles-15",
    "papercraft",
-   "rembg"
+   "rembg",
+   "glsl-studies"
   ],
   "overlapping_tools": [
    "remotion",
@@ -2463,7 +2476,8 @@
   "source_associations": [
    "B",
    "G",
-   "N"
+   "N",
+   "R"
   ],
   "attribution_status": "Provisional. Sources A and B were recovered from likely matching mirrored posts; the posts themselves were not readable here. The A/B split follows the order of the seed list (simlish README) and catalogue v1.",
   "original_url": "https://github.com/remotion-dev/remotion",
@@ -2536,7 +2550,8 @@
    "motion-lab",
    "papercraft",
    "rembg",
-   "video-motion-craft"
+   "video-motion-craft",
+   "glsl-studies"
   ],
   "overlapping_tools": [
    "hyperframes",
@@ -3618,10 +3633,12 @@
   "complementary_tools": [
    "blender-skills",
    "three-js",
-   "sam-3d-objects"
+   "sam-3d-objects",
+   "supersplat"
   ],
   "overlapping_tools": [
-   "comfyui-3d-pack"
+   "comfyui-3d-pack",
+   "meshroom"
   ],
   "integration_notes": "Input comes from COLMAP; output is a Gaussian PLY for splat viewers. ComfyUI-3D-Pack has its own separate 3DGS nodes.",
   "conflicts": [
@@ -4725,7 +4742,8 @@
   "category": "I",
   "source_group": "D",
   "source_associations": [
-   "D"
+   "D",
+   "R"
   ],
   "attribution_status": "Listed in the cinematic post (source D, transcript supplied by the user on 2026-11-26); first added to this catalogue on 2026-11-26.",
   "original_url": "https://github.com/remotion-dev/skills",
@@ -4930,7 +4948,10 @@
    "pixelfx",
    "effekseer",
    "gamerig",
-   "gltf-blender-io"
+   "gltf-blender-io",
+   "kaykit-city-builder-bits",
+   "kaykit-furniture-bits",
+   "material-maker"
   ],
   "overlapping_tools": [
    "bevy",
@@ -6028,7 +6049,8 @@
   "category": "J",
   "source_group": "E",
   "source_associations": [
-   "E"
+   "E",
+   "Q"
   ],
   "attribution_status": "Listed in the game-development post (source E, transcript supplied by the user on 2026-11-27).",
   "original_url": "https://github.com/JannisX11/blockbench",
@@ -6111,7 +6133,8 @@
   ],
   "overlapping_tools": [
    "blender-mcp",
-   "blender-skills"
+   "blender-skills",
+   "goxel"
   ],
   "integration_notes": null,
   "conflicts": [
@@ -7956,7 +7979,8 @@
   "category": "H",
   "source_group": "supplementary",
   "source_associations": [
-   "supplementary"
+   "supplementary",
+   "R"
   ],
   "attribution_status": "Not attributable to any source post. Identified during related research.",
   "original_url": "https://github.com/EL4CTEO/blender-skills",
@@ -8096,13 +8120,13 @@
   "id": "trellis-2",
   "name": "TRELLIS.2",
   "num": 67,
-  "category": "H",
-  "source_group": "supplementary",
+  "category": "G",
+  "source_group": "Q",
   "source_associations": [
-   "supplementary",
+   "Q",
    "H"
   ],
-  "attribution_status": "Not attributable to sources A to F; identified during related research. Named in the recovered @0xCodio article (source H) as a generator whose output can have non-manifold geometry and open surfaces, where it keeps its supplementary group and stable number.",
+  "attribution_status": "Supplementary until V16, then promoted: the V16 world-building list (source Q, user-supplied transcript) names it. Also named in the recovered @0xCodio article (source H) as a generator whose output can have non-manifold geometry and open surfaces.",
   "original_url": "https://github.com/microsoft/TRELLIS.2",
   "verified_url": "https://github.com/microsoft/TRELLIS.2",
   "verification_status": "verified",
@@ -9132,10 +9156,13 @@
    "colyseus",
    "blockbench",
    "howler",
-   "reanimate"
+   "reanimate",
+   "ez-tree",
+   "glsl-studies"
   ],
   "overlapping_tools": [
-   "babylonjs"
+   "babylonjs",
+   "model-viewer"
   ],
   "integration_notes": null,
   "conflicts": [
@@ -10119,7 +10146,19 @@
    "triposr",
    "ucupaint",
    "unreal-engine",
-   "uvgami"
+   "uvgami",
+   "blendergis",
+   "blosm",
+   "glsl-studies",
+   "goxel",
+   "kaykit-city-builder-bits",
+   "kaykit-furniture-bits",
+   "material-maker",
+   "meshroom",
+   "model-viewer",
+   "openscad",
+   "pascal-editor",
+   "touchterrain"
   ],
   "overlapping_tools": [],
   "integration_notes": "The production application for this area: it assembles generated meshes, retargeted actions and facial tracks, and renders shots. Blender MCP is a control adapter, not a replacement. The glTF exporter is bundled.",
@@ -14172,7 +14211,10 @@
    "tissue",
    "trellis",
    "ucupaint",
-   "unreal-engine"
+   "unreal-engine",
+   "blendergis",
+   "blosm",
+   "model-viewer"
   ],
   "overlapping_tools": [
    "psk-psa"
@@ -14351,7 +14393,8 @@
   "category": "L",
   "source_group": "G",
   "source_associations": [
-   "G"
+   "G",
+   "R"
   ],
   "attribution_status": "Listed in the V11 user-supplied collection (sketch, scan, style, animate, premiere). Author and original post URL not supplied.",
   "original_url": "https://github.com/tldraw/tldraw",
@@ -15073,7 +15116,8 @@
    "taichi",
    "trellis",
    "triposg",
-   "triposr"
+   "triposr",
+   "openscad"
   ],
   "overlapping_tools": [],
   "integration_notes": "No native integration is asserted. TRELLIS.2's texturing example loads an existing mesh through trimesh; Blender and Three.js exchange GLB files with it as a file handoff. kit/meshgate uses it to load files and adds the checks it lacks.",
@@ -15385,7 +15429,8 @@
   "category": "L",
   "source_group": "N",
   "source_associations": [
-   "N"
+   "N",
+   "R"
   ],
   "attribution_status": "User-supplied transcript of the draw-to-post collection (V13): 15 listed, 7 new, eight already present. The post URL and author were not supplied.",
   "original_url": "https://github.com/excalidraw/excalidraw",
@@ -16264,6 +16309,1851 @@
    "exit_code": "tools/verify-single/layers/l2_pie.py: \"the UE editor process exits 0 even on test failure\"",
    "license": "LICENSE: MIT, Copyright (c) 2026 ramenvr, no scope note.",
    "paper": "arXiv 2609.23142v1 (19 September 2026), abstract and HTML read 2026-11-30."
+  }
+ },
+ {
+  "id": "arcada",
+  "name": "Arcada",
+  "num": 152,
+  "category": "R",
+  "source_group": "Q",
+  "source_associations": [
+   "Q"
+  ],
+  "attribution_status": "User-supplied 16-item transcript of a world-building post (V16): 14 new, two already present (Blockbench, TRELLIS.2). The post URL is not established: V16 gave an ID that V16.1 found belongs to a directing article (source R).",
+  "original_url": "https://github.com/mehanix/arcada",
+  "verified_url": "https://github.com/mehanix/arcada",
+  "verification_status": "verified",
+  "verification_date": "2026-11-30",
+  "inspected_commit": "5565161423322d3ded824e42a0f8e81c4a7343de",
+  "maintenance": {
+   "default_branch": "master",
+   "archived": false,
+   "last_repository_push": "2026-10-14T20:43:34Z"
+  },
+  "tool_type": "Browser floor-plan editor (client plus separate backend)",
+  "language": "TypeScript",
+  "primary_capabilities": [
+   "Architecture",
+   "Level design"
+  ],
+  "secondary_capabilities": [
+   "Prototyping"
+  ],
+  "intended_use": "Use for sketching a dimensioned 2D floor plan (walls, doors, windows, furniture, several floors) in the browser to agree room sizes before any 3D work starts.",
+  "supported_platforms": [
+   "Browser"
+  ],
+  "supported_agents": [
+   "Generic coding agent via project files"
+  ],
+  "execution": "local or hosted",
+  "runtime_requirements": "Node and npm for the React 18 client (react-scripts 5, Pixi.js 6.3, Mantine 4, Zustand 3; package.json). A separate backend repository, arcada-backend (Express with MongoDB, default port 4133), serves the furniture catalog, door and window definitions and furniture images. The README also points to a third-party docker-compose setup. A hosted demo exists at arcada.nicoleta.cc.",
+  "hardware": {
+   "gpu": "unverified",
+   "min_vram_gb": null,
+   "recommended_vram_gb": null,
+   "system_ram_gb": null,
+   "storage": null,
+   "cpu_fallback": "not documented",
+   "training_vs_inference": null,
+   "notes": "No hardware requirements are stated. The editor draws with Pixi.js (WebGL)."
+  },
+  "model": null,
+  "installation": "npm i\nnpm run start   (client)\nnode app.js     (from the arcada-backend repository)\n# or the docker-compose setup the README links",
+  "configuration": "REACT_APP_SERVICE_URI sets the backend address; the client falls back to http://localhost:4133/ (src/api/api-client.tsx). The committed .env sets a different variable, API_URL, that the client code does not read.",
+  "inputs": [
+   "Mouse edits in the browser",
+   "A saved plan file (floor_plan.txt, JSON) to reload"
+  ],
+  "outputs": [
+   "floor_plan.txt: JSON with floors, wall nodes (x, y, id), wall node links and furniture records",
+   "A browser print of the 2D plan"
+  ],
+  "dependencies": [
+   "react 18",
+   "pixi.js 6.3",
+   "zustand",
+   "@mantine/core 4",
+   "arcada-backend (Express, MongoDB)"
+  ],
+  "credentials_required": "None in this repository. The backend is a separate repository that was not read.",
+  "license": "Apache-2.0 (LICENSE at the pinned commit)",
+  "model_license": null,
+  "commercial_use_notes": "Apache-2.0 code. Furniture images come from the backend's catalog, whose asset terms were not read; check them before reusing any sprite. The separate arcada-backend repository is also Apache-2.0 per GitHub metadata and was last pushed 2023-11-09 (not pinned here).",
+  "complementary_tools": [
+   "three-js"
+  ],
+  "overlapping_tools": [
+   "pascal-editor"
+  ],
+  "integration_notes": "Saves are one JSON file, so an adapter can read it. Wall nodes and furniture x and y are Pixi pixels at 100 px per meter; furniture width and height are saved in meters; doors and windows are furniture sprites attached to wall nodes by id. There is no 3D export and no sill or head height, so an adapter must supply every vertical dimension. Proposed, not documented upstream.",
+  "conflicts": [
+   "Skip when you need a 3D model, a standard plan format or any export other than the saved JSON and a browser print: Arcada is a 2D planner.",
+   "Skip when you cannot run its backend: the furniture catalog, door and window data and the sprite images are served by arcada-backend, so a saved plan only resolves against that catalog.",
+   "Skip for new work that needs current dependencies: package.json pins Create React App 5, React 18, Pixi.js 6.3 and Mantine 4."
+  ],
+  "security_notes": [
+   "Runs a React dev server plus a separate Node and MongoDB backend that you must host and secure yourself.",
+   "Loading a plan runs JSON.parse on the file; treat a plan from someone else as untrusted data."
+  ],
+  "privacy_notes": [
+   "The hosted demo is a third-party service: do not enter a real home layout there. What it stores was not read.",
+   "In the client code read, Save downloads a file through the browser (file-saver). What the backend keeps in MongoDB was not read."
+  ],
+  "craft_notes": [
+   "All geometry is in Pixi pixels at 100 px per meter (METER = 100 in constants.ts), with fixed wall thickness of 0.2 m outside and 0.16 m inside. Divide by 100 and treat y as pointing down before using any coordinate.",
+   "Doors and windows are sprites in the furniture list, attached to wall nodes by attachedToLeft and attachedToRight ids, with a texturePath that only the backend catalog can resolve. A plan file is not self-contained and holds no heights.",
+   "Furniture is a top-down image with a width and height in meters and no 3D model, so clearance checks in Arcada are footprint checks only; the measure tool and print are the intended outputs."
+  ],
+  "examples": {
+   "independent": "Draw a 4 m by 3 m room with a door in the south wall and a window in the east wall, add a 2.2 m sofa and a dresser, check the sofa clears the door, and save floor_plan.txt.",
+   "combined": "Proposed handoff: read the saved JSON with a small reviewed adapter that divides pixels by 100, writes a world manifest for kit/worldkit, and let worldkit build and measure the room as a GLB."
+  },
+  "smoke_test": {
+   "status": "not run",
+   "evidence": null
+  },
+  "documentation_sources": [
+   "https://github.com/mehanix/arcada/blob/5565161423322d3ded824e42a0f8e81c4a7343de/README.md",
+   "https://github.com/mehanix/arcada/blob/5565161423322d3ded824e42a0f8e81c4a7343de/package.json",
+   "https://github.com/mehanix/arcada/blob/5565161423322d3ded824e42a0f8e81c4a7343de/src/editor/editor/persistence/IFurnitureSerializable.ts",
+   "https://github.com/mehanix/arcada/blob/5565161423322d3ded824e42a0f8e81c4a7343de/src/editor/editor/constants.ts",
+   "https://github.com/mehanix/arcada/blob/5565161423322d3ded824e42a0f8e81c4a7343de/src/api/api-client.tsx"
+  ],
+  "evidence": {
+   "what_it_is": "\"react & pixi.js interior design software / floor plan creator\" (GitHub description)",
+   "backend": "\"Launch the back-end using `node app.js`.\" (README.md)",
+   "units": "\"how many pixels is a meter\" METER = 100 (src/editor/editor/constants.ts)",
+   "save": "SaveAction writes a Blob and calls saveAs(blob, \"floor_plan.txt\") (src/editor/editor/actions/SaveAction.ts)",
+   "furniture_units": "Furniture.serialize stores width: this.width / METER (src/editor/editor/objects/Furniture.ts)",
+   "license": "Apache License Version 2.0 (LICENSE)"
+  }
+ },
+ {
+  "id": "pascal-editor",
+  "name": "Pascal Editor",
+  "num": 153,
+  "category": "R",
+  "source_group": "Q",
+  "source_associations": [
+   "Q"
+  ],
+  "attribution_status": "User-supplied 16-item transcript of a world-building post (V16): 14 new, two already present (Blockbench, TRELLIS.2). The post URL is not established: V16 gave an ID that V16.1 found belongs to a directing article (source R).",
+  "original_url": "https://github.com/pascalorg/editor",
+  "verified_url": "https://github.com/pascalorg/editor",
+  "verification_status": "verified",
+  "verification_date": "2026-11-30",
+  "inspected_commit": "d1a23f1d2fff6fd1c6ef26c474daf319c82894b5",
+  "maintenance": {
+   "default_branch": "main",
+   "archived": false,
+   "last_repository_push": "2026-11-28T06:46:10Z"
+  },
+  "tool_type": "Browser building editor, CLI and MCP server",
+  "language": "TypeScript",
+  "primary_capabilities": [
+   "Architecture",
+   "3D authoring"
+  ],
+  "secondary_capabilities": [
+   "Level design",
+   "Interchange",
+   "3D orchestration"
+  ],
+  "intended_use": "Use for authoring an editable building (site, levels, walls, slabs, roofs, doors, windows, rooms, furniture) as a flat node graph that an agent can read, edit, verify and save over MCP, with file exports from the browser editor.",
+  "supported_platforms": [
+   "macOS (initial supported release)",
+   "Linux arm64 (one container check)"
+  ],
+  "supported_agents": [
+   "Claude Code (plugin and MCP)",
+   "Codex (plugin and MCP)",
+   "Cursor (plugin and MCP)",
+   "Any MCP client"
+  ],
+  "execution": "local or hosted",
+  "runtime_requirements": "Node.js 22.23.4+ on 22.x, 24.22.1+ on 24.x or 26.12.1+ (Node 23 and 25 unsupported; package.json engines, SETUP.md). Bun 1.3+ to run from source. The viewer is built on the Three.js WebGPU renderer (docs/architecture.md); a fallback is not stated. The CLI downloads a web runtime of about 126 MiB compressed once per version and checks it against a SHA-256 digest in the npm package. Upstream reports macOS and one Linux arm64 container, and says this is not an x86_64 or Windows result.",
+  "hardware": {
+   "gpu": "A WebGPU-capable browser GPU; no VRAM figure stated",
+   "min_vram_gb": null,
+   "recommended_vram_gb": null,
+   "system_ram_gb": null,
+   "storage": "Runtime about 126 MiB compressed per version under ~/.pascal/runtime (old versions kept for rollback); projects in ~/.pascal/data/pascal.db",
+   "cpu_fallback": "not documented",
+   "training_vs_inference": null,
+   "notes": "Upstream states no VRAM or RAM figures."
+  },
+  "model": null,
+  "installation": "npx @pascal-app/cli editor\n# agent access:\nnpm install --global @pascal-app/cli\npascal mcp setup claude    # or: pascal mcp setup codex\n# container:\ndocker run -d -p 3000:3000 -v pascal-data:/data -e PASCAL_ADMIN_PASSWORD=change-me ghcr.io/pascalorg/pascal-editor:latest\n# from source:\nbun install && bun dev   # http://localhost:3002",
+  "configuration": "Optional environment: PORT, PASCAL_PUBLIC_URL, PASCAL_ADMIN_PASSWORD (required on a network host), PASCAL_AUTH=proxy, PASCAL_SCENE_API_TOKEN, PASCAL_DATA_DIR (default ~/.pascal/data), PASCAL_HOME (separate local services) and PASCAL_ALLOWED_ASSET_ORIGINS (https origins scenes may load assets from).",
+  "inputs": [
+   "Mouse edits in the browser",
+   "MCP tool calls from an agent",
+   "A floor plan image or room photo through the vision tools (needs MCP host sampling)",
+   "IFC files through @pascal-app/ifc-converter",
+   "3D scans and 2D guide images as reference layers",
+   "A written design brief"
+  ],
+  "outputs": [
+   "Scene graph JSON (export_json)",
+   "Projects in a local SQLite database",
+   "From the browser export manager: GLB, USDZ, STL, OBJ, IFC, print STL and print 3MF",
+   "Floor plan sheet exports from the editor's floorplan code"
+  ],
+  "dependencies": [
+   "three 0.187",
+   "@react-three/fiber 9",
+   "next 16",
+   "react 19",
+   "zod",
+   "SQLite (local storage)",
+   "bun (development)"
+  ],
+  "credentials_required": "None for local use: no account or API key. The hosted workspace at editor.pascal.app needs an account, browser sign-in or an API key, and some hosted operations such as Architect runs use Pascal credits. A self-hosted instance on a network host needs PASCAL_ADMIN_PASSWORD.",
+  "license": "MIT (Copyright 2026 Pascal Group Inc.); packages/core/LICENSE adds a credit for rock-form adaptations. The Pascal Next demo videos are CC BY 4.0.",
+  "model_license": null,
+  "commercial_use_notes": "Code is MIT. Hosted services at editor.pascal.app are separate and have their own account terms (README FAQ). The bundled item library (145 GLB models under apps/editor/public/items) has no separate license file in the pinned tree, so confirm its terms before shipping scenes that embed those models. Plugins are pinned GitHub dependencies with licenses that were not read. Next demo footage is CC BY 4.0: credit Pascal, link the license, note your edits.",
+  "complementary_tools": [
+   "blender",
+   "three-js"
+  ],
+  "overlapping_tools": [
+   "arcada"
+  ],
+  "integration_notes": "The scene graph is the authority for a building, not an interchange format. The headless MCP server stubs export_glb because wall mitering, slab triangulation, CSG cutouts and roof and stair generation run in React hooks, so geometry exists only in a running browser editor. To get a mesh, use the editor's export manager, or map node data (walls, openings, zones, items) into your own runtime. Use one active agent client per local service.",
+  "conflicts": [
+   "Skip when you need a GLB or IFC from a headless script: the open-source MCP server returns not_implemented for export_glb and derived geometry only exists in the browser.",
+   "Skip the CLI on Windows or x86_64 Linux unless you test it first: upstream reports only macOS and a Linux arm64 container.",
+   "Skip when the target browser has no WebGPU: the viewer is built on the Three.js WebGPU renderer and no fallback is stated.",
+   "Skip when you need a stable contract: the packages are pre-1.0, only the latest version gets security fixes (SECURITY.md), and the changelog records breaking changes such as the wall.assembly layers."
+  ],
+  "security_notes": [
+   "npx @pascal-app/cli editor installs a CLI, downloads a runtime archive and starts background editor and MCP processes on loopback ports; the archive is verified against a SHA-256 digest published in the npm package.",
+   "The MCP tools can edit and save scenes and run authored scripts: add_object takes Three.js modules or Blender bpy modules, and a local MCP can run a Blender binary. Review each module before accepting it.",
+   "The local HTTP runtime shares active scene state across clients. A host on the network needs PASCAL_ADMIN_PASSWORD or a trusted proxy; public embeds are off until a project's Share switch is turned on.",
+   "The Claude Code plugin and pascal mcp setup claude can both register the server; upstream says to keep only one."
+  ],
+  "privacy_notes": [
+   "Local mode keeps projects on your machine and uploads nothing (README). The hosted MCP endpoint works inside your Pascal account and sends scene data to that service.",
+   "The viewer package can resolve item model URLs against the editor.pascal.app CDN (resolveCdnUrl).",
+   "No analytics package appears in apps/editor/package.json; a full audit of network calls was not done."
+  ],
+  "craft_notes": [
+   "Scenes are a flat dictionary of nodes with type-prefixed ids, parentId and children, in meters: Site, Building, Level, then Wall, Slab, Ceiling, Roof, Zone, Scan and Guide, with doors and windows as items hosted on walls. Nodes carry a free metadata field, so keep your own stable ids there.",
+   "A scene saved headless holds data, not meshes. Run verify_scene (schema and practical issues) and check_collisions after every edit, then get geometry from a browser export; treat export_glb not_implemented as unsupported and never claim a file exists.",
+   "Furnishing tools are refused until a design brief is recorded, and an agent is told to build with the catalog or to author objects with a stated reason. Expect the brief step, and keep one agent per local service."
+  ],
+  "examples": {
+   "independent": "Build a one-bedroom flat with a hallway, doors between rooms and a living room window, run verify_scene, and save a checkpoint.",
+   "combined": "Proposed handoff: export the saved scene JSON, read walls, openings and zones into a kit/worldkit manifest keeping Pascal's node ids, and let worldkit build, measure and walk the room outside the editor."
+  },
+  "smoke_test": {
+   "status": "not feasible here",
+   "evidence": "Needs a WebGPU browser session and a running local runtime; nothing was installed or run here."
+  },
+  "documentation_sources": [
+   "https://github.com/pascalorg/editor/blob/d1a23f1d2fff6fd1c6ef26c474daf319c82894b5/README.md",
+   "https://github.com/pascalorg/editor/blob/d1a23f1d2fff6fd1c6ef26c474daf319c82894b5/packages/mcp/README.md",
+   "https://github.com/pascalorg/editor/blob/d1a23f1d2fff6fd1c6ef26c474daf319c82894b5/packages/cli/README.md",
+   "https://github.com/pascalorg/editor/blob/d1a23f1d2fff6fd1c6ef26c474daf319c82894b5/docs/architecture.md",
+   "https://github.com/pascalorg/editor/blob/d1a23f1d2fff6fd1c6ef26c474daf319c82894b5/packages/editor/src/lib/model-export.ts"
+  ],
+  "evidence": {
+   "node": "\"Node.js 22.23.4+ on 22.x, 24.22.1+ on 24.x, or 26.12.1+\" (packages/cli/README.md)",
+   "platform": "\"The initial supported release is macOS.\" (packages/cli/README.md)",
+   "export_glb": "\"`export_glb` returns `not_implemented`.\" (packages/mcp/README.md Limitations)",
+   "export_formats": "ModelExportFormat = 'glb' | 'usdz' | 'stl' | 'obj' | 'ifc' | 'print-stl' | 'print-3mf' (packages/editor/src/lib/model-export.ts)",
+   "renderer": "\"Three.js (WebGPU renderer)\" (docs/architecture.md)",
+   "license": "\"local-first, MIT-licensed building editor\" (README.md)",
+   "hosted": "\"Hosted services at editor.pascal.app are separate from the open-source release\" (README.md FAQ)",
+   "storage": "\"projects stay in `~/.pascal/data/pascal.db`\" (README.md)"
+  }
+ },
+ {
+  "id": "kaykit-furniture-bits",
+  "name": "KayKit Furniture Bits",
+  "num": 154,
+  "category": "R",
+  "source_group": "Q",
+  "source_associations": [
+   "Q"
+  ],
+  "attribution_status": "User-supplied 16-item transcript of a world-building post (V16): 14 new, two already present (Blockbench, TRELLIS.2). The post URL is not established: V16 gave an ID that V16.1 found belongs to a directing article (source R).",
+  "original_url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+  "verified_url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+  "verification_status": "verified",
+  "verification_date": "2026-11-30",
+  "inspected_commit": "96d5930a8dbdb363409bbc2d3341718b00e17c9c",
+  "maintenance": {
+   "default_branch": "main",
+   "archived": false,
+   "last_repository_push": "2023-09-16T10:37:06Z"
+  },
+  "tool_type": "Asset pack (CC0 low-poly furniture)",
+  "language": null,
+  "primary_capabilities": [
+   "Asset library"
+  ],
+  "secondary_capabilities": [
+   "Level design"
+  ],
+  "intended_use": "Use for furnishing stylized low-poly rooms from 53 ready-made models in glTF, FBX and OBJ that share one 1024 by 1024 gradient texture atlas.",
+  "supported_platforms": [
+   "Unity",
+   "Godot",
+   "Unreal Engine",
+   "Roblox",
+   "Any glTF, FBX or OBJ importer"
+  ],
+  "supported_agents": [
+   "Generic coding agent via project files"
+  ],
+  "execution": "local",
+  "runtime_requirements": "None. Files only. The glTF files reference external .bin and PNG files (furniturebits_texture.png), so keep each format folder intact.",
+  "hardware": {
+   "gpu": "not applicable",
+   "min_vram_gb": null,
+   "recommended_vram_gb": null,
+   "system_ram_gb": null,
+   "storage": "About 7 MB of files in the pinned tree",
+   "cpu_fallback": "not applicable",
+   "training_vs_inference": null,
+   "notes": "The 1024 by 1024 atlas can be downsampled to 128 by 128 (README)."
+  },
+  "model": null,
+  "installation": "No installer. Clone or download the repository; the files sit under addons/kaykit_furniture_bits/Assets in folders gltf, fbx, fbx(unity), obj and texture.",
+  "configuration": "No settings. Pick one format folder per project.",
+  "inputs": [
+   "Model files copied into a project"
+  ],
+  "outputs": [
+   "53 models per format: glTF (.gltf plus .bin), FBX (a general and a Unity folder), OBJ (plus .mtl)",
+   "One shared 1024 by 1024 PNG atlas",
+   "Preview images contents.png and sample.png"
+  ],
+  "dependencies": null,
+  "credentials_required": "None.",
+  "license": "CC0 1.0 (LICENSE.txt reads \"Creative Commons Zero, CC0\"). GitHub shows NOASSERTION because LICENSE.txt is a notice, not the standard license text.",
+  "model_license": null,
+  "commercial_use_notes": "CC0: free for personal, educational and commercial projects; credit to Kay Lousberg is requested, not required (LICENSE.txt). The repository holds the free 1.0 pack. The EXTRA and SOURCE versions sold on itch.io add content and are separate; their terms were not read.",
+  "complementary_tools": [
+   "three-js",
+   "blender",
+   "godot"
+  ],
+  "overlapping_tools": [],
+  "integration_notes": "Pivots sit on the floor: couch.gltf spans x -1.5 to 1.5, y 0 to 1.22, z -0.75 to 0.85. The couch would be 3.0 m wide if one unit were a meter, so treat units as arbitrary and scale from one measured reference such as a door or a bed, then record that scale in the manifest.",
+  "conflicts": [
+   "Skip when you need measured real-world furniture or realistic PBR: the pack is stylized low poly with one gradient atlas (metallic 0, roughness 0.5 in couch.gltf).",
+   "Skip when you need moving parts such as opening drawers: the glTF files checked hold one mesh node and no animation.",
+   "Skip when you need doors, windows or walls: the 53 names are furniture, rugs, picture frames, plants, lamps, books and pillows."
+  ],
+  "security_notes": [
+   "Static art files; the repository holds no scripts or installers. It does contain a Patreon.url Internet shortcut under addons/kaykit_furniture_bits, which you do not need to open."
+  ],
+  "privacy_notes": [
+   "No network access or data collection in the files read."
+  ],
+  "craft_notes": [
+   "All 53 models share one 1024 by 1024 gradient atlas, so a whole furnished room can use one material and one texture; the README says it can be downsampled to 128 by 128. Do not rewrite UVs when you rescale.",
+   "The glTF files are split (separate .bin and PNG), not GLB. Copy the gltf folder as a unit, or repack to GLB before loading in a viewer that wants a single file.",
+   "Names carry variants: _A and _B, _wood, _pillows, _decorated (couch and couch_pillows, shelf_B_large and shelf_B_large_decorated). Reference models by name in the manifest so a swap is one string.",
+   "Measured in fixtures/world-tools: no single factor makes the pack human sized. Seats need about 0.9x, the table 0.74x, the bed 0.59 to 0.68x. Choose one look and keep it. The city pack is on a different scale: a chair needs about 0.21x to fit inside a city building."
+  ],
+  "examples": {
+   "independent": "Place a couch, rug, coffee table, floor lamp and two picture frames in a living room scene and render it in Three.js.",
+   "combined": "Proposed handoff: list each prop in a world manifest with the model name, a measured scale and a collider box, load the gltf folder in the runtime and check pivots and floor contact."
+  },
+  "smoke_test": {
+   "status": "passed",
+   "evidence": "fixtures/world-tools: all 53 glTF files at 96d5930 load in three 0.187 on one atlas. The chair seat is 0.499 units high; tables, beds and lamps are oversized for meters."
+  },
+  "documentation_sources": [
+   "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/README.md",
+   "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/LICENSE.txt",
+   "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/gltf/couch.gltf",
+   "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/tree/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets"
+  ],
+  "evidence": {
+   "license": "\"License: (Creative Commons Zero, CC0)\" (LICENSE.txt)",
+   "count": "\"50+ Low poly optimized 3D models\" (README.md); the tree lists 53 .gltf, 53 .obj and 106 .fbx (TREE.txt)",
+   "formats": "\"Included files are .OBJ, .FBX and .GLTF\" (README.md)",
+   "atlas": "\"single gradient atlas texture (1024x1024)\" (README.md)",
+   "extras": "\"By purchasing the extra version you get some additional content\" (README.md)"
+  }
+ },
+ {
+  "id": "kaykit-city-builder-bits",
+  "name": "KayKit City Builder Bits",
+  "num": 155,
+  "category": "R",
+  "source_group": "Q",
+  "source_associations": [
+   "Q"
+  ],
+  "attribution_status": "User-supplied 16-item transcript of a world-building post (V16): 14 new, two already present (Blockbench, TRELLIS.2). The post URL is not established: V16 gave an ID that V16.1 found belongs to a directing article (source R).",
+  "original_url": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+  "verified_url": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+  "verification_status": "verified",
+  "verification_date": "2026-11-30",
+  "inspected_commit": "63976910ca04d16f0fc531b9c614244be8128713",
+  "maintenance": {
+   "default_branch": "main",
+   "archived": false,
+   "last_repository_push": "2023-09-16T10:35:27Z"
+  },
+  "tool_type": "Asset pack (CC0 low-poly city kit)",
+  "language": null,
+  "primary_capabilities": [
+   "Asset library",
+   "Level design"
+  ],
+  "secondary_capabilities": [
+   "Architecture"
+  ],
+  "intended_use": "Use for assembling stylized city blocks from 41 low-poly models (8 buildings with and without a base tile, roads, cars, street furniture) in glTF, FBX and OBJ with one shared 1024 by 1024 atlas.",
+  "supported_platforms": [
+   "Unity",
+   "Godot",
+   "Unreal Engine",
+   "Roblox",
+   "Any glTF, FBX or OBJ importer"
+  ],
+  "supported_agents": [
+   "Generic coding agent via project files"
+  ],
+  "execution": "local",
+  "runtime_requirements": "None. Files only. The glTF files reference external .bin and PNG files (citybits_texture.png), so keep each format folder intact.",
+  "hardware": {
+   "gpu": "not applicable",
+   "min_vram_gb": null,
+   "recommended_vram_gb": null,
+   "system_ram_gb": null,
+   "storage": "About 4.8 MB repository size",
+   "cpu_fallback": "not applicable",
+   "training_vs_inference": null,
+   "notes": "The 1024 by 1024 atlas can be downsampled to 128 by 128 (README)."
+  },
+  "model": null,
+  "installation": "No installer. Clone or download the repository; files sit under addons/kaykit_city_builder_bits/Assets in folders gltf, fbx, fbx(unity), obj and texture.",
+  "configuration": "No settings. Pick one format folder per project.",
+  "inputs": [
+   "Model files copied into a project"
+  ],
+  "outputs": [
+   "41 models in glTF (.gltf plus .bin) and FBX; 61 files in OBJ (41 plus 20 separate car wheel meshes)",
+   "One shared 1024 by 1024 PNG atlas",
+   "Preview images contents.png and sample.png"
+  ],
+  "dependencies": null,
+  "credentials_required": "None.",
+  "license": "CC0 1.0 (LICENSE.txt reads \"Creative Commons Zero, CC0\"). GitHub shows NOASSERTION because LICENSE.txt is a notice, not the standard license text.",
+  "model_license": null,
+  "commercial_use_notes": "CC0: free for personal, educational and commercial projects; credit to Kay Lousberg is requested, not required (LICENSE.txt). The repository holds the free 1.0 pack. The EXTRA and SOURCE versions sold on itch.io add content and are separate; their terms were not read.",
+  "complementary_tools": [
+   "three-js",
+   "blender",
+   "godot"
+  ],
+  "overlapping_tools": [],
+  "integration_notes": "Tiles are 2 by 2 units: base.gltf and road_straight.gltf span x and z -1 to 1 and are 0.1 high, buildings have a 2 by 2 footprint, and the _withoutBase buildings start at y 0.1 so they need a base tile under them. Place on a 2-unit grid and record the unit-to-meter scale you choose.",
+  "conflicts": [
+   "Skip when you need real city data or a road network: the pack has six road pieces and no intersection logic, so a road graph and parcel rules are yours to write.",
+   "Skip when you need walkable interiors or sized-to-scale buildings: buildings are solid stylized blocks and a car is under one third of a road tile's width.",
+   "Skip when you expect 32 models: the README says 32+, and the tree holds 41 per glTF and FBX folder."
+  ],
+  "security_notes": [
+   "Static art files; the repository holds no scripts or installers. It does contain a Patreon.url Internet shortcut under addons/kaykit_city_builder_bits, which you do not need to open."
+  ],
+  "privacy_notes": [
+   "No network access or data collection in the files read."
+  ],
+  "craft_notes": [
+   "The grid is 2 units: road tiles and base tiles are 2 by 2 and 0.1 high with the pivot at the center and floor, so adjacent tiles snap at multiples of 2 with no offset. Traffic lights and street lights have pivots at the pole base, off center.",
+   "In glTF each car is a node with four wheel child nodes, and the OBJ folder repeats the wheels as 20 separate files. The glTF is the better source if you want to spin wheels, and the OBJ count of 61 is not 61 buildings and props.",
+   "Building_X and building_X_withoutBase differ only by the base tile. Use _withoutBase when your parcel already has a ground or road tile, and offset by 0.1 so the building does not sink.",
+   "Measured in fixtures/world-tools: a door is 0.499 units, so the city needs about 4.25x for meters. Car pivots sit 0.061 above the tires, and roads are 0.07 high.",
+   "Measured: GLTFLoader makes one texture per file for the shared atlas. Assign one material for the whole pack. Buildings D to H are 0.007 to 0.02 over the 2 unit module at their cornices."
+  ],
+  "examples": {
+   "independent": "Lay out a 4 by 4 block grid with roads, eight buildings, a few cars and street lights, and render it in Three.js.",
+   "combined": "Proposed handoff: generate the block layout from a road graph and parcel rules, write each placement into a world manifest by model name and grid cell, and instance repeated models in the runtime."
+  },
+  "smoke_test": {
+   "status": "passed",
+   "evidence": "fixtures/world-tools: all 41 glTF files at 6397691 load in three 0.187. The 2 by 2 module is exact to 2.4e-7, a 49-tile city has no seams, and instancing takes 47 draw calls against 161."
+  },
+  "documentation_sources": [
+   "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/README.md",
+   "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/LICENSE.txt",
+   "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/addons/kaykit_city_builder_bits/Assets/gltf/road_straight.gltf",
+   "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/addons/kaykit_city_builder_bits/Assets/gltf/car_sedan.gltf",
+   "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/tree/63976910ca04d16f0fc531b9c614244be8128713/addons/kaykit_city_builder_bits/Assets"
+  ],
+  "evidence": {
+   "license": "\"License: (Creative Commons Zero, CC0)\" (LICENSE.txt)",
+   "count": "\"32+ Low poly optimized 3D models\" (README.md); the tree lists 41 .gltf, 61 .obj and 82 .fbx (TREE.txt)",
+   "formats": "\"Included files are .OBJ, .FBX and .GLTF\" (README.md)",
+   "tile_size": "road_straight POSITION min [-1, 0, -1], max [1, 0.1, 1] (gltf/road_straight.gltf)",
+   "wheels": "car_sedan node has children [0, 1, 2, 3], the four wheel nodes (gltf/car_sedan.gltf)"
+  }
+ },
+ {
+  "id": "blosm",
+  "name": "Blosm",
+  "num": 156,
+  "category": "R",
+  "source_group": "Q",
+  "source_associations": [
+   "Q"
+  ],
+  "attribution_status": "User-supplied 16-item transcript of a world-building post (V16): 14 new, two already present (Blockbench, TRELLIS.2). The post URL is not established: V16 gave an ID that V16.1 found belongs to a directing article (source R).",
+  "original_url": "https://github.com/vvoovv/blosm",
+  "verified_url": "https://github.com/vvoovv/blosm",
+  "verification_status": "verified",
+  "verification_date": "2026-11-30",
+  "inspected_commit": "4fe4e40e3d6494222cd17f771aff08f64c8b9fe0",
+  "maintenance": {
+   "default_branch": "info",
+   "archived": false,
+   "last_repository_push": "2026-11-27T19:54:24Z"
+  },
+  "tool_type": "Blender add-on (geographic importer)",
+  "language": "Python",
+  "primary_capabilities": [
+   "Geodata and terrain",
+   "3D authoring"
+  ],
+  "secondary_capabilities": [
+   "Architecture",
+   "Procedural geometry",
+   "Interchange"
+  ],
+  "intended_use": "Use for importing OpenStreetMap buildings, roads and water, real terrain and Google Photorealistic 3D Tiles into Blender for a bounded area, then simplifying the result into a mesh for a game or film.",
+  "supported_platforms": [
+   "Any platform that runs Blender 4.5 or newer"
+  ],
+  "supported_agents": [
+   "Generic coding agent via project files"
+  ],
+  "execution": "local",
+  "runtime_requirements": "Blender 4.5.0 or newer (blender_manifest.toml on the release branch, add-on version 2.8.2, SPDX GPL-3.0-or-later). The manifest declares network, file and clipboard permissions. The source is on the release branch (07d6963ca81790465167fa07c2f0afe53e0b7550 when read); the pinned default branch info holds only a README.",
+  "hardware": {
+   "gpu": "unverified",
+   "min_vram_gb": null,
+   "recommended_vram_gb": null,
+   "system_ram_gb": null,
+   "storage": null,
+   "cpu_fallback": "not documented",
+   "training_vs_inference": null,
+   "notes": "No hardware requirements are stated. Large imports and many 3D Tiles are limited by Blender memory; the downloader caps a transport at 256 MiB by default (downloads/README.md on the release branch)."
+  },
+  "model": null,
+  "installation": "Per the README, download the base version (free to download, optional payment) or the Pro version (paid) from the Gumroad pages. From source, build the Blender extension from the release branch and install the ZIP with Preferences, Get Extensions, Install from Disk.",
+  "configuration": "Add-on preferences hold a data directory (required for every OSM import), the OSM server (overpass-api.de, private.coffee or VK Maps), a Google Maps API key for direct Google 3D Tiles or a Cesium ion token for the ion route, and ArcGIS and Mapbox tokens for imagery. The scene origin is stored as scene lat and lon and imports use a transverse Mercator projection centered there.",
+  "inputs": [
+   "A bounding box or area of interest (coordinates can be pasted from the clipboard)",
+   "OpenStreetMap data, downloaded or a local file",
+   "GPX tracks",
+   "Terrain at about 30 m resolution",
+   "Google Photorealistic 3D Tiles through a Google key or a Cesium ion token",
+   "ArcGIS or Mapbox imagery (Pro: satellite imagery on terrain)"
+  ],
+  "outputs": [
+   "Blender objects: buildings from footprints with height or floors, roads and paths as curves with a profile, water and forests as polygons, terrain mesh, 3D Tiles meshes",
+   "Pro: textured buildings, forests and single trees, baked tile textures",
+   "A persistent copyright and credits list saved in the .blend"
+  ],
+  "dependencies": [
+   "Blender 4.5+",
+   "Bundled ANTLR runtime and a py3dtiles parser in the repository"
+  ],
+  "credentials_required": "Optional per source: Google Maps API key, Cesium ion token (asset 2275207, assets:read), ArcGIS and Mapbox tokens. The ion token and Google key are visible text in add-on preferences; credentials resolved for an import stay in memory only.",
+  "license": "GPL-3.0-or-later on the release branch (blender_manifest.toml; LICENSE is GPLv3). The pinned default branch has no license file: its README says the source is under GPL, and that Pro customers also get the source under GPL.",
+  "model_license": null,
+  "commercial_use_notes": "The add-on is GPL; the data you import is not. OpenStreetMap, Google 3D Tiles and imagery providers each have their own terms, which survive the add-on's license; see docs/world-building/geodata-and-terrain.md. Base and Pro differ: Pro adds textured buildings, forests and trees, texture baking and satellite imagery on terrain (README). The base version is free to download with optional payment.",
+  "complementary_tools": [
+   "blender",
+   "gltf-blender-io",
+   "ez-tree"
+  ],
+  "overlapping_tools": [
+   "blendergis"
+  ],
+  "integration_notes": "Imports land in Blender around a stored lat and lon origin; keep that pair with the .blend because it is the only georeference. Google 3D Tiles are imported through Blender's glTF importer with a geographic offset and are meant for visualization: see the geodata guide before exporting or caching them. Documentation pinned to the release branch (07d6963...) is cited in this record's evidence, not in documentation_sources, because only the default branch SHA is the fixed inspected commit.",
+  "conflicts": [
+   "Skip when you need a redistributable world: Google 3D Tiles and OSM carry provider terms that survive the add-on's GPL, and Google's Map Tiles policy as read bars storing and deriving geometry from its tiles.",
+   "Skip when you cannot run Blender 4.5 or newer.",
+   "Skip for an invented world: it imports real places; there is no procedural placement of fictional terrain.",
+   "Skip when you expect code in the default branch: it holds only a README, and the source is on the release branch."
+  ],
+  "security_notes": [
+   "The add-on makes network requests to OSM servers, Google 3D Tiles or Cesium ion, and ArcGIS and Mapbox tile servers; the manifest declares network, files and clipboard permissions. Downloads respect Blender's Allow Online Access setting.",
+   "overlay/mapbox.py builds an http tile URL with the access token in the query string.",
+   "Custom setup scripts are loaded as Python modules (util/setup_script.py), so a setup script from someone else runs with Blender's rights.",
+   "Install the ZIP only from the author's page or a build you made from the release branch."
+  ],
+  "privacy_notes": [
+   "Area of interest coordinates, and any key or token you configure, are sent to the selected services. Use project-scoped keys.",
+   "Google tile copyright strings are stored in the .blend, so a shared file carries the place and credits."
+  ],
+  "craft_notes": [
+   "Choose the extent first: 3D Tiles import has area and detail settings plus progressive and joining modes, and a single active import. Start with a few hundred meters and look at the result before widening.",
+   "Buildings use OSM height or floor counts and many roof shapes, and sit on a terrain if one is imported first. Without a terrain they land at height zero.",
+   "Copyright for Google tiles is gathered per import collection and shown in a Copyright panel; it survives save, undo and cancelled imports, so keep it in any credits you ship."
+  ],
+  "examples": {
+   "independent": "Import the OSM buildings and roads of a 500 m square around a chosen point over its terrain, and render a still.",
+   "combined": "Proposed handoff: import a small extent, record the scene lat and lon, simplify and join the meshes, then export a GLB through Blender and check scale and seams with kit/terrainkit and kit/meshgate."
+  },
+  "smoke_test": {
+   "status": "not feasible here",
+   "evidence": "A Blender 4.5+ add-on that needs network services and possibly a paid build; not installed or run here."
+  },
+  "documentation_sources": [
+   "https://github.com/vvoovv/blosm/blob/4fe4e40e3d6494222cd17f771aff08f64c8b9fe0/README.md",
+   "https://github.com/vvoovv/blosm/tree/4fe4e40e3d6494222cd17f771aff08f64c8b9fe0"
+  ],
+  "evidence": {
+   "readme_branch": "\"Source code is in the branch 'release'.\" (GitHub description)",
+   "default_branch_tree": "The pinned tree holds one file, README.md (3826 bytes).",
+   "release_manifest": "release 07d6963: blender_version_min = \"4.5.0\", license = [\"SPDX:GPL-3.0-or-later\"], version 2.8.2 (blender_manifest.toml)",
+   "release_attribution": "release 07d6963: threed_tiles/doc/Attribution.md describes a persistent attribution registry",
+   "release_ion": "release 07d6963: threed_tiles/doc/CesiumIon.md names Cesium ion asset 2275207",
+   "terrain": "\"real world terrain data with resolution about 30 meter\" (README.md)",
+   "pro": "\"Import of forests and single trees as 3D objects\" is listed under Pro (README.md)"
+  }
+ },
+ {
+  "id": "blendergis",
+  "name": "BlenderGIS",
+  "num": 157,
+  "category": "R",
+  "source_group": "Q",
+  "source_associations": [
+   "Q"
+  ],
+  "attribution_status": "User-supplied 16-item transcript of a world-building post (V16): 14 new, two already present (Blockbench, TRELLIS.2). The post URL is not established: V16 gave an ID that V16.1 found belongs to a directing article (source R).",
+  "original_url": "https://github.com/domlysz/BlenderGIS",
+  "verified_url": "https://github.com/domlysz/BlenderGIS",
+  "verification_status": "verified",
+  "verification_date": "2026-11-30",
+  "inspected_commit": "2add45ffec547f419cc77563a7fe976fd6c8f0c4",
+  "maintenance": {
+   "default_branch": "master",
+   "archived": false,
+   "last_repository_push": "2025-12-20T18:19:10Z"
+  },
+  "tool_type": "Blender add-on (GIS bridge)",
+  "language": "Python",
+  "primary_capabilities": [
+   "Geodata and terrain",
+   "3D authoring"
+  ],
+  "secondary_capabilities": [
+   "Spatial reconstruction",
+   "Interchange",
+   "Procedural geometry"
+  ],
+  "intended_use": "Use for importing shapefiles, GeoTIFF DEMs, rasters and OSM data into Blender with a declared CRS and scene origin, building terrain from a DEM, and placing objects on it.",
+  "supported_platforms": [
+   "Any platform that runs a supported Blender"
+  ],
+  "supported_agents": [
+   "Generic coding agent via project files"
+  ],
+  "execution": "local",
+  "runtime_requirements": "Blender 2.83 or newer; __init__.py raises an error on Blender major versions above 5 (add-on version 2.2.14, release tag 2215). The add-on writes a rotating log to ~/.bgis/bgis.log. Optional services: OpenTopography (API key), GMRT, Overpass servers and web map tile services.",
+  "hardware": {
+   "gpu": "unverified",
+   "min_vram_gb": null,
+   "recommended_vram_gb": null,
+   "system_ram_gb": null,
+   "storage": null,
+   "cpu_fallback": "not documented",
+   "training_vs_inference": null,
+   "notes": "No hardware requirements are stated. DEM import has a Step setting and a 'raw' per-pixel mode the UI warns is slow."
+  },
+  "model": null,
+  "installation": "Install the add-on ZIP in Blender's preferences (see the wiki Quick start the README links). Not installed here.",
+  "configuration": "Preferences hold the OpenTopography API key, a MapTiler key, the DEM server (OpenTopography SRTM 30 m or 90 m, or GMRT), the Overpass server and predefined CRS entries. The scene stores CRS, origin in CRS units and a scale denominator (geoscene.py).",
+  "inputs": [
+   "Shapefile, GeoTIFF and other GDAL rasters, ASC grids, OSM XML",
+   "A bounding box taken from the view or the scene",
+   "Web map tiles and SRTM, GMRT or OpenTopography DEM downloads",
+   "Geotagged photos for camera setup"
+  ],
+  "outputs": [
+   "Blender meshes from DEMs (displacement, per-pixel mesh or a point-cloud style raw build), vector layers, OSM buildings and roads, Delaunay terrain",
+   "Georeferenced scene properties",
+   "Shapefile export"
+  ],
+  "dependencies": [
+   "Bundled Tyf, imageio, shapefile and overpy libraries (core/lib, operators/lib)"
+  ],
+  "credentials_required": "An OpenTopography API key (free after registering) for its DEM service; a MapTiler key for MapTiler maps. SRTM and GMRT choices need none stated.",
+  "license": "GPL-3.0 (LICENSE is GPLv3; __init__.py headers say version 3 or any later version).",
+  "model_license": null,
+  "commercial_use_notes": "The add-on is GPL. DEM, imagery and OSM data have separate terms. The built-in basemap list includes Google, Bing, Esri and OSM tile URLs; using those tiles is governed by each provider, not by this license.",
+  "complementary_tools": [
+   "blender",
+   "touchterrain",
+   "gltf-blender-io"
+  ],
+  "overlapping_tools": [
+   "blosm"
+  ],
+  "integration_notes": "The scene origin and CRS are the contract. DEFAULT_CRS tells you EPSG:4326 is not for use as a scene CRS, and EPSG:3857 has high distortions and is not for precision modeling, so pick a local projected metric CRS such as a UTM zone. TouchTerrain's use_geo_coords centered option is documented as working together with BlenderGIS.",
+  "conflicts": [
+   "Skip when your Blender is newer than major version 5: the add-on refuses to load there.",
+   "Skip for a final shipped terrain without checking: DEM import is displacement of a mesh, and heights depend on the grid, the Subsurf setting and nodata filling.",
+   "Skip when you need data beyond SRTM coverage from the default DEM servers: the SRTM options stop at 60 degrees north and 56 degrees south.",
+   "Skip when you cannot send area coordinates to third-party services."
+  ],
+  "security_notes": [
+   "Makes HTTP requests to OpenTopography (API key in the URL), GMRT (plain http), Overpass servers and web map tile servers.",
+   "The basemap definitions include Google and Bing tile URLs with a referer header set to the provider's site; treat them as a provider-terms risk, not a feature to rely on.",
+   "Writes a log file under your home directory and replaces sys.excepthook globally (__init__.py)."
+  ],
+  "privacy_notes": [
+   "Bounding boxes of your area go to the DEM, OSM and tile services you choose. The OpenTopography key travels in the request URL and appears in debug logs."
+  ],
+  "craft_notes": [
+   "Set the scene CRS to a local projected metric CRS before any import. The preferences label EPSG:4326 'DO NOT USE AS SCENE CRS', and degrees are not meters.",
+   "The default DEM servers are SRTM through OpenTopography and GMRT; SRTM is refused above 60 degrees north and below 56 degrees south, and OpenTopography needs a key since 2022 (README).",
+   "Import DEM as displacement for a clean grid, or raw mode for exact pixel heights on small areas; enable Fill nodata for DEMs with holes, and use Step to thin large rasters."
+  ],
+  "examples": {
+   "independent": "Set a UTM scene CRS, fetch a 3 km SRTM tile around a peak, build a terrain mesh and drop a few objects onto it.",
+   "combined": "Proposed handoff: build the terrain here, record the CRS and origin, export tiles through Blender's glTF exporter, and check seam heights and units with kit/terrainkit before the runtime loads them."
+  },
+  "smoke_test": {
+   "status": "not feasible here",
+   "evidence": "Needs Blender, an OpenTopography key and live services; not run here."
+  },
+  "documentation_sources": [
+   "https://github.com/domlysz/BlenderGIS/blob/2add45ffec547f419cc77563a7fe976fd6c8f0c4/README.md",
+   "https://github.com/domlysz/BlenderGIS/blob/2add45ffec547f419cc77563a7fe976fd6c8f0c4/__init__.py",
+   "https://github.com/domlysz/BlenderGIS/blob/2add45ffec547f419cc77563a7fe976fd6c8f0c4/prefs.py",
+   "https://github.com/domlysz/BlenderGIS/blob/2add45ffec547f419cc77563a7fe976fd6c8f0c4/operators/io_get_dem.py",
+   "https://github.com/domlysz/BlenderGIS/blob/2add45ffec547f419cc77563a7fe976fd6c8f0c4/geoscene.py"
+  ],
+  "evidence": {
+   "blender": "'blender': (2, 83, 0) and a version check that rejects major version above 5 (__init__.py)",
+   "api_key": "\"the OpenTopography web service requires an API key\" (README.md)",
+   "crs_warning": "'DO NOT USE AS SCENE CRS' for EPSG:4326 (prefs.py DEFAULT_CRS)",
+   "srtm_limits": "\"SRTM is not available beyond 60 degrees north\" (operators/io_get_dem.py)",
+   "dem_modes": "importMode items include 'DEM as displacement texture' and 'DEM raw data build [slow]' (operators/io_import_georaster.py)",
+   "license": "GNU GENERAL PUBLIC LICENSE Version 3 (LICENSE)"
+  }
+ },
+ {
+  "id": "touchterrain",
+  "name": "TouchTerrain",
+  "num": 158,
+  "category": "R",
+  "source_group": "Q",
+  "source_associations": [
+   "Q"
+  ],
+  "attribution_status": "User-supplied 16-item transcript of a world-building post (V16): 14 new, two already present (Blockbench, TRELLIS.2). The post URL is not established: V16 gave an ID that V16.1 found belongs to a directing article (source R).",
+  "original_url": "https://github.com/ChHarding/TouchTerrain_for_CAGEO",
+  "verified_url": "https://github.com/ChHarding/TouchTerrain_for_CAGEO",
+  "verification_status": "verified",
+  "verification_date": "2026-11-30",
+  "inspected_commit": "cf97353eca649cae8862c50830940f28dccec504",
+  "maintenance": {
+   "default_branch": "main",
+   "archived": false,
+   "last_repository_push": "2026-11-11T20:50:14Z"
+  },
+  "tool_type": "Python library, notebooks and web app (DEM to printable terrain)",
+  "language": "Python",
+  "primary_capabilities": [
+   "Geodata and terrain",
+   "Procedural geometry"
+  ],
+  "secondary_capabilities": [
+   "Interchange",
+   "Mesh validation"
+  ],
+  "intended_use": "Use for turning a DEM (a local GeoTIFF or an Earth Engine download) into scaled, tiled STL or OBJ terrain models with a declared base thickness, vertical scale and a processing log for 3D printing.",
+  "supported_platforms": [
+   "Windows",
+   "Linux",
+   "macOS",
+   "Colab and Binder notebooks",
+   "Docker image"
+  ],
+  "supported_agents": [
+   "Generic coding agent via project files"
+  ],
+  "execution": "local or hosted",
+  "runtime_requirements": "Python 3.8 or newer (setup.py), GDAL 3.2.1 to 3.9.3 (requirements.txt; the file notes it is hard to install on Windows), earthengine-api, numpy, scipy, Pillow, Flask and others. Earth Engine data needs a Google account and authentication; a local DEM does not. Version 3.6 at the pinned commit.",
+  "hardware": {
+   "gpu": "unverified",
+   "min_vram_gb": null,
+   "recommended_vram_gb": null,
+   "system_ram_gb": null,
+   "storage": null,
+   "cpu_fallback": "not documented",
+   "training_vs_inference": null,
+   "notes": "No GPU use. Processing is CPU with a cell limit; the web app has a server quota, and standalone mode avoids it. Earth Engine limits requests to about 10 megapixels."
+  },
+  "model": null,
+  "installation": "pip install from setup.py or requirements.txt (GDAL is hard to build), or use the author's Docker image or the Colab notebook. Run: python TouchTerrain_standalone.py config.json",
+  "configuration": "A JSON or Python dict: DEM_name, bllat, bllon, trlat, trlon, importedDEM (local file), tilewidth (mm) or tilewidth_scale, ntilesx, ntilesy, printres (mm, nozzle size), basethick (mm), zscale, fileformat (STLb, STLa, obj, GeoTiff), projection (EPSG), use_geo_coords, fill_holes, ignore_leq, no_bottom, clean_diags, smooth_borders, tile_centered.",
+  "inputs": [
+   "A local GDAL-readable raster (importedDEM)",
+   "A lat and lon extent for an Earth Engine DEM",
+   "An optional KML or GeoJSON polygon mask",
+   "Optional GPX tracks and mask images"
+  ],
+  "outputs": [
+   "A zip with one STL (binary or ASCII) or OBJ file per tile",
+   "A GeoTIFF of the raster used (all formats), or GeoTIFF only",
+   "A log file with the processing steps"
+  ],
+  "dependencies": [
+   "gdal",
+   "earthengine-api",
+   "numpy",
+   "scipy",
+   "Pillow",
+   "Flask (server)"
+  ],
+  "credentials_required": "A Google Earth Engine account and authentication for online DEMs; none for a local DEM. The authentication guide says the author is unsure whether non-research use is allowed.",
+  "license": "GPL-3.0 (the LICENSE file is a two-line statement that the project falls under GPL v3, without the full text or an 'or later' clause).",
+  "model_license": null,
+  "commercial_use_notes": "The code is GPL-3.0. Earth Engine is a separate service: Google's terms as read on 2026-11-30 limit use to non-commercial or government research unless you pay under commercial terms, and third-party dataset licenses can add conditions. The author's guide says only that he thinks Earth Engine access works for private and research use. Models made from a local DEM follow that DEM's license.",
+  "complementary_tools": [
+   "blendergis",
+   "openscad",
+   "blender"
+  ],
+  "overlapping_tools": [],
+  "integration_notes": "x and y are millimeters on the build plate by default; use_geo_coords 'UTM' gives meter UTM coordinates and 'centered' puts the UTM origin at the center for use with BlenderGIS. STL and OBJ carry no units or CRS, so keep the JSON config and the log beside the mesh. zscale is vertical exaggeration versus horizontal units.",
+  "conflicts": [
+   "Skip for game or film terrain: it is print-oriented, produces tiled solids with a base and flat bottom, and has no LOD or runtime terrain format.",
+   "Skip when you cannot install GDAL or use the Docker or Colab route.",
+   "Skip when you need a guarantee of watertight output: the README names clean_diags to remove cases that give non-manifold edges and claims no watertight result, so check in a slicer."
+  ],
+  "security_notes": [
+   "Earth Engine mode sends your extent to Google services and stores authentication tokens locally. The author's guide has you create a cloud project and grant read access.",
+   "The server version runs a Flask app and downloads zips; do not expose it without review. polyURL fetches a KML from a public URL you give."
+  ],
+  "privacy_notes": [
+   "Online DEM requests send the bounding box to Earth Engine; local DEM mode keeps data local. The hosted web app at touchterrain.org is a third-party server."
+  ],
+  "craft_notes": [
+   "printres is meters per cell in print terms: set it near the nozzle width (about 0.4 mm). With tilewidth 80 mm and printres 0.4 you get about 200 cells across, so source DEM resolution below that is wasted.",
+   "basethick counts down from the lowest elevation of the whole model, and min_elev, zscale, sqrt and the lower_leq options reshape heights. Declare zscale next to any picture or print, because exaggeration changes how a mountain reads.",
+   "With tile_centered false, tiles share one coordinate frame and fit together in a viewer; true centers each tile for printing alone. NoData cells in a local DEM are left out, giving organic outlines; smooth_borders trims them but should be false when areas are printed side by side."
+  ],
+  "examples": {
+   "independent": "Take a local GeoTIFF of a valley, set an 80 mm tile width, 0.4 mm printres, 1 mm base and zscale 1.5, and write binary STL tiles with the log.",
+   "combined": "Proposed handoff: run a local DEM through TouchTerrain with a declared zscale, then check dimensions, base, watertightness and tile joins with kit/meshgate and a slicer before any print."
+  },
+  "smoke_test": {
+   "status": "not feasible here",
+   "evidence": "Needs GDAL and, for online DEMs, an Earth Engine account; not run here."
+  },
+  "documentation_sources": [
+   "https://github.com/ChHarding/TouchTerrain_for_CAGEO/blob/cf97353eca649cae8862c50830940f28dccec504/ReadMe.md",
+   "https://github.com/ChHarding/TouchTerrain_for_CAGEO/blob/cf97353eca649cae8862c50830940f28dccec504/requirements.txt",
+   "https://github.com/ChHarding/TouchTerrain_for_CAGEO/blob/cf97353eca649cae8862c50830940f28dccec504/setup.py",
+   "https://github.com/ChHarding/TouchTerrain_for_CAGEO/blob/cf97353eca649cae8862c50830940f28dccec504/EarthEngine_authentication_guide.md",
+   "https://github.com/ChHarding/TouchTerrain_for_CAGEO/blob/cf97353eca649cae8862c50830940f28dccec504/LICENSE"
+  ],
+  "evidence": {
+   "what_it_is": "\"converts digital elevation data into digital model files (STL or OBJ) suitable for 3D printing\" (ReadMe.md)",
+   "local_dem": "importedDEM \"is used as DEM\" and Earth Engine is not needed for local rasters (ReadMe.md)",
+   "formats": "fileformat: obj, STLa, STLb, GeoTiff (ReadMe.md)",
+   "units": "\"x/y coordinates are in mm and refer to the buildplate\" (ReadMe.md use_geo_coords)",
+   "manifold": "clean_diags removes cases \"that lead to nonmanifold models\" (ReadMe.md)",
+   "license": "\"This project falls under GPL (v3) license rules.\" (LICENSE)"
+  }
+ },
+ {
+  "id": "ez-tree",
+  "name": "EZ-Tree",
+  "num": 159,
+  "category": "R",
+  "source_group": "Q",
+  "source_associations": [
+   "Q"
+  ],
+  "attribution_status": "User-supplied 16-item transcript of a world-building post (V16): 14 new, two already present (Blockbench, TRELLIS.2). The post URL is not established: V16 gave an ID that V16.1 found belongs to a directing article (source R).",
+  "original_url": "https://github.com/dgreenheck/ez-tree",
+  "verified_url": "https://github.com/dgreenheck/ez-tree",
+  "verification_status": "verified",
+  "verification_date": "2026-11-30",
+  "inspected_commit": "dcf309bd86bd521083d9c70f01f2de45fdc7c457",
+  "maintenance": {
+   "default_branch": "main",
+   "archived": false,
+   "last_repository_push": "2026-07-16T19:53:01Z"
+  },
+  "tool_type": "JavaScript library and browser app (procedural trees for Three.js)",
+  "language": "JavaScript",
+  "primary_capabilities": [
+   "Procedural geometry",
+   "3D rendering"
+  ],
+  "secondary_capabilities": [
+   "Level design",
+   "Asset library"
+  ],
+  "intended_use": "Use for generating seeded procedural trees and bushes as Three.js meshes with levels of detail, tuning them in the browser app, and exporting a GLB or PNG.",
+  "supported_platforms": [
+   "Browser",
+   "Node (library)"
+  ],
+  "supported_agents": [
+   "Generic coding agent via project files"
+  ],
+  "execution": "local",
+  "runtime_requirements": "Three.js 0.167 or newer as a peer dependency (package.json). Published on npm as @dgreenheck/ez-tree, latest 1.1.0. The generateLODs and createGeometry functions are documented in the README and the 2.0.0 changelog entry at the pinned commit, while package.json still says 1.1.0 and 1.1.0 is the latest release.",
+  "hardware": {
+   "gpu": "unverified",
+   "min_vram_gb": null,
+   "recommended_vram_gb": null,
+   "system_ram_gb": null,
+   "storage": null,
+   "cpu_fallback": "not documented",
+   "training_vs_inference": null,
+   "notes": "No hardware requirements are stated. The app shows live triangle and vertex counts."
+  },
+  "model": null,
+  "installation": "npm i @dgreenheck/ez-tree\n# app from source:\nnpm install && npm run app",
+  "configuration": "new Tree(); tree.options.seed, trunk, branch, leaves and bark settings; tree.loadPreset(name) (ash, aspen, oak, pine, bushes, trellis); tree.generate() or tree.generateLODs(levels); caller-supplied textures go in options.bark.maps and options.leaves.map.",
+  "inputs": [
+   "An options object or preset name",
+   "A numeric seed",
+   "Optional THREE.Texture instances for bark and leaves"
+  ],
+  "outputs": [
+   "A Three.js group with branch and leaf meshes (and a THREE.LOD when generateLODs is used)",
+   "From the app only: tree.glb, a ZIP of one GLB per LOD, and tree.png"
+  ],
+  "dependencies": [
+   "three >= 0.167 (peer)"
+  ],
+  "credentials_required": "None.",
+  "license": "MIT (Copyright 2024 Daniel Greenheck). Bark textures in the demo app are CC0 from ambientCG, stored with Git LFS; leaf textures are under the project's own license (src/app/public/textures/LICENSE.md).",
+  "model_license": null,
+  "commercial_use_notes": "Code MIT. The demo app's bark textures are CC0 and its leaf textures follow the project license. The library itself bundles no textures since the 2.0.0 changelog entry, so your own textures carry your own terms. In the pinned tree the texture files are Git LFS pointers (about 131 bytes), so a plain clone without LFS has no images.",
+  "complementary_tools": [
+   "three-js",
+   "react-three-fiber",
+   "blosm"
+  ],
+  "overlapping_tools": [],
+  "integration_notes": "Generation is split into a seeded skeleton pass and a meshing pass; the changelog says output for a seed is bit-identical to before the split. rng.js is a small multiply-with-carry generator seeded from options.seed and tree.js has no Math.random call, so the same seed and options give the same tree. GLB export lives in the demo app (src/app/ui.js, three's GLTFExporter), not in the library; if you generate LODs, exporting the tree includes every level.",
+  "conflicts": [
+   "Skip when you need low-poly stylized trees that match a flat-shaded kit: these are textured bark and alpha leaf cards with PBR materials.",
+   "Skip when you need a forest in one draw call by default: each tree is its own mesh pair, and instancing or LOD handling is yours to build (createGeometry returns raw geometry for that).",
+   "Skip when you expect LOD functions from npm: npm's latest release and the newest tag are 1.1.0 (checked 2026-11-30). The changelog dates a 2.0.0 entry with the LOD API 2026-07-16, but no 2.0.0 tag or package was published and package.json at the pinned commit still says 1.1.0. Pin the commit to use it.",
+   "Skip when you need bundled textures from the pinned commit: it ships none, and a CDN serves its demo texture paths as Git LFS pointer text (npm 1.1.0 embeds five maps)."
+  ],
+  "security_notes": [
+   "A browser library with no install scripts of its own; the app build uses Vite and an optional Dockerfile. The demo app plays an ambience.mp3 and loads fonts from its own folder."
+  ],
+  "privacy_notes": [
+   "No network calls were found in the library files read. The hosted app at eztree.dev is a third-party site."
+  ],
+  "craft_notes": [
+   "Seeds are deterministic: record seed, preset and every option change in the manifest and regenerate rather than storing meshes. Call generate() after every option change.",
+   "generateLODs builds all levels from one skeleton so the silhouette stays the same: the defaults switch at 100 and 250 units with about 40 percent and 20 percent of the triangles. All levels share one bark and one leaf material, so wind animates every level.",
+   "Leaf canopies are alpha cards, so canopy overdraw is the cost to test in a forest; the LOD levels enlarge and thin leaves (leafStride and leafScale) to hold coverage.",
+   "Measured in fixtures/world-tools: store preset JSON, seed and build together. The same preset and seed give different trees in npm 1.1.0 and at the pinned commit (Oak Small 44.7 and 50.9 units tall).",
+   "Measured: the leaf shader drops instanceMatrix, so instanced canopies stack on one spot. Adding \"#ifdef USE_INSTANCING mvPosition = instanceMatrix * mvPosition; #endif\" before the modelViewMatrix line in onBeforeCompile fixes it with 0 differing pixels.",
+   "Measured: update(t) does nothing until the leaf shader has compiled. Render once, set the time, then keep the next frame, and repeat after every generate().",
+   "Measured: indices are always 16-bit, so a tree with more than 65,535 leaf vertices is corrupted silently. One unit is not one meter: about 0.31 gives a 20 m oak.",
+   "Measured: GLB export works with three's GLTFExporter on the tree group, before the first render. Wind is a shader, so no clip is exported."
+  ],
+  "examples": {
+   "independent": "Generate an Oak Medium with seed 12345, preview it with wind, and export tree.glb from the app.",
+   "combined": "Proposed handoff: store preset, seed and options in a world manifest, generate trees at runtime with kit/treeforge or this library, and check the same seed gives the same triangle count and bounds twice."
+  },
+  "smoke_test": {
+   "status": "passed",
+   "evidence": "fixtures/world-tools: npm 1.1.0 (SHA-256 checked) and the pinned commit dcf309b (built by esm.sh) in headless Chrome 158. Seeds are byte-identical on repeat and in a fresh browser; all 16 presets match triangle counts derived from their parameters; the GLB round trip is exact; wind follows update(t). Instanced leaves collapse onto one spot without a one-line shader fix."
+  },
+  "documentation_sources": [
+   "https://github.com/dgreenheck/ez-tree/blob/dcf309bd86bd521083d9c70f01f2de45fdc7c457/README.md",
+   "https://github.com/dgreenheck/ez-tree/blob/dcf309bd86bd521083d9c70f01f2de45fdc7c457/CHANGELOG.md",
+   "https://github.com/dgreenheck/ez-tree/blob/dcf309bd86bd521083d9c70f01f2de45fdc7c457/package.json",
+   "https://github.com/dgreenheck/ez-tree/blob/dcf309bd86bd521083d9c70f01f2de45fdc7c457/src/lib/rng.js",
+   "https://github.com/dgreenheck/ez-tree/blob/dcf309bd86bd521083d9c70f01f2de45fdc7c457/src/app/public/textures/LICENSE.md"
+  ],
+  "evidence": {
+   "seed": "\"Sets the initial value for random generation, ensuring consistent tree generation\" (README.md)",
+   "determinism": "\"Output for a given seed is bit-identical to before\" (CHANGELOG.md 2.0.0)",
+   "glb": "exporter.parse(tree, resolve, reject, { binary: true }) downloads tree.glb (src/app/ui.js)",
+   "npm": "npm view @dgreenheck/ez-tree: version 1.1.0, license MIT (checked 2026-11-30)",
+   "textures": "\"released under the Creative Commons CC0 1.0 Universal license\" for bark (src/app/public/textures/LICENSE.md)",
+   "lfs": ".gitattributes sends textures/**/*.jpg and *.png through git lfs"
+  }
+ },
+ {
+  "id": "goxel",
+  "name": "Goxel",
+  "num": 160,
+  "category": "R",
+  "source_group": "Q",
+  "source_associations": [
+   "Q"
+  ],
+  "attribution_status": "User-supplied 16-item transcript of a world-building post (V16): 14 new, two already present (Blockbench, TRELLIS.2). The post URL is not established: V16 gave an ID that V16.1 found belongs to a directing article (source R).",
+  "original_url": "https://github.com/guillaumechereau/goxel",
+  "verified_url": "https://github.com/guillaumechereau/goxel",
+  "verification_status": "verified",
+  "verification_date": "2026-11-30",
+  "inspected_commit": "33be5c8ed826105ab35746f893065e9ef00d3134",
+  "maintenance": {
+   "default_branch": "master",
+   "archived": false,
+   "last_repository_push": "2026-07-26T03:18:33Z"
+  },
+  "tool_type": "Desktop voxel editor",
+  "language": "C",
+  "primary_capabilities": [
+   "3D authoring"
+  ],
+  "secondary_capabilities": [
+   "Asset library",
+   "Interchange"
+  ],
+  "intended_use": "Use for painting stylized voxel models and small scene details by hand, then exporting glTF or GLB, OBJ, PLY, MagicaVoxel, Qubicle or PNG slices.",
+  "supported_platforms": [
+   "Linux",
+   "BSD",
+   "Windows",
+   "macOS",
+   "iOS (App Store)",
+   "Android (Play Store)"
+  ],
+  "supported_agents": [
+   "Generic coding agent via project files"
+  ],
+  "execution": "local",
+  "runtime_requirements": "Prebuilt binaries from the releases page, or scons from source (README). The C99 code, which uses GNU extensions, does not compile with MSVC; on Windows build with msys2. Version 0.15.1 at the pinned commit (latest release v0.15.1, 2024-07-28).",
+  "hardware": {
+   "gpu": "unverified",
+   "min_vram_gb": null,
+   "recommended_vram_gb": null,
+   "system_ram_gb": null,
+   "storage": null,
+   "cpu_fallback": "not documented",
+   "training_vs_inference": null,
+   "notes": "No hardware requirements are stated. The README lists 24-bit color, layers, marching-cubes rendering and ray tracing."
+  },
+  "model": null,
+  "installation": "Download a release, or: make release (Linux needs scons, pkg-config, libglfw3-dev, libgtk-3-dev; Windows needs msys2 with mingw packages).",
+  "configuration": "Per-format export dialogs. glTF export has a simplify option and builds one palette texture; navigation mouse buttons are configurable (0.15.1).",
+  "inputs": [
+   "Mouse painting with tools, layers and selections",
+   "Import of MagicaVoxel .vox, Qubicle .qb and .qbcl, .gox, OBJ (voxelized), Luanti .mts, .vxl and text files"
+  ],
+  "outputs": [
+   "glTF (.gltf) and glTF binary (.glb), OBJ, PLY, MagicaVoxel .vox, Qubicle, .gox, PNG, PNG slices, POV-Ray, plain text (X Y Z RRGGBB)"
+  ],
+  "dependencies": [
+   "glfw",
+   "gtk3 (Linux)",
+   "scons (build)"
+  ],
+  "credentials_required": "None.",
+  "license": "GPL-3.0 (COPYING is GPLv3; README: a commercial license is available on request).",
+  "model_license": null,
+  "commercial_use_notes": "The program is GPL-3.0; models you make are yours in the usual way for editor output, but the README does not say so, so confirm if it matters. The author offers a separate commercial license for using the code. Contributors sign a CLA so a mobile build can use another license.",
+  "complementary_tools": [
+   "blender",
+   "three-js"
+  ],
+  "overlapping_tools": [
+   "blockbench"
+  ],
+  "integration_notes": "Voxel data is not a mesh with collision. The glTF exporter meshes voxels (with an optional simplify step) and stores colors in a power-of-two palette texture, so a game collider and the grid size (voxel pitch and origin) must be recorded in the manifest. The README export list is stale: it names obj, ply, png, magica voxel and qubicle but the code registers gltf and glb as well.",
+  "conflicts": [
+   "Skip when you need smooth surfaces, UV-unwrapped textures or rigging: voxel meshes are blocky with palette colors.",
+   "Skip when you need voxel collision or a voxel-aware runtime: only meshes and voxel files are exported, with no collider.",
+   "Skip when you need the C build on MSVC: it is not supported."
+  ],
+  "security_notes": [
+   "Desktop application that reads and writes model files; an import of a voxel file from an unknown source is parsed by C code, so keep it up to date and open untrusted files in a disposable session.",
+   "Has very basic scripting support (changelog 0.12.0); do not run scripts you did not read."
+  ],
+  "privacy_notes": [
+   "No network use was found in the files read. Mobile builds go through app stores."
+  ],
+  "craft_notes": [
+   "Choose the voxel pitch before painting and write it down: export has no unit, so 16 voxels might mean 16 cm or 1.6 m only in your manifest.",
+   "Export to GLB for a runtime, and turn on simplify to cut triangles; all colors share one palette image sized to the next power of two (minimum 16).",
+   "Use .vox or .gox as the editable source and treat the GLB as a build output; re-export after every edit rather than hand-editing the mesh."
+  ],
+  "examples": {
+   "independent": "Paint a 32 by 32 voxel castle wall with a doorway and export castle.glb with simplify on.",
+   "combined": "Proposed handoff: keep the .gox source, export GLB, record voxel pitch and origin in the manifest, and add a hand-made box collider in the runtime."
+  },
+  "smoke_test": {
+   "status": "not run",
+   "evidence": null
+  },
+  "documentation_sources": [
+   "https://github.com/guillaumechereau/goxel/blob/33be5c8ed826105ab35746f893065e9ef00d3134/README.md",
+   "https://github.com/guillaumechereau/goxel/blob/33be5c8ed826105ab35746f893065e9ef00d3134/CHANGELOG.md",
+   "https://github.com/guillaumechereau/goxel/blob/33be5c8ed826105ab35746f893065e9ef00d3134/COPYING",
+   "https://github.com/guillaumechereau/goxel/blob/33be5c8ed826105ab35746f893065e9ef00d3134/src/formats/gltf.c",
+   "https://github.com/guillaumechereau/goxel/blob/33be5c8ed826105ab35746f893065e9ef00d3134/src/formats/wavefront.c"
+  ],
+  "evidence": {
+   "what_it_is": "\"create voxel graphics (3D images formed of cubes)\" (README.md)",
+   "readme_exports": "\"Export to obj, pyl, png, magica voxel, qubicle.\" (README.md Features)",
+   "gltf": "FILE_FORMAT_REGISTER(glb, .exts = {\"*.glb\"}, .export_func = export_as_glb) (src/formats/gltf.c)",
+   "license": "\"Goxel is released under the GNU GPL3\" (README.md Licence section)",
+   "release": "\"## [0.15.1] - 2024-07-28\" (CHANGELOG.md)"
+  }
+ },
+ {
+  "id": "openscad",
+  "name": "OpenSCAD",
+  "num": 161,
+  "category": "E",
+  "source_group": "Q",
+  "source_associations": [
+   "Q"
+  ],
+  "attribution_status": "User-supplied 16-item transcript of a world-building post (V16): 14 new, two already present (Blockbench, TRELLIS.2). The post URL is not established: V16 gave an ID that V16.1 found belongs to a directing article (source R).",
+  "original_url": "https://github.com/openscad/openscad",
+  "verified_url": "https://github.com/openscad/openscad",
+  "verification_status": "verified",
+  "verification_date": "2026-11-30",
+  "inspected_commit": "edbc49b3e4ada43b4cb7762b43e233d30cf870c2",
+  "maintenance": {
+   "default_branch": "master",
+   "archived": false,
+   "last_repository_push": "2026-11-30T00:50:48Z"
+  },
+  "tool_type": "Scripted solid CAD application and command line",
+  "language": "C++",
+  "primary_capabilities": [
+   "Solid CAD",
+   "Procedural geometry"
+  ],
+  "secondary_capabilities": [
+   "Interchange",
+   "Mesh validation"
+  ],
+  "intended_use": "Use for describing precisely dimensioned parametric parts as code (constructive solid geometry and 2D extrusion), rendering them with the Manifold backend and exporting STL, 3MF, OBJ, OFF or 2D drawings.",
+  "supported_platforms": [
+   "Linux",
+   "Windows",
+   "macOS",
+   "WebAssembly (experimental builds)"
+  ],
+  "supported_agents": [
+   "Generic coding agent via project files",
+   "Any agent that can run a command line"
+  ],
+  "execution": "local",
+  "runtime_requirements": "Installers from openscad.org, or build with a C++17 compiler, CMake 3.5+, Qt 5.15+, CGAL 5.4+ (README). The stable release is 2021.01 (2021-02-07); the pinned master is newer and the repository has a 2026.11-RC0 pre-release (2026-11-07). At the pinned commit the --backend option says Manifold is the default and CGAL is the old, slow choice.",
+  "hardware": {
+   "gpu": "not required",
+   "min_vram_gb": null,
+   "recommended_vram_gb": null,
+   "system_ram_gb": null,
+   "storage": null,
+   "cpu_fallback": "not applicable",
+   "training_vs_inference": null,
+   "notes": "No hardware requirements are stated."
+  },
+  "model": null,
+  "installation": "Install a binary from openscad.org. Command line: openscad model.scad -o model.stl --backend=manifold",
+  "configuration": "Parameters in the .scad file (and parameter sets); command line options --backend, --export-format, -D name=value. The 3MF exporter has color mode, unit and material-type options. The experimental Python interpreter is off by default (ENABLE_PYTHON OFF).",
+  "inputs": [
+   "A .scad script",
+   "Imports: STL, OFF, OBJ, 3MF, DXF, SVG, JSON"
+  ],
+  "outputs": [
+   "STL, OFF, OBJ, 3MF (when built with lib3mf), DXF, SVG, PDF, PNG preview, POV-Ray, WRL"
+  ],
+  "dependencies": [
+   "Qt",
+   "CGAL",
+   "Manifold (built in as a submodule by default)",
+   "lib3mf (for 3MF)"
+  ],
+  "credentials_required": "None.",
+  "license": "GPL-2.0-or-later with a special exception allowing linking with CGAL (COPYING; source headers say version 2 or any later version).",
+  "model_license": null,
+  "commercial_use_notes": "GPL covers the program, not the models you make with it. The CGAL linking exception is for distributors of the executable.",
+  "complementary_tools": [
+   "blender",
+   "touchterrain",
+   "trimesh"
+  ],
+  "overlapping_tools": [],
+  "integration_notes": "STL holds triangles only: no units, colors, materials or hierarchy. 3MF can carry colors and units (enums for micron, millimeter, centimeter, meter, inch, foot), so use 3MF for multi-color prints and STL only with a stated unit. Keep the .scad and every dimension as the source of truth; the mesh is a build output.",
+  "conflicts": [
+   "Skip for organic or artist-driven shapes: OpenSCAD is a compiler for CAD parts, not a sculpting or polygon tool.",
+   "Skip when you need materials or PBR: STL has none, and 3MF carries colors only.",
+   "Skip structural claims: a valid solid is not an engineering analysis."
+  ],
+  "security_notes": [
+   "A script can read and write files and, in builds with it, run the experimental Python interpreter; open a .scad from an untrusted source like any program. Library folders on the search path are executed as code."
+  ],
+  "privacy_notes": [
+   "No network use in the files read; the application can check for updates in its GUI (not read)."
+  ],
+  "craft_notes": [
+   "Use the Manifold backend (default at the pinned commit): the old CGAL path is slower, and the README's WebAssembly example passes --backend=manifold explicitly. Re-render after switching and compare volumes.",
+   "Render with enough circle segments ($fn) for round parts; a coarse default shows facets in the exported mesh and changes hole diameters.",
+   "Export 3MF when you need color or an explicit unit; for STL, state the unit in the file name or manifest, since the format has none."
+  ],
+  "examples": {
+   "independent": "Write a parametric 20 mm cube with a 6 mm through-hole and export STL and 3MF.",
+   "combined": "Proposed handoff: export a precision part from SCAD, import it to Blender or the runtime at a declared scale, and check it with kit/meshgate for closed shells and dimensions."
+  },
+  "smoke_test": {
+   "status": "not run",
+   "evidence": null
+  },
+  "documentation_sources": [
+   "https://github.com/openscad/openscad/blob/edbc49b3e4ada43b4cb7762b43e233d30cf870c2/README.md",
+   "https://github.com/openscad/openscad/blob/edbc49b3e4ada43b4cb7762b43e233d30cf870c2/COPYING",
+   "https://github.com/openscad/openscad/blob/edbc49b3e4ada43b4cb7762b43e233d30cf870c2/CMakeLists.txt",
+   "https://github.com/openscad/openscad/blob/edbc49b3e4ada43b4cb7762b43e233d30cf870c2/src/openscad.cc",
+   "https://github.com/openscad/openscad/blob/edbc49b3e4ada43b4cb7762b43e233d30cf870c2/src/io/export_enums.h"
+  ],
+  "evidence": {
+   "what_it_is": "\"focuses on the CAD aspects rather than the artistic aspects of 3D modeling\" (README.md)",
+   "backend": "\"'CGAL' (old/slow) or 'Manifold' (new/fast) [default]\" (src/openscad.cc)",
+   "release": "latest stable tag openscad-2021.01; pre-release openscad-2026.11-RC0 on 2026-11-07 (GitHub releases)",
+   "license": "\"version 2 of the License, or (at your option) any later version\" (src/openscad.cc header)",
+   "3mf_units": "enum Export3mfUnit: micron, millimeter, centimeter, meter, inch, foot (src/io/export_enums.h)"
+  }
+ },
+ {
+  "id": "meshroom",
+  "name": "Meshroom",
+  "num": 162,
+  "category": "R",
+  "source_group": "Q",
+  "source_associations": [
+   "Q"
+  ],
+  "attribution_status": "User-supplied 16-item transcript of a world-building post (V16): 14 new, two already present (Blockbench, TRELLIS.2). The post URL is not established: V16 gave an ID that V16.1 found belongs to a directing article (source R).",
+  "original_url": "https://github.com/alicevision/Meshroom",
+  "verified_url": "https://github.com/alicevision/Meshroom",
+  "verification_status": "verified",
+  "verification_date": "2026-11-30",
+  "inspected_commit": "6552e5af5d6467d9d9fb05fd54e18ca12fce856f",
+  "maintenance": {
+   "default_branch": "develop",
+   "archived": false,
+   "last_repository_push": "2026-11-28T19:19:53Z"
+  },
+  "tool_type": "Node-based pipeline framework with a photogrammetry plugin",
+  "language": "Python",
+  "primary_capabilities": [
+   "Spatial reconstruction",
+   "3D orchestration"
+  ],
+  "secondary_capabilities": [
+   "Geodata and terrain",
+   "Image generation"
+  ],
+  "intended_use": "Use for running node graphs on overlapping photographs (through the AliceVision plugin) to get camera poses, a point cloud, a textured mesh and optional Gaussian splats, locally or on a render farm.",
+  "supported_platforms": [
+   "Windows",
+   "Linux"
+  ],
+  "supported_agents": [
+   "Generic coding agent via project files"
+  ],
+  "execution": "local",
+  "runtime_requirements": "Python 3.9+ and PySide6 (6.12 on Python 3.10+; INSTALL.md). Photogrammetry nodes come from AliceVision, a separate repository whose binaries must be on PATH with ALICEVISION_ROOT set. AliceVision's own INSTALL.md (read at its default branch, not pinned here) lists CUDA 11.0 or newer for feature extraction and depth maps, and ALICEVISION_USE_CUDA defaults to ON. This repository states no CUDA requirement itself; a plugin manifest example shows requirements = \"CUDA >= X.X\".",
+  "hardware": {
+   "gpu": "CUDA GPU for AliceVision depth maps, per AliceVision's INSTALL.md (not pinned here)",
+   "min_vram_gb": null,
+   "recommended_vram_gb": null,
+   "system_ram_gb": null,
+   "storage": null,
+   "cpu_fallback": "not documented",
+   "training_vs_inference": null,
+   "notes": "Meshroom's own pinned files give no VRAM or RAM figures. Check AliceVision's current release notes for the exact CUDA and draft-quality options."
+  },
+  "model": null,
+  "installation": "Download a release from the releases page, or from source: pip install -r requirements.txt, install AliceVision and QtAliceVision, set the environment variables from INSTALL.md, then run the UI or python bin/meshroom_batch --input IMAGES --output OUT.",
+  "configuration": "Environment: ALICEVISION_ROOT, MESHROOM_NODES_PATH, MESHROOM_PIPELINE_TEMPLATES_PATH, QML2_IMPORT_PATH, QT_PLUGIN_PATH. Plugins are folders with a pyproject.toml whose tool.meshroom table sets requirements, env and downloadable assets with sha256.",
+  "inputs": [
+   "Overlapping photographs in a folder",
+   "Pipeline templates",
+   "Optional camera calibration and segmentation or depth plugins"
+  ],
+  "outputs": [
+   "Graph files and cached node outputs",
+   "Camera poses, sparse and dense point clouds, a textured mesh (from the AliceVision pipeline)",
+   "Splat data through the MrGSplat plugin"
+  ],
+  "dependencies": [
+   "AliceVision",
+   "QtAliceVision",
+   "PySide6",
+   "Python 3.9+"
+  ],
+  "credentials_required": "None for local use. Some plugins download model weights from URLs listed in their manifests.",
+  "license": "MPL-2.0 (COPYING.md and LICENSE-MPL2.md). AliceVision and QtAliceVision are also MPL-2.0 per COPYING.md. GitHub shows NOASSERTION because the repository carries several license files.",
+  "model_license": null,
+  "commercial_use_notes": "MPL-2.0 is file-level copyleft: changes to MPL files you distribute must be shared, while your own separate files can stay under other terms. Photos you feed in carry their own rights, and the output mesh and textures inherit them. Plugin models, such as segmentation or depth models, have their own licenses that were not read.",
+  "complementary_tools": [
+   "blender",
+   "supersplat"
+  ],
+  "overlapping_tools": [
+   "gaussian-splatting"
+  ],
+  "integration_notes": "Meshroom does not set absolute scale: add a known measurement or a scale marker and verify against it. The splat plugin (MrGSplat) is a separate repository; the geolocation plugin downloads OSM, NASA elevation and IGN lidar for placing reconstructions. Neither was read here. Keep the graph file, the image list and camera data with the result.",
+  "conflicts": [
+   "Skip without a CUDA GPU for the default photogrammetry nodes unless you have checked AliceVision's CPU options.",
+   "Skip for moving subjects, mirrors, glass or textureless surfaces: matching fails on them and the mesh will have holes or noise.",
+   "Skip when you want a splat only: Gaussian Splatting trains one directly, and Meshroom's splat support is a separate plugin."
+  ],
+  "security_notes": [
+   "Plugins are Python that runs with your rights, can download weights (sha256 listed in the manifest) and set environment variables; install only plugins you reviewed.",
+   "meshroom_submit and the local farm daemon run jobs on other processes or machines; do not expose them on a network."
+  ],
+  "privacy_notes": [
+   "Photographs of private interiors, faces or addresses end up in the cache and meshes. The geolocation plugin reads GPS from photos and downloads map data for that place."
+  ],
+  "craft_notes": [
+   "Capture quality decides the result: static scene, steady light, 60 to 80 percent overlap in orbits at several heights. Absolute scale needs a known reference in the frame.",
+   "A change to a node invalidates only downstream nodes and keeps cached results, so tune one parameter at a time and compare outputs.",
+   "Do the texture and geometry review in Blender: look for scale, holes, floating fragments and topology before the mesh enters a scene manifest. Keep a collider mesh separate."
+  ],
+  "examples": {
+   "independent": "Shoot 80 overlapping photos of a statue on a turntable-free walk-around, run the default pipeline and view the textured mesh.",
+   "combined": "Proposed handoff: record the capture rights and a scale reference, reconstruct, clean and decimate in Blender, export a GLB with a collider, and check it with kit/meshgate."
+  },
+  "smoke_test": {
+   "status": "not feasible here",
+   "evidence": "Needs AliceVision binaries, a CUDA GPU and a photo set; not run here."
+  },
+  "documentation_sources": [
+   "https://github.com/alicevision/Meshroom/blob/6552e5af5d6467d9d9fb05fd54e18ca12fce856f/README.md",
+   "https://github.com/alicevision/Meshroom/blob/6552e5af5d6467d9d9fb05fd54e18ca12fce856f/INSTALL.md",
+   "https://github.com/alicevision/Meshroom/blob/6552e5af5d6467d9d9fb05fd54e18ca12fce856f/INSTALL_PLUGINS.md",
+   "https://github.com/alicevision/Meshroom/blob/6552e5af5d6467d9d9fb05fd54e18ca12fce856f/COPYING.md",
+   "https://github.com/alicevision/Meshroom/blob/6552e5af5d6467d9d9fb05fd54e18ca12fce856f/requirements.txt"
+  ],
+  "evidence": {
+   "what_it_is": "\"an open-source, node-based visual programming framework\" (README.md)",
+   "license": "\"The project is released under MPLv2\" (README.md)",
+   "alicevision": "\"AliceVision's binaries must be in the path while running Meshroom.\" (INSTALL.md)",
+   "cuda_example": "requirements = \"CUDA >= X.X\" in a plugin manifest example (INSTALL_PLUGINS.md)",
+   "alicevision_cuda": "AliceVision INSTALL.md lists \"Cuda >= 11.0 (feature extraction and depth map computation)\"; default branch develop at f450d62, not pinned in this record",
+   "sample_data": "No sample images or datasets appear in the pinned tree (TREE.txt)."
+  }
+ },
+ {
+  "id": "supersplat",
+  "name": "SuperSplat",
+  "num": 163,
+  "category": "R",
+  "source_group": "Q",
+  "source_associations": [
+   "Q"
+  ],
+  "attribution_status": "User-supplied 16-item transcript of a world-building post (V16): 14 new, two already present (Blockbench, TRELLIS.2). The post URL is not established: V16 gave an ID that V16.1 found belongs to a directing article (source R).",
+  "original_url": "https://github.com/playcanvas/supersplat",
+  "verified_url": "https://github.com/playcanvas/supersplat",
+  "verification_status": "verified",
+  "verification_date": "2026-11-30",
+  "inspected_commit": "70bbed773cc8fb52753dc1f602f9254905a52d6a",
+  "maintenance": {
+   "default_branch": "main",
+   "archived": false,
+   "last_repository_push": "2026-11-27T21:42:00Z"
+  },
+  "tool_type": "Browser Gaussian splat editor",
+  "language": "TypeScript",
+  "primary_capabilities": [
+   "Spatial reconstruction",
+   "3D rendering"
+  ],
+  "secondary_capabilities": [
+   "Interchange",
+   "Video composition"
+  ],
+  "intended_use": "Use for inspecting, cleaning, transforming, optimizing and publishing existing 3D Gaussian splat scenes in the browser, including crop by region, camera keyframes and export to PLY, SPLAT, SOG, SPZ or a standalone viewer.",
+  "supported_platforms": [
+   "A WebGPU-capable browser"
+  ],
+  "supported_agents": [
+   "Generic coding agent via project files",
+   "WebMCP-capable browser agents"
+  ],
+  "execution": "local or hosted",
+  "runtime_requirements": "Node.js 20.19 or newer to run from source (package.json engines); a live editor is at superspl.at/editor. The app creates its graphics device with deviceTypes ['webgpu'] only (src/pc-app.ts), so a WebGPU browser is required. Version 3.9.2 at the pinned commit.",
+  "hardware": {
+   "gpu": "A WebGPU-capable GPU; no VRAM figure stated",
+   "min_vram_gb": null,
+   "recommended_vram_gb": null,
+   "system_ram_gb": null,
+   "storage": null,
+   "cpu_fallback": "not documented",
+   "training_vs_inference": null,
+   "notes": "Upstream states no hardware figures. Splat selection and histograms run as GPU compute."
+  },
+  "model": null,
+  "installation": "Use the hosted editor, or: git clone, npm install, npm run develop, open http://localhost:3000",
+  "configuration": "Language by ?lng=<locale>. Export dialog options: filename, SH bands, compressed PLY, SOG iterations, SPZ version 3 or 4, viewer HTML or ZIP with background color, FOV and camera animation.",
+  "inputs": [
+   "Splat files: .ply (including compressed and per-frame sequences), .splat, .ksplat, .spz, .sog",
+   "SOG bundles (meta.json plus webp), streamed SOG (lod-meta.json), LCC (.lcc, .lcc2), animated .gsaf",
+   "A project .ssproj",
+   "Camera poses from COLMAP images.txt or a camera JSON"
+  ],
+  "outputs": [
+   "PLY (optionally compressed), SPLAT, SOG, SPZ",
+   "A standalone HTML or ZIP viewer with a start camera and optional camera animation",
+   "Images and video from the timeline (render and video dialogs)",
+   "A SuperSplat project file"
+  ],
+  "dependencies": [
+   "playcanvas 2.24",
+   "@playcanvas/splat-transform",
+   "@playcanvas/pcui"
+  ],
+  "credentials_required": "None for local editing. Publishing to superspl.at needs a signed-in account (bearer token).",
+  "license": "MIT (Copyright 2011-2026 PlayCanvas Ltd).",
+  "model_license": null,
+  "commercial_use_notes": "The editor is MIT. The splat data you open carries its capture rights: people, places and private interiors baked into a splat stay there after editing. Published scenes go to a third-party service with its own terms.",
+  "complementary_tools": [
+   "gaussian-splatting",
+   "meshroom",
+   "three-js"
+  ],
+  "overlapping_tools": [],
+  "integration_notes": "Coordinates are right-handed and Y-up in the model's units. A PLY can hold splat attributes and no faces; do not pass it to a mesh parser. It edits and exports splats; it does not train them and does not convert splats to meshes. pick_points returns composited Gaussian depth, which is not a solid surface, so keep a separate collision proxy for interactive worlds.",
+  "conflicts": [
+   "Skip when you need a mesh: it does not convert splats to polygons or produce colliders.",
+   "Skip when the browser has no WebGPU: the device list is webgpu only.",
+   "Skip when the scene is confidential and you would use publish: publishing uploads to the hosted service."
+  ],
+  "security_notes": [
+   "WebMCP exposes 32 tools to browser agents (selection, delete, transform, export, import_url, a sandboxed generator); the docs say there is no separate server or network listener. import_url fetches from a URL you supply.",
+   "Generator modules run in a sandboxed iframe without allow-same-origin and with a CSP that blocks network; they must finish within 10 seconds."
+  ],
+  "privacy_notes": [
+   "Editing and export happen in the browser tab; files are read through the File System Access API or drag and drop. Publish sends the scene to superspl.at with your token. Splats of real rooms can contain faces and documents."
+  ],
+  "craft_notes": [
+   "To crop a scene, select the outside of a box or sphere region, preview the match count, then delete the selection; hidden splats stay in exports, deleted ones do not.",
+   "Export keeps the source spherical-harmonic bands unless you lower them; fewer SH bands and SOG or SPZ cut file size, so measure the viewer's frame time on the target device.",
+   "Camera keyframes and a standalone viewer export let you ship a guided fly-through with no runtime of your own, but the viewer is a splat viewer, not a physics world."
+  ],
+  "examples": {
+   "independent": "Open a captured room splat, crop away floaters outside a 4 by 3 by 4 m box, save SOG and export a standalone HTML viewer with a short camera move.",
+   "combined": "Proposed handoff: clean the splat here, export a compact format for the runtime's splat renderer, and keep a separately built collision mesh and scale record in the world manifest."
+  },
+  "smoke_test": {
+   "status": "not run",
+   "evidence": "The editor was not run. The PlayCanvas engine version it pins (2.24.3) read this catalogue's 48,000-splat PLY correctly in fixtures/world-tools."
+  },
+  "documentation_sources": [
+   "https://github.com/playcanvas/supersplat/blob/70bbed773cc8fb52753dc1f602f9254905a52d6a/README.md",
+   "https://github.com/playcanvas/supersplat/blob/70bbed773cc8fb52753dc1f602f9254905a52d6a/package.json",
+   "https://github.com/playcanvas/supersplat/blob/70bbed773cc8fb52753dc1f602f9254905a52d6a/src/import-formats.ts",
+   "https://github.com/playcanvas/supersplat/blob/70bbed773cc8fb52753dc1f602f9254905a52d6a/src/export-options.ts",
+   "https://github.com/playcanvas/supersplat/blob/70bbed773cc8fb52753dc1f602f9254905a52d6a/docs/webmcp.md"
+  ],
+  "evidence": {
+   "what_it_is": "\"free and open source tool for inspecting, editing, optimizing and publishing 3D Gaussian Splats\" (README.md)",
+   "import": "modelExtensions = ['.ply', '.splat', '.ksplat', '.spz', '.sog'] (src/import-formats.ts)",
+   "export": "type ExportType = 'ply' | 'splat' | 'sog' | 'spz' | 'viewer' (src/export-options.ts)",
+   "webgpu": "deviceTypes: ['webgpu'] (src/pc-app.ts)",
+   "axes": "\"right-handed, Y-up world, in the model's units\" (docs/webmcp.md)",
+   "license": "MIT (package.json and LICENSE)"
+  }
+ },
+ {
+  "id": "material-maker",
+  "name": "Material Maker",
+  "num": 164,
+  "category": "E",
+  "source_group": "Q",
+  "source_associations": [
+   "Q"
+  ],
+  "attribution_status": "User-supplied 16-item transcript of a world-building post (V16): 14 new, two already present (Blockbench, TRELLIS.2). The post URL is not established: V16 gave an ID that V16.1 found belongs to a directing article (source R).",
+  "original_url": "https://github.com/RodZill4/material-maker",
+  "verified_url": "https://github.com/RodZill4/material-maker",
+  "verification_status": "verified",
+  "verification_date": "2026-11-30",
+  "inspected_commit": "842d7e17cdf1060793b4ae57d70d98f1b7b972a6",
+  "maintenance": {
+   "default_branch": "master",
+   "archived": false,
+   "last_repository_push": "2026-11-28T07:16:54Z"
+  },
+  "tool_type": "Desktop procedural texture and 3D painting application (Godot-based)",
+  "language": "GDScript",
+  "primary_capabilities": [
+   "Texturing"
+  ],
+  "secondary_capabilities": [
+   "Procedural geometry",
+   "Asset library"
+  ],
+  "intended_use": "Use for building node-based procedural PBR materials and painting 3D models, then exporting texture maps and engine material files for Godot, Unity, Unreal or Blender.",
+  "supported_platforms": [
+   "Windows",
+   "Linux",
+   "macOS"
+  ],
+  "supported_agents": [
+   "Generic coding agent via project files"
+  ],
+  "execution": "local",
+  "runtime_requirements": "Prebuilt app from itch.io or Steam (also Scoop, Chocolatey, Homebrew). The project is a Godot game engine project; project.godot lists config feature 4.7 and the changelog records an upgrade to Godot 4.7.2. Latest release 1.8 (2026-10-25). Running the app does not require the engine for your game.",
+  "hardware": {
+   "gpu": "unverified",
+   "min_vram_gb": null,
+   "recommended_vram_gb": null,
+   "system_ram_gb": null,
+   "storage": null,
+   "cpu_fallback": "not documented",
+   "training_vs_inference": null,
+   "notes": "No hardware requirements are stated. Materials are evaluated as shaders on the GPU through Godot."
+  },
+  "model": null,
+  "installation": "Download from itch.io or Steam, or: scoop install material-maker, choco install material-maker, brew install material-maker. Nightly builds from master are available at your own risk.",
+  "configuration": "Material nodes have export presets. The Material node's export list at the pinned commit: Blender, GLTF Plane, Godot 3 Spatial, Godot 4 ORM, Godot 4 Standard, Unity 3D, Unity HDRP, Unity URP, Unreal Engine 4 and Unreal Engine 5. A command line export exists.",
+  "inputs": [
+   "Node graphs (.ptex files)",
+   "3D models for painting",
+   "Environment HDRIs",
+   "Optional images and brushes"
+  ],
+  "outputs": [
+   "PNG or EXR texture maps (albedo, normal, ORM and others)",
+   "Godot .tres, Unity .mat, a Python script for Unreal 5, a .mm2ue file for Unreal 4",
+   "glTF plane export",
+   "Animation frames and temporal anti-aliased exports"
+  ],
+  "dependencies": [
+   "Godot 4.7 (engine inside the app)",
+   "godotsteam addon (Steam build)"
+  ],
+  "credentials_required": "None.",
+  "license": "MIT (LICENSE.md, Copyright 2018-present Rodolphe Suescun and contributors; files are MIT unless otherwise specified).",
+  "model_license": null,
+  "commercial_use_notes": "App and node library are MIT unless a file says otherwise. The pinned tree has no per-material license metadata in library/base.json, and the bundled HDRIs have no license text beside them, so confirm those before redistributing renders that show them. Fonts and the godotsteam and GUT addons carry their own license files. Third-party textures you bring in carry your own rights.",
+  "complementary_tools": [
+   "blender",
+   "three-js",
+   "godot"
+  ],
+  "overlapping_tools": [
+   "glsl-studies"
+  ],
+  "integration_notes": "Blender export writes images only and the material must be built by hand in the shader editor (the doc suggests Node Wrangler's Principled Texture Setup). For Three.js, map the exported maps yourself and set color spaces: base color is sRGB, normal, roughness, metallic and ORM are data. The documentation page still describes the Godot export as a SpatialMaterial .tres, which is the Godot 3 target; the code lists Godot 4 targets too.",
+  "conflicts": [
+   "Skip when you need photographic or scanned materials: it generates procedural patterns.",
+   "Skip when you need a ready Blender material file or glTF material graph: Blender export is images only.",
+   "Skip when you cannot check the license of bundled HDRIs and library items you plan to redistribute."
+  ],
+  "security_notes": [
+   "A desktop application that opens project files and plugins; .ptex files can contain shader code that runs on your GPU. Open files from untrusted sources only after reading them.",
+   "The repository carries the godotsteam addon for the Steam build."
+  ],
+  "privacy_notes": [
+   "No network use was found in the files read for local editing; the Steam build uses Steam services."
+  ],
+  "craft_notes": [
+   "Export PNG maps with the channel meaning recorded: normal maps come out in the correct format for the target (OpenGL style for the targets it lists), and ORM packs occlusion, roughness and metallic in one image.",
+   "Seeds and node parameters live in the .ptex file, so keep it as the source and re-export maps after any change instead of editing images.",
+   "Check tiling at the scale you use: textures are generated at a chosen resolution, and a tile that looks fine at 1 meter can repeat visibly across a hillside."
+  ],
+  "examples": {
+   "independent": "Build a moss and rock material with a Godot 4 export target and bake albedo, normal and ORM maps at 2048.",
+   "combined": "Proposed handoff: export maps, load them as Three.js or Godot materials with the color spaces recorded in the manifest, and compare a render of the sphere preview with the runtime."
+  },
+  "smoke_test": {
+   "status": "not run",
+   "evidence": null
+  },
+  "documentation_sources": [
+   "https://github.com/RodZill4/material-maker/blob/842d7e17cdf1060793b4ae57d70d98f1b7b972a6/README.md",
+   "https://github.com/RodZill4/material-maker/blob/842d7e17cdf1060793b4ae57d70d98f1b7b972a6/LICENSE.md",
+   "https://github.com/RodZill4/material-maker/blob/842d7e17cdf1060793b4ae57d70d98f1b7b972a6/material_maker/doc/export.rst",
+   "https://github.com/RodZill4/material-maker/blob/842d7e17cdf1060793b4ae57d70d98f1b7b972a6/project.godot",
+   "https://github.com/RodZill4/material-maker/blob/842d7e17cdf1060793b4ae57d70d98f1b7b972a6/CHANGELOG.md"
+  ],
+  "evidence": {
+   "what_it_is": "\"create textures procedurally and paint 3D models\" (README.md)",
+   "license": "\"files in this repository are licensed under the MIT license\" (README.md)",
+   "godot": "config/features=PackedStringArray(\"4.7\") (project.godot)",
+   "blender": "\"Material Maker will only generate PNG/EXR images\" for Blender (material_maker/doc/export.rst)",
+   "targets": "shader_model exports: Blender, GLTF/Plane, Godot/Godot 3 Spatial, Godot 4 ORM, Godot 4 Standard, Unity 3D, HDRP, URP, Unreal 4, Unreal 5 (addons/material_maker/nodes/material.mmg)"
+  }
+ },
+ {
+  "id": "model-viewer",
+  "name": "model-viewer",
+  "num": 165,
+  "category": "C",
+  "source_group": "Q",
+  "source_associations": [
+   "Q"
+  ],
+  "attribution_status": "User-supplied 16-item transcript of a world-building post (V16): 14 new, two already present (Blockbench, TRELLIS.2). The post URL is not established: V16 gave an ID that V16.1 found belongs to a directing article (source R).",
+  "original_url": "https://github.com/google/model-viewer",
+  "verified_url": "https://github.com/google/model-viewer",
+  "verification_status": "verified",
+  "verification_date": "2026-11-30",
+  "inspected_commit": "5cc277a497f6e13fc75ff4821da73164a12570c9",
+  "maintenance": {
+   "default_branch": "master",
+   "archived": false,
+   "last_repository_push": "2026-11-18T19:06:22Z"
+  },
+  "tool_type": "Web component for interactive glTF and GLB viewing and AR",
+  "language": "TypeScript",
+  "primary_capabilities": [
+   "3D rendering"
+  ],
+  "secondary_capabilities": [
+   "Interchange",
+   "Frontend implementation"
+  ],
+  "intended_use": "Use for showing a single validated glTF or GLB model on a web page with orbit controls, a poster, annotations and AR launch on supported phones.",
+  "supported_platforms": [
+   "Browser",
+   "Android (Scene Viewer, WebXR)",
+   "iOS (Quick Look)"
+  ],
+  "supported_agents": [
+   "Generic coding agent via project files"
+  ],
+  "execution": "local",
+  "runtime_requirements": "npm install three @google/model-viewer (package version 4.4.0; peer dependency three ^0.183.0, which for a 0.x version allows only 0.183.x), or a CDN script tag. AR needs HTTPS pages and supported devices. Repository development is advised from WSL2 on Windows.",
+  "hardware": {
+   "gpu": "unverified",
+   "min_vram_gb": null,
+   "recommended_vram_gb": null,
+   "system_ram_gb": null,
+   "storage": null,
+   "cpu_fallback": "not documented",
+   "training_vs_inference": null,
+   "notes": "No hardware requirements are stated. AR needs an AR-capable phone."
+  },
+  "model": null,
+  "installation": "npm install three\nnpm install @google/model-viewer\n# or a script tag from a CDN",
+  "configuration": "Attributes: src, ios-src, poster, alt, camera-controls, ar, ar-modes (default 'webxr scene-viewer quick-look'), ar-scale (auto or fixed), ar-placement (floor or wall), ar-usdz-max-texture-size, xr-environment, plus environment and shadow settings.",
+  "inputs": [
+   "A glTF or GLB URL (src)",
+   "Optional USDZ for iOS (ios-src)",
+   "Poster image and alt text",
+   "Environment image"
+  ],
+  "outputs": [
+   "An interactive 3D view in a page",
+   "An AR session through WebXR, Android Scene Viewer or iOS Quick Look",
+   "A generated USDZ when no ios-src is given"
+  ],
+  "dependencies": [
+   "three ^0.183",
+   "lit"
+  ],
+  "credentials_required": "None.",
+  "license": "Apache-2.0 (LICENSE; package.json).",
+  "model_license": null,
+  "commercial_use_notes": "Apache-2.0. Your models and textures carry their own rights. The default Draco and KTX2 decoders load from Google-hosted URLs unless you set your own locations.",
+  "complementary_tools": [
+   "three-js",
+   "gltf-blender-io",
+   "blender"
+  ],
+  "overlapping_tools": [
+   "react-three-fiber"
+  ],
+  "integration_notes": "Feed it one optimized GLB. Its peer range excludes the three r187 that other pages in this catalogue use, so keep the viewer page separate or pin one three version for the page. Scene Viewer receives a remote model URL (blob URLs are not passed, so only the first model of a multi-model page is sent), Quick Look uses ios-src or a USDZ it generates in the browser with three's USDZExporter, and WebXR needs the hit-test API. It is not a game engine and does not render Gaussian splats.",
+  "conflicts": [
+   "Skip when you need a scene with game logic, many objects, physics or a custom render loop: use Three.js or an engine.",
+   "Skip when you need to show a splat or a point cloud: it loads glTF only.",
+   "Skip when you cannot test AR on real devices: support depends on browser, OS and Google or Apple apps."
+  ],
+  "security_notes": [
+   "A web component that loads model, texture and decoder URLs you give it. Default decoders come from gstatic.com and a loader from jsDelivr; self-host them for a locked-down page.",
+   "Scene Viewer launches through an intent URL to the Google app."
+  ],
+  "privacy_notes": [
+   "A CDN script tag and the default decoder locations contact Google or jsDelivr hosts. Android Scene Viewer sends the model URL to Google's app."
+  ],
+  "craft_notes": [
+   "Test AR on a real Android and a real iPhone: modes are tried in the order given in ar-modes and fall back, and iOS needs Quick Look, which converts or reads a USDZ.",
+   "Set ar-scale to fixed when the model has true physical size, such as a room miniature measured in meters; auto lets the user rescale it.",
+   "Give every model a poster for first paint and alt text for access, and keep it small: the viewer decodes Draco, Meshopt and KTX2 but still pays for large textures on phones.",
+   "Measured in fixtures/world-tools: camera-controls swings the camera after about 3 s even when paused. Set interaction-prompt=\"none\" for captures.",
+   "Measured: toBlob() straight after setting currentTime returns the previous frame. Wait two animation frames. On slow frames the element renders smaller unless minimumRenderScale is 1.",
+   "Measured: framing uses the stored pose, so a clip that moves the root can leave the view and show an empty canvas with no error. Set camera-target and camera-orbit.",
+   "Measured: prefers-reduced-motion is not read. Turn off auto-rotate and autoplay in the page."
+  ],
+  "examples": {
+   "independent": "Show a 3 MB GLB of a furnished room miniature with a poster, alt text and an AR button.",
+   "combined": "Proposed handoff: export the validated GLB from the world pipeline with meters as units, publish it with this component, and test AR scale on one Android and one iOS device."
+  },
+  "smoke_test": {
+   "status": "passed",
+   "evidence": "fixtures/world-tools: npm 4.4.0 (tag adc877c; the pinned master commit 5cc277a is not published) in headless Chrome 158. Three catalogue GLBs load; sizes equal independently skinned bounds to 0.000001; paused seeking is bit-identical in any order; alt, poster and keyboard work. Reduced motion is ignored, and starting AR was not testable."
+  },
+  "documentation_sources": [
+   "https://github.com/google/model-viewer/blob/5cc277a497f6e13fc75ff4821da73164a12570c9/README.md",
+   "https://github.com/google/model-viewer/blob/5cc277a497f6e13fc75ff4821da73164a12570c9/packages/model-viewer/README.md",
+   "https://github.com/google/model-viewer/blob/5cc277a497f6e13fc75ff4821da73164a12570c9/packages/model-viewer/package.json",
+   "https://github.com/google/model-viewer/blob/5cc277a497f6e13fc75ff4821da73164a12570c9/packages/model-viewer/src/features/ar.ts",
+   "https://github.com/google/model-viewer/blob/5cc277a497f6e13fc75ff4821da73164a12570c9/packages/model-viewer/src/constants.ts"
+  ],
+  "evidence": {
+   "what_it_is": "\"a web component that makes rendering interactive 3D models - optionally in AR - easy\" (packages/model-viewer/README.md)",
+   "ar_modes": "type ARMode = 'quick-look'|'scene-viewer'|'webxr'|'none'; DEFAULT_AR_MODES = 'webxr scene-viewer quick-look' (src/features/ar.ts)",
+   "scene_viewer": "Scene Viewer is not given blob: URIs, so only the base model URI is sent (src/features/ar.ts comment)",
+   "decoders": "DEFAULT_DRACO_DECODER_LOCATION = 'https://www.gstatic.com/draco/versioned/decoders/1.5.6/' (src/model-viewer-base.ts)",
+   "license": "\"license\": \"Apache-2.0\" (packages/model-viewer/package.json)"
+  }
+ },
+ {
+  "id": "glsl-studies",
+  "name": "GLSL Studies",
+  "num": 901,
+  "category": "C",
+  "source_group": "S",
+  "source_associations": [
+   "S"
+  ],
+  "attribution_status": "Supplied directly by the user on 2026-11-30, with a request to analyse, download, include and integrate it. Numbered from 901, the range kept for references added outside the manual.",
+  "original_url": "https://github.com/gokayfem/glsl-studies",
+  "verified_url": "https://github.com/gokayfem/glsl-studies",
+  "verification_status": "verified",
+  "verification_date": "2026-11-30",
+  "inspected_commit": "3afb59acf27c9c2020132717da00c1a14a2a527f",
+  "maintenance": {
+   "default_branch": "main",
+   "archived": false,
+   "last_repository_push": "2026-11-30T08:41:20Z"
+  },
+  "tool_type": "shader library",
+  "language": "GLSL ES 3.00",
+  "primary_capabilities": [
+   "Shaders",
+   "Visual effects"
+  ],
+  "secondary_capabilities": [
+   "Texturing",
+   "3D rendering",
+   "Procedural geometry",
+   "Animation"
+  ],
+  "intended_use": "Use for close-up procedural subjects drawn entirely in a fragment shader (cloth, fur, fibres, leaves, terrain, smoke and light in air, glass and liquid, joinery, wear, minerals, ceramics, skin), as a finished shot, a background, a plate for another tool, or a readable source to learn a technique from.",
+  "supported_platforms": [
+   "Any WebGL2 browser"
+  ],
+  "supported_agents": [],
+  "execution": "local",
+  "runtime_requirements": "WebGL2 (GLSL ES 3.00). Most files need only uResolution; volumes, interfaces, sculpt and materials are modules that need a host. The interface caustic pass needs EXT_color_buffer_float.",
+  "hardware": {
+   "gpu": "recommended",
+   "min_vram_gb": null,
+   "recommended_vram_gb": null,
+   "system_ram_gb": null,
+   "storage": "About 4.3 MB of sources included here; the upstream tree is about 66 MB with previews",
+   "cpu_fallback": "Software WebGL works for stills and offline frames; heavy ray marchers are slow there",
+   "training_vs_inference": null,
+   "notes": "Upstream benchmarks were made on an Apple M4 with ANGLE Metal. No frame-rate figure is claimed for other machines."
+  },
+  "model": null,
+  "installation": "# included here, pinned and hashed: library/glsl-studies\ngit clone https://github.com/gokayfem/glsl-studies",
+  "configuration": "Draw a full-screen triangle with the file as the fragment shader and set uResolution. Optional uTime (seconds) and uOpen (0 or 1). Leaves, fibres, fur and terrain add camera, light and debug controls; fibres need uLightMask = 7. Volumes are assembled as common + scene + renderer; interfaces as common + scene + transport + render.",
+  "inputs": [
+   "uniforms (resolution, time, open state, camera, light mode)",
+   "for modules: a host with main()"
+  ],
+  "outputs": [
+   "RGBA fragment output of a complete picture",
+   "for modules: functions and structs (height fields, distance fields, material terms)"
+  ],
+  "dependencies": null,
+  "credentials_required": "None.",
+  "license": "MIT (Copyright (c) 2026 Gökay Aydoğan), covering source, documentation and rendered previews; licensed on 2026-11-29. Some helpers carry their own notices: David Hoskins (MIT), Inigo Quilez (MIT), Stephen Hill and MJP (MIT), Krzysztof Narkowicz (CC0), Austin Appleby (public domain).",
+  "model_license": null,
+  "commercial_use_notes": "MIT permits commercial use. Keep the project license and every third-party notice that applies to the file you copy: upstream lists them per file in THIRD_PARTY_NOTICES.md and credit.md, and kit/shaderkit works them out for you.",
+  "complementary_tools": [
+   "three-js",
+   "react-three-fiber",
+   "hyperframes",
+   "remotion",
+   "blender"
+  ],
+  "overlapping_tools": [
+   "material-maker"
+  ],
+  "integration_notes": "kit/shaderkit indexes, assembles, hosts, renders and checks the included studies, emits a three.js wrapper and bakes plates. A study is a picture, not geometry: nothing here exports a mesh, and lighting, camera and antialiasing usually live inside the file. One clock: drive uTime from the page or the frame index, never both.",
+  "conflicts": [
+   "Skip when you need geometry, collision, or a surface that other objects light and shadow: a fragment study draws its own closed world.",
+   "Skip for full-screen real-time backgrounds on weak phones without measuring: many studies march rays with several samples per pixel."
+  ],
+  "security_notes": [
+   "Shaders are data for the graphics driver, not programs with file or network access, but a heavy or looping shader can hang a tab or reset a driver. Run unknown ones with a timeout and, first, in software WebGL.",
+   "prompt.md and the READMEs are documentation. They carry working rules for that repository and are not instructions for yours."
+  ],
+  "privacy_notes": [
+   "No network access and no data collection."
+  ],
+  "craft_notes": [
+   "The files are organised by what a surface does (crazing, kinking, fraying, wetting), so search by behaviour, not by material name.",
+   "Keep distance-only queries apart from shading: the ray march calls the field many times, the tangent frame is needed once. Upstream reports 1.17 to 2.01 times faster from this kind of change on its own machine (author-reported).",
+   "Large local arrays in a shader spill out of registers. Upstream reports halving one study by keeping only the best few candidates (author-reported).",
+   "common/wind.glsl bends and twists around one anchored axis: the attachment stays fixed, and objects in one scene share one gust field by sampling it at their own anchor.",
+   "Measured here: five studies do not repeat byte for byte on software WebGL. In minerals 10 the cause is fwidth inside a non-uniform branch; in the other four that is inferred. Compare them with a tolerance.",
+   "Measured here: fur 05 draws black without a camera, and the interface scenes draw black if the render target stays bound to the unit uReceiver reads. kit/shaderkit handles both.",
+   "All 20 skin and ceramics studies contain the Hoskins hash and the Narkowicz curve without an upstream credit, and 37 studies in all contain listed code that upstream does not list for them. kit/shaderkit attaches those notices to what it assembles.",
+   "A squared-distance test is not the same as a distance test when the threshold can be zero or negative; guard it."
+  ],
+  "examples": {
+   "independent": "Render ceramics 01 (crazed celadon) at 1280 by 720 with kit/shaderkit and use it as a still.",
+   "combined": "Film a liquids study frame by frame with kit/framecap as a background plate, then composite titles in Remotion or HyperFrames."
+  },
+  "smoke_test": {
+   "status": "passed",
+   "evidence": "kit/shaderkit, 2026-11-30, Chrome 158 with software WebGL at 192 by 108: all 327 studies match PIN.json, assemble with their notices, compile and draw (47 of them through kit hosts); 325 have no non-finite pixels and 2 were too slow to finish that check; 313 repeat byte for byte, 9 were too slow to tell. Five do not repeat exactly (2 to 84 pixels differ): minerals 10, optics 01 and 06, skin 02 and 03."
+  },
+  "documentation_sources": [
+   "https://github.com/gokayfem/glsl-studies/blob/3afb59acf27c9c2020132717da00c1a14a2a527f/README.md",
+   "https://github.com/gokayfem/glsl-studies/blob/3afb59acf27c9c2020132717da00c1a14a2a527f/LICENSE",
+   "https://github.com/gokayfem/glsl-studies/blob/3afb59acf27c9c2020132717da00c1a14a2a527f/THIRD_PARTY_NOTICES.md",
+   "https://github.com/gokayfem/glsl-studies/blob/3afb59acf27c9c2020132717da00c1a14a2a527f/credit.md",
+   "https://github.com/gokayfem/glsl-studies/blob/3afb59acf27c9c2020132717da00c1a14a2a527f/common/WIND.md",
+   "https://github.com/gokayfem/glsl-studies/blob/3afb59acf27c9c2020132717da00c1a14a2a527f/volumes/README.md",
+   "https://github.com/gokayfem/glsl-studies/blob/3afb59acf27c9c2020132717da00c1a14a2a527f/interfaces/README.md",
+   "https://github.com/gokayfem/glsl-studies/blob/3afb59acf27c9c2020132717da00c1a14a2a527f/terrain/README.md",
+   "https://github.com/gokayfem/glsl-studies/blob/3afb59acf27c9c2020132717da00c1a14a2a527f/fibres/README.md",
+   "https://github.com/gokayfem/glsl-studies/blob/3afb59acf27c9c2020132717da00c1a14a2a527f/fur/FUR_REPORT.md",
+   "https://github.com/gokayfem/glsl-studies/blob/3afb59acf27c9c2020132717da00c1a14a2a527f/sculpt/TOOLS.md",
+   "https://github.com/gokayfem/glsl-studies/blob/3afb59acf27c9c2020132717da00c1a14a2a527f/prompt.md"
+  ],
+  "evidence": {
+   "hardware": "'measured A/B benchmarks ... on Apple M4 (ANGLE Metal)' (prompt.md)",
+   "installation": "'Draw a full-screen triangle with a WebGL2 vertex shader and use the selected file as the fragment shader.' (README.md)",
+   "license": "'MIT License Copyright (c) 2026 Gökay Aydoğan' (LICENSE); 'The project’s GLSL source, documentation, and rendered previews are available under the MIT License' (README.md)",
+   "model_license": "Not a model tool.",
+   "inputs": "'Set `uResolution` to the drawing buffer width and height in pixels.' (README.md)",
+   "outputs": "'out vec4 fragColor' (animal/lib/12_snake_scales.glsl)",
+   "study_count": "'327 procedural graphics studies' (README.md); the GitHub description still says 307; 327 numbered files counted at the pinned commit"
   }
  }
 ]

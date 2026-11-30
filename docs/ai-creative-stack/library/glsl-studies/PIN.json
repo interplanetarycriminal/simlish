@@ -1,0 +1,1480 @@
+{
+ "repository": "https://github.com/gokayfem/glsl-studies",
+ "commit": "3afb59acf27c9c2020132717da00c1a14a2a527f",
+ "commit_date": "2026-11-30T08:41:20Z",
+ "license": "MIT",
+ "copyright": "Copyright (c) 2026 Gökay Aydoğan",
+ "third_party_notices": "upstream/THIRD_PARTY_NOTICES.md",
+ "credits": "upstream/credit.md",
+ "retrieved": "2026-11-30",
+ "included": "every .glsl and .md file and LICENSE, byte for byte, each checked against its git blob",
+ "left_out": "previews/ and review images (about 62 MB) and repository configuration",
+ "studies": 327,
+ "shader_files": 352,
+ "files": {
+  "animal/lib/01_human_iris_fibres_responding_to_pupil_dilation.glsl": {
+   "bytes": 4806,
+   "sha256": "0c3671f24b3871dc892a3bf73bb7ecdb5cad39eea1bdb2bb8b48bd670c3135b0"
+  },
+  "animal/lib/02_compound_eye_facets.glsl": {
+   "bytes": 5826,
+   "sha256": "ac801f2a5e79788fbe7fe45a851def82930b0ec36bedfd0283b6fe838f98a24a"
+  },
+  "animal/lib/03_gecko_toe_pad_lamellae.glsl": {
+   "bytes": 7092,
+   "sha256": "453819d918504952afab8d26e54b094351f9fcdb0c9d4793162adfcf96778e0c"
+  },
+  "animal/lib/04_ridged_butterfly_wing_scales.glsl": {
+   "bytes": 6010,
+   "sha256": "d7fad467497b3cdbc88d874f94ef934531f825b3ee36396838d9cdc2f3b0eae3"
+  },
+  "animal/lib/05_radial_limpet_shell_ribs.glsl": {
+   "bytes": 5673,
+   "sha256": "4206ad234a7958dc49a6609dc5fc1a34e7727efbc1751e7c53e48da9deb9e28d"
+  },
+  "animal/lib/06_chambered_nautilus_spiral.glsl": {
+   "bytes": 5744,
+   "sha256": "d88e7ff1f7cc88be995586274026fa7c3d1b684fd8c2ee20a8a1185576e169bf"
+  },
+  "animal/lib/07_hinged_bivalve_shell_with_growth_lines.glsl": {
+   "bytes": 6114,
+   "sha256": "afbc9785fbfb946532f9e7b925f1fbc5554a1cdeb235a12072770b50a8ea0e7f"
+  },
+  "animal/lib/08_sea_urchin_spine_sockets.glsl": {
+   "bytes": 5675,
+   "sha256": "e2f858d64a5211464ccf474a2a7a9547ec0bb1860437f976fbf7f7b8334f6113"
+  },
+  "animal/lib/09_beetle_wing_cases_opening_along_a_seam.glsl": {
+   "bytes": 10021,
+   "sha256": "ac49c3347f24d78fbf1834f3db2b9882b00c02485b2d9415811430e3418ac02f"
+  },
+  "animal/lib/10_suction_cup_with_a_deformable_sealing_rim.glsl": {
+   "bytes": 6573,
+   "sha256": "700320d3f210ce210ffd85e3ef17e8be2bf95d40df02c1c8264e4d27f5cf1817"
+  },
+  "animal/lib/11_jointed_insect_antenna.glsl": {
+   "bytes": 7192,
+   "sha256": "de1ff10a6b8f0ebca96c2d97db8e7b990a79db98800b44f5cc869229365fb54e"
+  },
+  "animal/lib/12_snake_scales.glsl": {
+   "bytes": 6380,
+   "sha256": "4c4f12cc235f6b2e249035bd6aa2204747c6348e4a2905e49bb63cfe9345d51d"
+  },
+  "animal/lib/13_fish_scales.glsl": {
+   "bytes": 6264,
+   "sha256": "2398d6a9dba9355a207c76f958ae9cf4e7674c995173de91db2b877838af9299"
+  },
+  "ceramics/lib/01_crazed_celadon_crackle_glaze.glsl": {
+   "bytes": 33884,
+   "sha256": "410634db8735804ba0bc8aef14bb090c8abb8d4bf635b151fad782fb07a17b28"
+  },
+  "ceramics/lib/02_tenmoku_oil_spot_glaze.glsl": {
+   "bytes": 31727,
+   "sha256": "d43f57a55628216750569a3d945e2e88321bb5e58957fe91c1570ce943f33981"
+  },
+  "ceramics/lib/03_kintsugi_gold_lacquer_seam.glsl": {
+   "bytes": 32792,
+   "sha256": "7d4c331314399ff8a24d9df285f87c8de00d4ee4146c5714eb55fd9f05e9bb61"
+  },
+  "ceramics/lib/04_translucent_bone_china_backlit.glsl": {
+   "bytes": 28755,
+   "sha256": "71654e59f912471db283574c40048c4e0c782fe342e2438959d9e10cc136377e"
+  },
+  "ceramics/lib/05_unglazed_terracotta_with_grog.glsl": {
+   "bytes": 31660,
+   "sha256": "51d7aad0743a878e46b9f199bdb40c1dbabda038ab0fa52c6db96f1a65052cbf"
+  },
+  "ceramics/lib/06_hand_blown_glass_seeds_and_striae.glsl": {
+   "bytes": 35126,
+   "sha256": "2e300982314435744aca78f113947d66d4f5fac6c435cb9e5976d5f3e1c98094"
+  },
+  "ceramics/lib/07_laminated_safety_glass_spiderweb.glsl": {
+   "bytes": 33665,
+   "sha256": "d6b6cc5f29436c79f45a48ef7bd987bc5d4354a9c660d20c378d7b686552d791"
+  },
+  "ceramics/lib/08_dichroic_kiln_fused_glass.glsl": {
+   "bytes": 29472,
+   "sha256": "88bbaa90cc938d5f46edb1efb0ffee8a7384b94de70a6c8d34360efdf5d1f0f6"
+  },
+  "ceramics/lib/09_acid_etched_frosted_glass_stencil.glsl": {
+   "bytes": 33084,
+   "sha256": "d3bc426b8dcbde4466b303993fdd3308bbb1e14edc59356acd2cc4537f7f8a55"
+  },
+  "ceramics/lib/10_ash_glaze_drip_over_raw_clay.glsl": {
+   "bytes": 33572,
+   "sha256": "bfefb48b0c9952e8f4310c6eafa4670e168a3eb6a22c397ba2c4567874e447a2"
+  },
+  "common/checks/geometry.glsl": {
+   "bytes": 1931,
+   "sha256": "66dc74df74997d9b32bd43b0337e3600b266cc306cde435e671b62745bc8fdbe"
+  },
+  "common/checks/README.md": {
+   "bytes": 1197,
+   "sha256": "b679f3573b569f7e46677fde9d7c54679fa9d2023aca42edf81f5574b87f891a"
+  },
+  "common/examples/wind_cable.glsl": {
+   "bytes": 2246,
+   "sha256": "49e913bd31ab3b91c4f4b4fdd801fa5ca6c9a103e69f99ef9d0fa30f76c8946f"
+  },
+  "common/wind.glsl": {
+   "bytes": 8604,
+   "sha256": "adb48ed48674b34abad9b51b1a47979fe8dca59597933b85687b005038ed6a46"
+  },
+  "common/WIND.md": {
+   "bytes": 7175,
+   "sha256": "3f9a9cff2135713b8dd7a6028b63db4aefe20a7254d7b33e1ae0ef0638c5c9fd"
+  },
+  "construction/lib/01_dovetail_joint.glsl": {
+   "bytes": 9773,
+   "sha256": "835ac909a204fafd4f0d4e0c1d88c2539ec8efdb65aaae209a4a1fd3da0e2cd8"
+  },
+  "construction/lib/02_mortise_and_tenon.glsl": {
+   "bytes": 9823,
+   "sha256": "4c732a8f31c7307aec382516a78f4e6b59b22388c670d402620eac893be14888"
+  },
+  "construction/lib/03_scarf_joint.glsl": {
+   "bytes": 11138,
+   "sha256": "3f5467b13fc58bed046f98192c70497dd08b6e8f4645832a53a2b8735d13f020"
+  },
+  "construction/lib/04_tongue_and_groove_boards.glsl": {
+   "bytes": 10186,
+   "sha256": "b2e44c712209b86132bf3aed1d9bf998d1c78a71fb3f8b996595557e237bd7c6"
+  },
+  "construction/lib/05_exposed_plywood_plies.glsl": {
+   "bytes": 7909,
+   "sha256": "f182ad99155d6510dc3493e16e61e7d7f709f624c6132968c8f971204c9aac48"
+  },
+  "construction/lib/06_lapped_corrugated_sheet.glsl": {
+   "bytes": 11517,
+   "sha256": "2539cac52e35e092fa2ffd80640d1b46186f59503831b1e7d0e556bc6874e6d8"
+  },
+  "construction/lib/07_standing_seam_metal_fold.glsl": {
+   "bytes": 12099,
+   "sha256": "c681193ce1820f73d6a33381a7bafabbb5636dcdc951cab04d186cedcc95bbd5"
+  },
+  "construction/lib/08_flemish_brick_bond.glsl": {
+   "bytes": 9560,
+   "sha256": "3c9d13606fa42c6b57ecfd617a999ef3dc21e7d9107e91d22f3c7d2a811911ec"
+  },
+  "construction/lib/09_wedge_shaped_arch_stones.glsl": {
+   "bytes": 9403,
+   "sha256": "78002c008923d6cd4c79c28b07dd699bc9eb50e2360aeef9bce34a05ac4a0053"
+  },
+  "construction/lib/10_overlapping_slate_shingles.glsl": {
+   "bytes": 3500,
+   "sha256": "2e5f551fea22d9a9024730cefc7d46da0c80e04dd2cea7d518dd74eee8e4739f"
+  },
+  "construction/lib/11_lead_strips_joining_stained_glass.glsl": {
+   "bytes": 5334,
+   "sha256": "1d9b9ad42dee2e7369b88af8a31426574560f406b585bf8ef6edaf49a56fb015"
+  },
+  "construction/lib/12_dry_stone_wall.glsl": {
+   "bytes": 5477,
+   "sha256": "25b62b90cd48e15fa0e4e9845f48e9b0ef8a455c6cf8f531b8522360c5795d09"
+  },
+  "construction/lib/13_clay_roof_tiles.glsl": {
+   "bytes": 4319,
+   "sha256": "696f531c04c25a62d9c77aef6f6f92b5c650325d0a1ca99a9e6731523dfc3f54"
+  },
+  "construction/lib/14_cobblestones.glsl": {
+   "bytes": 4806,
+   "sha256": "4c9a35bbb66e3443a45008116d85323cd509067bf0a9f29356f0ff5cfb36f4ba"
+  },
+  "construction/lib/15_glass_curtain_wall.glsl": {
+   "bytes": 4687,
+   "sha256": "eed74ae5b4f4c1d7f50bbfe8dfeb7b136a7468ab4b4d36e89f44c11b1d4da273"
+  },
+  "credit.md": {
+   "bytes": 223551,
+   "sha256": "b920bcd9ffac6be0a722a7caa912d17703253e65f47f9c8ab0413f0c86ebc375"
+  },
+  "deformation/lib/01_hose_kink_with_a_collapsing_bore.glsl": {
+   "bytes": 8821,
+   "sha256": "8b5c5301e6eb017f0fe1846f00e9a3e5458d157285ec3d20b0604ecffe75c80e"
+  },
+  "deformation/lib/02_folding_bellows.glsl": {
+   "bytes": 6850,
+   "sha256": "8e428e751fe07a06780bf39587de836d9d60e59a3e5c363e89a949aa760e14e0"
+  },
+  "deformation/lib/03_soft_contact_flattening.glsl": {
+   "bytes": 10019,
+   "sha256": "fc8a845cee4afa7b9b13a8dba9e1452d6f302ad625f11848720224f74608e16a"
+  },
+  "fibres/lib/01_milkweed_seed.glsl": {
+   "bytes": 19258,
+   "sha256": "cf95186b003c714b3cd02e2e0baa02516008854b496dc35690cc12cd584b5b88"
+  },
+  "fibres/lib/02_spider_web_dew.glsl": {
+   "bytes": 19681,
+   "sha256": "9aa4306972f2689ac40c174b5233fd5e092182366b187b0c170a7a4669852924"
+  },
+  "fibres/lib/03_silk_membrane.glsl": {
+   "bytes": 21148,
+   "sha256": "dafd350a0e9eea4d474f25230972848bacd1e2baa0d95d72a98d6c56026619e5"
+  },
+  "fibres/lib/04_torn_paper_edge.glsl": {
+   "bytes": 19457,
+   "sha256": "0364ab44b898c46ef76452d9b7e8cb3c03a2e69582f992be5dbf524f6c5b3a4e"
+  },
+  "fibres/lib/05_glass_fibre_bundle.glsl": {
+   "bytes": 24669,
+   "sha256": "9e462be12bc55a58203eb8148e47c82026052e46cce7489740e920e51e01ad68"
+  },
+  "fibres/lib/06_copper_wire_wool.glsl": {
+   "bytes": 23086,
+   "sha256": "14ffcb83c7fbe02e08570bfc47ce1808a59588a2b8eafb2f5a9bbb5694420e7f"
+  },
+  "fibres/lib/07_carbon_fibre_tow.glsl": {
+   "bytes": 24881,
+   "sha256": "014d3c03e42f71169771552a209a4b8a64616f8186032fbe7fc28988b330b566"
+  },
+  "fibres/lib/08_dry_grass_awns.glsl": {
+   "bytes": 22469,
+   "sha256": "48417b4db66fe09fbd73315a19475d23259ac8050c4928bd2c14263d6ff5c6cc"
+  },
+  "fibres/lib/09_hemp_rope_end.glsl": {
+   "bytes": 30352,
+   "sha256": "97cc2c23f592ee27f88596a74a889fddb1ec6ede9cfa39ba6f8df830badd7ba2"
+  },
+  "fibres/lib/10_hyphal_mat.glsl": {
+   "bytes": 22162,
+   "sha256": "5476124242fd5b1e1954bd60650be301367d2741916efd8c5f56045b8548758f"
+  },
+  "fibres/README.md": {
+   "bytes": 12647,
+   "sha256": "e058fb22abe975fdcf0190bb19c65c35da71549deddbd757aeef5526f58e49e8"
+  },
+  "fur/FUR_REPORT.md": {
+   "bytes": 16307,
+   "sha256": "b0c30f759e457348315899a51e6fa6a347ef66f5aa9440a10560b79ae0b7d4dd"
+  },
+  "fur/lib/01_zebra_flank.glsl": {
+   "bytes": 19669,
+   "sha256": "091f55a32b3e559679a6690431fe7d1dcf2f9106f950ed11fc6b44249b9829ac"
+  },
+  "fur/lib/02_rex_rabbit_flank.glsl": {
+   "bytes": 20625,
+   "sha256": "e76908403fe0622a1ae024eb9aa206419f76eb075cbe050c14af0dd8bf951fa3"
+  },
+  "fur/lib/03_merino_sheep_fleece.glsl": {
+   "bytes": 25358,
+   "sha256": "b65a56ce430d4a3ac95564b5a4aef0617aad58573f7d3e2d1942f8d887681028"
+  },
+  "fur/lib/04_red_fox_brush.glsl": {
+   "bytes": 24986,
+   "sha256": "72218c7d733aefaded2fb2c3d4037020bdff7e11e1a4d89f5029d7bf62000e4b"
+  },
+  "fur/lib/05_lion_mane.glsl": {
+   "bytes": 23757,
+   "sha256": "d97c62ba8e1ab026cdc50e58e976b13644c8b338d8af1521dc55e919d97c0f20"
+  },
+  "fur/lib/06_musk_ox_skirt.glsl": {
+   "bytes": 27112,
+   "sha256": "27f5511af97afd728ac6eaa483f5150ec35db0259f0dec145ca47bad3ec67f49"
+  },
+  "fur/lib/07_wild_boar_shoulder.glsl": {
+   "bytes": 27399,
+   "sha256": "a384398900380bd4a4df7ba611ad368f59eae48cc50bb272e9429944e99a17f3"
+  },
+  "fur/lib/08_sea_otter_coat.glsl": {
+   "bytes": 24931,
+   "sha256": "f7045e72d56474528537a81de8aaa63b07dc6aabc80940ba4c201c3d9b37135c"
+  },
+  "fur/lib/09_polar_bear_coat.glsl": {
+   "bytes": 23731,
+   "sha256": "47fcce60add7d39f963b8a8e803d4edf9d19eaf6c158a100f34f12627ce2b4c6"
+  },
+  "fur/lib/10_porcupine_quills_fur.glsl": {
+   "bytes": 34256,
+   "sha256": "0a034b641b52693b8ad72b9f97c874908519d75599b46fe5e55257e08a314ad6"
+  },
+  "ice/lib/01_ribbed_icicle_growth.glsl": {
+   "bytes": 5061,
+   "sha256": "6c1b6a0dd80911d49867e614ce67d54c6520972e7bf616fc5fc3f1022ebe3169"
+  },
+  "ice/lib/02_windward_rime_accretion.glsl": {
+   "bytes": 4688,
+   "sha256": "70be67ca108a3501eb4cc01d26d299502465385422e75ed91c46594113ba5c79"
+  },
+  "ice/lib/03_clear_glaze_around_a_wire.glsl": {
+   "bytes": 5362,
+   "sha256": "e80afe8a363c1f5e94d2f1ecd47bac24ebbf6a13c15f19b2d975ecc866726ef1"
+  },
+  "ice/lib/04_needle_ice_lifting_soil.glsl": {
+   "bytes": 5334,
+   "sha256": "2221c4f358ccf37b11ac0ef25d89de8d9d7da5445d5cd4a4151e3d42ae307447"
+  },
+  "ice/lib/05_buried_ice_lenses.glsl": {
+   "bytes": 5119,
+   "sha256": "ac38f3a8040e2f10f10facbde742f9b8b71cf311b20c9a888b616b7c14d2445b"
+  },
+  "ice/lib/06_pancake_ice_with_raised_rims.glsl": {
+   "bytes": 4557,
+   "sha256": "f84404eec08a4ee697e3af9b131ca246f8a533286fc924866090f495402e0767"
+  },
+  "ice/lib/07_snowmelt_sun_cups.glsl": {
+   "bytes": 3392,
+   "sha256": "64132e31c549b300a5a2bbc34880ff673f6d6d0f448bbcec0799951bc142aa27"
+  },
+  "ice/lib/08_penitente_spikes.glsl": {
+   "bytes": 6747,
+   "sha256": "bbb5f93460b6930d1b22bf06cd32eea42e98e8fd71c8c6c474a99ccc58bec2df"
+  },
+  "ice/lib/09_refrozen_granular_crust.glsl": {
+   "bytes": 4437,
+   "sha256": "6528b13ebb22f95956e25229f6327f023500001ea0266971db6fb790f2c5dbde"
+  },
+  "ice/lib/10_compressed_footprint_with_displaced_snow.glsl": {
+   "bytes": 5546,
+   "sha256": "52d141a426c3710cf1a7daef1c81fa0cb624ec3dd448842a4c21842f9b745a79"
+  },
+  "ice/lib/11_meltwater_channels_incised_into_ice.glsl": {
+   "bytes": 4125,
+   "sha256": "0406a916c12352fcb8f0d745b9c844a668b7ed2284f365d19cffdb38d3582cd0"
+  },
+  "interfaces/checks/reflection.glsl": {
+   "bytes": 1342,
+   "sha256": "d063c7fa20bde751eabf6eb1a8c28188b1c7ea65bc30ad806d087b93bf713a8a"
+  },
+  "interfaces/checks/tumbler.glsl": {
+   "bytes": 1990,
+   "sha256": "3564e03d71eacc8c67dd3514e124195bae609ca5a0a9625069f8a4be613f4ae2"
+  },
+  "interfaces/examples/receiver.frag.glsl": {
+   "bytes": 314,
+   "sha256": "098271290ba7cbc4a0d789d1379c15507c9e378ae8e9c3b44ca520d57de349e4"
+  },
+  "interfaces/examples/receiver.vert.glsl": {
+   "bytes": 1643,
+   "sha256": "e95288afa8f38ff9d1b102327a921ec836162f244544f4be2f356b69f753a828"
+  },
+  "interfaces/examples/render.glsl": {
+   "bytes": 4183,
+   "sha256": "5591548a56b4f08725710270663b5ad42b24739662441653a69db9031583b230"
+  },
+  "interfaces/examples/transport.glsl": {
+   "bytes": 3443,
+   "sha256": "0db2ca3811a19d3185bde81db9324a5f5ce750edf7f5d6f19b0d0bf29be4e154"
+  },
+  "interfaces/lib/00_common.glsl": {
+   "bytes": 2219,
+   "sha256": "80fe5e44d64887010db7b5deb5d39f123a9233effa0a49530142bd9d69780e10"
+  },
+  "interfaces/lib/01_half_filled_tumbler.glsl": {
+   "bytes": 610,
+   "sha256": "ca109a563de85a8b6e75f0807e592cfe98f0ec03b40bb6c1828bbdd4243bb7c7"
+  },
+  "interfaces/lib/02_oil_over_water.glsl": {
+   "bytes": 806,
+   "sha256": "2014d7a6b9f136fb6e5ba074209840e655a3ac4f1fd7f157ea77a82e24fbd665"
+  },
+  "interfaces/lib/03_entrained_bubbles.glsl": {
+   "bytes": 936,
+   "sha256": "f9bb0e384dd6e7e27b0d082451fd699ac4a9f9ad4bfa30fedf6b34ff588de3a6"
+  },
+  "interfaces/lib/04_fluted_crystal.glsl": {
+   "bytes": 844,
+   "sha256": "bec48b8185cca3be81e79dec27831d0fb7dea26dfaf821465e7f9ce0218448ca"
+  },
+  "interfaces/lib/05_submerged_lens.glsl": {
+   "bytes": 831,
+   "sha256": "cfba9ee18f20c2841d1476fd87e1b37ecc0eaece0a8abab931fd676e388f7377"
+  },
+  "interfaces/lib/06_inverted_air_bell.glsl": {
+   "bytes": 933,
+   "sha256": "af7120764619ed81eac96492e5b71c401f94ea9f19c90e06ca5adbca45064957"
+  },
+  "interfaces/lib/07_dye_cuvette.glsl": {
+   "bytes": 849,
+   "sha256": "b5e1bd778685f9610166efd92e21e2308382fdf6735b4aa8fdca1ee6522a9fa4"
+  },
+  "interfaces/lib/08_ripple_dish.glsl": {
+   "bytes": 856,
+   "sha256": "95cb97c7d7b39a1fce861c56b983c1b1f0f656795a75519c9e7bbd1d52770f66"
+  },
+  "interfaces/lib/09_pendant_drop.glsl": {
+   "bytes": 1001,
+   "sha256": "9c3677827c500c1a28f3086ddc00d35c928e1d10a843ffe15832e693f83d6267"
+  },
+  "interfaces/lib/10_dispersive_prism.glsl": {
+   "bytes": 775,
+   "sha256": "26ba43a14aae51d5672daf8782b9dc0fce6e8f888c58622b96473148fb8db11a"
+  },
+  "interfaces/README.md": {
+   "bytes": 7171,
+   "sha256": "4e99831c16eabd2838551f81a66d75efd79645b5035cc91848a7d80d651546af"
+  },
+  "leaves/GINKGO_WIND.md": {
+   "bytes": 6188,
+   "sha256": "7e802668286bdb86bfe124ed988debf8d66e291dbfc9e31e829da9721562d959"
+  },
+  "leaves/lib/01_ginkgo.glsl": {
+   "bytes": 26384,
+   "sha256": "511de019f851d3cbbbc2248b235598b3b4de789315a493d550a64cdf4000a0c9"
+  },
+  "leaves/lib/02_japanese_maple.glsl": {
+   "bytes": 15989,
+   "sha256": "eb4538964aef4f1f24119a48dd1b1e04c9095b27b100e7ef5878d0f08dde6f4d"
+  },
+  "leaves/lib/03_english_oak.glsl": {
+   "bytes": 16825,
+   "sha256": "814740042e5a6fa30abf67a4fcb3abafd4875c136a324592152a94c329a1d82d"
+  },
+  "leaves/lib/04_monstera.glsl": {
+   "bytes": 18401,
+   "sha256": "bf01a5491821d63380dd1c5958df20f9d16b525923c9d9a6c1563164dd13466e"
+  },
+  "leaves/lib/05_lotus.glsl": {
+   "bytes": 15103,
+   "sha256": "0292c1603394a94245ad0031d03afd895720182dbc9a81248c3f5b231fb39503"
+  },
+  "leaves/lib/06_southern_magnolia.glsl": {
+   "bytes": 15289,
+   "sha256": "4eea2c920e8c8fb4ab213f3062f332c9e30c8a4f1e7ac92fc407c7eeb49f6cfd"
+  },
+  "leaves/lib/07_fern_frond.glsl": {
+   "bytes": 23615,
+   "sha256": "286bd9b50c054beb2bdfc63b547afa272953c448d29676bf90a4c20a2bb26e52"
+  },
+  "leaves/lib/08_olive.glsl": {
+   "bytes": 14181,
+   "sha256": "2a2e048557f9c24b015ddc3cb3c6dfd05d92fed7159a0a0219cacda9d4653767"
+  },
+  "leaves/lib/09_pine_fascicle.glsl": {
+   "bytes": 15755,
+   "sha256": "6df80f8dfcfae6fbbd11dbb64cd8ecb3bcd7a211a581a6318f3956f3d388b220"
+  },
+  "leaves/lib/10_grass_blade.glsl": {
+   "bytes": 22667,
+   "sha256": "bb11510c012a34187f0ac556c727aa7efbe7bf66bf0f72fcad5b3d448721e0a5"
+  },
+  "LICENSE": {
+   "bytes": 1072,
+   "sha256": "aef53f2f0dc940edc6eb1bb383b355028b6d02d0a9b07af175ab6d92795c734c"
+  },
+  "liquids/lib/01_impact_splash_crown.glsl": {
+   "bytes": 9450,
+   "sha256": "a671d6e14e605ee91991e8246efa0b51c5705a0ce4da60a8996062fd9fe9abb0"
+  },
+  "liquids/lib/02_expanding_capillary_wave_packet.glsl": {
+   "bytes": 5287,
+   "sha256": "4cdd0ed412af0e930eb64bac789d76e0af81198a6d5df26adc1d05e8903bf7ba"
+  },
+  "liquids/lib/03_coalescing_droplet_neck.glsl": {
+   "bytes": 5793,
+   "sha256": "73c815002c37972b4c07e61de6cf079e79c49b08e8b64ec2a29629bda5a3ab98"
+  },
+  "liquids/lib/04_rivulet_splitting_around_an_obstacle.glsl": {
+   "bytes": 5553,
+   "sha256": "f38bbafd15a92db6d89ef1a668a5bbe0650524bf9f15f0b2b9033603ffb1254c"
+  },
+  "liquids/lib/05_pinned_drop_slipping_down_a_surface.glsl": {
+   "bytes": 5114,
+   "sha256": "920adee9afd8d1e9b3898765de9b2a105a0c8a139de59a99ce5ddb5989934617"
+  },
+  "liquids/lib/06_capillary_bridge_between_solids.glsl": {
+   "bytes": 4658,
+   "sha256": "7321b6fee498d06d92df563c033303e95047d374159ca64b561d22a5db49fefb"
+  },
+  "liquids/lib/07_kelvin_ship_wake_behind_a_moving_point.glsl": {
+   "bytes": 4744,
+   "sha256": "0a937ce5b83a9628f73f58d758c1dac37c1288820fcc4e4b435e0eadb1259662"
+  },
+  "liquids/lib/08_shoreline_swash_and_retreat.glsl": {
+   "bytes": 5355,
+   "sha256": "e9ba84c4e15937a167f088f4e971f7362cffe01aa18303e002bc345d8f81624f"
+  },
+  "liquids/lib/09_circular_hydraulic_jump.glsl": {
+   "bytes": 6371,
+   "sha256": "d84475544afb9938531d6c8589fb922184170def464cad194f162126e9e9eeb5"
+  },
+  "liquids/lib/10_liquid_sheet_breaking_into_ligaments.glsl": {
+   "bytes": 6694,
+   "sha256": "d53e549f7f656dc5372a6c78266201bb3ac5f6058939863a0697093571130039"
+  },
+  "liquids/lib/11_draining_vortex_funnel.glsl": {
+   "bytes": 6200,
+   "sha256": "b34b4dadde316bf89762561e4c615b1a71cb33ff7c44c3679232e48ba34d1649"
+  },
+  "liquids/lib/12_deep_water_swell.glsl": {
+   "bytes": 5716,
+   "sha256": "add31277fb6bb6f536b43f1247f17619936e95432d37512971d26daea1286df5"
+  },
+  "liquids/lib/13_shore_break.glsl": {
+   "bytes": 8261,
+   "sha256": "6e8c210ffbfe1694bc43c0d4fcf2a7523eaa20fa93c707c8a542f3584b8a04d8"
+  },
+  "liquids/lib/14_rain_rings_on_a_pond.glsl": {
+   "bytes": 4523,
+   "sha256": "689aeb189c80188d16066be7d16cf537200817bd61c45fe1108a40174dee736f"
+  },
+  "liquids/lib/15_river_riffle_over_cobbles.glsl": {
+   "bytes": 5531,
+   "sha256": "4c6a709b7ddf9afa5c283da76abf0a84da72f896fff7c181e25fbba70cec3045"
+  },
+  "materials/lib/00_common.glsl": {
+   "bytes": 9408,
+   "sha256": "b3fa0df53e98dcdd55739e8b8465bd14e029ff78d5b40f30e148f80766e55ce0"
+  },
+  "materials/lib/00_fibre.glsl": {
+   "bytes": 8418,
+   "sha256": "0bc888df2e7ec90c7d222b2df099c281ad217d65bc0a25509bc6ddfa80921619"
+  },
+  "materials/lib/01_feather.glsl": {
+   "bytes": 48218,
+   "sha256": "8eacd8f0e4239732926ff113cbd480180a257734aba79f03281de12c3382b1db"
+  },
+  "materials/lib/02_brocade.glsl": {
+   "bytes": 38217,
+   "sha256": "40465c247c6a40741616ddeeb9e55dad0b23dc34502e7512c41fbe51148c0aa6"
+  },
+  "materials/lib/04_jelly.glsl": {
+   "bytes": 30763,
+   "sha256": "8da987ec7adf180036b938d4562036f64b3526e183abd5b8d003e146e33473a2"
+  },
+  "materials/lib/05_citrus.glsl": {
+   "bytes": 33375,
+   "sha256": "78f2fd7d047dc7da2214cca4a683d045f2cfcbee704e0ddccefddc2447fb90c3"
+  },
+  "materials/lib/06_thinfilm.glsl": {
+   "bytes": 33211,
+   "sha256": "21b72c128931c6248018549ae4e82aaffb0437baf12820ca28db1e07a41d5235"
+  },
+  "materials/lib/07_endgrain.glsl": {
+   "bytes": 38251,
+   "sha256": "ff4fc75896020bfe8b6838b3e3df9a15a8a74204d518e1f07562c3656c9521c2"
+  },
+  "materials/lib/08_ferrofluid.glsl": {
+   "bytes": 27171,
+   "sha256": "dd9ebc57b2e16ff3466ae9ac859024def80dbc89c26a6041386dcfcf71e61d04"
+  },
+  "materials/lib/09_frost.glsl": {
+   "bytes": 27181,
+   "sha256": "337db3e7aa03ff5d660be0b2e3a5fde0778b3bf515cd0c686f6927ed86e2097e"
+  },
+  "materials/lib/10_opal.glsl": {
+   "bytes": 34620,
+   "sha256": "825a276ac842cfa49a3a691d23eadad00c88d00bb859392754c7c3f8263973e9"
+  },
+  "materials/lib/11_honeycomb.glsl": {
+   "bytes": 29554,
+   "sha256": "be13459f1639beeaa172cee75b5afb2369c5c7ae5b17a6ca3be2cc22d6e12208"
+  },
+  "materials/lib/12_kelp.glsl": {
+   "bytes": 36106,
+   "sha256": "968466f175a5a18e8a1092bf06c67d95e49ae1b5c9deaa5a16b47ca256d00f79"
+  },
+  "materials/lib/13_coral.glsl": {
+   "bytes": 52997,
+   "sha256": "2050bd96e320b544f7eb91ed969abc86746b3f3de2ac46d3a1a22513fdb9b9cd"
+  },
+  "materials/lib/14_wax.glsl": {
+   "bytes": 38590,
+   "sha256": "5acbf0e6bc4251af4f702d2d04878f03894ba816beecf71a2c9b828ca253ca81"
+  },
+  "materials/lib/15_leather.glsl": {
+   "bytes": 40226,
+   "sha256": "bc339f99fb0ad903e98023186c5776cc297ae0d0c25b22ee406aa400132efea4"
+  },
+  "materials/lib/16_rosette.glsl": {
+   "bytes": 52636,
+   "sha256": "dd360a376bfe65165ecb8c2f869c534e780f6c685f61fbd9dd60689bed9ff145"
+  },
+  "materials/lib/17_coiling.glsl": {
+   "bytes": 26416,
+   "sha256": "892b8ecf6a3a3dcbd703969c9320b80e76b83ec2b7987b2bee59f2b1b652fc38"
+  },
+  "materials/lib/18_dew.glsl": {
+   "bytes": 29324,
+   "sha256": "d3dedecf8c6fd1ede915732b9df603a9d1d2fc88680619d6394b0d7ce517f97d"
+  },
+  "materials/lib/19_damascus.glsl": {
+   "bytes": 23324,
+   "sha256": "4286c8bcfb82a23cc012d26ae14446127ad7f4472bf7e8cf503b30701f96569a"
+  },
+  "materials/lib/20_gills.glsl": {
+   "bytes": 25777,
+   "sha256": "70375a6696b0814f74f200cc90836bac11ea279df593a0e179dfd48dadef5fe1"
+  },
+  "mechanical/lib/01_mating_screw_threads.glsl": {
+   "bytes": 9411,
+   "sha256": "cbce17b435dc91a0e42f92260e27c2ccb968cc91d62158325dc9121d336673a2"
+  },
+  "mechanical/lib/02_involute_gear_pair.glsl": {
+   "bytes": 9719,
+   "sha256": "302e6f4cfe0458a49fb9ae22e75bbddcc8a211d37752868224891f114d2d1add"
+  },
+  "mechanical/lib/03_ratchet_and_pawl.glsl": {
+   "bytes": 10981,
+   "sha256": "42443db6f06c308b9b9b3d005114fcaa2ecafb1ae0b628f7522700143e60809b"
+  },
+  "mechanical/lib/04_roller_chain_links.glsl": {
+   "bytes": 10228,
+   "sha256": "8354dfc68c4b6a941c2b251e08d5e8eca47fe4d7597e105e70aeb56a6a4b0fc4"
+  },
+  "mechanical/lib/05_toothed_timing_belt.glsl": {
+   "bytes": 9745,
+   "sha256": "ca7a1bd6640baf78df5dc58cde1e8586c0b865c9a9998bc9dbc3066b9141e5e3"
+  },
+  "mechanical/lib/06_closed_end_compression_spring.glsl": {
+   "bytes": 8763,
+   "sha256": "42c811840e5eabc205c48c2fd4dea03b52e6661a03c476663896db4283c5bbb3"
+  },
+  "mechanical/lib/07_caged_ball_bearing.glsl": {
+   "bytes": 9694,
+   "sha256": "04f9ff66c0f02d6e45d06a5bc812a01c8c3b88e6f31da7cafabc15bf7f3687ee"
+  },
+  "mechanical/lib/08_universal_joint.glsl": {
+   "bytes": 11082,
+   "sha256": "9c6c373f09f6ffded504321ca104a9b5d5bb7b7d04525e55690c0da82507023a"
+  },
+  "mechanical/lib/09_telescoping_tube_with_collar.glsl": {
+   "bytes": 9742,
+   "sha256": "5bb929f639d2fc3d9d44bcc7f56285100f90365100422e55bc50f7017e365a46"
+  },
+  "mechanical/lib/10_cam_and_follower.glsl": {
+   "bytes": 11276,
+   "sha256": "ed391279426c403ba6092671b81a16bcab874c17d374f22698335e529c522193"
+  },
+  "mechanical/lib/11_interleaved_hinge_knuckles.glsl": {
+   "bytes": 11638,
+   "sha256": "cbe3f293e9d26793ac933426e209113f09c78110fb277ce4474ccb214c88cd8a"
+  },
+  "minerals/lib/01_agate_slice_with_bands_growing_inward_from_a_cavity.glsl": {
+   "bytes": 5726,
+   "sha256": "e197692dbbfcf2f2220cb956f32746ef19dd45ab3a0b84c6ef4202f75d3e86c2"
+  },
+  "minerals/lib/02_quartz_points_lining_a_geode.glsl": {
+   "bytes": 6713,
+   "sha256": "8102d5cd96cefd59bc5d5d41736e99281b2ae253e69f597894e03b8010a85721"
+  },
+  "minerals/lib/03_splitting_mica_sheets.glsl": {
+   "bytes": 5189,
+   "sha256": "c1f753317674e4d0bf7b27ff6d1a4407d4b877b491ad397f9aedac92fcc2505b"
+  },
+  "minerals/lib/04_intergrown_pyrite_cubes.glsl": {
+   "bytes": 7621,
+   "sha256": "cfa785a5c980ed33cc6d3f3e381f75a6e4d5d2d3be9b270b729158661010b757"
+  },
+  "minerals/lib/05_porous_travertine.glsl": {
+   "bytes": 4497,
+   "sha256": "f56b4e6153fb309145bead645ba5cb41459dad036ecd3036d009d91cb9e49e75"
+  },
+  "minerals/lib/06_interlocking_granite_grains.glsl": {
+   "bytes": 6284,
+   "sha256": "a21cd51c266512b7863f330f666300c8160f995f08747478142587deaed3d8a6"
+  },
+  "minerals/lib/07_garnet_crystals_embedded_in_schist.glsl": {
+   "bytes": 6413,
+   "sha256": "01d47998b64aa05100429b9374952295b836b6ca39a5099bed58dc3acf5ce5be"
+  },
+  "minerals/lib/08_fossil_fragments_in_a_limestone_cut.glsl": {
+   "bytes": 5685,
+   "sha256": "26fbd38fe0b7ffe5a407be1fa36878fba5c9dd981e87fca2525ec66fb2515c3a"
+  },
+  "minerals/lib/09_crossed_metal_bands_in_an_etched_meteorite.glsl": {
+   "bytes": 5476,
+   "sha256": "016f0464dc583c1f683cae353f04a9f2f4b7ff2e5c505e0f6bd71106b4c8aa18"
+  },
+  "minerals/lib/10_branching_manganese_stains.glsl": {
+   "bytes": 5788,
+   "sha256": "c404b90daf858e60425ab17a5156d0d5460c152dd9816b16164a6d0edd635324"
+  },
+  "minerals/lib/11_oriented_inclusions_producing_a_star_sapphire.glsl": {
+   "bytes": 6098,
+   "sha256": "bfcf119408ee78f58c5795ee194c4d683c772957c2cfeb34b9eac85fd6383490"
+  },
+  "minerals/lib/12_quartz_cluster.glsl": {
+   "bytes": 9232,
+   "sha256": "42a06ce2a21865156eb8123110c3ada7cbf6e122a6221ccdca3700d5c34810d2"
+  },
+  "minerals/lib/13_bismuth_hopper_crystal.glsl": {
+   "bytes": 7612,
+   "sha256": "540cde03e0df9ed698a7b38d2cec0adec8ed7b6810d0440736fa4795317db3b7"
+  },
+  "minerals/lib/14_labradorite.glsl": {
+   "bytes": 6336,
+   "sha256": "f5d8b203ee031b570c16838536fa8bcd65e8441b6c0f1028b430ab890e9b98cb"
+  },
+  "optics/lib/01_fresnel_lens_grooves.glsl": {
+   "bytes": 7036,
+   "sha256": "9c31d4ad648b68bda6e42d832b375b626e6a4facd6f6edfe5c038c84f62d1c79"
+  },
+  "optics/lib/02_lenticular_view_selector_sheet.glsl": {
+   "bytes": 5663,
+   "sha256": "1718155ecfee952c2c0654d2f1683b43d81a00659b6f25c948cd64705b45bb5b"
+  },
+  "optics/lib/03_ruled_diffraction_grating.glsl": {
+   "bytes": 6144,
+   "sha256": "d9fad1be8392b4f5c22f703f00b70df92f4da7d3072bbfe08a388a6fa883e6f5"
+  },
+  "optics/lib/04_corner_cube_retroreflector.glsl": {
+   "bytes": 6684,
+   "sha256": "c1afa71eab3b526804945242eb5441d8e50b94324c197d61b626195673b3418c"
+  },
+  "optics/lib/05_frosted_transmissive_diffuser.glsl": {
+   "bytes": 9364,
+   "sha256": "8a2504cf5230200da9d4897ed885f2b40e8551beab9b697cfea5add74e0230aa"
+  },
+  "optics/lib/06_stress_fringes_between_crossed_polarizers.glsl": {
+   "bytes": 10406,
+   "sha256": "ec6d59a4ec400ebcde2b39d56448ba8610962cdea2de30e94868371a62465520"
+  },
+  "optics/lib/07_calcite_double_imaging.glsl": {
+   "bytes": 9970,
+   "sha256": "d3a31181bcf36f0667dfefef317ade5bd07ac6c5fa2a8019705298c826f52d3c"
+  },
+  "optics/lib/08_graded_index_rod_lens.glsl": {
+   "bytes": 9744,
+   "sha256": "4bcc5b846babfed15ef82e7da32da1f255b96157bd08ac187354131f22eb5c53"
+  },
+  "optics/lib/09_privacy_microlouver_film.glsl": {
+   "bytes": 8999,
+   "sha256": "aa73b95d3d7eff02342742e4e94ef5feff74f30d0544602a1536ea5d16b02ac8"
+  },
+  "optics/lib/10_cylindrical_anamorphic_lens.glsl": {
+   "bytes": 8677,
+   "sha256": "38615f0b64c49c29ce8014c3c2a00230944edfadd09295f12ac4eeb0e1c26101"
+  },
+  "optics/lib/11_overlapping_blades_of_a_variable_iris.glsl": {
+   "bytes": 8591,
+   "sha256": "93f53342e9b036a600f7925f6f7e063c95a35611067d6780fe98738f54fb48aa"
+  },
+  "plants/lib/01_bark_lenticels.glsl": {
+   "bytes": 4786,
+   "sha256": "f8aab06ff87daf8b36ce5c8f12928f04f70c37ecd99098b2d8c43ca39157f148"
+  },
+  "plants/lib/02_overlapping_bud_scales.glsl": {
+   "bytes": 9096,
+   "sha256": "212c5eb3fe870e525145af81c22161d27a68644653f5634eb29b34d75cd8c5bc"
+  },
+  "plants/lib/03_pine_cone_opening_with_scale_angle.glsl": {
+   "bytes": 9443,
+   "sha256": "ee5f7117cd7d40025c48ed4ff07765777c5cbc84178af11484dbce794c85195c"
+  },
+  "plants/lib/04_tendril_coiling_around_a_support.glsl": {
+   "bytes": 7715,
+   "sha256": "781a70b2d3594ebae42f3bb29b88bf787dce67958d1d044c648eaca38917a091"
+  },
+  "plants/lib/05_buttress_root_flare.glsl": {
+   "bytes": 7116,
+   "sha256": "00bb619bbed194b6589109e58b16b549544033f602dca9286b7fe1bf7d9a5458"
+  },
+  "plants/lib/06_hanging_aerial_roots.glsl": {
+   "bytes": 8471,
+   "sha256": "8b14f3c105fe0ddb0572935c7477f629bb6aba5def60b24319dda8b4145e8b13"
+  },
+  "plants/lib/07_recurved_stem_prickles.glsl": {
+   "bytes": 8655,
+   "sha256": "d5d8272db5e041eeab2c2e14b57fc317dceff71cb636e7be88662d1671e9e35c"
+  },
+  "plants/lib/08_winged_samara_seed.glsl": {
+   "bytes": 4234,
+   "sha256": "ae17b39eb5a82e1d8b30929eb7d29b452c20ddf528d599b8e6cb484434fa2376"
+  },
+  "plants/lib/09_packed_pomegranate_arils.glsl": {
+   "bytes": 5672,
+   "sha256": "f1f2f94b656fd795acd1798ab387c94c1066c875757f193facfd9c5832765d2f"
+  },
+  "plants/lib/10_seed_pod_splitting_along_a_seam.glsl": {
+   "bytes": 4302,
+   "sha256": "298833bc59578e7f6c60360bd12013dcefbcb1145da8b4de9730c0393554f800"
+  },
+  "plants/lib/11_sunflower_seed_head_packing.glsl": {
+   "bytes": 4394,
+   "sha256": "7164e286b3b5c214cf38bb828edbdd78c3e4405a7ee4e0644b3df2fd3b515e47"
+  },
+  "plants/lib/12_birch_bark.glsl": {
+   "bytes": 5682,
+   "sha256": "2ba609d350e578b157b934295285211743575604f374f697c75a0073d5a419e1"
+  },
+  "plants/lib/13_pine_bark_plates.glsl": {
+   "bytes": 3270,
+   "sha256": "600fb1ec2b4465ba18428e89ba51dc03f3eed2c4547b1a3afee759cab49d6762"
+  },
+  "plants/lib/14_rose_petals.glsl": {
+   "bytes": 3935,
+   "sha256": "2d277da45cca4c21ce5c7491254db44d727f14cb005850d0f668cdf4844b0ba0"
+  },
+  "plants/lib/15_strawberry.glsl": {
+   "bytes": 5093,
+   "sha256": "a2326a91eac5b0fa3577203d7adb8a7717da3d163bb9671b6395bdaa9f05e3f4"
+  },
+  "print/lib/01_folded_paper_crease_with_sheet_thickness.glsl": {
+   "bytes": 6464,
+   "sha256": "72a36b8c3d808b4f982c1be8ec73d85cfcfa7235f275c316fcd39fdf079ee126"
+  },
+  "print/lib/02_corrugated_cardboard_cutaway.glsl": {
+   "bytes": 6271,
+   "sha256": "8e7ca09133d64e607a7bb294a2fc34b97e01b5ad5d8e98ddd6250234b59d096f"
+  },
+  "print/lib/03_translucent_watermark.glsl": {
+   "bytes": 6388,
+   "sha256": "13292693f2e6bb08a65b0606021613f34dc58974a4f4093958101811ebd5b922"
+  },
+  "print/lib/04_letterpress_impression_with_ink_squeeze.glsl": {
+   "bytes": 5614,
+   "sha256": "3da6ce8f89ba349a484b00ea0b91daf0eed2f4a8fe06d841e7c7b9dbe5718736"
+  },
+  "print/lib/05_offset_halftone_rosette.glsl": {
+   "bytes": 6289,
+   "sha256": "6c99b5241a9f0b1abf5ece6591894185da061388f88080e21c503441edff397c"
+  },
+  "print/lib/06_misregistered_colour_separations.glsl": {
+   "bytes": 5860,
+   "sha256": "b4fd74198693627a3eda8a286b521e9c847d2fd9342b64a493e4928d084096ce"
+  },
+  "print/lib/07_watercolor_pigment_gathering_at_a_drying_edge.glsl": {
+   "bytes": 3907,
+   "sha256": "42cf29aedfdeb8c03c14b83d3a329f18cd5f638b66a0dd6979f6b34a67c324de"
+  },
+  "print/lib/08_watercolor_backrun_bloom.glsl": {
+   "bytes": 4211,
+   "sha256": "e26214b93e692a56843b49abd344e968e52fa9c15d549c927c00a46f69d05422"
+  },
+  "print/lib/09_graphite_catching_on_paper_tooth.glsl": {
+   "bytes": 5220,
+   "sha256": "33d120614853c3639dd3d2073d48673ab67c4f02db87a2753d0ffee3f033dbaf"
+  },
+  "print/lib/10_dry_brush_bristle_skips.glsl": {
+   "bytes": 4730,
+   "sha256": "206fd8dcc8ba09d08ec609bc9915b4d4159d1124dd4e0d6495eab4752f7a66f4"
+  },
+  "print/lib/11_combed_marbling_bands.glsl": {
+   "bytes": 4748,
+   "sha256": "ef42b7b1ba4fc5d0acaafe64d18f7ab283ec5b28661b8ef1fab1ff387ae89fca"
+  },
+  "prompt.md": {
+   "bytes": 8110,
+   "sha256": "4ab42ba034151b9cee3f6f427b5a1ff073cdf24e2f4c6d92c215d35fd977b595"
+  },
+  "README.md": {
+   "bytes": 71927,
+   "sha256": "b47439fa088aeb6ead1a3d3369543c1c1811fd6032d57010aa214edb6c81c331"
+  },
+  "sculpt/examples/curved_finish.glsl": {
+   "bytes": 3336,
+   "sha256": "fbdf96f7d33908959e8500bf5ff954a624529d8ea00018c526a8aa560a9f8dd3"
+  },
+  "sculpt/examples/tool_studies.glsl": {
+   "bytes": 18250,
+   "sha256": "c27be581c432347805104d0e49e111dcd441e85f88194ecc6fd21de03163ed1f"
+  },
+  "sculpt/lib/00_common.glsl": {
+   "bytes": 8767,
+   "sha256": "465538a9e5d3bbe7703038fa4145d28744c6f878a8a71bc325dd01a27414af65"
+  },
+  "sculpt/lib/00_fibre.glsl": {
+   "bytes": 8418,
+   "sha256": "0bc888df2e7ec90c7d222b2df099c281ad217d65bc0a25509bc6ddfa80921619"
+  },
+  "sculpt/lib/01_terrace.glsl": {
+   "bytes": 11485,
+   "sha256": "2f2eeed04c0297f7c507bb8982686ce555d9e0d9f46f7e40415a8ccd8b098e91"
+  },
+  "sculpt/lib/02_polish.glsl": {
+   "bytes": 12175,
+   "sha256": "b3a26282177ebc23f78353db96e45ad0d2a275f4c293486252aba814c5d2021c"
+  },
+  "sculpt/lib/03_crater.glsl": {
+   "bytes": 15718,
+   "sha256": "27d8f00287ed9dabf2d243ec77230b25b995765119d36714a2879e75ba9659d1"
+  },
+  "sculpt/lib/04_mudcrack.glsl": {
+   "bytes": 20059,
+   "sha256": "e8f5d832825ee9e950541bcb0f8aae9f45fe1604fd47be9c95197ef69a8d2b20"
+  },
+  "sculpt/lib/05_hammered.glsl": {
+   "bytes": 13218,
+   "sha256": "ec83352d7df0cd79eb7423a700de653827475996ab35b1f779790db75040b972"
+  },
+  "sculpt/lib/06_scales.glsl": {
+   "bytes": 15304,
+   "sha256": "f9a0e8ecf0b8268aaf1fd110538130c422368e183c3465d284b86309f2b7c6c4"
+  },
+  "sculpt/lib/07_knurl.glsl": {
+   "bytes": 13688,
+   "sha256": "3205005bcd8274caffbaef1672c5053dccc0fe072f3bd3298d65fe36414572f5"
+  },
+  "sculpt/lib/08_panels.glsl": {
+   "bytes": 24107,
+   "sha256": "476ebd1bbdf0a87bd8f9f260603281cea4f9460046879fe38890941c44692452"
+  },
+  "sculpt/lib/09_strata.glsl": {
+   "bytes": 20085,
+   "sha256": "81a39851f0b27dc61d17885aa05d9de606e1deed8cf3174301bcc3d3f3d2a641"
+  },
+  "sculpt/lib/10_weave.glsl": {
+   "bytes": 17802,
+   "sha256": "49b27b921cc0dc6dbed1c3e182cf902dd57827df405950d44b7d8a68bb8957d9"
+  },
+  "sculpt/lib/11_claystrips.glsl": {
+   "bytes": 15185,
+   "sha256": "76331d2d8ea5a7f28a4e45af2ae0295b683e5bd6b9d6fa0f189a287ec4fffe26"
+  },
+  "sculpt/lib/12_facetnoise.glsl": {
+   "bytes": 10828,
+   "sha256": "e4638d4d6e8aa12db9c45a34d1b945b53b0c758d85bcf5e881753ab25c0aaa25"
+  },
+  "sculpt/lib/13_chiseledge.glsl": {
+   "bytes": 27168,
+   "sha256": "82eb5143ec0a070526a7cea886c8e743b2898c4464077e2b210f76a58a731096"
+  },
+  "sculpt/lib/14_trimfacet.glsl": {
+   "bytes": 11764,
+   "sha256": "385ce55ac689d82cc11f10d70722084334cbc2f2666f62c98541fc371952a944"
+  },
+  "sculpt/lib/15_fracture.glsl": {
+   "bytes": 27425,
+   "sha256": "31024b745c3046d435bd1baff87578c1a02fd64f4167a20984e78b5ef9fcf1b6"
+  },
+  "sculpt/lib/16_damgroove.glsl": {
+   "bytes": 17070,
+   "sha256": "9a32e37887e2664c4c5702dac57f2cf794144df305205ddc80c8b487beeac1c5"
+  },
+  "sculpt/lib/17_weldbead.glsl": {
+   "bytes": 16439,
+   "sha256": "5cea461d39fd2c1c3debd7cb3abf0c06c849ac270ee7c610b9dd5fcc939d677d"
+  },
+  "sculpt/lib/18_peellayer.glsl": {
+   "bytes": 14079,
+   "sha256": "b7f84005c06e6b8d804a4b6b98798eaf11fd1832e01ac3c23767cc6e7db43bdf"
+  },
+  "sculpt/lib/19_gyroidinfill.glsl": {
+   "bytes": 15934,
+   "sha256": "6e5dab7db03b69a0c8f7ee7da37930733e5c04b3668f49f141debadd080b7a7e"
+  },
+  "sculpt/lib/20_wrinkle.glsl": {
+   "bytes": 20315,
+   "sha256": "594a46660dfaf2c4c381b317d5b68d95874a15c7366829b113b637cd8fa4d979"
+  },
+  "sculpt/lib/21_edge_finish.glsl": {
+   "bytes": 2539,
+   "sha256": "f8fd9621ce56f2f5b5413c3f6209404d7d40f0c37999adca44c7ad41e6b7db0e"
+  },
+  "sculpt/lib/22_local_scrape.glsl": {
+   "bytes": 1728,
+   "sha256": "3da84cd782fc4d7a29a174ffe25a4e550c76d7e7bfad9ae3c8cee9396baf4142"
+  },
+  "sculpt/lib/23_profile_engrave.glsl": {
+   "bytes": 1576,
+   "sha256": "68c751d0fd9536323439b3c5073c13fc1b06e4a638ddd1db3cd251b64fc3828c"
+  },
+  "sculpt/lib/24_outline_stamp.glsl": {
+   "bytes": 1687,
+   "sha256": "bb7045ba6a1c5fb6c5bc614cd7f2cda6de42a41890823817dbec6b5997d4e598"
+  },
+  "sculpt/lib/25_stepped_pocket.glsl": {
+   "bytes": 1455,
+   "sha256": "6f735b1bf3f9d295b8515b0e55f877d8545a0016162451d1d566f7a06166c2e2"
+  },
+  "sculpt/lib/26_fitted_inlay.glsl": {
+   "bytes": 1882,
+   "sha256": "f4d6345533417d6c5c144eb955294b5d6e3176ecbf8b1f7a49b76969856cbcf6"
+  },
+  "sculpt/lib/27_pinch_crease.glsl": {
+   "bytes": 1470,
+   "sha256": "e3c9d12d9c76c9933d94658ed670e9416a51141cde2fcfc97ef3e489e5cd0574"
+  },
+  "sculpt/lib/28_scallop_gouge.glsl": {
+   "bytes": 1806,
+   "sha256": "55edf384c7c8aa8288edaf1ea842330f5ab82bb72ee27c678cd256e3e21ba062"
+  },
+  "sculpt/operators/cylinder_coating.glsl": {
+   "bytes": 2155,
+   "sha256": "5c1d6e13ddd0eb81431abdfee518b8a854a4f6e091a211938a10dc34e80e4fbf"
+  },
+  "sculpt/TOOLS.md": {
+   "bytes": 7992,
+   "sha256": "2abf05831b5ced4b323775185a9b934add3a9d53bfb242e6d92a315ebcb21dcc"
+  },
+  "skin/lib/01_skin_microrelief_and_pores.glsl": {
+   "bytes": 29575,
+   "sha256": "ba2870292591ee6feb8abf968a65e767badbc14b5f53dbe52c528e5bbe373faf"
+  },
+  "skin/lib/02_knuckle_flexion_creases.glsl": {
+   "bytes": 26801,
+   "sha256": "e97692ce9fbe07f1baac2ab7a075044d84910f02c7cb2ee66a06a0f5ad5b21a3"
+  },
+  "skin/lib/03_fingernail_plate_and_cuticle.glsl": {
+   "bytes": 31445,
+   "sha256": "773dc4668080f253bb35634251d51f26bdce8066fb354e669eb392b63824ecaa"
+  },
+  "skin/lib/04_goosebumps_piloerection.glsl": {
+   "bytes": 26838,
+   "sha256": "7c6492c544035401b5197f2c7d45fc3060286addbc760a395101964407851759"
+  },
+  "skin/lib/05_subdermal_veins_under_thin_skin.glsl": {
+   "bytes": 35092,
+   "sha256": "c7951b3c62d5d48eb425bf44329f80b627be41d6a6a2f63956bada69ad993e33"
+  },
+  "skin/lib/06_tooth_enamel_perikymata_and_dentin.glsl": {
+   "bytes": 31871,
+   "sha256": "f423b800dd59e399d1fc3c27f4c9795f2d5395d55205bcf2c7459059642778a0"
+  },
+  "skin/lib/07_trabecular_spongy_bone_cutaway.glsl": {
+   "bytes": 26835,
+   "sha256": "22deb57299df0171ccb60017d0f2ea0e9f9b86cef20ac2280c8c05a77395a75e"
+  },
+  "skin/lib/08_wet_sweat_beads_on_skin.glsl": {
+   "bytes": 34360,
+   "sha256": "94b9c72bd001ee162024cbc8ed34141a382a2330dc0748084436834862463bfa"
+  },
+  "skin/lib/09_healed_scar_and_callus_transition.glsl": {
+   "bytes": 29674,
+   "sha256": "adeea2d9fdf58cae7f7a7b2a505309280a9d9a008885581becb5f2e96415bcbc"
+  },
+  "skin/lib/10_lip_vermilion_border_and_fissures.glsl": {
+   "bytes": 29325,
+   "sha256": "8c42194c0adcd570dc20565b1b3977feeaddb58ad511fa9177a707e73d780cc6"
+  },
+  "terrain/lib/01_glacial_trough.glsl": {
+   "bytes": 13773,
+   "sha256": "dce1c3d00e853a5b16703236db4f54821cea9d77cbeccb58c85c6c935cbc4a28"
+  },
+  "terrain/lib/02_dune_sea.glsl": {
+   "bytes": 9334,
+   "sha256": "e43935c87a1d3d4e58d7b7ed026e08fe9d2b737506896104452cbeae0ac64496"
+  },
+  "terrain/lib/03_bedded_canyon.glsl": {
+   "bytes": 11462,
+   "sha256": "aaca18e67c4f3fa27ea1e25e474597bd9e30b7a01b253f000bf264946922c213"
+  },
+  "terrain/lib/04_clay_badlands.glsl": {
+   "bytes": 9766,
+   "sha256": "e5b0ebb09edb1e308633ba573044f1e191788525cb556b828937dd627e776689"
+  },
+  "terrain/lib/05_basalt_headland.glsl": {
+   "bytes": 12592,
+   "sha256": "7e122b096cb860aa3ad1374ab412bd8848180e7b721b953ec7eeeb13862585cf"
+  },
+  "terrain/lib/06_tower_karst.glsl": {
+   "bytes": 16132,
+   "sha256": "09c7b709d2678e50b5fb202a0bd41f973fab717b83278f23fc2fa9051b60bafe"
+  },
+  "terrain/lib/07_braided_outwash.glsl": {
+   "bytes": 10484,
+   "sha256": "438cf7e6a6cdfc6fe1b405ed32a3731d1c7bc775e05e7c6fc2b3ba87664559e4"
+  },
+  "terrain/lib/08_tidal_marsh.glsl": {
+   "bytes": 10199,
+   "sha256": "53d29469c9b21094d57acfd665e5b82ed48dda5ed53836ddd1d9a06c46b858bb"
+  },
+  "terrain/lib/09_granite_tarn.glsl": {
+   "bytes": 11235,
+   "sha256": "5b8c2df092d6e98880458dc993d2d161440df60ff219ea5421ee0f980f666964"
+  },
+  "terrain/lib/10_polygon_tundra.glsl": {
+   "bytes": 10054,
+   "sha256": "fa9f6e3936bca24a4051fd666da553baf303f4f4d46067f8cf3ae1c02e4bd251"
+  },
+  "terrain/lib/11_impact_crater.glsl": {
+   "bytes": 11946,
+   "sha256": "eed6134375db281c6148a7e7b388f0352340152b7ac8827c0ffbedfae746a5fe"
+  },
+  "terrain/lib/12_folded_hogbacks.glsl": {
+   "bytes": 10262,
+   "sha256": "06c74cc35b465c2206079091f2d32baa748f36b16ed2cb5118558d503af6e562"
+  },
+  "terrain/lib/13_scoria_breach.glsl": {
+   "bytes": 10891,
+   "sha256": "cd204b578ecf524b5ded2d7b48b6939fb73c353e366680613ad0d0fc7befb2b8"
+  },
+  "terrain/lib/14_reef_pass.glsl": {
+   "bytes": 12401,
+   "sha256": "196ce4b34a14ff62711a6bdceed53f181f5cc3d963087b64ebd0252462d8ce7c"
+  },
+  "terrain/lib/15_evaporite_salar.glsl": {
+   "bytes": 11703,
+   "sha256": "5310a5aafdcd7bacddab9cb478dc60738f8a2e1aaac48d3c751be6c07cfec0a0"
+  },
+  "terrain/lib/16_yardang_corridor.glsl": {
+   "bytes": 9968,
+   "sha256": "a70060cd0c62c128720898332f1c84f003410cc14460c3bfc824a6f48467966f"
+  },
+  "terrain/lib/17_sinter_steps.glsl": {
+   "bytes": 12267,
+   "sha256": "1ab9546602eb9e628bf38d8c3984a2511c9824dff225171db4ec774c403dbcfc"
+  },
+  "terrain/lib/18_sulfide_vents.glsl": {
+   "bytes": 12228,
+   "sha256": "bd074eac79fd14f670eedef1500fc9295c0b753b0612a4dae2a76e87ff2b5cc6"
+  },
+  "terrain/lib/19_rift_front.glsl": {
+   "bytes": 10459,
+   "sha256": "c6b7d6d3be3cf98cd9367c4c713fbc9f627f5f6923cf6e951594babafc486701"
+  },
+  "terrain/lib/20_avalanche_runout.glsl": {
+   "bytes": 10616,
+   "sha256": "3f7cf8006c53fc0b98075c82e1b0836b8a196674e78263a18c318f455c29b654"
+  },
+  "terrain/lib/21_chalk_coombes.glsl": {
+   "bytes": 14000,
+   "sha256": "f7402b0ef1dc1c0d2d49c638ef326faaf0102f60578c058fea4001d277fe9ab0"
+  },
+  "terrain/lib/22_prairie_potholes.glsl": {
+   "bytes": 14080,
+   "sha256": "791dbd0a580726f7a3703f3872f9329a00cfbde14e8b03a40a9109da1d168062"
+  },
+  "terrain/lib/23_redwood_ravine.glsl": {
+   "bytes": 29482,
+   "sha256": "8812725b31e57d9139338ca95711a2c41518f94f97ff644bd54bd829cce8ac4e"
+  },
+  "terrain/lib/24_tepui_cloud_forest.glsl": {
+   "bytes": 24300,
+   "sha256": "79e7d5308f523ca9819197da93cd4fe0c235e5e7764112693d0ae8202dfd900c"
+  },
+  "terrain/lib/25_lateritic_savanna.glsl": {
+   "bytes": 24531,
+   "sha256": "3a658ad2b3a4153e6c74c65ff6c76d5a57fdc2fe64d18c0f57a0672f2c08fecb"
+  },
+  "terrain/lib/26_autumn_drumlins.glsl": {
+   "bytes": 26007,
+   "sha256": "342c3c604704f3c7e1c0629c4b24d3bcaefdc0f2815620378b58e7f707fa56f2"
+  },
+  "terrain/lib/27_birch_peat_upland.glsl": {
+   "bytes": 31290,
+   "sha256": "f893f0dc31b27be8d580e52784a1f55e063ec720f7c81b258553a95c6b104f28"
+  },
+  "terrain/lib/28_corniced_ridge.glsl": {
+   "bytes": 11607,
+   "sha256": "cdb9252395e8e8ffd6a654d047903cced9ca68eb176bb00013ecda350f5e5460"
+  },
+  "terrain/lib/29_spruce_ice_lake.glsl": {
+   "bytes": 19634,
+   "sha256": "a11b5d0335eb6def1b04d5d179e2170d1d3df673e7010cfb1025495f783766a4"
+  },
+  "terrain/lib/30_pressure_ice.glsl": {
+   "bytes": 10869,
+   "sha256": "442c9e5dcafbbb6979c320d5cd3118fd9d94e4a98893d9e42a1e35254f21aa7e"
+  },
+  "terrain/README.md": {
+   "bytes": 1437,
+   "sha256": "beaf1d94bde1459f45883b579a3a8b95440059dde97bfc7acc43b4ad2fa22066"
+  },
+  "textiles/lib/01_stockinette_knit_loops.glsl": {
+   "bytes": 8507,
+   "sha256": "cce2e8c0e7895def963e2cb536b12f2c151ca855d24f6137830a2d2a0f6f69b4"
+  },
+  "textiles/lib/02_cable_knit_crossings.glsl": {
+   "bytes": 9450,
+   "sha256": "0154d236a409dd05527ebbda6d1f2d3f90a4de3aa5e2d017a91d8262ff4538e7"
+  },
+  "textiles/lib/03_crochet_chain.glsl": {
+   "bytes": 9229,
+   "sha256": "d1c4b4a4db1c4b6e56a3a3c5dae59e08b9c35413c6f8be26b0a64efbda9d7ecc"
+  },
+  "textiles/lib/04_bobbin_lace_junctions.glsl": {
+   "bytes": 10055,
+   "sha256": "e5589eb27be6459045dcd471d7920137078c7fe492bd9d095e8df2f4018df6c1"
+  },
+  "textiles/lib/05_terry_cloth_loop_pile.glsl": {
+   "bytes": 7508,
+   "sha256": "b007396a6ac3017ec8a4fe4ece2cccfb8818016b8869ceeb6776aa76278e5dbd"
+  },
+  "textiles/lib/06_satin_stitch_embroidery_following_a_contour.glsl": {
+   "bytes": 4138,
+   "sha256": "2df2706158b274440ac01468c92d1b3e3879848b06ae41944753b70559534e39"
+  },
+  "textiles/lib/07_zipper_teeth_and_slider.glsl": {
+   "bytes": 6438,
+   "sha256": "de96b85dba41eff1e3d4ceeef2bec67049327612879d97b6e93ca6dc996db420"
+  },
+  "textiles/lib/08_two_thread_lockstitch_seam.glsl": {
+   "bytes": 8301,
+   "sha256": "a754556165686e85193a8ea2466bd7ab160171f9f57c5aa8ccae3e7fb8237c69"
+  },
+  "textiles/lib/09_quilted_batting_between_stitches.glsl": {
+   "bytes": 5308,
+   "sha256": "9e15950340218acf64e449c9cc66287022c1aa62f875c37422432cee94494dfa"
+  },
+  "textiles/lib/10_woven_selvedge.glsl": {
+   "bytes": 3796,
+   "sha256": "fd94ba70bdd3dbc11b2bbe84aa1517f459e871e5bcc7ddd671be6227a840764a"
+  },
+  "textiles/lib/11_unraveling_knit_with_a_dropped_stitch.glsl": {
+   "bytes": 7002,
+   "sha256": "35e42fb035807f55efaecc850de0eac1b0dc2e97a68bddfe2eb7e40566ec3567"
+  },
+  "textiles/lib/12_velvet.glsl": {
+   "bytes": 4062,
+   "sha256": "a02ef2bdc0b0955e32f4fb79a63681d2a6771c4b72d74f6d58b719462b5bab82"
+  },
+  "textiles/lib/13_corduroy.glsl": {
+   "bytes": 4821,
+   "sha256": "5ec068527463e70bf1b274b7706c73910c16ebe44baf6fa21cda813dd0678466"
+  },
+  "textiles/lib/14_chainmail.glsl": {
+   "bytes": 4925,
+   "sha256": "3b88b2f331a5601bfb1b476ac38b62474e0322a92a4d3eca513278b09d8bd50f"
+  },
+  "textiles/lib/15_sequins.glsl": {
+   "bytes": 4299,
+   "sha256": "5cb15604ec4c1a8250e1245746ed3c80708359c1fa92db264385ddb299febcf6"
+  },
+  "THIRD_PARTY_NOTICES.md": {
+   "bytes": 8066,
+   "sha256": "721c66085eeadd5874344576a95ced1705f3e526e482c1a9f5bd99dbc6259ce9"
+  },
+  "volumes/checks/emission.glsl": {
+   "bytes": 907,
+   "sha256": "e31c31c1b410e9732c26b3032211059a148d2a15db59373c7fa1034814c3d0db"
+  },
+  "volumes/checks/experiments.glsl": {
+   "bytes": 1664,
+   "sha256": "c258dc9f3ca3c1586ca55a5de5eebfe55dc1fa12a11f92485c4f9f7488576cba"
+  },
+  "volumes/checks/slab.glsl": {
+   "bytes": 874,
+   "sha256": "4f80408d72507adbe7be2a16366bd3a5e570ca8357b7740c098f6018d2660f31"
+  },
+  "volumes/examples/components.glsl": {
+   "bytes": 6273,
+   "sha256": "ffbeb9c087931f429bb66ceb21a49c07d4e94848982ec1fe3a135a2ef6a90838"
+  },
+  "volumes/examples/experiment_common.glsl": {
+   "bytes": 2978,
+   "sha256": "13d942c7f2caaa50c988ed83639b8b12eea41a3fa0efed7f8b491de73390e448"
+  },
+  "volumes/examples/experiment_render.glsl": {
+   "bytes": 406,
+   "sha256": "0090ad3b9f1d7921f0c222a3f0dac483d753b016ea969bd7e67e5aa73fb896d9"
+  },
+  "volumes/examples/render.glsl": {
+   "bytes": 3239,
+   "sha256": "aaf02b43d8980a5deeced1f1b176da1efce95aa531ad8347bed9c40a0f20e28c"
+  },
+  "volumes/lib/00_common.glsl": {
+   "bytes": 2487,
+   "sha256": "6da9498ef3ccdde4a99da6df5aa2f2b57c842984358c23904adeb01aea251346"
+  },
+  "volumes/lib/01_backlit_cumulus.glsl": {
+   "bytes": 972,
+   "sha256": "5f02abd22dc50d4008324341fbf2ff9fa22a7447e40af2d0afed606bb415ae9d"
+  },
+  "volumes/lib/02_self_shadowed_plume.glsl": {
+   "bytes": 1071,
+   "sha256": "5acac0d2a5cb689e6598e98a1a56ab014c07502cd574b922d47dd517c852db66"
+  },
+  "volumes/lib/03_moving_oculus.glsl": {
+   "bytes": 852,
+   "sha256": "10c9e2f525bb8dec3c40afe2390171b541505b9fe2978e185f938bde014c8b0c"
+  },
+  "volumes/lib/04_valley_inversion.glsl": {
+   "bytes": 857,
+   "sha256": "95568b54ad6f6ec752d3c658135e08c05b0f3da06b03b360de0f926c23dc2ae3"
+  },
+  "volumes/lib/05_vortex_ring.glsl": {
+   "bytes": 968,
+   "sha256": "1569ced57db54abea4a86f405c5b32a2f3a57bef0cc751d754bb35dc2270bad5"
+  },
+  "volumes/lib/06_slatted_window.glsl": {
+   "bytes": 971,
+   "sha256": "83c1df1ce5984f2f7890a18158cc528140ee4dda418357345d455f964131b0cf"
+  },
+  "volumes/lib/07_sweeping_searchlight.glsl": {
+   "bytes": 887,
+   "sha256": "aba7c02348127536c8731ae2a48581c7cdb48da2a0099df11eb5fc561d032325"
+  },
+  "volumes/lib/08_dust_devil.glsl": {
+   "bytes": 1042,
+   "sha256": "ba97cd45681933bc921fc4b8fde6185e4ef3885524a04443b88d2525a3736aa0"
+  },
+  "volumes/lib/09_underwater_shimmer.glsl": {
+   "bytes": 950,
+   "sha256": "5e2a5c3f7efce5c64ed7775452c071e48d33252bcc1c5bb2b409fd36a6255d78"
+  },
+  "volumes/lib/10_eclipse_shadow.glsl": {
+   "bytes": 1428,
+   "sha256": "1c35e66c1ae85b49d5eee5ae4ff3d2f6a792bf29bf4cb0fd057ef8f33e2c988e"
+  },
+  "volumes/lib/11_crossed_aerosol_beams.glsl": {
+   "bytes": 1151,
+   "sha256": "37511c0d4fa148290b93eb771bfc6ee718039748cd47a0f4d49abd02efcdb792"
+  },
+  "volumes/lib/12_chromatic_extinction_cells.glsl": {
+   "bytes": 1123,
+   "sha256": "8e57c689d29400f5c137b3d2a585d5fd6c862e16911f3c4990e459b4349172f3"
+  },
+  "volumes/lib/13_auroral_curtain.glsl": {
+   "bytes": 1343,
+   "sha256": "196aedb59fca5553f238aa9b40bcac49a87848a847f452d4c092a67e0b772fa1"
+  },
+  "volumes/lib/14_soot_flame.glsl": {
+   "bytes": 1331,
+   "sha256": "8279f3f95e9eeee66f63ce7e039bb23a6fa231bd369ce415d444b399b618efab"
+  },
+  "volumes/lib/15_twilight_limb.glsl": {
+   "bytes": 1053,
+   "sha256": "ea8ee837509010aee4d6e4967900435c915813f8d551c2f17289ae1ce5660e91"
+  },
+  "volumes/lib/16_laser_sheet_billows.glsl": {
+   "bytes": 1292,
+   "sha256": "82ba6c2e6c5a5f1e7904877816ce9de4b637772c136ba703d0adf7478ef87117"
+  },
+  "volumes/lib/17_embedded_lantern.glsl": {
+   "bytes": 1122,
+   "sha256": "00b1c877fa9c872766094a1ec85e6fe1e1ff060cb8cf583617cd55056f342b66"
+  },
+  "volumes/lib/18_mist_against_backdrop.glsl": {
+   "bytes": 1155,
+   "sha256": "fbffff7dff9e293ad8c76f09556162d34fcfc8486678e3743ef61b3ad0a34de2"
+  },
+  "volumes/lib/19_shock_cells.glsl": {
+   "bytes": 1179,
+   "sha256": "4d0efb66241f4260500b0db5f739aeaf6015610a8abeb6d99c0c8ab9db794287"
+  },
+  "volumes/lib/20_second_scatter_cloud.glsl": {
+   "bytes": 1027,
+   "sha256": "f4b82939a9e092c3259a519bf9961cbc4d1a3e7cbb4b70342bc8a6062a043c3a"
+  },
+  "volumes/lib/21_dust_sheet_echo.glsl": {
+   "bytes": 988,
+   "sha256": "ab2bf2e06242150b5b59d743c68ea6663f851271f9e5df245722821a755909c6"
+  },
+  "volumes/lib/22_two_deck_lidar.glsl": {
+   "bytes": 1366,
+   "sha256": "aa5c1862ef7bc1a83c40aa93b3d66bc37bdc9935a5040d1cf78fc579ec174cd7"
+  },
+  "volumes/lib/23_range_gated_fog.glsl": {
+   "bytes": 1222,
+   "sha256": "9907244ea892e9e0ae70d092f2374b5c5129aef69e020d55cb028bcb402c67f8"
+  },
+  "volumes/lib/24_pulsating_dust_cavity.glsl": {
+   "bytes": 1033,
+   "sha256": "a018703d4b627800775390a482675c74066e5c6083f6b6c0b45a329250ed1784"
+  },
+  "volumes/lib/25_fluorescent_dye.glsl": {
+   "bytes": 1670,
+   "sha256": "953972ed4bfabb381481e6dc5871bbf3f1f3532d03b14dc52434a5757bc2957c"
+  },
+  "volumes/lib/26_bioluminescent_wake.glsl": {
+   "bytes": 1195,
+   "sha256": "747e30f3a0f6b90cca0e7f0a879b68c833b6bf976faac1ab75169baec7f1bb8e"
+  },
+  "volumes/lib/27_diver_colour_chart.glsl": {
+   "bytes": 1327,
+   "sha256": "f6ed1e057b93c07d34ef73f47fbe912589d70ac773758a17b227e6b510a5362e"
+  },
+  "volumes/lib/28_off_axis_strobe.glsl": {
+   "bytes": 1502,
+   "sha256": "ee797f1b8a15ab623d3adaf57f8ca9fe9be5f20e33210854ba36e75c9d47ab69"
+  },
+  "volumes/lib/29_cirrus_ice_halo.glsl": {
+   "bytes": 563,
+   "sha256": "edb65c8140e42151f54f1e0a410b64226dd1afe4593c74305eba589df6a5ae26"
+  },
+  "volumes/lib/30_plate_crystal_sundogs.glsl": {
+   "bytes": 666,
+   "sha256": "a8e64592c462620476aba71eea660e42eea09cc2937eb928765b454795a1f79e"
+  },
+  "volumes/lib/31_ice_plate_light_pillar.glsl": {
+   "bytes": 1096,
+   "sha256": "6e279f5a5e1ef0d70cfd5f622ebaa6daff0033dd0d377779d30f055764ecc13e"
+  },
+  "volumes/lib/32_lunar_corona.glsl": {
+   "bytes": 1549,
+   "sha256": "3ca7c7e9bd04fac553ee58b9e681f0defaaf1c33ec3a669fc304cfe83f7eafd1"
+  },
+  "volumes/lib/33_aircraft_glory.glsl": {
+   "bytes": 14741,
+   "sha256": "23bf5eab96484a600682e6916c75ae01fa4b685e2dd97538ac15112847e23c35"
+  },
+  "volumes/lib/34_fogbow_to_rainbow.glsl": {
+   "bytes": 44438,
+   "sha256": "afd2714b6e606ca7ac7d916b68a08c54fe66d0baee8080be3eb249f8f1ee9428"
+  },
+  "volumes/lib/35_polarized_skylight.glsl": {
+   "bytes": 1186,
+   "sha256": "5d9a8b532ed7c37a5b1c0a09268e00dd7e4061e30a441b2b64cc0a799c530c27"
+  },
+  "volumes/lib/36_milk_pencil_beam.glsl": {
+   "bytes": 1574,
+   "sha256": "8a453fe8f1042880eb5168af2eae0312f1d6773c0343a45e75601da7a1004a42"
+  },
+  "volumes/lib/37_marble_relief.glsl": {
+   "bytes": 1672,
+   "sha256": "6a08bbfaf790e6176293d5a9c34c5854d4a75ccc8b25cccfd3cd829b93177d0c"
+  },
+  "volumes/lib/38_nebula_pair.glsl": {
+   "bytes": 1884,
+   "sha256": "b16efffa0798fb57253e3af1add4d9271b28d4db75005e3774a9cce8d563f371"
+  },
+  "volumes/lib/39_zodiacal_dust_disk.glsl": {
+   "bytes": 899,
+   "sha256": "649755f8d631ffe91d40da02e2c8b28b75048b6400b69e49377ac687d5f8d716"
+  },
+  "volumes/lib/40_night_limb_airglow.glsl": {
+   "bytes": 1402,
+   "sha256": "e8e5d4a8c649516d59a25483581546b803af6d75518cb01a7cff539afb38501c"
+  },
+  "volumes/README.md": {
+   "bytes": 16323,
+   "sha256": "379418a55126fa6b257c91a666ff7ab2f1d5d64000dd842166687e072bf51c8d"
+  },
+  "wear/lib/01_directional_scuff_scratches.glsl": {
+   "bytes": 3681,
+   "sha256": "d023703e31ff9c6fe0287a5e5656370eafa4457299d6f826202d72db6906d303"
+  },
+  "wear/lib/02_contact_wear_on_handled_high_spots.glsl": {
+   "bytes": 5293,
+   "sha256": "fdafa64157e46fa3ceb99320c856e730fd228be52e95e633109167c98fbd92f3"
+  },
+  "wear/lib/03_fretting_marks_around_a_joint.glsl": {
+   "bytes": 4362,
+   "sha256": "90eaad5a3a58d6be84a0046a1632c6f9491e13d83e7855b84561f018f3dd88c5"
+  },
+  "wear/lib/04_pitting_corrosion.glsl": {
+   "bytes": 3632,
+   "sha256": "67cb05ae8c0182d645d5aff17079cf2c581016301a08000d49fb58b2f7d586e4"
+  },
+  "wear/lib/05_copper_verdigris_runoff.glsl": {
+   "bytes": 4963,
+   "sha256": "a0bc8ca7445fe44034cbb5d548f8817ce40095f9305034d7bfab65a3baad6e3b"
+  },
+  "wear/lib/06_salt_efflorescence_on_masonry.glsl": {
+   "bytes": 3801,
+   "sha256": "9065697dde05e84334bbc653632ea80b12bf21745e4fd49fa5220c49d249951d"
+  },
+  "wear/lib/07_hard_water_rings.glsl": {
+   "bytes": 4023,
+   "sha256": "a8a6dbb0e511c847429fab9c5b2c01a71de428350ac86b16a1b67bc1a8b90e19"
+  },
+  "wear/lib/08_greasy_fingerprint_ridges.glsl": {
+   "bytes": 3369,
+   "sha256": "c4dc3bf1fff4796a26a180d7c2c977cd883e548266cbfe0234eed18964003ce0"
+  },
+  "wear/lib/09_rain_cleaned_tracks_through_dust.glsl": {
+   "bytes": 4948,
+   "sha256": "d532727bc676e353dc62b273c2f4f8960e30a3fc04ad314b5ec493a1cd29e232"
+  },
+  "wear/lib/10_soot_spreading_above_a_vent.glsl": {
+   "bytes": 4627,
+   "sha256": "cf61ae7e196b6c831641c106bf1c5152bacae7ad866dd4f84606cbc08c4a5df1"
+  },
+  "wear/lib/11_lint_trapped_along_a_seam.glsl": {
+   "bytes": 4974,
+   "sha256": "6a047168465473031afa5db9689b07c4364334ba5e3494ae5ef73e8e57997c40"
+  },
+  "wear/lib/12_rust_spread.glsl": {
+   "bytes": 5623,
+   "sha256": "987db836d59539ebfba15eb3bf1c66b874cf405fe3c51c6f17d28b14430e6145"
+  },
+  "wear/lib/13_lichen_growth.glsl": {
+   "bytes": 4093,
+   "sha256": "8200b4737846665dfa0a19786138b8f0d688f6ccab723d7a2c02739e86c53996"
+  },
+  "wear/lib/14_melting.glsl": {
+   "bytes": 7477,
+   "sha256": "f7181a0cefcab976eb8f63875ed745eb435348620067b5725af8c94412785b13"
+  },
+  "wear/lib/15_charring_front.glsl": {
+   "bytes": 4524,
+   "sha256": "fa9d91608452e99fc24f894665d5fdb8480d0e02a898ac86c5801a70b0b09d77"
+  },
+  "wear/lib/16_water_staining.glsl": {
+   "bytes": 4676,
+   "sha256": "78ed3260fcffe2b340288e13977843a8cb006dc0eab9657253eb68985924e400"
+  }
+ }
+}

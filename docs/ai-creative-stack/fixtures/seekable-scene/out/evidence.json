@@ -1,6 +1,6 @@
 {
   "fixture": "seekable-scene",
-  "date": "2026-11-26T09:56:32.392Z",
+  "date": "2026-11-30T08:49:40.769Z",
   "fps": 30,
   "size": [
     1280,
@@ -137,6 +137,12 @@
     "stream": {
       "pass": true,
       "codec": "h264",
+      "color": [
+        "bt709",
+        "bt709",
+        "bt709",
+        "tv"
+      ],
       "width": 1280,
       "height": 720,
       "fps": "30/1",
@@ -155,6 +161,6 @@
     14,
     16
   ],
-  "renderSeconds": 69.32,
+  "renderSeconds": 74.819,
   "pass": true
 }

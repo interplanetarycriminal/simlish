@@ -1,0 +1,31 @@
+%% render: auto
+%% title: Film evidence
+%% desc: Each check reads the thing it is about and is compared with the contract. Watching stays separate.
+%% rank: E 1
+flowchart TD
+    A["Scene source • seek order, contacts"]:::purple
+    B["Encoded picture • every frame decoded"]:::blue
+    C["Encoded sound • peaks, loudness, onsets"]:::teal
+    D["Subject regions • visible, aligned masks"]:::blue
+    E["Event list • expected frames, samples"]:::slate
+    F["Compare • with the contract's own targets"]:::amber
+    G{"Measured on this file?"}:::slate
+    H["PASS or FAIL • numbers, file, hash"]:::green
+    I["UNKNOWN • never a pass"]:::rose
+    J["Human playback • pending until watched"]:::purple
+    A --> F
+    B --> D
+    C --> F
+    D --> F
+    E --> F
+    F --> G
+    G -->|yes| H
+    G -->|no| I
+    H -.->|does not imply| J
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

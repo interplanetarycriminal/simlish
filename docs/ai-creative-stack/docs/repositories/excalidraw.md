@@ -2,7 +2,7 @@
 
 Use to sketch story beats, blocking, hierarchy and annotations on one editable board that is saved as open .excalidraw JSON and exported to PNG or SVG.
 
-> #127 · Visual direction and spatial production · Source N (draw to post, V13) · smoke test: **not run**
+> #127 · Visual direction and spatial production · Source N (draw to post, V13), also listed in Source R (directing article, V16.1) · smoke test: **not run**
 
 ## Evidence and maintenance
 

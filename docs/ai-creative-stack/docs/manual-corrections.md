@@ -1,8 +1,8 @@
-# Corrections to the V15 manual
+# Corrections to the V16.1 manual
 
-The V8 to V15 manual is the user's research. Every claim this catalogue could test against a pinned file was tested; this page lists what differed and what was confirmed. The registry and guides carry the corrected facts. Quotes are short and name their file. "Pinned" means the commit in each record.
+The V8 to V16.1 manual is the user's research. Every claim this catalogue could test against a pinned file was tested; this page lists what differed and what was confirmed. The registry and guides carry the corrected facts. Quotes are short and name their file. "Pinned" means the commit in each record.
 
-The package's own tests were rerun here on 2026-11-30: mesh gate 6 of 6, gear model 6 of 6, runtime gate 8 of 8, frame-clock oracle 3 of 3 (V15+ only).
+The package's own tests were rerun here on 2026-11-30: mesh gate 6 of 6, gear model 6 of 6, runtime gate 8 of 8, frame-clock oracle 3 of 3 (Plus edition only), world contract 7 of 7 and film direction 8 of 8.
 
 ## V8: character performance and filmmaking
 
@@ -223,3 +223,121 @@ Confirmed that the manual left uncertain: Node 20 or later for anidoodle; Apache
 ### Anatomy (63)
 
 The record was corrected from this review: the project-scoped install command is documented, Node needs differ between the kit and the CLI, the pinned tree is 27.6 MB, publishing sends more than the figure, and its motion runs on a wall clock. See the [guide](repositories/anatomy.md).
+
+## V16: world building
+
+### Findings where the manual and the pinned evidence differ
+
+1. **Google 3D Tiles and Blosm (manual: Blosm "inspect imported geometry then export a simplified game/cinematic mesh").** Google's Map Tiles policy page, read twice, bars pre-fetching, storing or caching except as the terms allow, limits use to visualization, names building 3D or terrain models from its content as not allowed, and lists offline use as not permitted. Blosm itself records tile copyrights but grants no rights. Workflow 42 therefore routes real terrain through a licensed DEM and says not to plan on exporting Google tiles. Needs a human or legal check before any use.
+2. **Pascal Editor Node version (manual: "Node >=22.13 in inspected snapshot").** Pinned package.json engines and SETUP.md: `^22.23.4 || ^24.22.1 || >=26.12.1`; Node 23 and 25 are unsupported. The CLI README says the initial supported release is macOS, one Linux arm64 container passed, and it is not an x86_64 or Windows result.
+3. **Pascal exports (manual: "export only supported formats").** The headless MCP server's `export_glb` returns `not_implemented` (packages/mcp/README.md Limitations; skills/pascal-3d/SKILL.md says report it as unsupported). The browser editor's `ModelExportFormat` is `glb`, `usdz`, `stl`, `obj`, `ifc`, `print-stl`, `print-3mf` (packages/editor/src/lib/model-export.ts). `export_json` serializes the scene graph.
+4. **Pascal scene graph.** Confirmed as documented: flat `Record<id, Node>` with `parentId` and `children`, type-prefixed ids, metadata field (docs/architecture.md). Adds: IFC import through @pascal-app/ifc-converter; headless mode does not regenerate derived geometry.
+5. **Pascal WebGPU, services, telemetry.** WebGPU confirmed (viewer README, architecture doc; no fallback stated). Local CLI needs no account and keeps projects in `~/.pascal/data/pascal.db`; hosted workspace and Architect credits are separate. No analytics package in apps/editor/package.json; network calls were not audited. The CLI downloads a runtime of about 126 MiB compressed, SHA-256 checked.
+6. **Arcada (manual: "React/Pixi.js application; inspect actual data format and maintenance").** Needs a separate backend, arcada-backend (Express, MongoDB, port 4133), for the furniture catalog and door and window data. Save format is JSON named floor_plan.txt: wall nodes and links, furniture with texturePath, x and y in Pixi pixels (100 per meter), width and height in meters; no 3D export, no heights. Maintenance: last push 2026-10-14, no releases, backend last pushed 2023-11-09 (GitHub metadata, not pinned). The committed .env sets API_URL while the client reads REACT_APP_SERVICE_URI.
+7. **KayKit Furniture Bits (manual: "50+ assets, CC0").** 53 models per format: glTF (external .bin and PNG), OBJ (+ .mtl), FBX in two folders. One 1024 by 1024 atlas. LICENSE.txt is a CC0 notice, not the full text, hence GitHub's NOASSERTION. Pivot at floor level; the couch is 3.0 units wide, so one unit is not one meter.
+8. **KayKit City Builder Bits (manual: "32+ models, shared atlas, OBJ/FBX/GLTF").** README says 32+, the tree has 41 models in the glTF and FBX folders and 61 files in OBJ (20 separate wheel meshes; in glTF the wheels are child nodes). Tiles are 2 by 2 units and 0.1 high; `_withoutBase` buildings start at y 0.1.
+9. **BlenderGIS (manual: "OpenTopography API key required for its service").** Confirmed (README). Declared Blender: 2.83 minimum and the add-on raises an error above major version 5. Default DEM servers are OpenTopography SRTM 30 and 90 m and GMRT (plain http); SRTM is refused above 60 N and below 56 S. EPSG:4326 is labeled not for scene CRS. Basemap list includes direct Google and Bing tile URLs with referer headers. License GPL-3.0 (headers say version 3 or later).
+10. **TouchTerrain (manual: "STL has no reliable units or CRS; watertightness").** The README states the mesh file cannot contain the CRS and x and y are millimeters on the plate. It makes no watertight claim; `clean_diags` removes cases leading to non-manifold edges. Local GeoTIFF mode (`importedDEM`) needs no Earth Engine. License is a two-line GPL v3 notice. Earth Engine's own terms (read) limit free use to non-commercial or government research. `use_geo_coords: "centered"` is documented as working with BlenderGIS.
+11. **EZ-Tree (manual: "verify export, licensing, determinism, textures, shaders").** Determinism confirmed: own RNG seeded from `options.seed`, no `Math.random` in tree.js, changelog says output per seed is bit-identical across the refactor. GLB and PNG export exist only in the demo app (GLTFExporter in src/app/ui.js), not the library. The library bundles no textures since the 2.0.0 changelog entry; demo bark textures are CC0 (ambientCG) and Git LFS pointers in the tree; leaf textures are under the project license. The changelog dates 2.0.0, with the LOD API, 2026-07-16, but npm's latest, the newest tag and package.json are all 1.1.0 (checked 2026-11-30).
+12. **Goxel (manual: "confirm export format").** The code registers glTF and GLB (palette texture, simplify option), OBJ, PLY, vox, qubicle, gox, PNG, PNG slices, text, POV-Ray. README's export list is stale and omits glTF. GPL-3.0 with a commercial license offer. Latest release 0.15.1 (2024-07-28). Language is C (README: C99), not C++.
+13. **OpenSCAD (manual: "license, export formats, manifold").** GPL-2.0-or-later with a CGAL linking exception (GitHub shows NOASSERTION). At the pinned commit the default 3D backend is Manifold (`--backend`), CGAL is "old/slow". Export: STL, OFF, OBJ, 3MF (colors, unit enum), DXF, SVG, PDF, PNG, POV, WRL; import STL, OFF, OBJ, 3MF, DXF, SVG, JSON. Latest stable is 2021.01 (no Manifold); 2026.11-RC0 is a pre-release (2026-11-07).
+14. **Meshroom (manual: "photogrammetry pipeline; GPU/CUDA").** The pinned repository describes itself as a node-based visual programming framework; photogrammetry nodes come from AliceVision, a separate MPL-2.0 repository that must be on PATH. CUDA is not stated in this repository (a plugin manifest example shows `CUDA >= X.X`). AliceVision's INSTALL.md (default branch develop at f450d62, not pinned) lists Cuda 11.0 or newer for feature extraction and depth maps. No sample data in the pinned tree. MPL-2.0 confirmed. A splat plugin (MrGSplat) overlaps Gaussian Splatting; the manual treats them as different steps.
+15. **SuperSplat (manual: "exact import and export formats").** Import: .ply, .splat, .ksplat, .spz, .sog, animated .gsaf, .ssproj, bundles (SOG meta.json or lod-meta.json, LCC .lcc and .lcc2), camera poses from COLMAP images.txt or JSON. Export: PLY (optionally compressed), SPLAT, SOG, SPZ v3 or v4, standalone HTML or ZIP viewer. WebGPU only (`deviceTypes: ['webgpu']`). Adds 32 WebMCP tools and publishing to superspl.at with a token. Not a mesh converter, as the manual says.
+16. **Material Maker (manual: "export targets, Godot version, library licenses").** Godot 4.7 (project.godot; changelog upgrade to 4.7.2); latest release 1.8. Material export targets in material.mmg: Blender (images only), GLTF/Plane, Godot 3 Spatial, Godot 4 ORM, Godot 4 Standard, Unity 3D, HDRP, URP, Unreal 4 and 5. The doc page still describes Godot export as a SpatialMaterial .tres. MIT; no per-material license metadata in library/base.json and no license text beside the bundled HDRIs.
+17. **model-viewer (manual: "AR modes and what each needs").** `ar-modes` default `webxr scene-viewer quick-look`. WebXR needs the hit-test API; Scene Viewer is Android only through the Google app and gets a remote URL (blob URLs are not passed, so only the base model of a multi-model page); Quick Look uses `ios-src` or a USDZ generated in the browser. Peer dependency `three ^0.183.0` (0.183.x only), unlike the three r187 used by other pages here. Default Draco and KTX2 decoders load from gstatic.com.
+18. **Manual workflow numbers 74 to 79** are catalogue workflows 40 to 45 (38 and 39 reserved). The manual's fixture labels axes "ENU"; the runtime mapping (x, y, z) = (east, up, -north) was checked as right-handed.
+19. **Source attribution.** The post URL is not established and the post was not fetched. The six workflow patterns are the user's synthesis (SOURCES_V16.md).
+
+### Confirmed, with some uncertainty in the manual
+
+- KayKit packs are CC0 and the paid extras are separate and unread. Blosm base and Pro differ, and Pro adds textured buildings, forests, trees and satellite imagery. BlenderGIS needs a key for OpenTopography. SuperSplat PLY holds splat attributes. model-viewer is not a game engine or splat viewer.
+
+## V16.1: directing
+
+### Sources
+
+1. **The article was readable.** SOURCES_V16_1.md says direct requests and mirror pages failed and only indexed excerpts were available. The teapaw.org mirror of post 2124125885632590224 was read in full on 2026-11-30 through a fetcher (article-notes.md): title "Directing Fable 5.2: How to Get a Real Film Out of One Prompt", @0xclayo, "Nov 21" with no year. Third-party mirror, so wording is paraphrase and figures are author-reported.
+2. **It is not the source of the 16 world-building repositories.** SOURCES_V16.md attributes that list to this post. SOURCES_V16_1.md withdraws the attribution, and the full text confirms it: the article is about directing code-made films. The list's own post URL stays unknown.
+3. **blender-skills is identified.** SOURCES_V16_1.md: "not sufficient to identify a new canonical entry". The page links EL4CTEO/blender-skills, which is already in the catalogue (66).
+4. **motion2code is still unconfirmed.** The page names it without a URL. lovisdotio/motion2code matches the description. Do not add it.
+5. Repositories linked on the page that the catalogue already holds: excalidraw (127), tldraw (119), penpot, remotion, remotion-skills, hyperframes, blender-skills (66). Linked or named and not counted: greensock/gsap-skills, emollick/ai-portals, bradautomates/claude-video, ChromeDevTools/chrome-devtools-mcp.
+
+### V16.1 statements
+
+| V16.1 says | What was found here (2026-11-30) |
+| --- | --- |
+| Section 6: "inspect subject regions separately" so camera motion does not hide frozen actors | Necessary, not sufficient. A fixed screen region missed the freeze (2.79 to 2.62 gray). So did a loose 170 px box around the actor (2.78 to 0.78, never below 0.5), because background shows in the corners. A box inside the silhouette that follows the subject found all 119 frozen steps (0.85 to 0.15, and 0.71 to 0.02) |
+| Section 6: run FFmpeg freeze detection | Kept as a lead only. At -60 dB and 0.5 s it called a 170 px turning hero on a plain background frozen for all 4 s, and a 600 px one too. It missed a 1 s freeze under grain, and a 12-frame stall |
+| Section 6: projected bounds "can overestimate when occluded" | Confirmed, and wider: 747 px box for a 40 px silhouette when turned, 219 px for 66 px when leaving frame. The visible span over-reads as well behind a fence (112 px span, widest piece 30 px) |
+| Section 3: compare the loop boundary with ordinary steps and velocity | Not enough for symmetric subjects. A wheel exported 2 frames too long ticks backward with a seam step equal to the ordinary step. kit/loopgate passed all three seam checks. A period rule finds it |
+| Section 3: round once from rational beats | Confirmed and quantified: 128 BPM at 60 fps drifts 8 frames in 64 beats if the step is rounded, 16 frames at 24 fps. New: Python `round` and JavaScript `Math.round` disagree on 4 of the 8 half-frame beats |
+| Section 3: random access by `renderAt(seconds)` or `renderFrame(index)` | Prefer the index. `floor((n/60)*60)` is not n for 47 of 3,600 frames, and `floor((t - start) * 60)` is wrong for 66 of 360 frames in a shot starting at 2 s |
+| Section 6: loudness after the encode | Confirmed: a WAV at -1.8 dBTP became -0.1 (192k) and +0.3 (128k); clipped noise at -1.7 became +1.2 to +2.2 |
+| Section 6: -14 LUFS and -2 dBTP as starting targets | They cannot both hold for a quiet film: -24.9 LUFS and -6.2 dBTP needed 10.9 dB of gain, peak +4.7 dBTP. The example contract uses -20 and logs the deviation |
+| Section 3: validate encoded sync | Confirmed. MP4 was 1 sample off. Ignoring the edit list, copying the AAC out, or stream-copying to MKV each gave 1,025 samples (21.4 ms, 1.28 frames at 60 fps) |
+| Section 8: the validator checks "reported evidence fields" | It reads one pair, `reported_min_width_px` and `required_width_px`. `evidence_status` is never read |
+| Section 2: "choose damping", 0.5, 0.8, 1.0 | These are damping ratios, which the text does not say. 0.5 typed as a spring's damping coefficient at stiffness 100 and mass 1 is a ratio of 0.025 |
+| Section 2: minimum width 170 px | Needs an axis and a rule for what is measured. The contract names both |
+| VALIDATION_V16_1.md: eight tests pass | Reproduced: 8 of 8 on an unmodified copy |
+
+### The package's `validate.py`, run unmodified on crafted inputs
+
+Baseline accepted. Six claims checked:
+
+| Kind | Crafted input | Verdict |
+| --- | --- | --- |
+| 1 trusts reported numbers | `reported_min_width_px` 999999 in a 1920 frame; required width lowered to 1 with 1 reported | Accepted both |
+| 2 overlapping or missing sound | No `audio_frame` on any event; `events` empty; `events` missing; two sounds on one frame; sound 419 frames after its picture; sound 180 frames before it; overlapping `audio_clips` | Accepted all seven |
+| 3 wide exception for every shot | Every shot wide with reason "x", `true`, or one space; wide shot with a failing width as well | Accepted all |
+| 4 any evidence text | `evidence_status` "passed", "all checks passed and watched with sound", empty, null, 12345, a list, or absent | Accepted all |
+| 5 events with no shot | Event naming shot S9 that does not exist; events and shots with no ids at all | Accepted. **Claim 5 is only partly right:** an event cannot fall outside every shot in time, because shots must tile the film (an empty shot list is rejected), but nothing links an event to a shot |
+| 6 evidence not bound to a file | `evidence` claiming PASS with no file, or with sha256 "nope" | Accepted both |
+
+Also: `events` or `shots` of the wrong type raises AttributeError instead of returning an error; `fps` 1 and 100000 are accepted; 30000/1001 cannot be written (integers only); an event id of one space, two events on one frame and unknown fields are accepted; a float `fps`, NaN, infinity and `true` as a frame are rejected correctly. Replaced by `templates/director-contract.schema.json` and `scripts/check-director-contract.py`: 6 clean contracts accepted, 81 planted defects rejected for the predicted reason (schema 36, cross-field 40, files 5): kind 1 twelve, kind 2 eight, kind 3 seven, kind 4 six, kind 5 five, kind 6 ten, and 33 others (playback 9, time 11, picture 6, caps and roles 7). Silencing the cross-field layer breaks the self test for 40 defects (28 accepted outright, 12 caught by another layer), silencing the file layer for 5, so the test is not vacuous. The package's code is not copied.
+
+### Confirmed that was uncertain
+
+8 s at 60 fps is 480 frames, last index 479. 120 BPM at 60 fps is 30 frames a beat. x264 picks High profile for 8-bit yuv420p by default. The springs in fixtures/expressive-motion (180/9/1) have a damping ratio of 0.335 and 32.7 percent overshoot, which is the 65.3 px the fixture measured over 200 px. papercraft's 8 to 15 percent overshoot is a damping ratio of 0.63 to 0.52, so it agrees with the article's 0.5 for characters.
+
+Not established: whether the starting numbers make better films; any of the article's cost, effort or rule-count figures; behavior in other players, encoders or FFmpeg versions; the probes on real footage.
+
+### Numbers: the article against this catalogue
+
+#### Agreements
+
+| Article | Catalogue |
+| --- | --- |
+| H.264 High, yuv420p, CRF 18, AAC 192k, faststart | kit/framecap defaults are the same (`--crf 18`, `-b:a 192k`, `+faststart`); profile follows from x264 |
+| Frames 0 to N-1, no copy of frame 0 at the end | docs/illustration-paper/paper-and-loops.md frame table; loopgate `terminalDuplicate` |
+| Judge the seam against the loop's own steps | paper-and-loops.md; loopgate `seam` |
+| Frame 300 equals frame 300 rendered after 299 | deterministic-frames.md repeat checks; framecap, seekable-scene |
+| One timing file first | Time contract, cinetic's `track.py`, code-driven-cinema "audio cues" row |
+| -14 LUFS | CineCode and Lemo Opuscar master to -14; exhibit-film says use the platform's. Agrees with V16.1: a starting value |
+| Contact sheet every 0.25 s | Huashu Motion's `om qa --sheet` tiles 4 frames a second |
+| 0.5 damping for characters | papercraft's 8 to 15 percent overshoot (above) |
+| Word and list stagger 40 to 120 ms | papercraft 50 to 100 ms; Video Motion Craft 3 to 6 frames (100 to 200 ms at 30 fps, 50 to 100 ms at 60) |
+| Exits 40 to 50 percent shorter than entrances | motionmaxxing: landing decelerates, leaving accelerates |
+| Stills approved before motion | Marketing Videos' still gate, workflow 24 and 27 draft steps |
+| 120 BPM grid | ESCAPEMENT cue sheet, Cinematic Video Skill |
+
+#### Conflicts, with a recommendation each
+
+| # | Conflict | Recommendation |
+| --- | --- | --- |
+| 1 | Article 1920x1080 at 60 fps. framecap defaults 1280x720 at 30 fps; films here run at 24 and 30 | Keep framecap's defaults. The contract states size and rate, and the command passes them. 60 fps when motion carries the meaning |
+| 2 | Still means: below 0.5 mean gray change between neighbors (article), -60 dB (0.255) against the first frame of the run (freezedetect), an adaptive share of the local median at 320 px (loopgate), more than 3 flat frames (motionmaxxing) | Whole-frame figures are leads. Decide per region with a mask that follows the subject, against declared holds. Use the article's 0.5 and 30 frames only inside that region |
+| 3 | The article's own numbers: hold a full beat (30 frames at 120 BPM, 60 fps) and flag 30 still frames | Every hold is declared with a reason, at most half of the film |
+| 4 | Final hold: at least 1 s (shot-planning skill), fail over 1.4 s (motionmaxxing G3), 3 to 5 s (Cinematic Video Skill), idle motion over 2 s (Video Motion Craft) | 1 to 1.4 s by default, longer only with text to read or something alive. |
+| 5 | Sound one frame late. Catalogue: cue within one frame (deterministic-frames), six cues within 40 ms (character-studio) | Offset 0 by default, a declared offset with a reason when wanted, tolerance measured against the declared sample |
+| 6 | Hero at least 170 px. The catalogue had no size rule ("one focal point", "reads at phone size") | Adopt as a Reflex default in the director contract: visible pixels, named axis, named frames. 170 px of 1920 is about 35 px on a 390 px phone |
+| 7 | Lens 35, 50, 85 with no sensor. The shot list says "framing and lens" | Contract requires sensor and checks the angle. The shot list now has the sensor |
+| 8 | `round(t * fps)` (deterministic-frames), `floor(t * fps)` (ownership, pixel-effects, CineCode's footage rule) | Integer frames. Where only time is known, half-up once, or floor with 1e-6. Both pages were corrected in V16.1 |
+| 9 | Loudness: Finish tier in QUALITY_GATES, required evidence in V16.1 | Move measurement to Reflex. Done in V16.1. Leave the tuning itself in Finish |
+| 10 | Interface 100 to 200 ms. creative-direction skill "measured" is 200 to 300 ms; designmd warns outside 50 to 1000 ms | No change. `DESIGN.md` owns interface durations, and film numbers do not apply to interfaces |
+| 11 | Product damping 0.8 (1.5 percent overshoot) beside a pop curve that overshoots 9.8 percent | Treat them as different looks. Note in docs/directing |
+| 12 | Squash values 1.2x0.75, 0.85x1.28, 1.25x0.75 keep neither area (0.90, 1.09, 0.94) nor volume | Use as poses, and set depth to 1/(xy) in 3D or say why not. Note in docs/directing |
+| 13 | Sheet every 0.25 s against collections.md's sample every 0.1 s for jumps | Both. Sheets for composition, every-frame metrics for motion. A 0.2 s stall gave a pixel-identical sheet |
+| 14 | Two renders in parallel against one GPU job at a time (ESCAPEMENT, Every Frame is Code) | Cap 2 for CPU and browser renders, 1 on a shared GPU |
+| 15 | Three revisions per shot against `retry_limit` 2 in work packages | Keep both. The shot cap counts creative revisions; the package limit counts failed runs |
+| 16 | Shared rules under 40 lines | AGENTS.md is 25 long lines. Opinion about prompt size, not carried as a gate |
+| 17 | framecap cuts audio that runs past the picture, writes no color tags and measures no loudness | Not a framecap defect, but the contract rejects a sound past the end, and the evidence page names the rest |

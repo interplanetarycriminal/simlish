@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { compile, getPath } from '../player/expr.mjs';
-import { templateParts } from '../player/format.mjs';
+import { fillTemplate, templateParts } from '../player/format.mjs';
 import { buildTimeline, LEAD, EASE } from '../player/timeline.mjs';
 import { rng, shuffle } from './util.mjs';
 import { KIT } from './page.mjs';
@@ -79,6 +79,7 @@ export class Report {
 }
 
 // ---- helpers over inputs ----
+const READ_WORD = 0.3, READ_BASE = 0.5; // seconds, the reading rule of kit/filmgate
 export const defaultsOf = (lesson) => Object.fromEntries(lesson.inputs.map((i) => [i.name, i.default]));
 const onGrid = (i, u) => Number((i.min + Math.round((u * (i.max - i.min)) / i.step) * i.step).toFixed(9));
 export const randomInputs = (lesson, random) => Object.fromEntries(lesson.inputs.map((i) => [i.name, Math.min(i.max, onGrid(i, random()))]));
@@ -146,7 +147,7 @@ export function validateLesson({ dir, lesson, model }, report, { modelSource, vi
   if (state) {
     for (const r of lesson.readouts) need(`readout "${r.label}"`, r.value);
     for (const d of lesson.drawn) for (const e of [].concat(d.expect)) need(`drawn "${d.name}"`, e);
-    for (const text of [lesson.words, ...lesson.story.stages.flatMap((s) => [s.caption, s.predict?.reveal, s.predict?.question].filter(Boolean))]) for (const p of templateParts(text)) need('caption', p.path);
+    for (const text of [lesson.words, ...lesson.story.stages.flatMap((s) => [s.caption, s.film_caption, s.predict?.reveal, s.predict?.film_reveal, s.predict?.question].filter(Boolean))]) for (const p of templateParts(text)) need('caption', p.path);
     for (const s of lesson.story.stages) if (s.predict) { need(`answer in ${s.id}`, s.predict.answer); for (const h of s.predict.hide) need(`hidden ${h}`, h); }
     for (const v of Object.values(lesson.figure.frame)) need('figure frame', v);
     for (const p of lesson.properties) for (const e of [p.expr, p.left, p.right, p.when, p.time, ...(p.map ? Object.values(p.map) : [])].filter((x) => typeof x === 'string')) need(`property "${p.name}"`, e);
@@ -155,7 +156,7 @@ export function validateLesson({ dir, lesson, model }, report, { modelSource, vi
 
   // A caption with a typed number goes stale the moment an input changes.
   const typed = [];
-  for (const [where, text] of [['words', lesson.words], ...lesson.story.stages.flatMap((s) => [[s.id, s.caption], ...(s.predict ? [[`${s.id} reveal`, s.predict.reveal], [`${s.id} question`, s.predict.question]] : [])])]) {
+  for (const [where, text] of [['words', lesson.words], ...lesson.story.stages.flatMap((s) => [[s.id, s.caption], [`${s.id} film caption`, s.film_caption || ''], ...(s.predict ? [[`${s.id} reveal`, s.predict.reveal], [`${s.id} film reveal`, s.predict.film_reveal || ''], [`${s.id} question`, s.predict.question]] : [])])]) {
     let bare = text.replace(/\{[^}]*\}/g, '');
     for (const ok of lesson.allow_numbers || []) bare = bare.replaceAll(ok, '');
     if (/\d/.test(bare)) typed.push(`${where}: "${bare.match(/\S*\d\S*/)[0]}"`);
@@ -175,6 +176,29 @@ export function validateLesson({ dir, lesson, model }, report, { modelSource, vi
       answers.push(`${s.id}: model says ${truth}, ${hits.length} option${hits.length === 1 ? '' : 's'} match`);
     }
     report.test(g, 'each question has exactly one option the model agrees with', bad === 0, answers.join('; '));
+  }
+
+  // The film cannot be paused: the words it shows must be readable while they are up, title, question and options included.
+  if (state && !missing.length) {
+    const tl = buildTimeline(lesson, model.rephase), slow = [];
+    let tight = Infinity;
+    const words = (text) => text.split(/[ \u00a0]+/).filter(Boolean).length;
+    const shown = (text, T) => { const m = tl.at(T, []); return words(fillTemplate(text, scopeOf(model.sample(m.inputs, m.sim), m.inputs, m.sim))); };
+    const room = (what, n, seconds) => {
+      const need = READ_WORD * n + READ_BASE;
+      tight = Math.min(tight, seconds - need);
+      if (seconds < need - 1e-6) slow.push(`${what}: ${n} words need ${need.toFixed(1)} s and get ${seconds.toFixed(1)} s`);
+    };
+    tl.stages.forEach((s, k) => {
+      const until = tl.stages[k + 1]?.enter ?? tl.duration, p = s.predict;
+      const first = words(s.title) + shown(s.film_caption || s.caption, s.enter) + (p ? words(p.question) : 0);
+      if (!p) return room(s.id, first, until - s.enter);
+      const reveal = shown(p.film_reveal || p.reveal, s.gate);
+      room(`${s.id} before the answer`, first, s.gate - s.enter);
+      room(`${s.id} reveal`, reveal, until - s.gate);
+      room(`${s.id} with its options`, first + p.options.reduce((n, o) => n + words(o.label), 0) + reveal, until - s.enter);
+    });
+    report.test(g, 'the film shows its words long enough to read', slow.length === 0, slow.length ? slow.join('; ') : `${READ_WORD} s a word plus ${READ_BASE} s, tightest margin ${Math.max(0, tight).toFixed(1)} s`);
   }
 
   // Hidden clocks and chance break repeatability.

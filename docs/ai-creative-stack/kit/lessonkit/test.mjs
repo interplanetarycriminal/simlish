@@ -101,6 +101,7 @@ const started = Date.now();
   // Contract rules the schema cannot say.
   const rules = {
     'no typed numbers in captions': (c) => { c.story.stages[0].caption = 'Red has 20 teeth.'; },
+    'the film shows its words long enough to read': (c) => { c.story.stages[0].film_caption = c.story.stages[0].caption; },
     'ranges, steps, stages and layers are consistent': (c) => { c.story.stages[1].show = ['nothing']; },
     'every state path exists': (c) => { c.readouts[0].value = 'driver.speed_of_light'; },
     'each question has exactly one option the model agrees with': (c) => { c.story.stages[3].predict.options[2].value = 11; },
@@ -258,10 +259,13 @@ for (const [id, dir] of [['gears', GEARS], ['straightline', LINE]]) {
   if (!existsSync(file)) { notRun.push(`film of ${id}: out/films/${id}.mp4 is not there`); continue; }
   const run = (...a) => execFileSync('ffmpeg', ['-v', 'error', ...a, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { maxBuffer: 1 << 28 });
   const psnr = (a, b) => { let se = 0; for (let i = 0; i < a.length; i++) se += (a[i] - b[i]) ** 2; return 10 * Math.log10((255 * 255) / (se / a.length)); };
+  const probe = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-count_frames', '-show_entries', 'stream=width,height,r_frame_rate,nb_read_frames,color_space,color_primaries,color_transfer,color_range', '-of', 'json', file])).streams[0];
   const server = await serveLesson(dir);
-  await page.size(1280, 720);
+  await page.size(960, 540);
   await page.open(`${server.url}?film`);
-  const live = async (t) => { await page.run(`window.__scene.seek(${t}), true`); const f = join(SCRATCH, 'live.png'); writeFileSync(f, await page.shot()); return run('-i', f, '-vf', 'scale=960:540:flags=lanczos'); };
+  const due = Math.round(await page.run('window.__scene.duration') * 24);
+  const stream = probe.width === 960 && probe.height === 540 && probe.r_frame_rate === '24/1' && Number(probe.nb_read_frames) === due && [probe.color_space, probe.color_primaries, probe.color_transfer, probe.color_range].join() === 'bt709,bt709,bt709,tv';
+  const live = async (t) => { await page.run(`window.__scene.seek(${t}), true`); const f = join(SCRATCH, 'live.png'); writeFileSync(f, await page.shot()); return run('-i', f); };
   let low = 99, margin = 99;
   for (const t of [2.5, 8, 13.5, 32.5]) {
     const frame = run('-ss', String(t), '-i', file, '-frames:v', '1');
@@ -270,7 +274,7 @@ for (const [id, dir] of [['gears', GEARS], ['straightline', LINE]]) {
     margin = Math.min(margin, right - wrong);
   }
   await server.close();
-  ok(`the kept film of ${id} still shows the lesson`, low > 27 && margin > 1.5, `4 frames, lowest PSNR ${low.toFixed(1)} dB, at least ${margin.toFixed(1)} dB better than 0.7 s later`);
+  ok(`the kept film of ${id} still shows the lesson`, stream && low > 27 && margin > 1.5, `${probe.nb_read_frames} of ${due} frames at ${probe.r_frame_rate}, ${probe.width}x${probe.height}, tagged ${probe.color_space}; 4 frames, lowest PSNR ${low.toFixed(1)} dB, at least ${margin.toFixed(1)} dB better than 0.7 s later`);
 }
 
 // ---------- packed page ----------

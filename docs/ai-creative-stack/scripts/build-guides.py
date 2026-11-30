@@ -31,13 +31,16 @@ CATEGORIES = {
     "O": "Blender technical artistry",
     "P": "Code-driven cinema",
     "Q": "Illustration, paper and delivery",
+    "R": "World building and environments",
 }
 SOURCE = {"A": "Source A", "B": "Source B", "A+B": "Sources A and B", "C": "Source C (3D)", "D": "Source D (cinema)", "E": "Source E (games)",
           "F": "Source F (expressive motion)", "G": "Source G (visual and spatial production)",
           "H": "Source H (verifiable Blender engineering)", "I": "Source I (optional software analysis, opt-in)",
            "J": "Source J (filmmaking, V8)", "K": "Source K (Blender technical artistry, V9)", "L": "Source L (code-driven cinema, V10)",
            "M": "Source M (character studio, V10)", "N": "Source N (draw to post, V13)", "O": "Source O (interactive learning article, V14)",
-           "P": "Source P (Unreal runtime article, V15)",
+           "P": "Source P (Unreal runtime article, V15)", "Q": "Source Q (world building, V16)",
+           "R": "Source R (directing article, V16.1)",
+           "S": "Source S (added directly)",
           "supplementary": "Supplementary"}
 OPTIONAL = ROOT / "registry/optional/software-analysis.json"
 OPTIONAL_DOCS = ROOT / "docs/optional/software-analysis"

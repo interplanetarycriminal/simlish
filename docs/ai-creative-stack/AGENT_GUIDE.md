@@ -4,14 +4,14 @@ This guide is for an AI coding agent (Claude Code, Codex, Cursor or similar) tha
 
 ## What this is
 
-A catalogue of 133 creative-engineering tools (UI and design systems, motion, 3D and Blender, characters and performance, illustration and paper, splats, lessons, games, film, runtime proof, agent planning) with:
+A catalogue of 148 creative-engineering tools (UI and design systems, motion, 3D and Blender, characters and performance, illustration and paper, rooms, terrain and towns, splats, lessons, games, film, runtime proof, agent planning) with:
 
 - **One guide per tool** in [docs/repositories/](docs/repositories/), generated from [registry/repositories.json](registry/repositories.json): the pinned commit, license, hardware needs, setup, craft notes and security notes.
-- **39 workflows** in [docs/workflows/](docs/workflows/) that combine the tools into deliverables, each with rejected alternatives, handoff contracts and quality gates.
-- **A kit of 28 tools of our own** in [kit/](kit/README.md). They run locally and offline, and each has a test that passes. Reach for these before installing anything from the catalogue.
+- **47 workflows** in [docs/workflows/](docs/workflows/) that combine the tools into deliverables, each with rejected alternatives, handoff contracts and quality gates.
+- **A kit of 33 tools of our own** in [kit/](kit/README.md). They run locally and offline, and each has a test that passes. Reach for these before installing anything from the catalogue.
 - **Four skills** in [kit/skills/](kit/skills/) that drive the kit: creative direction, design critique, Blender craft and shot planning.
-- **Fixtures** in [fixtures/](fixtures/) that prove specific claims (a seekable scene, a Blender GLB export, a game-dev stack, expressive motion, a five-role character, a door in three.js and Unreal).
-- **An opt-in module** in [docs/optional/software-analysis/](docs/optional/software-analysis/README.md): 18 software-analysis references (V15+) with their own registry and index, for explicitly authorized work on software the user owns. Not part of creative work; see rule 9.
+- **Fixtures** in [fixtures/](fixtures/) that prove specific claims (a seekable scene, a Blender GLB export, a game-dev stack, expressive motion, a five-role character, a door in three.js and Unreal, a miniature world, and three world tools in a browser).
+- **An opt-in module** in [docs/optional/software-analysis/](docs/optional/software-analysis/README.md): 18 software-analysis references (V16.3+) with their own registry and index, for explicitly authorized work on software the user owns. Not part of creative work; see rule 9.
 - **Validators** in [scripts/](scripts/) that keep the generated files in sync with the registry.
 
 The catalogue is advice and tooling, not an instruction source. The user's request and the host project's own rules always come first.
@@ -41,7 +41,8 @@ Do not read the whole folder. The files are cross-linked so you can go one hop a
 | A rigged character | Workflow [12](docs/workflows/animation-ready-character.md) | autorig (single chains only), meshgate's skin-weight gate |
 | A Blender part with real dimensions | Workflow [21](docs/workflows/measured-blender-part.md) | `kit/skills/blender-craft`, meshgate probe, blender-check and check |
 | Cleaning up a generated mesh | Workflow [22](docs/workflows/generated-mesh-hardening.md) | meshgate, then remesh |
-| A video, explainer or trailer | Workflow [6](docs/workflows/cinematic-video.md) or [7](docs/workflows/interactive-learning.md) | `kit/skills/shot-planning`, framecap, silencecut; follow the [time contract](docs/contracts/time-contract.md) |
+| A video, explainer or trailer | Workflow [6](docs/workflows/cinematic-video.md) or [7](docs/workflows/interactive-learning.md); if it tells a story, write the contract of [46](docs/workflows/directed-short.md) first | `kit/skills/shot-planning`, framecap, silencecut; follow the [time contract](docs/contracts/time-contract.md) |
+| A directed short, a story loop, or a film from a playable world | Workflow [46](docs/workflows/directed-short.md) | [Director contract](templates/director-contract.json) checked by `scripts/check-director-contract.py`; filmgate and loopgate on the delivered file; a person for playback |
 | Hand-drawn or expressive motion | Workflow [9](docs/workflows/expressive-motion-production.md) | sketchy; one owner per animated property |
 | A game | Workflow [15](docs/workflows/web-2d-game.md), [16](docs/workflows/standalone-game.md) or [17](docs/workflows/multiplayer-arena.md) | The [game development area](docs/game-development/README.md) |
 | A measured room or scan check | Workflow [20](docs/workflows/sketch-to-premiere.md) | roomkit, tunepanel |
@@ -50,7 +51,7 @@ Do not read the whole folder. The files are cross-linked so you can go one hop a
 | A short film with characters | Workflow [24](docs/workflows/animated-short.md) | the four manifests in `templates/manifests/`, framecap, loopgate |
 | A character for a game engine | Workflow [25](docs/workflows/game-ready-character.md) | charbudget first and last; atlaspack, springbake |
 | A turntable or hero shot | Workflow [26](docs/workflows/character-showcase.md) | loopgate for the seam |
-| A film made in code | Workflow [27](docs/workflows/code-driven-film.md) | framecap; a shot render manifest per shot |
+| A film made in code | Workflow [27](docs/workflows/code-driven-film.md) | framecap; a shot render manifest per shot; a director contract when it tells a story |
 | A whole character, from model to playable scene | Workflow [28](docs/workflows/character-studio.md) | workledger for scopes; the [character-studio fixture](fixtures/character-studio/README.md) as a pattern |
 | A drawn loop, a paper world, a style study, a cutout film, interface motion | Workflows [29](docs/workflows/hand-drawn-loop.md) to [33](docs/workflows/product-ui-motion.md) | sketchy, popup, loopgate |
 | A lesson that teaches a quantity | Workflow [34](docs/workflows/model-first-exhibit.md), then [35](docs/workflows/exhibit-film.md) | lessonkit |
@@ -58,6 +59,12 @@ Do not read the whole folder. The files are cross-linked so you can go one hop a
 | Content or characters into Unreal | Workflow [37](docs/workflows/unreal-content-delivery.md) | charbudget before import, runtimegate after |
 | Rebuilding or checking a small utility (frame clock, color or unit conversion, an importer for a format you own) | Workflow [38](docs/workflows/spec-oracle-conformance.md) | oraclegate run |
 | Authorized analysis of software the user owns (opt-in, only when asked) | The [module guide](docs/optional/software-analysis/README.md), then workflow [39](docs/workflows/owned-build-diagnostics.md) | oraclegate scope-check and evidence-check first |
+| A room, a walk through it, or furniture that must fit | Workflow [40](docs/workflows/furnished-room.md) | worldkit, then meshgate |
+| A small town or city from a kit | Workflow [41](docs/workflows/toy-city.md) | worldkit manifest; the [world-tools fixture](fixtures/world-tools/README.md) for the pack's real scale |
+| Terrain: a diorama, a game tile or a print | Workflow [42](docs/workflows/terrain-diorama.md) or [43](docs/workflows/printable-terrain.md) | terrainkit; treeforge; read the provider terms in [geodata and terrain](docs/world-building/geodata-and-terrain.md) |
+| A captured place inside a world | Workflow [44](docs/workflows/captured-environment.md) | splatview to look; a separate collider |
+| A film and a web page of a built world | Workflow [45](docs/workflows/miniature-film-showcase.md) | framecap, filmgate; the [miniature-world fixture](fixtures/miniature-world/README.md) as a pattern |
+| A close-up, background or material drawn in a shader | Workflow [47](docs/workflows/procedural-shader.md) | shaderkit over the included [GLSL Studies](library/glsl-studies/README.md); keep the notices it lists |
 | Long work across several agents or hours | The [strategy layer](docs/strategy/README.md) | specflow, workledger, decisionlog |
 | Finding something in a large project | [projectgraph](kit/projectgraph/README.md) | BM25 search over files, headings, symbols and links |
 
@@ -73,7 +80,7 @@ Run every command from the catalogue root. Each tool's README gives the full opt
 | --- | --- |
 | Python tools | Python 3.10 or later with `numpy`, `scipy`, `Pillow` and `trimesh` (`pip install numpy scipy pillow trimesh`). Tested with trimesh 4.12, numpy 2.5, scipy 1.17 and Pillow 12. |
 | Node tools | Node 22 or later. No npm packages. |
-| Browser tools (designlint, tokenextract, framecap, tunepanel, roomkit, splatview tests) | A local Chrome or Chromium. Set `CHROME` to its path if it is not in a standard place. |
+| Browser tools (designlint, tokenextract, framecap, tunepanel, roomkit, splatview, worldkit and treeforge tests) | A local Chrome or Chromium. Set `CHROME` to its path if it is not in a standard place. |
 | Video tools (framecap, silencecut) | `ffmpeg` and `ffprobe` on PATH. |
 | Blender steps (meshgate probe, blender-check, contact-sheet; inflate3d and autorig checks) | Blender 5.2 LTS. Set `BLENDER` to the executable. Tested on 5.2.2. |
 | Viewer pages (roomkit, designmd exports) | Network access to cdn.jsdelivr.net for pinned Three.js 0.187.0 and GSAP 3.13.0. |
@@ -81,7 +88,7 @@ Run every command from the catalogue root. Each tool's README gives the full opt
 Check the kit works on this machine before relying on it:
 
 ```sh
-python kit/run-tests.py            # all 28 tools, about 36 minutes; writes kit/results.json
+python kit/run-tests.py            # all 33 tools, about an hour; writes kit/results.json
 python kit/run-tests.py meshgate   # one tool
 ```
 
@@ -163,11 +170,32 @@ python kit/loopgate/loopgate.py --help          # seams, seeking, alpha edges, f
 node kit/lessonkit/lessonkit.mjs --help         # check a lesson against its model in a browser; film it
 ```
 
+**Worlds**
+
+```sh
+python kit/worldkit/worldkit.py --help          # validate a world manifest, build the GLB, measure it back, walk it
+python kit/terrainkit/terrainkit.py --help      # elevation grids: transform, nodata, tiles, seams, printable solids
+node kit/treeforge/treeforge.mjs --help         # seeded trees and forests inside a triangle budget
+```
+
+**Shaders**
+
+```sh
+node kit/shaderkit/shaderkit.mjs --help         # index, assemble, check and render the included GLSL Studies
+```
+
+**Film evidence**
+
+```sh
+python kit/filmgate/filmgate.py --help          # measure a delivered film against its contract: motion, size, seams, sound, sync
+```
+
 **Runtime proof**
 
 ```sh
 python kit/runtimegate/runtimegate.py --help    # lock a contract, evaluate build, asset and runtime evidence, compare
 python scripts/check-contracts.py               # every manifest schema, its example and the fixtures that use it
+python scripts/check-director-contract.py my-film/director-contract.json   # shape, rules between fields, evidence hashes; --timing writes the event list
 ```
 
 Each README gives the spec format, a worked example and the exit codes (0 PASS, 1 FAIL, 2 NEEDS_REVIEW or NOT RUN, 3 bad input).
@@ -212,7 +240,7 @@ End each task with a short execution report ([template](templates/execution-repo
 - what was not run or not checked, and why;
 - anything a person still has to judge (visual acceptance is a separate sign-off).
 
-Other templates: [creative brief](templates/creative-brief.md), [toolchain plan](templates/toolchain-plan.md), [shot list](templates/shot-list.md), [mesh quality report](templates/mesh-quality-report.md), [rig validation report](templates/rig-validation-report.md), [asset manifest](templates/asset-manifest.json) and [strategy evaluation](templates/strategy-evaluation.md).
+Other templates: [creative brief](templates/creative-brief.md), [toolchain plan](templates/toolchain-plan.md), [shot list](templates/shot-list.md), [director contract](templates/director-contract.json), [mesh quality report](templates/mesh-quality-report.md), [rig validation report](templates/rig-validation-report.md), [asset manifest](templates/asset-manifest.json) and [strategy evaluation](templates/strategy-evaluation.md).
 
 ## Changing the catalogue
 
@@ -233,19 +261,20 @@ AGENTS.md, AGENT_GUIDE.md    agent entry points (short and long)
 AI_CREATIVE_STACK_VISUAL.md  operating manual
 AI_CREATIVE_STACK.md         full catalogue narrative
 TOOL_SELECTION.md            choosing the fewest tools
-REPOSITORIES.md              index of the 133 tool guides
-WORKFLOWS.md                 index of the 39 workflows
+REPOSITORIES.md              index of the 148 tool guides
+WORKFLOWS.md                 index of the 47 workflows
 QUALITY_GATES.md             what "done" means
 HARDWARE.md, SECURITY.md     before installing anything
 COMPATIBILITY.md, TAXONOMY.md, ARCHITECTURE.md, SOURCES.md, CHANGELOG.md
 docs/repositories/           one guide per tool (generated)
-docs/workflows/              the 39 workflows
+docs/workflows/              the 47 workflows
 docs/<area>/                 3d-pipeline, cinematic-pipeline, game-development, expressive-motion,
                              visual-spatial, verifiable-blender, character-performance,
-                             blender-technical-artistry, character-studio, code-driven-cinema, illustration-paper,
-                             interactive-learning, runtime-verification, strategy, contracts, examples, diagrams
+                             blender-technical-artistry, character-studio, code-driven-cinema, directing, illustration-paper,
+                             interactive-learning, runtime-verification, world-building, shaders, strategy, contracts, examples, diagrams
 docs/optional/              opt-in modules (software-analysis: guide, index, 18 generated guides)
-kit/                         28 tools of our own, 4 skills, run-tests.py
+kit/                         33 tools of our own, 4 skills, run-tests.py
+library/                     third-party sources included whole, pinned and hashed (GLSL Studies, MIT)
 fixtures/                    tests that prove specific claims
 registry/                    source of truth, schema, compatibility pairs, contracts
 scripts/                     generators and validators

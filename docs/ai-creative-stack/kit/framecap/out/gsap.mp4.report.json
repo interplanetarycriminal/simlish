@@ -1,7 +1,7 @@
 {
   "tool": "framecap",
   "input": "out/pages/gsap.html",
-  "url": "http://127.0.0.1:49796/gsap.html",
+  "url": "http://127.0.0.1:49295/gsap.html",
   "chrome": "Chrome/158.0.8127.37",
   "width": 640,
   "height": 360,
@@ -15,13 +15,14 @@
   "mode": "gsap",
   "animations": 0,
   "settleCaptures": 24,
-  "captureSeconds": 5.595,
+  "captureSeconds": 59.756,
   "pass": true,
   "checks": {
     "frames": true,
     "size": true,
     "fps": true,
-    "duration": true
+    "duration": true,
+    "color": true
   },
   "probe": {
     "codec": "h264",
@@ -29,10 +30,16 @@
     "width": 640,
     "height": 360,
     "fps": "24/1",
+    "color": {
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "range": "tv"
+    },
     "frames": 24,
     "videoDuration": 1,
     "containerDuration": 1,
     "audio": null
   },
-  "totalSeconds": 6.051
+  "totalSeconds": 60.091
 }

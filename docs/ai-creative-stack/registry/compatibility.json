@@ -23,14 +23,21 @@
   "blender-rigging",
   "kit-atlaspack",
   "kit-charbudget",
+  "kit-filmgate",
   "kit-framecap",
   "kit-lessonkit",
   "kit-loopgate",
   "kit-meshgate",
   "kit-popup",
   "kit-retarget",
+  "kit-roomkit",
   "kit-runtimegate",
+  "kit-shaderkit",
+  "kit-splatview",
   "kit-springbake",
+  "kit-terrainkit",
+  "kit-treeforge",
+  "kit-worldkit",
   "native-procedural-materials",
   "polygon-mesh-pipeline",
   "standalone-execution"
@@ -1519,6 +1526,328 @@
    "role": "execution",
    "evidence": "proposed",
    "note": "Measured GLB parts can inform a figure's proportions. Anatomy draws its own solids, so nothing imports directly; keep the lesson model as the only source of numbers."
+  },
+  {
+   "tools": [
+    "arcada",
+    "pascal-editor"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Same job: author a plan before any 3D work. Arcada (README.md) is a 2D floor planner that saves JSON in pixels and needs its backend; Pascal Editor (README.md) holds a 3D node graph in meters with an MCP server. Pick one per room; neither documents a bridge to the other."
+  },
+  {
+   "tools": [
+    "pascal-editor",
+    "react-three-fiber"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Pascal's README says it is built with React Three Fiber and publishes @pascal-app/viewer and @pascal-app/editor for embedding in a React app. The viewer needs WebGPU; embedding is documented upstream, not run here."
+  },
+  {
+   "tools": [
+    "pascal-editor",
+    "blender"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Pascal's add_object tool accepts a bpy module that a local MCP can build with a Blender binary (skills/pascal-3d/SKILL.md). Treat it as untrusted code to review; the headless MCP cannot export GLB, so a mesh comes from the browser export manager."
+  },
+  {
+   "tools": [
+    "kaykit-furniture-bits",
+    "three-js"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "tested",
+   "note": "The pack ships glTF with external .bin and PNG files (checked in couch.gltf). Load the whole gltf folder with a glTF loader, scale from one measured reference and keep the single atlas. Not run here; see fixtures/world-tools for the catalogue's own browser check. Run in fixtures/world-tools: all 53 glTF files load in three 0.187 on one atlas."
+  },
+  {
+   "tools": [
+    "kaykit-city-builder-bits",
+    "kit-atlaspack"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "The city pack and the furniture pack each use their own 1024 by 1024 atlas (citybits_texture, furniturebits_texture). A scene that mixes them has two materials unless atlaspack merges them with UVs remapped and checked."
+  },
+  {
+   "tools": [
+    "blosm",
+    "blendergis"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Both import OSM buildings and real terrain into Blender (Blosm README; BlenderGIS README). Pick one for a scene. Blosm needs Blender 4.5 or newer and adds Google 3D Tiles; BlenderGIS keeps a scene CRS and origin and refuses Blender above major version 5."
+  },
+  {
+   "tools": [
+    "blendergis",
+    "touchterrain"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "TouchTerrain's ReadMe.md says use_geo_coords 'centered' sets the UTM origin to the center of the tile so the mesh works together with BlenderGIS. Use it for a printable solid that must also appear in a georeferenced scene."
+  },
+  {
+   "tools": [
+    "touchterrain",
+    "openscad"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "TouchTerrain writes STL or OBJ tiles in millimeters. OpenSCAD can import STL and add a base, label or joint in code. Export 3MF or state the unit, since STL carries none."
+  },
+  {
+   "tools": [
+    "ez-tree",
+    "three-js"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "tested",
+   "note": "EZ-Tree is a library for Three.js (peer dependency three 0.167 or newer; package.json) that returns meshes and a THREE.LOD (README.md). Seeds are deterministic; GLB export exists only in its demo app. Run in fixtures/world-tools with three 0.187: seeds, counts, GLB round trip and wind pass; instanced leaves need a one-line shader fix."
+  },
+  {
+   "tools": [
+    "meshroom",
+    "gaussian-splatting"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Different outputs from the same photos: a textured mesh (Meshroom with AliceVision) or a splat (Gaussian Splatting). Meshroom also lists a splat plugin, MrGSplat, in its README; that plugin was not read. Pick by deliverable, not by tool."
+  },
+  {
+   "tools": [
+    "gaussian-splatting",
+    "supersplat"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "SuperSplat opens .ply files and crops and exports them (src/import-formats.ts, src/export-options.ts). That a trained 3DGS PLY loads without changes was not tested here. Keep a separate collision mesh; SuperSplat does not convert splats to meshes."
+  },
+  {
+   "tools": [
+    "meshroom",
+    "blender"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Meshroom's mesh and textures go to Blender for cleanup, scale fix from a known measurement and decimation, then to kit/meshgate. No direct integration is documented in either repository."
+  },
+  {
+   "tools": [
+    "material-maker",
+    "blender"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Material Maker's export doc says the Blender target writes PNG or EXR images only and the material is built by hand, suggesting Node Wrangler's Principled Texture Setup (material_maker/doc/export.rst)."
+  },
+  {
+   "tools": [
+    "material-maker",
+    "three-js"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "No Three.js export target is listed in the pinned material.mmg. Export PNG maps and assign them to a MeshStandardMaterial yourself: base color as sRGB, normal, roughness, metallic and ORM as data."
+  },
+  {
+   "tools": [
+    "goxel",
+    "blockbench"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Both make blocky stylized models. Goxel is a voxel editor that meshes to glTF; Blockbench is a cube-based low-poly editor with pixel textures. Pick by whether the grid is the point (Goxel) or UV-textured cubes are (Blockbench)."
+  },
+  {
+   "tools": [
+    "model-viewer",
+    "gltf-blender-io"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "tested",
+   "note": "Export one optimized GLB from Blender's glTF exporter and show it with model-viewer. model-viewer loads glTF only, declares a peer dependency of three ^0.183.0, and tries AR modes in the order given; test on real devices. Run in fixtures/world-tools: model-viewer 4.4.0 loads two Blender-exported catalogue GLBs with their clips and sizes intact."
+  },
+  {
+   "tools": [
+    "remotion",
+    "ffmpeg"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Render, then measure the encoded file: decoded frame count, event sync, loudness and true peak. The Studio preview and the WAV are not the delivered sound; probes in docs/examples/film-evidence show AAC raising true peak."
+  },
+  {
+   "tools": [
+    "hyperframes",
+    "ffmpeg"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Same rule as for Remotion: one event list drives the composition's frames and the mix's samples, and both are read back from the encoded file."
+  },
+  {
+   "tools": [
+    "kit-framecap",
+    "ffmpeg"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "framecap encodes H.264 at CRF 18 with AAC 192k and faststart, cuts any sound that runs past the picture without a warning, sets no color tags and measures no loudness. Check the sound's end, tags, loudness and true peak after it."
+  },
+  {
+   "tools": [
+    "kit-framecap",
+    "kit-loopgate"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "framecap makes the file, loopgate checks its seam, repeats and container. Neither looks at a subject region, so a frozen actor under a moving camera needs a mask-based check as well."
+  },
+  {
+   "tools": [
+    "blender",
+    "kit-framecap"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "One owner of frames per shot: a scripted Blender scene or a seekable web page, both reading the same world manifest. Two renderers for one shot need a written reason."
+  },
+  {
+   "tools": [
+    "motionmaxxing",
+    "cinematic-video-skill"
+   ],
+   "classification": "potentially conflicting",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "motionmaxxing's G3 fails an end hold over 1.4 s; Cinematic Video Skill's pacing formula ends scenes with a 3 to 5 s hold (both in their guides' craft notes). Load one motion authority and write each hold, with its reason, in the director contract."
+  },
+  {
+   "tools": [
+    "motionmaxxing",
+    "onetake"
+   ],
+   "classification": "potentially conflicting",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "motionmaxxing's G2 fails more than 3 consecutive flat frames; OneTake's oracle fails a film with no stillness. Declared holds in the director contract decide which stillness is meant."
+  },
+  {
+   "tools": [
+    "rife",
+    "ffmpeg"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "A retime changes frame numbers. Regenerate timing.json from the event list, remap every sample and rerun event sync on the encoded file before accepting it."
+  },
+  {
+   "tools": [
+    "excalidraw",
+    "remotion",
+    "hyperframes"
+   ],
+   "classification": "complementary",
+   "role": "guidance",
+   "evidence": "proposed",
+   "note": "Board to shot IDs to director contract to composition. The board is approved as a set of stills and never becomes the timeline."
+  },
+  {
+   "tools": [
+    "design-md",
+    "blender",
+    "three-js"
+   ],
+   "classification": "complementary",
+   "role": "guidance",
+   "evidence": "proposed",
+   "note": "DESIGN.md owns palette and type for the film; shots name palette entries only. kit/designmd exports the same tokens to Blender and Three.js."
+  },
+  {
+   "tools": [
+    "glsl-studies",
+    "three-js"
+   ],
+   "classification": "complementary",
+   "role": "shader as a material or a full-screen pass",
+   "evidence": "proposed",
+   "note": "A GLSL ES 3.00 study runs as a RawShaderMaterial with GLSL3 on a full-screen triangle, or into a render target as a texture. kit/shaderkit writes the wrapper."
+  },
+  {
+   "tools": [
+    "glsl-studies",
+    "kit-framecap"
+   ],
+   "classification": "complementary",
+   "role": "frame-exact film of a study",
+   "evidence": "proposed",
+   "note": "Studies with uTime are pictures as a function of time, which is what framecap needs. Drive uTime from the frame index."
+  },
+  {
+   "tools": [
+    "glsl-studies",
+    "material-maker"
+   ],
+   "classification": "recommended alternative",
+   "role": "procedural surface source",
+   "evidence": "documented",
+   "note": "Both make surfaces from code. Material Maker is a node editor that exports texture maps for engines. A study is a lit picture or a function with its own camera; bake it to a plate, or use its function in your own shader."
+  },
+  {
+   "tools": [
+    "glsl-studies",
+    "blender"
+   ],
+   "classification": "optional",
+   "role": "plates and height maps",
+   "evidence": "proposed",
+   "note": "Baked color, height and normal images go to Blender as files. The GLSL itself does not run in Blender's shader nodes."
+  },
+  {
+   "tools": [
+    "glsl-studies",
+    "remotion"
+   ],
+   "classification": "optional",
+   "role": "shader plate in a composition",
+   "evidence": "proposed",
+   "note": "Render frames first, then use them as an image sequence or clip. Running a heavy study live inside a composition makes render time depend on the machine."
+  },
+  {
+   "tools": [
+    "kaykit-city-builder-bits",
+    "three-js"
+   ],
+   "classification": "complementary",
+   "role": "grid city in a browser",
+   "evidence": "tested",
+   "note": "Run in fixtures/world-tools: 41 glTF files load, the 2 by 2 module is exact to 2.4e-7, a 49-tile city has no seam, and InstancedMesh takes 47 draw calls against 161. Assign one shared material: the loader makes one texture per file."
   }
  ]
 }

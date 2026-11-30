@@ -10,11 +10,13 @@
   "toleranceSeconds": 0.033334333333333334,
   "checks": {
     "videoDuration": true,
+    "colorTags": true,
     "audioDuration": true,
     "clickFree": true
   },
   "videoFrames": 153,
   "videoDuration": 5.1,
+  "colorTags": {},
   "audioDuration": 5.1,
   "decodedAudioSeconds": 5.12,
   "boundaries": [

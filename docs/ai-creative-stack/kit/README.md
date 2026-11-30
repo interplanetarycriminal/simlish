@@ -3,7 +3,7 @@
 Original, working implementations of what the catalogue's key tools do. Each was written for this catalogue from first principles, not copied from the upstream project it stands in for. Each tool runs locally and offline, and has a README and a test that builds its own fixtures and checks real properties of the output.
 
 ```sh
-python kit/run-tests.py            # all 28 tool tests; writes kit/results.json
+python kit/run-tests.py            # all 33 tool tests; writes kit/results.json
 python kit/run-tests.py remesh     # one tool
 ```
 
@@ -68,8 +68,28 @@ materialforge ──▶ tileable PBR maps            assetpipe runs the whole ch
 | Tool | What it does | Stands in for |
 | --- | --- | --- |
 | [popup](popup/README.md) | Pop-up spreads from five fold mechanisms, solved rigidly at any opening angle; seekable scene, film, GLB and cut pattern | papercraft's fold checks, for pop-up books |
-| [loopgate](loopgate/README.md) | Fifteen checks on frames, video or a seekable page: seam, duplicated end frame, seeking, dropped frames, alpha edges, flicker, container | The V13 loop and alpha contract (no upstream reference) |
+| [loopgate](loopgate/README.md) | Sixteen checks on frames, video or a seekable page: seam, duplicated end frame, a loop that overruns its own period, seeking, dropped frames, alpha edges, flicker, container | The V13 loop and alpha contract (no upstream reference) |
 | [lessonkit](lessonkit/README.md) | A lesson player and a browser checker: model against independent cases, readouts and drawing against the model, keyboard, reduced motion, widths, film | Anatomy's checks and the V14 lesson contract |
+
+## Worlds
+
+| Tool | What it does | Stands in for |
+| --- | --- | --- |
+| [worldkit](worldkit/README.md) | One manifest of rooms, openings, props, paths and terrain: validated, built to a GLB, measured back by a reader that shares no code with the writer, and walked by a body with a size | Pascal Editor's and Arcada's semantic building, Furniture Bits placement |
+| [terrainkit](terrainkit/README.md) | Elevation grids to metric heightfields: CRS decided or refused, nodata policy, tiles that share edges, LOD cracks measured, printable solids read back | The elevation half of BlenderGIS and Blosm, TouchTerrain's core |
+| [treeforge](treeforge/README.md) | Seeded trees and forests with three levels of detail and an impostor, closed wood, rooted leaves and wind as a function of time | EZ-Tree |
+
+## Shaders
+
+| Tool | What it does | Stands in for |
+| --- | --- | --- |
+| [shaderkit](shaderkit/README.md) | Indexes, assembles, hosts, checks, renders, bakes and wraps the 327 included GLSL Studies, with the notices each file carries, a gallery and a film | Nothing upstream: it is our harness for an included MIT library |
+
+## Film evidence
+
+| Tool | What it does | Stands in for |
+| --- | --- | --- |
+| [filmgate](filmgate/README.md) | Holds a finished film against its director contract and measures it itself: frozen subjects under a moving camera, visible size, cuts, events against sound, loudness after encoding, readable words, color tags | The V16.1 package's section 6 and its starter validator |
 
 ## Runtime proof
 
@@ -94,7 +114,7 @@ Guidance-type references are skills upstream, so our versions are skills too, wr
 | [blender-craft](skills/blender-craft/SKILL.md) | Blender Skills, Blender MCP's agent loop, Dream Loop's generate-and-judge cycle |
 | [shot-planning](skills/shot-planning/SKILL.md) | Video Shotcraft's planning, HyperFrames and Remotion workflows, Video Use's pass |
 
-## Coverage of the 133 references
+## Coverage of the 148 references
 
 | Covered by the kit | References |
 | --- | --- |
@@ -105,42 +125,50 @@ Guidance-type references are skills upstream, so our versions are skills too, wr
 | A kit tool or fixture (V8 to V15) | MoMask, 4D-Humans, FreeMoCap and Rokoko output (retarget takes the motion; it does not capture or generate it) · Spring Bones (springbake) · Material Combiner (atlaspack) · papercraft (popup, for pop-up books) · Auto-Editor (silencecut) · Every Frame is Code and Motion Lab's frame capture (framecap) · Tweakpane (tunepanel) · DESIGN.md (designmd) · 3D Model Anything's measured rooms (roomkit) · trimesh (meshgate) · CraftBench-UE's method (runtimegate) |
 | Used as is (V8 to V15) | Blender and its bundled glTF exporter, and Unreal Engine 5.7.3 (the door fixture) |
 | Not rebuilt (V8 to V15) | Trained models: FLUX, TripoSG, TripoSR, TRELLIS, Hunyuan3D-2 and 2.1, SMPL-X, Audio2Face-3D, MMAudio, RIFE, rembg. Blender add-ons: Ucupaint, UVgami, Sverchok, Tissue, LightStudio, Camera Shakify, ActionPoser, AnimAide, GameRig, BlenRig, PSK/PSA, the MCP Bridge and the Assembly Skill. Capture hardware: FreeMoCap, Rokoko. Applications and libraries: Excalidraw, tldraw, Lottie Web, Effekseer, Taichi, Colour. Direction skills and style libraries: CineCode, Marketing Videos, Cinematic Video Skill, Video Motion Craft, ESCAPEMENT, anidoodle, mg-styles-15, unslop |
+| A kit tool or fixture (V16) | Pascal Editor, Arcada (worldkit; no editor UI) · BlenderGIS, Blosm, TouchTerrain (terrainkit; no downloads, no services) · EZ-Tree (treeforge) · KayKit packs, EZ-Tree and model-viewer are also run as they are in fixtures/world-tools |
+| Included, not rebuilt (V16.3) | GLSL Studies: its sources are in library/glsl-studies, and shaderkit runs them |
+| Not rebuilt (V16) | Goxel (a voxel editor), OpenSCAD (exact CAD; meshgate measures its exports), Meshroom (photogrammetry needs AliceVision and CUDA), SuperSplat (splatview views, it does not edit), Material Maker (materialforge covers six tileable presets, not a node editor), the KayKit art itself |
 | Strategy layer | No reference; the recovered @0xCodio article (source H) turned out to be about verifiable Blender work, not this layer. workledger is the kit's own runner for it |
 
 ## Test results
 
-One full run of `python kit/run-tests.py` on 2026-11-30: **27 of 27 tools pass** in about 36 minutes on a machine that other jobs kept busy. Windows 11, Python 3.14, Node 24, Chrome 158 headless with software WebGL, Blender 5.2.2, FFmpeg 7.1.
+Recorded on 2026-11-30: **32 of 32 tools pass**. 11 were run for V16.3, several at once on a busy machine, so their times are long. 21 carry the V15 full run because their code and their shared files are byte-identical since. A full sequential run takes about an hour. Windows 11, Python 3.14, Node 24, Chrome 158 headless with software WebGL, Blender 5.2.2, FFmpeg 7.1.
 
 | Tool | Checks | Time | Key result |
 | --- | --- | --- | --- |
-| inflate3d | 9/9 | 40 s | Watertight; silhouette IoU 0.913; Blender Floor and Reflex pass |
-| remesh | 17/17 | 39 s | 8,032 → 1,600 faces, mean error 0.044 % of size, 99.4 % volume kept |
-| autorig | 12/12 | 29 s | Root at the head; tail sweeps 0.10 m; weights normalized, at most 4 influences |
-| materialforge | all | 20 s | Six presets tile in both directions; normals unit length within 0.0063 |
-| splatview | 6/6 | 24 s | Texture colors 98.7–100 % correct; renders byte-identical when repeated |
-| assetpipe | 15/15 | 144 s | Two toys accepted, empty image rejected with a reason, stages byte-repeatable |
+| inflate3d | 9/9 | 12 s | Watertight; silhouette IoU 0.913; Blender Floor and Reflex pass |
+| remesh | 17/17 | 27 s | 8,032 → 1,600 faces, mean error 0.044 % of size, 99.4 % volume kept |
+| autorig | 12/12 | 23 s | Root at the head; tail sweeps 0.10 m; weights normalized, at most 4 influences |
+| materialforge | all | 16 s | Six presets tile in both directions; normals unit length within 0.0063 |
+| splatview | 6/6 | 19 s | Texture colors 98.7–100 % correct; renders byte-identical when repeated |
+| assetpipe | 15/15 | 78 s | Two toys accepted, empty image rejected with a reason, stages byte-repeatable |
 | designlint | 24/24 | 4 s | Bad page: every planted problem found; clean page: zero findings |
-| tokenextract | 31/31 | 3 s | Planted brand colors, spacing scale, fonts, radii, breakpoint and easing recovered |
-| framecap | 6/6 | 43 s | CSS within 0.27 px, GSAP within 0.054 px; ProRes alpha; audio mux |
-| silencecut | 6/6 | 4 s | Three segments found; click-free cuts; A/V sync off by 0 frames |
+| tokenextract | 31/31 | 2 s | Planted brand colors, spacing scale, fonts, radii, breakpoint and easing recovered |
+| framecap | 9/9 | 60 s | CSS within 0.27 px, GSAP within 0.054 px; ProRes alpha; audio mux |
+| silencecut | 7/7 | 10 s | Three segments found; click-free cuts; A/V sync off by 0 frames |
 | sketchy | 5/5 | 2 s | Deterministic by seed; 0 of about 26,000 fill samples outside their shapes |
-| projectgraph | 32/32 | 5 s | Catalogue graph with 0 broken links; the right Gaussian docs ranked first |
+| projectgraph | 32/32 | 18 s | Catalogue graph with 0 broken links; the right Gaussian docs ranked first |
 | decisionlog | 39/39 | 4 s | Tampering detected; private text never written; redaction keeps the chain valid |
 | specflow | 29/29 | 4 s | Full flow traced; all five planted breaks fail `analyze` |
 | workledger | 17/17 | 6 s | Governed 8 attempts against 16 for direct execution on 7 packages; repeated failure stopped early, out-of-scope write caught, blocked dependent skipped |
-| designmd | 65/65 | 9 s | 15 planted problems found, clean file zero; #808080 → 0.2158605; Three.js and Blender colors within 1e-6; easing within 4.4e-6 of Chrome's; catches circular references and motion problems the official CLI 0.4.0 misses |
+| designmd | 65/65 | 10 s | 15 planted problems found, clean file zero; #808080 → 0.2158605; Three.js and Blender colors within 1e-6; easing within 4.4e-6 of Chrome's; catches circular references and motion problems the official CLI 0.4.0 misses |
 | tunepanel | 51/51 | 6 s | Browser and Node presets byte-identical with the same SHA-256; six planted bad presets each refused with their own code; two fresh renders from one preset byte-identical |
-| roomkit | 49/49 | 17 s | 48 of 48 measurements within 1 mm of the spec; identical model scores 1.0; a wall moved 20 cm and a window moved 30 cm found, with the hottest heatmap region 10.8 to 47.6 times the image-wide rate on the moved element |
-| meshgate | 78/78 | 110 s | 21 fixture runs give the expected verdict on every gate; 0 crossings on clean cube, sphere and torus, 12 and 32 on the planted overlaps; 0.4 mm wall and 0.2 mm gap measured exactly; split-vertex STL welds 36 to 8 vertices; GLB round trip residual 0; real Blender 5.2.2 probe, evaluated-versus-exported check and CPU contact sheet; the V12 starter caught 1 of 6 planted defects on the same fixtures |
+| roomkit | 49/49 | 15 s | 48 of 48 measurements within 1 mm of the spec; identical model scores 1.0; a wall moved 20 cm and a window moved 30 cm found, with the hottest heatmap region 10.8 to 47.6 times the image-wide rate on the moved element |
+| meshgate | 78/78 | 83 s | 21 fixture runs give the expected verdict on every gate; 0 crossings on clean cube, sphere and torus, 12 and 32 on the planted overlaps; 0.4 mm wall and 0.2 mm gap measured exactly; split-vertex STL welds 36 to 8 vertices; GLB round trip residual 0; real Blender 5.2.2 probe, evaluated-versus-exported check and CPU contact sheet; the V12 starter caught 1 of 6 planted defects on the same fixtures |
 | retarget | 72/72 | 66 s | Closed-form retarget within 0.0002 mm; Blender and Three.js agree within 0.012 mm; small character's worst slide 43.9 to 0 mm; 35 of 35 planted failures caught, 18 clean bakes unflagged |
 | charbudget | 97/97 | 66 s | A 7,588-triangle, 63-joint character; trimesh and Blender agree; 47 planted defects caught; 40 damaged files handled without a crash. On the character-studio GLB, which it had never seen, it counts the 56,088 triangles and 111 draws that three.js measured |
-| springbake | 42/42 | 142 s | Pendulum within 0.013% of closed form; length drift 2e-15; penetration 0.88 mm against 189 without colliders |
+| springbake | 42/42 | 400 s | Pendulum within 0.013% of closed form; length drift 2e-15; penetration 0.88 mm against 189 without colliders |
 | atlaspack | 47/47 | 146 s | 7 materials to 4, color error 0.49 of an 8-bit step, SSIM at least 0.9999; texture memory rose from 7.98 to 9.33 MiB |
-| popup | 38/38 | 27 s | Five mechanisms, nested three deep; within 5.5e-12 mm of an independent solver; hinge gap 6.9e-7 mm; 13 planted spec defects caught |
-| loopgate | 77/77 | 149 s | Fifteen checks; every planted defect caught; no clean case flagged, including a hard cut and a fast loop |
+| popup | 42/42 | 27 s | Five mechanisms, nested three deep; within 5.5e-12 mm of an independent solver; hinge gap 6.9e-7 mm; 13 planted spec defects caught |
+| loopgate | 92/92 | 300 s | Sixteen checks; every planted defect caught, including a loop that ticks backward by one ordinary step; no clean case flagged, including a hard cut and a fast loop |
 | lessonkit | 61/61 | 1155 s | Two lessons: involute gears within 9e-14 mm of closed form with no overlap, and a Peaucellier-Lipkin linkage within 8e-14 mm of a Newton solve; 36 planted defects caught, 2 clean variants not flagged; the V14 page passes 26 checks and fails 9 |
 | runtimegate | 133/133 | 8 s | 64 of 64 planted tricks rejected by the check named beforehand (the V15 starter: 22); 5 clean bundles pass |
 | oraclegate | 55/55 | 31 s | A correct frame clock passes all 10 cases; off-by-one and lax implementations fail with the case ids named; a hanging one is killed at the timeout; sRGB-to-linear passes within 1e-6 and fails exact; an edited expected value gives NEEDS_REVIEW until relocked with a reason; six malformed cases files exit 3 and write no lock; all six planted secret patterns found and never echoed |
+| worldkit | 53/53 | 390 s | 145 planted defects caught (74 manifest, 48 geometry, 23 walking), 30 clean controls not flagged; 12 plans match closed-form volume and pass meshgate; of 30 defects the V16 package gate can hold it catches all, the package 24 (4 missed, 2 crashes) |
+| terrainkit | 78/78 | 180 s | UTM within 3.5e-8 m of numeric integration; cracks between levels equal the closed form and stitched ones are 0; a tilted-plane print is exact; 9 of 9 print defects caught |
+| treeforge | 88/88 | 150 s | Five species, two seeds each: same bytes every run, closed wood at every level, every leaf rooted, forest of 120 in 2 draw calls; planted tears, floating cards and NaNs caught |
+| filmgate | 151/151 | 1319 s | 90 planted film defects each caught by the check named beforehand, 20 suspicious clean films not flagged; the package validator accepted all 17 crafted manifests; failed all three of this catalogue's films until they were repaired |
+| shaderkit | 41/41 | 300 s | All 327 studies match the pin, assemble with notices, compile and draw; 47 modules hosted; 313 repeat byte for byte, 9 too slow to tell, 5 do not (2 to 84 pixels); three r187 within 1/255 on 3 studies; gallery 24/24, hosts 12/12 |
 
 Per-tool details are in each tool's `out/result.json`. `kit/results.json` is written by a full run.
 
@@ -155,6 +183,9 @@ Per-tool details are in each tool's `out/result.json`. `kit/results.json` is wri
 - retarget maps the bones you name; it does not guess a mapping, and it has only met synthetic motion.
 - springbake is not cloth, and 30 fps keys miss fast events.
 - popup paper does not bend, and its pattern is not verified for making.
+- worldkit walls are vertical and floors flat; its walker is an upright cylinder on a 5 cm grid. terrainkit knows WGS84 and UTM only and has met synthetic grids only; its print checks are not a slicer.
+- treeforge has five presets and no editing panel.
+- filmgate measures a film; it does not watch or listen, and it cannot tell a camera orbiting a frozen body from a body that moves without help from the page.
 - runtimegate cannot see through evidence that was forged consistently.
 - roomkit builds straight walls, one flat ceiling and simple objects, and compares only views rendered from a known camera pose; it does not estimate a photo's pose.
 - designmd's YAML parser is a subset, and its `materials` and `lighting` groups are our own extension.

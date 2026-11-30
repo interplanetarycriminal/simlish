@@ -57,6 +57,7 @@ https://github.com/colyseus/colyseus
 https://github.com/heroiclabs/nakama
 https://github.com/wheresryan22/anatomy
 https://github.com/Vincentwei1021/video-shotcraft
+https://github.com/microsoft/TRELLIS.2
 https://github.com/patch-gg/pixelfx
 https://github.com/Tejashmakwana/motionmaxxing
 https://github.com/NiazMorshed2007/reanimate
@@ -121,3 +122,18 @@ https://github.com/danielgatis/rembg
 https://github.com/heydamir/unslop
 https://github.com/EpicGames/UnrealEngine
 https://github.com/ramenvr/craftbench-ue
+https://github.com/mehanix/arcada
+https://github.com/pascalorg/editor
+https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0
+https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0
+https://github.com/vvoovv/blosm
+https://github.com/domlysz/BlenderGIS
+https://github.com/ChHarding/TouchTerrain_for_CAGEO
+https://github.com/dgreenheck/ez-tree
+https://github.com/guillaumechereau/goxel
+https://github.com/openscad/openscad
+https://github.com/alicevision/Meshroom
+https://github.com/playcanvas/supersplat
+https://github.com/RodZill4/material-maker
+https://github.com/google/model-viewer
+https://github.com/gokayfem/glsl-studies

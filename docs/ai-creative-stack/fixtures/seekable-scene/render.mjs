@@ -168,13 +168,16 @@ async function main() {
   // Encode and inspect.
   const mp4 = join(OUT, 'seekable-scene.mp4');
   execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-framerate', String(FPS), '-i', join(OUT, 'frames', 'f%04d.png'),
+    // RGB to BT.709 limited range, and say so in the file: FFmpeg's default is untagged BT.601, which HD players misread.
+    '-vf', 'scale=in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709',
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-tune', 'animation', mp4]);
   const probe = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries',
-    'stream=codec_name,width,height,r_frame_rate,nb_read_frames:format=duration', '-of', 'json', mp4]).toString());
+    'stream=codec_name,width,height,r_frame_rate,nb_read_frames,color_range,color_space,color_transfer,color_primaries:format=duration', '-of', 'json', mp4]).toString());
   const st = probe.streams[0];
   const okStream = st.width === W && st.height === H && st.r_frame_rate === `${FPS}/1` && Number(st.nb_read_frames) === total
-    && Math.abs(Number(probe.format.duration) - meta.duration) < 1 / FPS + 1e-6;
-  evidence.checks.stream = { pass: okStream, codec: st.codec_name, width: st.width, height: st.height, fps: st.r_frame_rate, frames: Number(st.nb_read_frames), duration: Number(probe.format.duration) };
+    && Math.abs(Number(probe.format.duration) - meta.duration) < 1 / FPS + 1e-6
+    && st.color_space === 'bt709' && st.color_primaries === 'bt709' && st.color_transfer === 'bt709' && st.color_range === 'tv';
+  evidence.checks.stream = { pass: okStream, codec: st.codec_name, color: [st.color_space, st.color_primaries, st.color_transfer, st.color_range], width: st.width, height: st.height, fps: st.r_frame_rate, frames: Number(st.nb_read_frames), duration: Number(probe.format.duration) };
   // Keep one still per beat: late in the beat, but before the camera starts moving to the next one
   // (moves take 1.4 s and finish as the next beat starts). The last beat's still is its final frame.
   meta.beats.forEach((b, k) => {

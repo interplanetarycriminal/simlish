@@ -30,11 +30,11 @@ Before setup, prove the existing toolchain cannot meet the acceptance criteria. 
 
 ## Execution
 
-1. Storyboard shots and create a cue sheet.
+1. Write the change each shot must make. If the film tells a story, fill the [director contract](../../templates/director-contract.json) and follow [workflow 46](directed-short.md) up to its first approved shot. Storyboard the shots, and generate the cue sheet from one event list.
 2. Compose and inspect a low-cost draft from one timeline.
 3. Approve final edits and mix and check speech against cuts.
 4. Restore selected shots only when the test justifies it.
-5. Export a master and inspect streams and representative frames before target encoding.
+5. Export a master and inspect streams and representative frames before target encoding. Then measure each encoded file: decoded frames, cuts, event sync, loudness and true peak.
 
 ## Asset contract
 
@@ -42,7 +42,7 @@ Storyboard and licensed media → timeline → master video plus caption files �
 
 ## Acceptance and deliverables
 
-Review opening, closing, cut points, sync, safe areas and captions. Confirm output codecs, dimensions and duration with ffprobe.
+Review opening, closing, cut points, sync, safe areas and captions. Confirm output codecs, dimensions and duration with ffprobe. Watch it at speed with sound and at phone size, or record human playback as pending. What each check cannot see is in [evidence](../directing/evidence.md).
 
 Timeline source, cue sheet, master, distribution exports, captions and stream report. Record tool versions, preview evidence and any blocked checks using the [quality gates](../../QUALITY_GATES.md).
 

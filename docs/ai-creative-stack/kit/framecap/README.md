@@ -40,7 +40,9 @@ node framecap.mjs '<html>...</html>' --duration 1 --out out/inline.mp4          
 
 Local files are served over a temporary HTTP server on 127.0.0.1, so ES modules and `fetch` work.
 
-The report holds the clock mode (`scene` or `animations`), the Chrome version, capture time and the ffprobe checks: decoded frame count, size, frame rate and duration within one frame. With audio it also checks the audio stream and its duration. framecap exits 0 only when all checks pass.
+**Color.** Page pixels are RGB. FFmpeg's default encode writes BT.601 without saying so, and HD players read it as BT.709, which moved vivid patches by up to 26 levels here. framecap converts to BT.709 limited range and names matrix, primaries, transfer and range in the file. A MOV has no range field for ProRes, which is limited by definition.
+
+The report holds the clock mode (`scene` or `animations`), the Chrome version, capture time and the ffprobe checks: decoded frame count, size, frame rate, duration within one frame and the color tags. With audio it also checks the audio stream and its duration. With `--alpha`, and only then, the output must have an alpha channel and the first, middle or last frame must really be transparent somewhere: an opaque page rendered with `--alpha` fails, and an opaque PNG sequence without it passes. framecap exits 0 only when all checks pass.
 
 ## Requirements
 
@@ -70,8 +72,11 @@ The test builds its own pages and audio in `out/pages/`, runs the CLI and decode
 | `alphaPng` | `--alpha --format png`: PNG color type 6 (RGBA), corners transparent, 6 frames. | pass |
 | `audioMux` | A generated 2 s, 440 Hz sine is muxed. ffprobe finds an AAC stream of 2.0 s (within one frame); decoded RMS is 0.088 (the sine's expected 0.088). | pass |
 | `timeContract` | A canvas page with `window.__scene.seek(t)` and a delayed `__ready`. framecap picks the `scene` clock and the bar sits at `100 + 300 t` in every frame. | pass, worst error 0.11 px |
+| `colorMp4` | Eight patches, decoded to planes and turned back with the BT.709 matrix in the test. All four tags read with ffprobe. Control: the same frames through FFmpeg's default encode must miss the tags and the colors and fail framecap's own `color` check. | pass (30 Nov 2026), worst 1.3 levels; control 26.4 levels as BT.709, 1.7 as BT.601 |
+| `colorProres` | The same patches in ProRes 422. | pass, worst 0.3 levels |
+| `opaquePng` | An opaque page as a PNG sequence exits 0 without `--alpha`. The same page with `--alpha` exits 1, as PNG and as ProRes 4444. | pass |
 
-All outputs together are about 260 KB. `out/result.json` holds the numbers.
+All outputs together are about 270 KB. `out/result.json` holds the numbers.
 
 ## Determinism under load
 

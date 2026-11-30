@@ -16,7 +16,7 @@ from pathlib import Path
 KIT = Path(__file__).resolve().parent
 ORDER = ["inflate3d", "remesh", "autorig", "materialforge", "splatview", "assetpipe", "designlint", "tokenextract",
          "framecap", "silencecut", "sketchy", "projectgraph", "decisionlog", "specflow", "workledger", "designmd", "tunepanel", "roomkit",
-         "meshgate", "retarget", "charbudget", "springbake", "atlaspack", "popup", "loopgate", "lessonkit", "runtimegate"]
+         "meshgate", "retarget", "charbudget", "springbake", "atlaspack", "popup", "loopgate", "lessonkit", "runtimegate", "worldkit", "terrainkit", "treeforge", "filmgate", "shaderkit"]
 if (KIT / "oraclegate").is_dir():  # V15+ edition only
     ORDER.append("oraclegate")
 

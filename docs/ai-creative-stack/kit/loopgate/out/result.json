@@ -4,7 +4,7 @@
   {
    "name": "clean_seamless",
    "pass": true,
-   "detail": "6 PASS, 9 N/A; ran seam, seamVelocity, terminalDuplicate, repeats, dropped, sequence"
+   "detail": "7 PASS, 9 N/A; ran seam, seamVelocity, terminalDuplicate, overrun, repeats, dropped, sequence"
   },
   {
    "name": "truth_seam_step",
@@ -14,22 +14,47 @@
   {
    "name": "clean_eased_rest_at_seam",
    "pass": true,
-   "detail": "6 PASS, 9 N/A; ran seam, seamVelocity, terminalDuplicate, repeats, dropped, sequence"
+   "detail": "7 PASS, 9 N/A; ran seam, seamVelocity, terminalDuplicate, overrun, repeats, dropped, sequence"
   },
   {
    "name": "clean_fast_motion_loop",
    "pass": true,
-   "detail": "6 PASS, 9 N/A; ran seam, seamVelocity, terminalDuplicate, repeats, dropped, sequence"
+   "detail": "7 PASS, 9 N/A; ran seam, seamVelocity, terminalDuplicate, overrun, repeats, dropped, sequence"
   },
   {
    "name": "clean_grain_loop",
    "pass": true,
-   "detail": "6 PASS, 9 N/A; ran seam, seamVelocity, terminalDuplicate, repeats, dropped, sequence"
+   "detail": "7 PASS, 9 N/A; ran seam, seamVelocity, terminalDuplicate, overrun, repeats, dropped, sequence"
+  },
+  {
+   "name": "clean_spokes_one_period",
+   "pass": true,
+   "detail": "7 PASS, 9 N/A; ran seam, overrun, repeats"
+  },
+  {
+   "name": "clean_spokes_two_periods",
+   "pass": true,
+   "detail": "7 PASS, 9 N/A; ran seam, overrun, repeats"
+  },
+  {
+   "name": "clean_same_gesture_at_both_ends",
+   "pass": true,
+   "detail": "no run of the last frames replays the first ones"
+  },
+  {
+   "name": "clean_small_hero_48",
+   "pass": true,
+   "detail": "no run of the last frames replays the first ones"
+  },
+  {
+   "name": "clean_small_hero_96",
+   "pass": true,
+   "detail": "no run of the last frames replays the first ones"
   },
   {
    "name": "clean_hard_cut_film",
    "pass": true,
-   "detail": "3 PASS, 12 N/A; ran repeats, dropped"
+   "detail": "3 PASS, 13 N/A; ran repeats, dropped"
   },
   {
    "name": "truth_cuts",
@@ -39,12 +64,12 @@
   {
    "name": "clean_hard_cut_loop_declared",
    "pass": true,
-   "detail": "5 PASS, 10 N/A; ran seam, repeats, dropped"
+   "detail": "5 PASS, 11 N/A; ran seam, repeats, dropped"
   },
   {
    "name": "clean_pan",
    "pass": true,
-   "detail": "3 PASS, 12 N/A; ran repeats, dropped"
+   "detail": "3 PASS, 13 N/A; ran repeats, dropped"
   },
   {
    "name": "truth_pan_speed",
@@ -54,12 +79,12 @@
   {
    "name": "clean_on_twos_declared",
    "pass": true,
-   "detail": "3 PASS, 12 N/A; ran repeats"
+   "detail": "3 PASS, 13 N/A; ran repeats"
   },
   {
    "name": "clean_declared_hold",
    "pass": true,
-   "detail": "3 PASS, 12 N/A; ran repeats"
+   "detail": "3 PASS, 13 N/A; ran repeats"
   },
   {
    "name": "clean_declared_duplicate_end",
@@ -90,6 +115,56 @@
    "name": "planted_cut_at_undeclared_seam",
    "pass": true,
    "detail": "seam FAIL: last to first differs by 26.963; steps next to the seam 1.740 to 2.208, all ordinary steps median 2.051, p95 2.261; limit 3.351; flow 4.67 px against "
+  },
+  {
+   "name": "planted_overrun_2",
+   "pass": true,
+   "detail": "overrun FAIL: the last 2 frames repeat the first 2, so the wrap jumps back 1 frame: frame 2 should follow and differs from frame 0 by 10.893 in the moving region (o"
+  },
+  {
+   "name": "truth_overrun_2",
+   "pass": true,
+   "detail": "measured 2 extra frames, suggests 48 (period 48 by construction)"
+  },
+  {
+   "name": "no_seam_check_fails_on_the_two_frame_overrun",
+   "pass": true,
+   "detail": "{'seam': 'PASS', 'seamVelocity': 'UNKNOWN', 'terminalDuplicate': 'PASS'}"
+  },
+  {
+   "name": "planted_overrun_3",
+   "pass": true,
+   "detail": "overrun FAIL: the last 3 frames repeat the first 3, so the wrap jumps back 2 frames: frame 3 should follow and differs from frame 0 by 16.338 in the moving region ("
+  },
+  {
+   "name": "truth_overrun_3",
+   "pass": true,
+   "detail": "measured 3 extra frames, suggests 48 (period 48 by construction)"
+  },
+  {
+   "name": "planted_overrun_12",
+   "pass": true,
+   "detail": "overrun FAIL: the last 12 frames repeat the first 12, so the wrap jumps back 11 frames: frame 12 should follow and differs from frame 0 by 65.298 in the moving regi"
+  },
+  {
+   "name": "truth_overrun_12",
+   "pass": true,
+   "detail": "measured 12 extra frames, suggests 48 (period 48 by construction)"
+  },
+  {
+   "name": "planted_overrun_small_hero",
+   "pass": true,
+   "detail": "overrun FAIL: the last 2 frames repeat the first 2, so the wrap jumps back 1 frame: frame 2 should follow and differs from frame 0 by 6.663 in the moving region (or"
+  },
+  {
+   "name": "planted_overrun_mp4",
+   "pass": true,
+   "detail": "overrun FAIL: the last 2 frames repeat the first 2, so the wrap jumps back 1 frame: frame 2 should follow and differs from frame 0 by 11.141 in the moving region (o"
+  },
+  {
+   "name": "clean_spokes_mp4",
+   "pass": true,
+   "detail": "no run of the last frames replays the first ones"
   },
   {
    "name": "planted_frozen_run",
@@ -144,22 +219,22 @@
   {
    "name": "clean_alpha_straight",
    "pass": true,
-   "detail": "11 PASS, 4 N/A; ran alphaPresent, alphaConvention, alphaFringe, matteHoles, maskFlicker"
+   "detail": "12 PASS, 4 N/A; ran alphaPresent, alphaConvention, alphaFringe, matteHoles, maskFlicker"
   },
   {
    "name": "clean_alpha_fast_spinning_star",
    "pass": true,
-   "detail": "8 PASS, 7 N/A; ran alphaPresent, alphaConvention, alphaFringe, matteHoles, maskFlicker"
+   "detail": "8 PASS, 8 N/A; ran alphaPresent, alphaConvention, alphaFringe, matteHoles, maskFlicker"
   },
   {
    "name": "clean_alpha_premultiplied",
    "pass": true,
-   "detail": "8 PASS, 7 N/A; ran alphaPresent, alphaConvention, alphaFringe, matteHoles, maskFlicker"
+   "detail": "8 PASS, 8 N/A; ran alphaPresent, alphaConvention, alphaFringe, matteHoles, maskFlicker"
   },
   {
    "name": "clean_alpha_donut",
    "pass": true,
-   "detail": "8 PASS, 7 N/A; ran alphaPresent, alphaConvention, alphaFringe, matteHoles, maskFlicker"
+   "detail": "8 PASS, 8 N/A; ran alphaPresent, alphaConvention, alphaFringe, matteHoles, maskFlicker"
   },
   {
    "name": "truth_donut",
@@ -269,12 +344,12 @@
   {
    "name": "clean_mask_folder",
    "pass": true,
-   "detail": "4 PASS, 11 N/A; ran maskFlicker"
+   "detail": "4 PASS, 12 N/A; ran maskFlicker"
   },
   {
    "name": "clean_mp4_tagged",
    "pass": true,
-   "detail": "8 PASS, 7 N/A; ran container, timestamps, colorTags, seam, seamVelocity, repeats, dropped"
+   "detail": "9 PASS, 7 N/A; ran container, timestamps, colorTags, seam, seamVelocity, repeats, dropped"
   },
   {
    "name": "clean_mp4_untagged",
@@ -319,7 +394,7 @@
   {
    "name": "clean_prores_4444",
    "pass": true,
-   "detail": "9 PASS, 5 N/A; ran container, alphaPresent, alphaFringe, matteHoles, maskFlicker"
+   "detail": "9 PASS, 6 N/A; ran container, alphaPresent, alphaFringe, matteHoles, maskFlicker"
   },
   {
    "name": "clean_vp9_alpha",
@@ -344,7 +419,7 @@
   {
    "name": "clean_page_seekable",
    "pass": true,
-   "detail": "7 PASS, 8 N/A; ran seek, seam, seamVelocity, terminalDuplicate, repeats, dropped, sequence"
+   "detail": "8 PASS, 8 N/A; ran seek, seam, seamVelocity, terminalDuplicate, repeats, dropped, sequence"
   },
   {
    "name": "truth_page_frames",
@@ -359,7 +434,7 @@
   {
    "name": "planted_page_random",
    "pass": true,
-   "detail": "5 of 5 frames change when visited out of order, 5 after a fresh load"
+   "detail": "4 of 5 frames change when visited out of order, 5 after a fresh load"
   },
   {
    "name": "planted_page_fresh",
@@ -379,7 +454,7 @@
   {
    "name": "json_valid",
    "pass": true,
-   "detail": "15 checks, no NaN, input name without a path"
+   "detail": "16 checks, no NaN, input name without a path"
   },
   {
    "name": "real_film",

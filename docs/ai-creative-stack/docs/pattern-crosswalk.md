@@ -1,6 +1,6 @@
 # Pattern crosswalk
 
-The manual lists 73 workflow patterns from V1 to V15. This page maps each one to where the catalogue covers it, so nothing is dropped silently. The manual numbers its patterns; the catalogue numbers its 37 workflows separately, because several patterns share one method.
+The manual lists 80 workflow patterns from V1 to V16.1. This page maps each one to where the catalogue covers it, so nothing is dropped silently. The manual numbers its patterns; the catalogue numbers its 45 workflows separately, because several patterns share one method.
 
 ## V1 to V7
 
@@ -120,6 +120,23 @@ The manual lists 73 workflow patterns from V1 to V15. This page maps each one to
 | 15D | Character-to-Unreal delivery | [37](workflows/unreal-content-delivery.md) |
 | 15E | Model-first interactive exhibit in Unreal | [34](workflows/model-first-exhibit.md), [36](workflows/tested-gameplay-feature.md) |
 
+## V16: world building
+
+| Pattern | Name in the manual | Covered by workflow |
+| --- | --- | --- |
+| 74 | Editable furnished room | [40](workflows/furnished-room.md) |
+| 75 | Toy city | [41](workflows/toy-city.md) |
+| 76 | Real terrain diorama | [42](workflows/terrain-diorama.md) |
+| 77 | Printable mountain | [43](workflows/printable-terrain.md) |
+| 78 | Captured environment | [44](workflows/captured-environment.md) |
+| 79 | Code-first miniature film and web showcase | [45](workflows/miniature-film-showcase.md); proved in part by [fixtures/miniature-world](../fixtures/miniature-world/README.md) |
+
+## V16.1: directing (unnumbered)
+
+| Pattern | Name in the manual | Covered by workflow |
+| --- | --- | --- |
+| 16.1 | World-to-film | [46](workflows/directed-short.md), with the world from [40](workflows/furnished-room.md) or [42](workflows/terrain-diorama.md) |
+
 ## Not carried
 
 Each entry is deliberate.
@@ -128,6 +145,8 @@ Each entry is deliberate.
 - Instructions to publish, branch or open a pull request belong to whoever runs the merge, not to the catalogue.
 - The V14 package's gear page is not copied. [kit/lessonkit](../kit/lessonkit/README.md) has its own gears lesson and tests the package's page.
 - The V15 package's synthetic gate is not copied. [kit/runtimegate](../kit/runtimegate/README.md) replaces it and reports what it missed.
+- The V16 package's world gate is not copied. [kit/worldkit](../kit/worldkit/README.md) and [kit/terrainkit](../kit/terrainkit/README.md) replace it and measure real geometry.
+- The V16.1 package's direction validator is not copied. It checks a declared timing file; [kit/filmgate](../kit/filmgate/README.md) measures the film.
 - The V12 package's mesh checker is not copied. [kit/meshgate](../kit/meshgate/README.md) replaces it.
 - Article figures that could not be confirmed (build times, shader and cook times, audience numbers) and the personal Python bridge, whose page could not be read.
 - The opt-in module's four patterns and the V14+ interoperable lesson are in the [module guide](optional/software-analysis/README.md) and workflows [38](workflows/spec-oracle-conformance.md) and [39](workflows/owned-build-diagnostics.md), not in the core.

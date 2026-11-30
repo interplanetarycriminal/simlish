@@ -32,6 +32,8 @@ One guide per reference, generated from [the registry](registry/repositories.jso
 | 08 | [Magic UI](docs/repositories/magic-ui.md) | component registry | Frontend implementation | MIT | Source A | not run |
 | 17 | [Sakuga VFX](docs/repositories/sakuga-vfx.md) | web component reference and skill | Visual effects | MIT | Source B | not run |
 | 18 | [Rough.js](docs/repositories/rough-js.md) | JavaScript library | Illustration | MIT | Source B | passed |
+| 165 | [model-viewer](docs/repositories/model-viewer.md) | Web component for interactive glTF and GLB viewing and AR | 3D rendering | Apache-2.0 (LICENSE; package.json). | Source Q (world building, V16) | passed |
+| 901 | [GLSL Studies](docs/repositories/glsl-studies.md) | shader library | Shaders, Visual effects | MIT (Copyright (c) 2026 Gökay Aydoğan), cover… | Source S (added directly) | passed |
 
 ## D. Illustration and animation
 
@@ -50,6 +52,8 @@ One guide per reference, generated from [the registry](registry/repositories.jso
 | 116 | [Taichi](docs/repositories/taichi.md) | Python-embedded parallel programming language and JIT compiler | Simulation | Apache-2.0 (LICENSE) | Source M (character studio, V10) | not run |
 | 117 | [glTF-Blender-IO](docs/repositories/gltf-blender-io.md) | Blender add-on (bundled glTF 2.0 importer and exporter) | Interchange | Apache-2.0 (LICENSE.txt) | Source M (character studio, V10) | passed |
 | 124 | [trimesh](docs/repositories/trimesh.md) | Python library and CLI | Mesh validation | MIT | Source H (verifiable Blender engineering) | passed |
+| 161 | [OpenSCAD](docs/repositories/openscad.md) | Scripted solid CAD application and command line | Solid CAD, Procedural geometry | GPL-2.0-or-later with a special exception all… | Source Q (world building, V16) | not run |
+| 164 | [Material Maker](docs/repositories/material-maker.md) | Desktop procedural texture and 3D painting application (Godot-based) | Texturing | MIT (LICENSE.md, Copyright 2018-present Rodol… | Source Q (world building, V16) | not run |
 
 ## F. Video composition and post-production
 
@@ -76,6 +80,7 @@ One guide per reference, generated from [the registry](registry/repositories.jso
 | 30 | [Dream Textures](docs/repositories/dream-textures.md) | Blender add-on | Texturing, Illustration | GPL-3.0 | Source C (3D) | not feasible here |
 | 31 | [ComfyUI-3D-Pack (Comfy3D)](docs/repositories/comfyui-3d-pack.md) | ComfyUI custom nodes | Image-to-3D, Spatial reconstruction, Texturing | MIT License | Source C (3D) | not feasible here |
 | 32 | [Gaussian Splatting](docs/repositories/gaussian-splatting.md) | model and inference code | Spatial reconstruction, 3D rendering | Gaussian-Splatting License (Inria and MPII; r… | Source C (3D) | not feasible here |
+| 67 | [TRELLIS.2](docs/repositories/trellis-2.md) | model and inference code | Image-to-3D, Texturing | MIT (code and TRELLIS.2-4B model) | Source Q (world building, V16) | not feasible here |
 | 77 | [TripoSG](docs/repositories/triposg.md) | model and inference code | Image-to-3D | MIT (LICENSE) for the repository, with third-… | Source J (filmmaking, V8) | not feasible here |
 | 78 | [Hunyuan3D 2.1](docs/repositories/hunyuan3d-2-1.md) | model and inference code | Image-to-3D, Texturing | Tencent Hunyuan 3D 2.1 Community License Agre… | Source J (filmmaking, V8) | not feasible here |
 | 108 | [TRELLIS](docs/repositories/trellis.md) | model and inference code | Image-to-3D | MIT (code and models). The submodules diffoct… | Source M (character studio, V10) | not feasible here |
@@ -93,7 +98,6 @@ One guide per reference, generated from [the registry](registry/repositories.jso
 | 62 | [Designlang (design-extract)](docs/repositories/designlang.md) | CLI | Design-system extraction | MIT | Supplementary | not run |
 | 65 | [Dream Loop](docs/repositories/dream-loop.md) | skill | Creative direction, Design critique, 3D orchestration | MIT License | Supplementary | not run |
 | 66 | [Blender Skills](docs/repositories/blender-skills.md) | skill collection | 3D authoring, 3D orchestration | MIT License | Supplementary | not run |
-| 67 | [TRELLIS.2](docs/repositories/trellis-2.md) | model and inference code | Image-to-3D, Texturing | MIT (code and TRELLIS.2-4B model) | Supplementary | not feasible here |
 | 68 | [React Bits](docs/repositories/react-bits.md) | library | Component generation, Animation | MIT + Commons Clause License Condition v1.0 (… | Supplementary | not run |
 | 69 | [Awesome Claude Skills](docs/repositories/awesome-claude-skills.md) | curated list | Discovery | No LICENSE file at the repository root (GitHu… | Supplementary | not run |
 
@@ -214,3 +218,19 @@ One guide per reference, generated from [the registry](registry/repositories.jso
 | 128 | [mg-styles-15](docs/repositories/mg-styles-15.md) | reference collection of 15 motion-design films with prompts, source and a deterministic renderer | Animation, Creative direction | MIT (LICENSE; Copyright (c) 2026 Vincentwei10… | Source N (draw to post, V13) | not run |
 | 129 | [Lottie Web](docs/repositories/lottie-web.md) | browser animation player (JavaScript) with an After Effects export extension | Animation, Frontend implementation | MIT (LICENSE.md; Copyright (c) 2015 Bodymovin) | Source N (draw to post, V13) | not run |
 | 130 | [rembg](docs/repositories/rembg.md) | Python library, CLI, HTTP server and Docker image for background removal | Background removal | MIT (LICENSE.txt; Copyright (c) 2020 Daniel G… | Source N (draw to post, V13) | not run |
+
+## R. World building and environments
+
+| # | Reference | Type | Primary | License | Source | Smoke test |
+| --- | --- | --- | --- | --- | --- | --- |
+| 152 | [Arcada](docs/repositories/arcada.md) | Browser floor-plan editor (client plus separate backend) | Architecture, Level design | Apache-2.0 (LICENSE at the pinned commit) | Source Q (world building, V16) | not run |
+| 153 | [Pascal Editor](docs/repositories/pascal-editor.md) | Browser building editor, CLI and MCP server | Architecture, 3D authoring | MIT (Copyright 2026 Pascal Group Inc.); packa… | Source Q (world building, V16) | not feasible here |
+| 154 | [KayKit Furniture Bits](docs/repositories/kaykit-furniture-bits.md) | Asset pack (CC0 low-poly furniture) | Asset library | CC0 1.0 (LICENSE.txt reads "Creative Commons … | Source Q (world building, V16) | passed |
+| 155 | [KayKit City Builder Bits](docs/repositories/kaykit-city-builder-bits.md) | Asset pack (CC0 low-poly city kit) | Asset library, Level design | CC0 1.0 (LICENSE.txt reads "Creative Commons … | Source Q (world building, V16) | passed |
+| 156 | [Blosm](docs/repositories/blosm.md) | Blender add-on (geographic importer) | Geodata and terrain, 3D authoring | GPL-3.0-or-later on the release branch (blend… | Source Q (world building, V16) | not feasible here |
+| 157 | [BlenderGIS](docs/repositories/blendergis.md) | Blender add-on (GIS bridge) | Geodata and terrain, 3D authoring | GPL-3.0 (LICENSE is GPLv3; __init__.py header… | Source Q (world building, V16) | not feasible here |
+| 158 | [TouchTerrain](docs/repositories/touchterrain.md) | Python library, notebooks and web app (DEM to printable terrain) | Geodata and terrain, Procedural geometry | GPL-3.0 (the LICENSE file is a two-line state… | Source Q (world building, V16) | not feasible here |
+| 159 | [EZ-Tree](docs/repositories/ez-tree.md) | JavaScript library and browser app (procedural trees for Three.js) | Procedural geometry, 3D rendering | MIT (Copyright 2024 Daniel Greenheck). Bark t… | Source Q (world building, V16) | passed |
+| 160 | [Goxel](docs/repositories/goxel.md) | Desktop voxel editor | 3D authoring | GPL-3.0 (COPYING is GPLv3; README: a commerci… | Source Q (world building, V16) | not run |
+| 162 | [Meshroom](docs/repositories/meshroom.md) | Node-based pipeline framework with a photogrammetry plugin | Spatial reconstruction, 3D orchestration | MPL-2.0 (COPYING.md and LICENSE-MPL2.md). Ali… | Source Q (world building, V16) | not feasible here |
+| 163 | [SuperSplat](docs/repositories/supersplat.md) | Browser Gaussian splat editor | Spatial reconstruction, 3D rendering | MIT (Copyright 2011-2026 PlayCanvas Ltd). | Source Q (world building, V16) | not run |

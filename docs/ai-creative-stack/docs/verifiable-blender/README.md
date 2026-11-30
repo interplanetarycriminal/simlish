@@ -144,3 +144,7 @@ Cap the retries. Over several packages or agents, run the loop under the [strate
 - **Anything not measured.** A gate that did not run is UNKNOWN, and an overall result with a required UNKNOWN is NEEDS REVIEW.
 
 Related: [asset validation](../3d-pipeline/asset-validation.md), [export contracts](../3d-pipeline/export-contracts.md), [rigging and skinning](../3d-pipeline/rigging-and-skinning.md), [Gaussian Splatting](../3d-pipeline/gaussian-splatting.md), the [trimesh guide](../repositories/trimesh.md) and the [Blender MCP guide](../repositories/blender-mcp.md).
+
+## Worlds use the same gates
+
+Rooms and terrain go through meshgate like any other part: [workflow 40](../workflows/furnished-room.md) for a room built from a manifest, [workflow 43](../workflows/printable-terrain.md) for a printable solid, where the slicer has the last word.

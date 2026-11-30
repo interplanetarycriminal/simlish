@@ -70,6 +70,23 @@ Same rule as above: documented figures only. None of these models was run and no
 | Unreal Engine 5.7 | Windows 10 1703 minimum; 32 GB RAM and 8 GB VRAM recommended; Visual Studio 2022 (Epic) |
 | CraftBench-UE | About 100 GB of engine, 260 MB of content, 6 GB per run; Unreal 5.8 only |
 
+## Added in V16
+
+Documented figures only, unless the [world-tools fixture](fixtures/world-tools/README.md) ran the tool.
+
+| Tool | Needs, as the pinned files state | Notes |
+| --- | --- | --- |
+| Pascal Editor | Node 22.23.4+, 24.22.1+ or 26.12.1+; WebGPU browser; macOS first release, Linux arm64 container checked | No VRAM figure; runtime about 126 MiB compressed |
+| SuperSplat | WebGPU browser; Node 20.19+ from source | No VRAM figure |
+| Meshroom | Python 3.9+, PySide6; AliceVision on PATH; CUDA 11.0+ for depth maps per AliceVision (unpinned) | No sample data; no VRAM figure |
+| TouchTerrain | Python 3.8+, GDAL 3.2.1 to 3.9.3; Earth Engine limit about 10 megapixels per request | CPU only |
+| Blosm | Blender 4.5+ | Download cap 256 MiB per transport |
+| BlenderGIS | Blender 2.83 to major 5 | |
+| OpenSCAD | C++17, Qt 5.15+, CMake, CGAL 5.4+ to build; binaries available | CPU only |
+| Material Maker | Godot 4.7-based desktop app | GPU shaders; no figures |
+| model-viewer, EZ-Tree, Arcada | A browser; AR needs a capable phone | No figures stated |
+| Goxel, KayKit packs | None stated | Goxel does not build on MSVC |
+
 ## What follows from the numbers
 
 - **One 24 GB card does not run everything.** SAM 3D Objects needs 32 GB, so 24 GB cards are ruled out. TRELLIS.2 and Gaussian Splatting training fit at 24 GB with no headroom, and Hunyuan3D 2.1's combined stages (29 GB) do not.

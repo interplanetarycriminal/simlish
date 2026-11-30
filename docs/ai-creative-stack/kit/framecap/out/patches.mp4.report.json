@@ -1,0 +1,45 @@
+{
+  "tool": "framecap",
+  "input": "out/pages/patches.html",
+  "url": "http://127.0.0.1:52867/patches.html",
+  "chrome": "Chrome/158.0.8127.37",
+  "width": 640,
+  "height": 120,
+  "fps": 12,
+  "duration": 0.5,
+  "frames": 6,
+  "format": "mp4",
+  "alpha": false,
+  "audio": null,
+  "output": "out/patches.mp4",
+  "mode": "scene",
+  "animations": 0,
+  "settleCaptures": 6,
+  "captureSeconds": 3.689,
+  "pass": true,
+  "checks": {
+    "frames": true,
+    "size": true,
+    "fps": true,
+    "duration": true,
+    "color": true
+  },
+  "probe": {
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "width": 640,
+    "height": 120,
+    "fps": "12/1",
+    "color": {
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "range": "tv"
+    },
+    "frames": 6,
+    "videoDuration": 0.5,
+    "containerDuration": 0.5,
+    "audio": null
+  },
+  "totalSeconds": 3.923
+}

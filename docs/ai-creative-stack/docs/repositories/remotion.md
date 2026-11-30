@@ -2,7 +2,7 @@
 
 Use when React components and deterministic parameterization matter.
 
-> #24 · Video composition and post-production · Source B, also listed in Source G (visual and spatial production), Source N (draw to post, V13) · smoke test: **not run**
+> #24 · Video composition and post-production · Source B, also listed in Source G (visual and spatial production), Source N (draw to post, V13), Source R (directing article, V16.1) · smoke test: **not run**
 
 ## Evidence and maintenance
 
@@ -50,7 +50,7 @@ npx create-video@latest
 | Primary | Video composition |
 | Supporting | Animation |
 
-Skip when company license conditions are unresolved or HTML is the better authoring fit. Consider [hyperframes](hyperframes.md), [motion-canvas](motion-canvas.md), [video-shotcraft](video-shotcraft.md), [huashu-motion](huashu-motion.md), [onetake](onetake.md), [lemo-opuscar](lemo-opuscar.md), [effectcraft](effectcraft.md), [motionmaxxing](motionmaxxing.md). Complementary tools include [ffmpeg](ffmpeg.md), [three-js](three-js.md), [video-use](video-use.md), [anatomy](anatomy.md), [anything2explainer](anything2explainer.md), [remotion-skills](remotion-skills.md), [motion](motion.md), [cinetic](cinetic.md), [anidoodle](anidoodle.md), [cinematic-video-skill](cinematic-video-skill.md), [marketing-videos](marketing-videos.md), [mg-styles-15](mg-styles-15.md), [motion-lab](motion-lab.md), [papercraft](papercraft.md), [rembg](rembg.md), [video-motion-craft](video-motion-craft.md).
+Skip when company license conditions are unresolved or HTML is the better authoring fit. Consider [hyperframes](hyperframes.md), [motion-canvas](motion-canvas.md), [video-shotcraft](video-shotcraft.md), [huashu-motion](huashu-motion.md), [onetake](onetake.md), [lemo-opuscar](lemo-opuscar.md), [effectcraft](effectcraft.md), [motionmaxxing](motionmaxxing.md). Complementary tools include [ffmpeg](ffmpeg.md), [three-js](three-js.md), [video-use](video-use.md), [anatomy](anatomy.md), [anything2explainer](anything2explainer.md), [remotion-skills](remotion-skills.md), [motion](motion.md), [cinetic](cinetic.md), [anidoodle](anidoodle.md), [cinematic-video-skill](cinematic-video-skill.md), [marketing-videos](marketing-videos.md), [mg-styles-15](mg-styles-15.md), [motion-lab](motion-lab.md), [papercraft](papercraft.md), [rembg](rembg.md), [video-motion-craft](video-motion-craft.md), [glsl-studies](glsl-studies.md).
 
 @remotion/three is published on npm (4.0.547 on 2026-11-26) for Three.js scenes in a composition. HyperFrames documents a Remotion port skill.
 

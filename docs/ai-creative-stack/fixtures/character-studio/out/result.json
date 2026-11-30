@@ -2,10 +2,10 @@
  "tool": "character-studio",
  "pass": true,
  "counts": {
-  "pass": 51,
+  "pass": 54,
   "fail": 0,
   "unknown": 0,
-  "planted": 17
+  "planted": 18
  },
  "tolerances": {
   "socket_m": 0.001,
@@ -61,11 +61,11 @@
     },
     "stats": {
      "attempts": 6,
-     "command_seconds": 21.124,
+     "command_seconds": 178.163,
      "stopped_early": 0,
      "scope_deviations": 0,
      "blocked": 0,
-     "wall_seconds": 22.141
+     "wall_seconds": 183.221
     },
     "err": ""
    }
@@ -490,6 +490,33 @@
    }
   },
   {
+   "name": "film: frames are byte-identical after a reload, whatever order the textures decode in",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "first": [],
+    "second": [],
+    "material_orders_seen": 2
+   }
+  },
+  {
+   "name": "planted: the same meshes drawn in the reverse order change pixels and not the digest",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "frames_changed": [
+     0.8,
+     3.7,
+     4.96,
+     6.9,
+     9.6,
+     12.2,
+     13.9,
+     17.2
+    ]
+   }
+  },
+  {
    "name": "film: a #t= link opens on the same state digest",
    "status": "PASS",
    "pass": true,
@@ -642,69 +669,79 @@
    "status": "PASS",
    "pass": true,
    "detail": {
-    "frames": 432,
+    "frames": 462,
     "size": [
      1280,
      720
     ],
     "fps": "24/1",
-    "seconds": 18.005,
-    "bytes": 1842638,
+    "seconds": 19.25,
+    "bytes": 2034386,
     "audio": "aac",
+    "loudness": {
+     "integrated_lufs": -14.3,
+     "true_peak_dbtp": -2.7
+    },
+    "color": {
+     "matrix": "bt709",
+     "primaries": "bt709",
+     "transfer": "bt709",
+     "range": "tv"
+    },
     "sound": {
      "pass": true,
      "cues": [
       {
        "cue": "launch",
        "t": 4.7133,
-       "ratio": 10.07,
-       "off_before": 1.2,
-       "off_after": 0.76,
-       "strongest_onset_ms": 8,
+       "ratio": 4.21,
+       "off_before": 1.39,
+       "off_after": 0.85,
+       "strongest_onset_ms": -2,
        "pass": true
       },
       {
        "cue": "touchdown",
        "t": 13.375,
-       "ratio": 4.13,
-       "off_before": 0.87,
-       "off_after": 0.5,
-       "strongest_onset_ms": -13,
+       "ratio": 2.67,
+       "off_before": 1.01,
+       "off_after": 0.54,
+       "strongest_onset_ms": 8,
        "pass": true
       },
       {
        "cue": "answer-1",
        "t": 8.45,
-       "ratio": 2.02,
-       "off_before": 1.14,
-       "off_after": 0.89,
-       "strongest_onset_ms": 19,
+       "ratio": 2.73,
+       "off_before": 0.93,
+       "off_after": 0.9,
+       "strongest_onset_ms": -2,
        "pass": true
       },
       {
        "cue": "answer-2",
        "t": 9.45,
-       "ratio": 1.81,
-       "off_before": 0.87,
-       "off_after": 0.81,
-       "strongest_onset_ms": 40,
+       "ratio": 1.88,
+       "off_before": 0.94,
+       "off_after": 0.87,
+       "strongest_onset_ms": 19,
        "pass": true
       },
       {
        "cue": "answer-3",
        "t": 10.45,
-       "ratio": 1.8,
-       "off_before": 0.91,
-       "off_after": 0.86,
+       "ratio": 1.69,
+       "off_before": 0.86,
+       "off_after": 0.91,
        "strongest_onset_ms": 29,
        "pass": true
       },
       {
        "cue": "tower",
        "t": 16,
-       "ratio": 6.05,
-       "off_before": 1.13,
-       "off_after": 0.84,
+       "ratio": 4,
+       "off_before": 1.17,
+       "off_after": 0.87,
        "strongest_onset_ms": 8,
        "pass": true
       }
@@ -712,10 +749,23 @@
      "planted_half_second_late_passes": 0
     },
     "psnr_against_page_db": [
-     32.123847,
-     34.844974,
-     33.475894
+     31.921671,
+     34.83847,
+     33.853601
     ]
+   }
+  },
+  {
+   "name": "teaser: BT.709 and tagged, -14 LUFS within 1 and true peak at or under -2 dBTP after AAC",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "integrated_lufs": -14.3,
+    "true_peak_dbtp": -2.7,
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "range": "tv"
    }
   },
   {
@@ -723,7 +773,7 @@
    "status": "PASS",
    "pass": true,
    "detail": {
-    "teaser": "dda22ac6ff09"
+    "teaser": "59aa314d465a"
    }
   },
   {
@@ -744,21 +794,21 @@
     [
      "S3",
      96,
-     134
+     135
     ],
     [
      "S4",
-     134,
+     135,
      185
     ],
     [
      "S5",
      185,
-     266
+     267
     ],
     [
      "S6",
-     266,
+     267,
      298
     ],
     [
@@ -769,7 +819,7 @@
     [
      "S8",
      354,
-     432
+     462
     ]
    ]
   },
@@ -789,54 +839,54 @@
      {
       "cue": "launch",
       "t": 4.7133,
-      "ratio": 10.07,
-      "off_before": 1.2,
-      "off_after": 0.76,
-      "strongest_onset_ms": 8,
+      "ratio": 4.21,
+      "off_before": 1.39,
+      "off_after": 0.85,
+      "strongest_onset_ms": -2,
       "pass": true
      },
      {
       "cue": "touchdown",
       "t": 13.375,
-      "ratio": 4.13,
-      "off_before": 0.87,
-      "off_after": 0.5,
-      "strongest_onset_ms": -13,
+      "ratio": 2.67,
+      "off_before": 1.01,
+      "off_after": 0.54,
+      "strongest_onset_ms": 8,
       "pass": true
      },
      {
       "cue": "answer-1",
       "t": 8.45,
-      "ratio": 2.02,
-      "off_before": 1.14,
-      "off_after": 0.89,
-      "strongest_onset_ms": 19,
+      "ratio": 2.73,
+      "off_before": 0.93,
+      "off_after": 0.9,
+      "strongest_onset_ms": -2,
       "pass": true
      },
      {
       "cue": "answer-2",
       "t": 9.45,
-      "ratio": 1.81,
-      "off_before": 0.87,
-      "off_after": 0.81,
-      "strongest_onset_ms": 40,
+      "ratio": 1.88,
+      "off_before": 0.94,
+      "off_after": 0.87,
+      "strongest_onset_ms": 19,
       "pass": true
      },
      {
       "cue": "answer-3",
       "t": 10.45,
-      "ratio": 1.8,
-      "off_before": 0.91,
-      "off_after": 0.86,
+      "ratio": 1.69,
+      "off_before": 0.86,
+      "off_after": 0.91,
       "strongest_onset_ms": 29,
       "pass": true
      },
      {
       "cue": "tower",
       "t": 16,
-      "ratio": 6.05,
-      "off_before": 1.13,
-      "off_after": 0.84,
+      "ratio": 4,
+      "off_before": 1.17,
+      "off_after": 0.87,
       "strongest_onset_ms": 8,
       "pass": true
      }
@@ -855,9 +905,9 @@
    "status": "PASS",
    "pass": true,
    "detail": [
-    32.123847,
-    34.844974,
-    33.475894
+    31.921671,
+    34.83847,
+    33.853601
    ]
   }
  ],
@@ -1107,69 +1157,79 @@
    }
   },
   "teaser": {
-   "frames": 432,
+   "frames": 462,
    "size": [
     1280,
     720
    ],
    "fps": "24/1",
-   "seconds": 18.005,
-   "bytes": 1842638,
+   "seconds": 19.25,
+   "bytes": 2034386,
    "audio": "aac",
+   "loudness": {
+    "integrated_lufs": -14.3,
+    "true_peak_dbtp": -2.7
+   },
+   "color": {
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "range": "tv"
+   },
    "sound": {
     "pass": true,
     "cues": [
      {
       "cue": "launch",
       "t": 4.7133,
-      "ratio": 10.07,
-      "off_before": 1.2,
-      "off_after": 0.76,
-      "strongest_onset_ms": 8,
+      "ratio": 4.21,
+      "off_before": 1.39,
+      "off_after": 0.85,
+      "strongest_onset_ms": -2,
       "pass": true
      },
      {
       "cue": "touchdown",
       "t": 13.375,
-      "ratio": 4.13,
-      "off_before": 0.87,
-      "off_after": 0.5,
-      "strongest_onset_ms": -13,
+      "ratio": 2.67,
+      "off_before": 1.01,
+      "off_after": 0.54,
+      "strongest_onset_ms": 8,
       "pass": true
      },
      {
       "cue": "answer-1",
       "t": 8.45,
-      "ratio": 2.02,
-      "off_before": 1.14,
-      "off_after": 0.89,
-      "strongest_onset_ms": 19,
+      "ratio": 2.73,
+      "off_before": 0.93,
+      "off_after": 0.9,
+      "strongest_onset_ms": -2,
       "pass": true
      },
      {
       "cue": "answer-2",
       "t": 9.45,
-      "ratio": 1.81,
-      "off_before": 0.87,
-      "off_after": 0.81,
-      "strongest_onset_ms": 40,
+      "ratio": 1.88,
+      "off_before": 0.94,
+      "off_after": 0.87,
+      "strongest_onset_ms": 19,
       "pass": true
      },
      {
       "cue": "answer-3",
       "t": 10.45,
-      "ratio": 1.8,
-      "off_before": 0.91,
-      "off_after": 0.86,
+      "ratio": 1.69,
+      "off_before": 0.86,
+      "off_after": 0.91,
       "strongest_onset_ms": 29,
       "pass": true
      },
      {
       "cue": "tower",
       "t": 16,
-      "ratio": 6.05,
-      "off_before": 1.13,
-      "off_after": 0.84,
+      "ratio": 4,
+      "off_before": 1.17,
+      "off_after": 0.87,
       "strongest_onset_ms": 8,
       "pass": true
      }
@@ -1177,9 +1237,9 @@
     "planted_half_second_late_passes": 0
    },
    "psnr_against_page_db": [
-    32.123847,
-    34.844974,
-    33.475894
+    31.921671,
+    34.83847,
+    33.853601
    ]
   }
  }

@@ -1,0 +1,1948 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/interplanetarycriminal/simlish/docs/ai-creative-stack/registry/contracts/world-manifest.schema.json",
+ "title": "World manifest",
+ "description": "One miniature world: levels, rooms with real walls and openings, terrain, assets, placements, paths, cameras, lights, budgets and rights. Meters, ENU (x east, y north, z up, right-handed). Checked further by kit/worldkit.",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "world_id",
+  "units",
+  "axes",
+  "target",
+  "origin",
+  "seed",
+  "rooms",
+  "assets",
+  "placements",
+  "rights"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {
+   "const": "1.0"
+  },
+  "world_id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+  },
+  "title": {
+   "type": "string"
+  },
+  "units": {
+   "const": "m"
+  },
+  "axes": {
+   "const": "ENU"
+  },
+  "target": {
+   "type": "object",
+   "required": [
+    "runtime",
+    "axes",
+    "transform"
+   ],
+   "properties": {
+    "runtime": {
+     "enum": [
+      "three.js",
+      "react-three-fiber",
+      "godot",
+      "unreal",
+      "blender",
+      "model-viewer",
+      "print",
+      "other"
+     ]
+    },
+    "axes": {
+     "const": "Y-up"
+    },
+    "transform": {
+     "const": "(x,y,z)->(east,up,-north)"
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false
+  },
+  "origin": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "fictional",
+      "geographic"
+     ]
+    },
+    "crs": {
+     "type": "string",
+     "minLength": 1,
+     "description": "CRS of lat and lon, such as EPSG:4326"
+    },
+    "lat": {
+     "type": "number",
+     "minimum": -90,
+     "maximum": 90
+    },
+    "lon": {
+     "type": "number",
+     "minimum": -180,
+     "maximum": 180
+    },
+    "height": {
+     "type": "number",
+     "description": "Height of the local z = 0 in the vertical datum, meters"
+    },
+    "horizontal_datum": {
+     "type": "string",
+     "minLength": 1
+    },
+    "vertical_datum": {
+     "type": "string",
+     "minLength": 1
+    },
+    "local_crs": {
+     "type": "object",
+     "required": [
+      "kind"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "kind": {
+       "enum": [
+        "enu_tangent",
+        "utm"
+       ]
+      },
+      "zone": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 60
+      },
+      "hemisphere": {
+       "enum": [
+        "N",
+        "S"
+       ]
+      },
+      "epsg": {
+       "type": "integer"
+      },
+      "false_origin": {
+       "$ref": "#/$defs/vec2",
+       "description": "Easting and northing of the local origin"
+      }
+     },
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "utm"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "zone",
+       "hemisphere",
+       "false_origin"
+      ]
+     }
+    },
+    "note": {
+     "type": "string"
+    },
+    "extras": {
+     "type": "object"
+    }
+   },
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "geographic"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "crs",
+     "lat",
+     "lon",
+     "height",
+     "horizontal_datum",
+     "vertical_datum",
+     "local_crs"
+    ]
+   }
+  },
+  "seed": {
+   "type": "integer"
+  },
+  "palette": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string",
+    "pattern": "^#[0-9a-fA-F]{6}$"
+   }
+  },
+  "materials": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/material"
+   }
+  },
+  "agent": {
+   "type": "object",
+   "required": [
+    "radius_m",
+    "height_m",
+    "max_step_m",
+    "max_slope_deg"
+   ],
+   "properties": {
+    "radius_m": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "height_m": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "max_step_m": {
+     "type": "number",
+     "minimum": 0
+    },
+    "max_slope_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 90
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false,
+   "description": "Who walks here. worldkit walk uses it unless flags say otherwise"
+  },
+  "levels": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "elevation"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+     },
+     "elevation": {
+      "type": "number"
+     },
+     "name": {
+      "type": "string"
+     },
+     "extras": {
+      "type": "object",
+      "description": "Free space for other tools. worldkit never reads it."
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "rooms": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/room"
+   }
+  },
+  "voids": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "polygon",
+     "z_min",
+     "z_max"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+     },
+     "polygon": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/vec2"
+      },
+      "minItems": 3
+     },
+     "z_min": {
+      "type": "number"
+     },
+     "z_max": {
+      "type": "number"
+     },
+     "reason": {
+      "type": "string"
+     },
+     "extras": {
+      "type": "object",
+      "description": "Free space for other tools. worldkit never reads it."
+     }
+    },
+    "additionalProperties": false
+   },
+   "description": "World-space prisms cut out of floors, ceilings and walls, such as a stairwell"
+  },
+  "connections": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/connection"
+   }
+  },
+  "terrain": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "$ref": "#/$defs/terrain"
+    }
+   ]
+  },
+  "assets": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/asset"
+   }
+  },
+  "placements": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/placement"
+   }
+  },
+  "paths": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/walkpath"
+   }
+  },
+  "cameras": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/camera"
+   }
+  },
+  "lights": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/light"
+   }
+  },
+  "budgets": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "triangles": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "draw_calls": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "materials": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nodes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "glb_bytes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "texture_bytes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false
+  },
+  "rights": {
+   "type": "object",
+   "required": [
+    "license",
+    "redistribution"
+   ],
+   "properties": {
+    "license": {
+     "type": "string",
+     "minLength": 1,
+     "description": "License of the world itself"
+    },
+    "redistribution": {
+     "type": "boolean"
+    },
+    "attribution": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "private_data": {
+     "type": "boolean",
+     "description": "true when any capture, address or face is inside"
+    },
+    "notes": {
+     "type": "string"
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false
+  },
+  "extras": {
+   "type": "object"
+  }
+ },
+ "$defs": {
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+  },
+  "vec2": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 2,
+   "maxItems": 2
+  },
+  "vec3": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 3,
+   "maxItems": 3
+  },
+  "path": {
+   "type": "string",
+   "minLength": 1,
+   "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*\\.\\.).+$",
+   "description": "Relative to the manifest file: no drive, no leading slash, no .."
+  },
+  "color": {
+   "type": "string",
+   "pattern": "^(#[0-9a-fA-F]{6}|[A-Za-z][A-Za-z0-9_-]*)$",
+   "description": "#rrggbb (sRGB) or a palette key"
+  },
+  "opening": {
+   "type": "object",
+   "required": [
+    "id",
+    "kind",
+    "offset",
+    "width",
+    "height"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "kind": {
+     "enum": [
+      "door",
+      "window",
+      "opening"
+     ]
+    },
+    "edge": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Edge i runs from polygon point i to point i+1"
+    },
+    "wall": {
+     "enum": [
+      "north",
+      "south",
+      "east",
+      "west"
+     ],
+     "description": "Sugar, rectangular rooms only. Offset then counts from the west end (north and south walls) or the south end (east and west walls)"
+    },
+    "offset": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Meters along the edge from its start point to the near jamb"
+    },
+    "width": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "height": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "sill": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Bottom edge above the room floor. Default 0 for doors and openings; a window must give it"
+    },
+    "hinge": {
+     "enum": [
+      "start",
+      "end"
+     ],
+     "description": "Which jamb carries the hinge, by edge direction"
+    },
+    "swing": {
+     "enum": [
+      "in",
+      "out",
+      "slide",
+      "none"
+     ],
+     "description": "in = into the room that owns the opening. none = no leaf"
+    },
+    "swing_deg": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 180
+    },
+    "open_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 180,
+     "description": "Leaf angle in the built model. Default swing_deg"
+    },
+    "min_clear_width": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Required free width as built, leaf included"
+    },
+    "min_clear_height": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false,
+   "oneOf": [
+    {
+     "required": [
+      "edge"
+     ]
+    },
+    {
+     "required": [
+      "wall"
+     ]
+    }
+   ]
+  },
+  "room": {
+   "type": "object",
+   "required": [
+    "id",
+    "height",
+    "openings"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "name": {
+     "type": "string"
+    },
+    "level": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "origin": {
+     "$ref": "#/$defs/vec2",
+     "description": "Room frame origin in world x, y. Default [0, 0]"
+    },
+    "polygon": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/vec2"
+     },
+     "minItems": 3,
+     "description": "Inside faces of the walls, in the room frame, counter-clockwise seen from above. Walls grow outward"
+    },
+    "width": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Sugar: x size of a rectangular room"
+    },
+    "depth": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Sugar: y size of a rectangular room"
+    },
+    "wall_thickness": {
+     "oneOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "minItems": 3
+      }
+     ],
+     "description": "One number or one per edge. Default 0.12"
+    },
+    "height": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Floor to ceiling"
+    },
+    "floor_z": {
+     "type": "number",
+     "description": "World z of the floor surface. Default: the level elevation, else 0"
+    },
+    "floor_thickness": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Default 0.1"
+    },
+    "foundation_depth": {
+     "type": "number",
+     "minimum": 0,
+     "description": "How far slab and walls continue below floor_z, if more than floor_thickness"
+    },
+    "ceiling": {
+     "type": "boolean",
+     "description": "Build a ceiling slab. Default false (open top)"
+    },
+    "ceiling_thickness": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Default 0.1"
+    },
+    "materials": {
+     "type": "object",
+     "required": [],
+     "properties": {
+      "floor": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+      },
+      "wall": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+      },
+      "ceiling": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+      },
+      "exterior": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+      },
+      "extras": {
+       "type": "object",
+       "description": "Free space for other tools. worldkit never reads it."
+      }
+     },
+     "additionalProperties": false
+    },
+    "openings": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/opening"
+     }
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false,
+   "oneOf": [
+    {
+     "required": [
+      "polygon"
+     ]
+    },
+    {
+     "required": [
+      "width",
+      "depth"
+     ]
+    }
+   ]
+  },
+  "connection": {
+   "type": "object",
+   "required": [
+    "id",
+    "from",
+    "to",
+    "via"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "from": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+     "description": "room id"
+    },
+    "to": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+     "description": "room id, or the word outside"
+    },
+    "via": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+     "description": "opening id, or the placement id of stairs or a ramp"
+    },
+    "min_width": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "min_height": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "max_step": {
+     "type": "number",
+     "minimum": 0
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false
+  },
+  "tile": {
+   "type": "object",
+   "required": [
+    "id"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "origin": {
+     "$ref": "#/$defs/vec2",
+     "description": "World x, y of the southwest post"
+    },
+    "spacing": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "description": "Post spacing in meters, [east, north]"
+    },
+    "size": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 2
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "description": "Posts, [columns east, rows north]"
+    },
+    "heights": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "minItems": 2
+     },
+     "minItems": 2,
+     "description": "Inline posts, meters in the vertical datum. null is nodata"
+    },
+    "samples": {
+     "type": "object",
+     "required": [
+      "file",
+      "sha256",
+      "format"
+     ],
+     "properties": {
+      "file": {
+       "$ref": "#/$defs/path"
+      },
+      "sha256": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "format": {
+       "enum": [
+        "npy",
+        "csv",
+        "asc",
+        "tif"
+       ]
+      },
+      "extras": {
+       "type": "object",
+       "description": "Free space for other tools. worldkit never reads it."
+      }
+     },
+     "additionalProperties": false
+    },
+    "row_order": {
+     "enum": [
+      "south_first",
+      "north_first"
+     ],
+     "description": "Required for inline, npy and csv. asc and tif are north first by their own format"
+    },
+    "edges": {
+     "type": "object",
+     "required": [],
+     "properties": {
+      "north": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 1
+      },
+      "south": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 1
+      },
+      "east": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 1
+      },
+      "west": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 1
+      },
+      "extras": {
+       "type": "object",
+       "description": "Free space for other tools. worldkit never reads it."
+      }
+     },
+     "additionalProperties": false,
+     "description": "Edge samples only (package manifests). Such a tile can be checked at its seams but never built"
+    },
+    "lod": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "minItems": 1
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false
+  },
+  "seam": {
+   "type": "object",
+   "required": [
+    "a",
+    "b",
+    "tolerance_m"
+   ],
+   "properties": {
+    "a": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "b": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "a_edge": {
+     "enum": [
+      "east",
+      "west",
+      "north",
+      "south"
+     ],
+     "description": "Default east"
+    },
+    "b_edge": {
+     "enum": [
+      "east",
+      "west",
+      "north",
+      "south"
+     ],
+     "description": "Default west"
+    },
+    "tolerance_m": {
+     "type": "number",
+     "minimum": 0
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false
+  },
+  "source": {
+   "type": "object",
+   "required": [
+    "kind",
+    "name",
+    "license"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "original",
+      "procedural",
+      "dem",
+      "osm",
+      "asset_pack",
+      "capture",
+      "generated",
+      "other"
+     ]
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1
+    },
+    "license": {
+     "type": "string",
+     "minLength": 1
+    },
+    "attribution": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string"
+    },
+    "acquired": {
+     "type": "string"
+    },
+    "redistribution": {
+     "type": "boolean",
+     "description": "May the built output be passed on"
+    },
+    "capture_permission": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Who allowed the capture. Required for kind capture"
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false
+  },
+  "terrain": {
+   "type": "object",
+   "required": [
+    "id",
+    "representation",
+    "tiles",
+    "vertical_exaggeration",
+    "nodata",
+    "source"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "representation": {
+     "const": "heightfield"
+    },
+    "tiles": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/tile"
+     },
+     "minItems": 1
+    },
+    "seams": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/seam"
+     }
+    },
+    "nodata": {
+     "type": "object",
+     "required": [
+      "policy"
+     ],
+     "properties": {
+      "policy": {
+       "enum": [
+        "fail",
+        "hole",
+        "fill"
+       ]
+      },
+      "value": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "fill_method": {
+       "enum": [
+        "nearest",
+        "linear",
+        "constant"
+       ]
+      },
+      "fill_value": {
+       "type": "number"
+      },
+      "record": {
+       "type": "string",
+       "description": "Why and how, required for fill"
+      },
+      "extras": {
+       "type": "object",
+       "description": "Free space for other tools. worldkit never reads it."
+      }
+     },
+     "additionalProperties": false
+    },
+    "vertical_exaggeration": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Built z = (sample - z_reference) x this. 1 means none"
+    },
+    "z_reference": {
+     "type": "number",
+     "description": "Sample value that becomes z = 0. Default: origin.height, else 0"
+    },
+    "pads": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "polygon",
+       "z"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+       },
+       "polygon": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/vec2"
+        },
+        "minItems": 3
+       },
+       "z": {
+        "type": "number"
+       },
+       "blend_m": {
+        "type": "number",
+        "minimum": 0
+       },
+       "reason": {
+        "type": "string"
+       },
+       "extras": {
+        "type": "object",
+        "description": "Free space for other tools. worldkit never reads it."
+       }
+      },
+      "additionalProperties": false
+     },
+     "description": "Declared grading: posts inside the polygon move to world z, blended out over blend_m"
+    },
+    "materials": {
+     "type": "object",
+     "required": [],
+     "properties": {
+      "ground": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+      },
+      "steep": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+      },
+      "path": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+      },
+      "extras": {
+       "type": "object",
+       "description": "Free space for other tools. worldkit never reads it."
+      }
+     },
+     "additionalProperties": false
+    },
+    "skirt_m": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Depth of the side skirt. Default 0"
+    },
+    "source": {
+     "$ref": "#/$defs/source"
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false
+  },
+  "asset": {
+   "type": "object",
+   "required": [
+    "id",
+    "representation",
+    "source"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "name": {
+     "type": "string"
+    },
+    "representation": {
+     "enum": [
+      "mesh",
+      "voxel",
+      "splat",
+      "solid",
+      "procedural"
+     ]
+    },
+    "role": {
+     "enum": [
+      "prop",
+      "vegetation",
+      "stairs",
+      "architecture",
+      "building",
+      "collision",
+      "backdrop"
+     ],
+     "description": "Default prop. building means the semantic building itself, which only rooms can be: a mesh, voxel, solid or splat in that role is rejected"
+    },
+    "source": {
+     "$ref": "#/$defs/source"
+    },
+    "file": {
+     "$ref": "#/$defs/path"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "procedural": {
+     "type": "object",
+     "required": [
+      "generator"
+     ],
+     "properties": {
+      "generator": {
+       "type": "string",
+       "minLength": 1
+      },
+      "params": {
+       "type": "object"
+      },
+      "seed": {
+       "type": "integer"
+      },
+      "extras": {
+       "type": "object",
+       "description": "Free space for other tools. worldkit never reads it."
+      }
+     },
+     "additionalProperties": false
+    },
+    "voxel": {
+     "type": "object",
+     "required": [
+      "spacing_m"
+     ],
+     "properties": {
+      "spacing_m": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "palette": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/color"
+       },
+       "minItems": 1
+      },
+      "cells": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "minItems": 4,
+        "maxItems": 4
+       },
+       "minItems": 1,
+       "description": "[ix, iy, iz, palette index], x east, y north, z up"
+      },
+      "extras": {
+       "type": "object",
+       "description": "Free space for other tools. worldkit never reads it."
+      }
+     },
+     "additionalProperties": false
+    },
+    "units": {
+     "enum": [
+      "m",
+      "cm",
+      "mm",
+      "in"
+     ],
+     "description": "Units of the file. A solid must state them. glTF is meters"
+    },
+    "up": {
+     "enum": [
+      "Y",
+      "Z"
+     ],
+     "description": "Up axis of the file. glTF is Y"
+    },
+    "bounds_m": {
+     "type": "object",
+     "required": [
+      "min",
+      "max"
+     ],
+     "properties": {
+      "min": {
+       "$ref": "#/$defs/vec3"
+      },
+      "max": {
+       "$ref": "#/$defs/vec3"
+      },
+      "extras": {
+       "type": "object",
+       "description": "Free space for other tools. worldkit never reads it."
+      }
+     },
+     "additionalProperties": false,
+     "description": "Extents in the asset frame: x east, y north, z up, meters, pivot at the origin"
+    },
+    "pivot": {
+     "enum": [
+      "base_center",
+      "center",
+      "wall_back",
+      "top_center",
+      "file"
+     ],
+     "description": "Where the asset origin sits. Default file. wall_back: origin on the wall face, asset extends toward -y"
+    },
+    "collider": {
+     "type": "object",
+     "required": [
+      "kind"
+     ],
+     "properties": {
+      "kind": {
+       "enum": [
+        "none",
+        "box",
+        "convex",
+        "mesh",
+        "proxy"
+       ]
+      },
+      "asset": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+       "description": "for proxy: the asset used for collision"
+      },
+      "extras": {
+       "type": "object",
+       "description": "Free space for other tools. worldkit never reads it."
+      }
+     },
+     "additionalProperties": false
+    },
+    "lod": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "max_distance_m"
+      ],
+      "properties": {
+       "max_distance_m": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "file": {
+        "$ref": "#/$defs/path"
+       },
+       "sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       },
+       "triangles": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "drop": {
+        "type": "boolean"
+       },
+       "extras": {
+        "type": "object",
+        "description": "Free space for other tools. worldkit never reads it."
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "materials": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+     }
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false
+  },
+  "placement": {
+   "type": "object",
+   "required": [
+    "id",
+    "asset",
+    "parent",
+    "position",
+    "support"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "asset": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "parent": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+     "description": "world, a room id, or another placement id. Position is in the parent frame"
+    },
+    "position": {
+     "$ref": "#/$defs/vec3"
+    },
+    "rotation_deg": {
+     "oneOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 3,
+       "maxItems": 3
+      }
+     ],
+     "description": "One number: yaw about up, counter-clockwise from above. Three: about x, then y, then z, fixed parent axes"
+    },
+    "scale": {
+     "oneOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "minItems": 3,
+       "maxItems": 3
+      }
+     ]
+    },
+    "support": {
+     "enum": [
+      "floor",
+      "wall",
+      "terrain",
+      "ceiling",
+      "surface",
+      "none"
+     ]
+    },
+    "snap": {
+     "type": "boolean",
+     "description": "Drop onto the support when built. Position z is then the offset above it"
+    },
+    "embed_m": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Depth it is meant to sink into its support, such as a tree trunk"
+    },
+    "clearance_m": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Free space required to everything it is not allowed to touch"
+    },
+    "allowed_contacts": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+     },
+     "description": "Ids it may touch or overlap: placements, rooms, the terrain id, or walls"
+    },
+    "collides": {
+     "type": "boolean",
+     "description": "Default true. false leaves it out of the walk surface and the intersection checks"
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Required when support is none"
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false
+  },
+  "endpoint": {
+   "oneOf": [
+    {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    {
+     "$ref": "#/$defs/vec3"
+    }
+   ],
+   "description": "room id, placement id, or a world point [x, y, z]"
+  },
+  "walkpath": {
+   "type": "object",
+   "required": [
+    "id",
+    "from",
+    "to",
+    "width",
+    "max_slope_deg",
+    "max_step"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "from": {
+     "$ref": "#/$defs/endpoint"
+    },
+    "to": {
+     "$ref": "#/$defs/endpoint"
+    },
+    "width": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "max_slope_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 90
+    },
+    "max_step": {
+     "type": "number",
+     "minimum": 0
+    },
+    "points": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/vec2"
+     },
+     "minItems": 2,
+     "description": "Drawn course in world x, y. Painted on the terrain"
+    },
+    "through": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+     },
+     "description": "connection ids the route must use"
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false
+  },
+  "camera": {
+   "type": "object",
+   "required": [
+    "id",
+    "kind",
+    "position",
+    "target"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "kind": {
+     "enum": [
+      "perspective",
+      "orthographic"
+     ]
+    },
+    "position": {
+     "$ref": "#/$defs/vec3"
+    },
+    "target": {
+     "$ref": "#/$defs/vec3"
+    },
+    "fov_deg": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 180,
+     "description": "Vertical"
+    },
+    "height_m": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Orthographic frame height"
+    },
+    "size": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "use": {
+     "enum": [
+      "inspection",
+      "cinematic",
+      "game"
+     ]
+    },
+    "orbit": {
+     "type": "object",
+     "required": [
+      "center",
+      "radius",
+      "height",
+      "frames"
+     ],
+     "properties": {
+      "center": {
+       "$ref": "#/$defs/vec3"
+      },
+      "radius": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "height": {
+       "type": "number"
+      },
+      "frames": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "start_deg": {
+       "type": "number"
+      },
+      "sweep_deg": {
+       "type": "number"
+      },
+      "extras": {
+       "type": "object",
+       "description": "Free space for other tools. worldkit never reads it."
+      }
+     },
+     "additionalProperties": false
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false
+  },
+  "light": {
+   "type": "object",
+   "required": [
+    "id",
+    "kind",
+    "color",
+    "intensity"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "kind": {
+     "enum": [
+      "sun",
+      "sky",
+      "point",
+      "spot",
+      "area"
+     ]
+    },
+    "position": {
+     "$ref": "#/$defs/vec3"
+    },
+    "direction": {
+     "$ref": "#/$defs/vec3",
+     "description": "The way the light travels"
+    },
+    "color": {
+     "$ref": "#/$defs/color"
+    },
+    "ground_color": {
+     "$ref": "#/$defs/color"
+    },
+    "intensity": {
+     "type": "number",
+     "minimum": 0
+    },
+    "range_m": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "casts_shadow": {
+     "type": "boolean"
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false
+  },
+  "material": {
+   "type": "object",
+   "required": [
+    "color"
+   ],
+   "properties": {
+    "color": {
+     "$ref": "#/$defs/color"
+    },
+    "roughness": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "metallic": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "emissive": {
+     "$ref": "#/$defs/color"
+    },
+    "opacity": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "double_sided": {
+     "type": "boolean"
+    },
+    "channels": {
+     "type": "object",
+     "required": [],
+     "properties": {
+      "base_color": {
+       "type": "object",
+       "required": [
+        "file",
+        "sha256",
+        "color_space"
+       ],
+       "properties": {
+        "file": {
+         "$ref": "#/$defs/path"
+        },
+        "sha256": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{64}$"
+        },
+        "color_space": {
+         "enum": [
+          "srgb",
+          "linear"
+         ]
+        },
+        "extras": {
+         "type": "object",
+         "description": "Free space for other tools. worldkit never reads it."
+        }
+       },
+       "additionalProperties": false
+      },
+      "normal": {
+       "type": "object",
+       "required": [
+        "file",
+        "sha256",
+        "color_space"
+       ],
+       "properties": {
+        "file": {
+         "$ref": "#/$defs/path"
+        },
+        "sha256": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{64}$"
+        },
+        "color_space": {
+         "enum": [
+          "srgb",
+          "linear"
+         ]
+        },
+        "extras": {
+         "type": "object",
+         "description": "Free space for other tools. worldkit never reads it."
+        }
+       },
+       "additionalProperties": false
+      },
+      "roughness": {
+       "type": "object",
+       "required": [
+        "file",
+        "sha256",
+        "color_space"
+       ],
+       "properties": {
+        "file": {
+         "$ref": "#/$defs/path"
+        },
+        "sha256": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{64}$"
+        },
+        "color_space": {
+         "enum": [
+          "srgb",
+          "linear"
+         ]
+        },
+        "extras": {
+         "type": "object",
+         "description": "Free space for other tools. worldkit never reads it."
+        }
+       },
+       "additionalProperties": false
+      },
+      "metallic": {
+       "type": "object",
+       "required": [
+        "file",
+        "sha256",
+        "color_space"
+       ],
+       "properties": {
+        "file": {
+         "$ref": "#/$defs/path"
+        },
+        "sha256": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{64}$"
+        },
+        "color_space": {
+         "enum": [
+          "srgb",
+          "linear"
+         ]
+        },
+        "extras": {
+         "type": "object",
+         "description": "Free space for other tools. worldkit never reads it."
+        }
+       },
+       "additionalProperties": false
+      },
+      "occlusion": {
+       "type": "object",
+       "required": [
+        "file",
+        "sha256",
+        "color_space"
+       ],
+       "properties": {
+        "file": {
+         "$ref": "#/$defs/path"
+        },
+        "sha256": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{64}$"
+        },
+        "color_space": {
+         "enum": [
+          "srgb",
+          "linear"
+         ]
+        },
+        "extras": {
+         "type": "object",
+         "description": "Free space for other tools. worldkit never reads it."
+        }
+       },
+       "additionalProperties": false
+      },
+      "emissive": {
+       "type": "object",
+       "required": [
+        "file",
+        "sha256",
+        "color_space"
+       ],
+       "properties": {
+        "file": {
+         "$ref": "#/$defs/path"
+        },
+        "sha256": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{64}$"
+        },
+        "color_space": {
+         "enum": [
+          "srgb",
+          "linear"
+         ]
+        },
+        "extras": {
+         "type": "object",
+         "description": "Free space for other tools. worldkit never reads it."
+        }
+       },
+       "additionalProperties": false
+      },
+      "height": {
+       "type": "object",
+       "required": [
+        "file",
+        "sha256",
+        "color_space"
+       ],
+       "properties": {
+        "file": {
+         "$ref": "#/$defs/path"
+        },
+        "sha256": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{64}$"
+        },
+        "color_space": {
+         "enum": [
+          "srgb",
+          "linear"
+         ]
+        },
+        "extras": {
+         "type": "object",
+         "description": "Free space for other tools. worldkit never reads it."
+        }
+       },
+       "additionalProperties": false
+      },
+      "extras": {
+       "type": "object",
+       "description": "Free space for other tools. worldkit never reads it."
+      }
+     },
+     "additionalProperties": false
+    },
+    "extras": {
+     "type": "object",
+     "description": "Free space for other tools. worldkit never reads it."
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+}

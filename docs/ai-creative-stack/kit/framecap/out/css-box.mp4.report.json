@@ -1,7 +1,7 @@
 {
   "tool": "framecap",
   "input": "out/pages/css-box.html",
-  "url": "http://127.0.0.1:60278/css-box.html",
+  "url": "http://127.0.0.1:64629/css-box.html",
   "chrome": "Chrome/158.0.8127.37",
   "width": 1280,
   "height": 720,
@@ -15,13 +15,14 @@
   "mode": "animations",
   "animations": 1,
   "settleCaptures": 60,
-  "captureSeconds": 11.614,
+  "captureSeconds": 147.596,
   "pass": true,
   "checks": {
     "frames": true,
     "size": true,
     "fps": true,
-    "duration": true
+    "duration": true,
+    "color": true
   },
   "probe": {
     "codec": "h264",
@@ -29,10 +30,16 @@
     "width": 1280,
     "height": 720,
     "fps": "30/1",
+    "color": {
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "range": "tv"
+    },
     "frames": 60,
     "videoDuration": 2,
     "containerDuration": 2,
     "audio": null
   },
-  "totalSeconds": 12.563
+  "totalSeconds": 149.494
 }

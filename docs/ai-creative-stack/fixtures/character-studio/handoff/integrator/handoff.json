@@ -15,11 +15,11 @@
   },
   {
    "path": "film.html",
-   "sha256": "879c0a7eb79b7825003d12b1bce8d0e817bd2d2629a53c7c931a00c2c9e2a8d4"
+   "sha256": "ce5227a7c670d1aecb8bee4af9584dd3c36e0b8810ed8abb3d337aa54a5f95d4"
   },
   {
    "path": "vfx-event-manifest.json",
-   "sha256": "effa6ed6b6062b42278555d14cdba13faca7daa60d86530ca1ed82bb7ff9c486"
+   "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995"
   },
   {
    "path": "out/skerry.glb",
@@ -27,11 +27,11 @@
   },
   {
    "path": "web/character.js",
-   "sha256": "abc3a3d67146019be0bcabb631c6f80a7b455315db35b4dd50e5bdc448d850da"
+   "sha256": "416bc7cfb7a7037f8a3534d8a3547cdb0de591c907c65e4c3d18f8202abc9dfd"
   },
   {
    "path": "web/film.js",
-   "sha256": "1b5eeb1ad48a2059c5cb2f141491873d80890582aa4c851159a5bc1b78c8d542"
+   "sha256": "954be2633f0f3f41b2ff1d70958cda73e83e7cd4377b9d2d058ce5bb2f40ba50"
   },
   {
    "path": "web/machine.js",
@@ -39,7 +39,7 @@
   },
   {
    "path": "web/main.js",
-   "sha256": "3710a0184035ec38ee73f56709c95fc7bbd0fb53f037562925c16ce50d96cc2d"
+   "sha256": "3ceb092936a24c582860d9fe0a65d22b7ded74d64f4910bfb82aa2314f3e24bf"
   },
   {
    "path": "web/post.js",

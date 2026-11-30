@@ -241,6 +241,55 @@ See [runtime verification](docs/runtime-verification/README.md), [interactive le
 | Film of a lesson | Workflow 35 with kit/framecap, or one compositor | Not a screen recording, not a second animation |
 | Unreal as a runtime | Unreal only when the brief needs it | Alternative to Godot, Bevy, Babylon.js, Phaser. One primary runtime |
 
+## World building
+
+See [world building](docs/world-building/README.md) and workflows [40](docs/workflows/furnished-room.md) to [45](docs/workflows/miniature-film-showcase.md).
+
+| Need | Pick | Instead of, and boundary |
+| --- | --- | --- |
+| Draw a plan before 3D | A tape measure and a spec; Pascal Editor for browser editing; Arcada for a quick 2D plan | One only. Arcada is 2D with a backend; Pascal cannot export GLB headless. |
+| Build, measure and walk a room | [kit/worldkit](kit/worldkit/README.md) from a manifest | Not a flattened GLB made by hand. |
+| Furnish a stylized room | KayKit Furniture Bits | Not image-to-3D for items with measured sizes. |
+| Build a toy city | KayKit City Builder Bits with a road graph and parcel rules | Not real OSM data unless the brief needs a real place. |
+| Real terrain in Blender | BlenderGIS or Blosm | Pick one. Terms of the data are separate. |
+| Real terrain outside Blender | A local GeoTIFF through [kit/terrainkit](kit/terrainkit/README.md) | Not degrees as meters; not Google 3D Tiles as a source. |
+| Printable terrain | TouchTerrain (local DEM), optional OpenSCAD base, slicer check | Not a game-terrain add-on. |
+| Trees | EZ-Tree or [kit/treeforge](kit/treeforge/README.md) | Seeded, with LODs; library exports no GLB. |
+| Precise parts and print bases | OpenSCAD (Manifold) | Not an artistic modeling tool. |
+| Blocky voxel props | Goxel | Not for collision or smooth surfaces. |
+| Procedural materials | Material Maker | Blender export is images only. |
+| Capture to mesh | Meshroom (AliceVision) then Blender cleanup | Not a splat. |
+| Capture to look | Gaussian Splatting then SuperSplat | Not a collider or a building. |
+| One model on a web page with AR | model-viewer | Not a game engine, not a splat viewer. |
+| Film of a world | [kit/framecap](kit/framecap/README.md) plus [kit/filmgate](kit/filmgate/README.md) | One scene for live and film. |
+
+## Directing and proving a film
+
+See [directing](docs/directing/README.md) and workflow [46](docs/workflows/directed-short.md).
+
+| Need | Pick | Instead of, and boundary |
+| --- | --- | --- |
+| Decide what a film must do, shot by shot | [Director contract](templates/director-contract.json) and `scripts/check-director-contract.py` | Instead of adjectives or a bare shot list. For films with a story, not for interface motion. A valid contract is not a good film |
+| One clock for picture and sound | The contract's event list, `--timing` for `timing.json` | Instead of cue sheets typed beside the animation |
+| Check the finished film against its numbers | [kit/filmgate](kit/filmgate/README.md) on the encoded file | Instead of a contact sheet or a whole-frame freeze figure. It does not listen or judge |
+| Check a loop | kit/loopgate plus the period rule | A hash of the first and last frame rewards a repeated frame |
+| Loudness and peak | FFmpeg `ebur128=peak=true` on the encoded file | Not on the WAV. Target from the platform on the day |
+| Storyboard | Excalidraw or tldraw, or numbered stills | One board per film, never the timeline |
+| Approve playback | A person | No tool. Pending until it happens |
+| Agent-side browser checks while building | Chrome DevTools MCP (supplementary, not registered) | Use an isolated test profile |
+
+## Procedural shaders
+
+See [procedural shaders](docs/shaders/README.md) and workflow [47](docs/workflows/procedural-shader.md).
+
+| Need | Pick | Instead of, and boundary |
+| --- | --- | --- |
+| A close-up surface or optical effect with no model | A [GLSL Studies](docs/repositories/glsl-studies.md) study through [kit/shaderkit](kit/shaderkit/README.md) | Not a generated mesh. It draws its own lit world |
+| Smoke, light shafts, glass, liquid | The volumes and interfaces collections | Not a blurred overlay. Heavy: render frames unless the device was measured |
+| A tileable map set for an engine | [kit/materialforge](kit/materialforge/README.md) or Material Maker | Not a study, unless its seam was measured |
+| Bend foliage or cloth in one shared wind | `common/wind.glsl`, one gust field sampled at each anchor | Not a separate random sway per object |
+| Use a shader in Blender, Unreal or Godot | A baked plate or height map | The GLSL itself does not cross |
+
 ## Checking behavior against an oracle
 
 See [workflow 38](docs/workflows/spec-oracle-conformance.md).

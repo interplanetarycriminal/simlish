@@ -1,7 +1,7 @@
 {
   "tool": "framecap",
   "input": "out/pages/scene.html",
-  "url": "http://127.0.0.1:58817/scene.html",
+  "url": "http://127.0.0.1:63147/scene.html",
   "chrome": "Chrome/158.0.8127.37",
   "width": 640,
   "height": 360,
@@ -15,13 +15,14 @@
   "mode": "scene",
   "animations": 0,
   "settleCaptures": 24,
-  "captureSeconds": 4.197,
+  "captureSeconds": 7.889,
   "pass": true,
   "checks": {
     "frames": true,
     "size": true,
     "fps": true,
-    "duration": true
+    "duration": true,
+    "color": true
   },
   "probe": {
     "codec": "h264",
@@ -29,10 +30,16 @@
     "width": 640,
     "height": 360,
     "fps": "24/1",
+    "color": {
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "range": "tv"
+    },
     "frames": 24,
     "videoDuration": 1,
     "containerDuration": 1,
     "audio": null
   },
-  "totalSeconds": 4.697
+  "totalSeconds": 8.688
 }

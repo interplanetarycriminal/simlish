@@ -1,0 +1,269 @@
+{
+ "status": "PASS",
+ "checks": [
+  {
+   "name": "hills_c0_r0.stl: sidecar",
+   "status": "PASS",
+   "units": "mm",
+   "scale": "1:4000"
+  },
+  {
+   "name": "hills_c0_r0.stl: size",
+   "status": "PASS",
+   "size_mm": [
+    55.0,
+    50.0,
+    24.273374557495117
+   ],
+   "declared_mm": [
+    55.0,
+    50.0,
+    24.27337436691098
+   ]
+  },
+  {
+   "name": "hills_c0_r0.stl: bed",
+   "status": "PASS",
+   "bed_mm": [
+    60,
+    60
+   ]
+  },
+  {
+   "name": "hills_c0_r0.stl: watertight (trimesh)",
+   "status": "PASS",
+   "volume_mm3": 40923.953729867935
+  },
+  {
+   "name": "hills_c0_r0.stl: volume",
+   "status": "PASS",
+   "measured_mm3": 40923.953729867935,
+   "column_sum_mm3": 40923.95384814264
+  },
+  {
+   "name": "hills_c0_r0.stl: thickness",
+   "status": "PASS",
+   "measured_mm": 7.486616836357118,
+   "required_mm": 2.0
+  },
+  {
+   "name": "hills_c0_r0.stl: meshgate",
+   "status": "PASS",
+   "gates": {
+    "edge_incidence": "PASS",
+    "winding": "PASS",
+    "degeneracy": "PASS",
+    "connectivity": "PASS",
+    "self_intersection": "PASS",
+    "solid": "PASS"
+   }
+  },
+  {
+   "name": "hills_c1_r0.stl: sidecar",
+   "status": "PASS",
+   "units": "mm",
+   "scale": "1:4000"
+  },
+  {
+   "name": "hills_c1_r0.stl: size",
+   "status": "PASS",
+   "size_mm": [
+    55.0,
+    50.0,
+    23.7254638671875
+   ],
+   "declared_mm": [
+    55.0,
+    50.0,
+    23.725464586531647
+   ]
+  },
+  {
+   "name": "hills_c1_r0.stl: bed",
+   "status": "PASS",
+   "bed_mm": [
+    60,
+    60
+   ]
+  },
+  {
+   "name": "hills_c1_r0.stl: watertight (trimesh)",
+   "status": "PASS",
+   "volume_mm3": 44944.02621984482
+  },
+  {
+   "name": "hills_c1_r0.stl: volume",
+   "status": "PASS",
+   "measured_mm3": 44944.02621984482,
+   "column_sum_mm3": 44944.02619563416
+  },
+  {
+   "name": "hills_c1_r0.stl: thickness",
+   "status": "PASS",
+   "measured_mm": 7.7173806101799,
+   "required_mm": 2.0
+  },
+  {
+   "name": "hills_c1_r0.stl: meshgate",
+   "status": "PASS",
+   "gates": {
+    "edge_incidence": "PASS",
+    "winding": "PASS",
+    "degeneracy": "PASS",
+    "connectivity": "PASS",
+    "self_intersection": "PASS",
+    "solid": "PASS"
+   }
+  },
+  {
+   "name": "hills_c0_r1.stl: sidecar",
+   "status": "PASS",
+   "units": "mm",
+   "scale": "1:4000"
+  },
+  {
+   "name": "hills_c0_r1.stl: size",
+   "status": "PASS",
+   "size_mm": [
+    55.0,
+    50.0,
+    22.618824005126953
+   ],
+   "declared_mm": [
+    55.0,
+    50.0,
+    22.618823667016187
+   ]
+  },
+  {
+   "name": "hills_c0_r1.stl: bed",
+   "status": "PASS",
+   "bed_mm": [
+    60,
+    60
+   ]
+  },
+  {
+   "name": "hills_c0_r1.stl: watertight (trimesh)",
+   "status": "PASS",
+   "volume_mm3": 36153.79014015198
+  },
+  {
+   "name": "hills_c0_r1.stl: volume",
+   "status": "PASS",
+   "measured_mm3": 36153.79014015198,
+   "column_sum_mm3": 36153.790148196
+  },
+  {
+   "name": "hills_c0_r1.stl: thickness",
+   "status": "PASS",
+   "measured_mm": 4.000066968266169,
+   "required_mm": 2.0
+  },
+  {
+   "name": "hills_c0_r1.stl: meshgate",
+   "status": "PASS",
+   "gates": {
+    "edge_incidence": "PASS",
+    "winding": "PASS",
+    "degeneracy": "PASS",
+    "connectivity": "PASS",
+    "self_intersection": "PASS",
+    "solid": "PASS"
+   }
+  },
+  {
+   "name": "hills_c1_r1.stl: sidecar",
+   "status": "PASS",
+   "units": "mm",
+   "scale": "1:4000"
+  },
+  {
+   "name": "hills_c1_r1.stl: size",
+   "status": "PASS",
+   "size_mm": [
+    55.0,
+    50.0,
+    21.77275848388672
+   ],
+   "declared_mm": [
+    55.0,
+    50.0,
+    21.77275827694044
+   ]
+  },
+  {
+   "name": "hills_c1_r1.stl: bed",
+   "status": "PASS",
+   "bed_mm": [
+    60,
+    60
+   ]
+  },
+  {
+   "name": "hills_c1_r1.stl: watertight (trimesh)",
+   "status": "PASS",
+   "volume_mm3": 38746.309365828834
+  },
+  {
+   "name": "hills_c1_r1.stl: volume",
+   "status": "PASS",
+   "measured_mm3": 38746.309365828834,
+   "column_sum_mm3": 38746.30941523283
+  },
+  {
+   "name": "hills_c1_r1.stl: thickness",
+   "status": "PASS",
+   "measured_mm": 6.6140833569367725,
+   "required_mm": 2.0
+  },
+  {
+   "name": "hills_c1_r1.stl: meshgate",
+   "status": "PASS",
+   "gates": {
+    "edge_incidence": "PASS",
+    "winding": "PASS",
+    "degeneracy": "PASS",
+    "connectivity": "PASS",
+    "self_intersection": "PASS",
+    "solid": "PASS"
+   }
+  },
+  {
+   "name": "joint c0r0-c1r0",
+   "status": "PASS",
+   "worst_mm": 0.0,
+   "face_vertices": [
+    44,
+    44
+   ]
+  },
+  {
+   "name": "joint c0r0-c0r1",
+   "status": "PASS",
+   "worst_mm": 0.0,
+   "face_vertices": [
+    48,
+    48
+   ]
+  },
+  {
+   "name": "joint c1r0-c1r1",
+   "status": "PASS",
+   "worst_mm": 0.0,
+   "face_vertices": [
+    48,
+    48
+   ]
+  },
+  {
+   "name": "joint c0r1-c1r1",
+   "status": "PASS",
+   "worst_mm": 0.0,
+   "face_vertices": [
+    44,
+    44
+   ]
+  }
+ ]
+}

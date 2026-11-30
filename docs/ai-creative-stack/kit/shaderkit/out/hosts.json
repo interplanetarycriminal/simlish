@@ -1,0 +1,66 @@
+{
+ "pass": true,
+ "hosted": 39,
+ "checks": [
+  {
+   "name": "hosts compile and draw",
+   "pass": true,
+   "detail": "39 original hosts at 80x60"
+  },
+  {
+   "name": "host uses its module: clean hosts pass",
+   "pass": true,
+   "detail": "sculpt/01_terrace 45% of pixels, sculpt/07_knurl 22% of pixels, sculpt/10_weave 44% of pixels"
+  },
+  {
+   "name": "host uses its module: planted fake host is caught",
+   "pass": true,
+   "detail": "0.0% of pixels depend on the module, limit 5%"
+  },
+  {
+   "name": "bake: normal map agrees with the height PNG",
+   "pass": true,
+   "detail": "95% of pixels within 0.28 degrees, limit 3"
+  },
+  {
+   "name": "bake: planted flipped normal map is caught",
+   "pass": true,
+   "detail": "81.8 degrees"
+  },
+  {
+   "name": "bake: 16-bit height decodes to the shader value",
+   "pass": true,
+   "detail": "worst error 7.6e-6 of the range"
+  },
+  {
+   "name": "bake: knurl plate tiles, wrinkle plate does not",
+   "pass": true,
+   "detail": "knurl 1 / 0.897, wrinkle 11.909 / 7.842, limit 1.25"
+  },
+  {
+   "name": "bake: mudcrack plate is not called tileable although its wrap step looks ordinary",
+   "pass": true,
+   "detail": "seam 0.92 / 1.091, continuation error 0.167 / 0.214 of the range, limit 0.005; knurl 2.8e-7 / 2.1e-7"
+  },
+  {
+   "name": "bake: planted fake tileable plate is caught",
+   "pass": true,
+   "detail": "seam 8.561 / 0.917"
+  },
+  {
+   "name": "wind: anchor fixed, tip moves, normals unit, inverse recovers rest",
+   "pass": true,
+   "detail": "2048 points: anchor 0, root ring 1.5e-8, tip moves at least 0.425 units on a span of 1.4, normal length error 1.8e-7, inverse error 1.52e-5 (limit 3e-5), bend without twist 5.0e-7 (limit 2e-6)"
+  },
+  {
+   "name": "three: pixels match plain WebGL2 (1 of 255 full screen, 2 as a mesh texture)",
+   "pass": true,
+   "detail": "r187, sculpt/20_wrinkle: full screen 0, on a mesh 1 of 255; textiles/01_stockinette_knit_loops: full screen 0, on a mesh 0 of 255; minerals/01_agate_slice_with_bands_growing_inward_from_a_cavity: full screen 0, on a mesh 0 of 255"
+  },
+  {
+   "name": "three: planted missing uniform is caught",
+   "pass": true,
+   "detail": "missing: uLightAzimuth (declared 4)"
+  }
+ ]
+}

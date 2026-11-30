@@ -1,5 +1,5 @@
 // popup checks: measure a compiled spec (or externally baked poses) and return PASS, FAIL, UNKNOWN or N/A per check.
-import { solve, solveAnchored, at, toLocal, len, sub, dot, cross, norm, mad, SpecError, DEG } from './core.mjs';
+import { solve, solveAnchored, moveTabs, at, toLocal, len, sub, dot, cross, norm, mad, SpecError, DEG } from './core.mjs';
 import { stageAt, filmOf, project } from './stage.mjs';
 
 // ---------------------------------------------------------------- polygon helpers (2D)
@@ -166,7 +166,7 @@ export function check(K, opts = {}) {
   }
   res.solvable = lock ? st('FAIL', lock.message, { lockDeg: lock.theta / DEG }) : bad ? st('FAIL', `non-finite frame: ${bad}`) : st('PASS', `${degs.length} angles from 0 to ${spec.open} deg have a real solution`, { angles: degs.length });
   if (lock || bad) {
-    for (const k of ['rigid', 'hinges', 'flatWhenClosed', 'insidePage', 'foldDirection', 'intersections', 'clearance', 'smooth', 'lifts', 'straps', 'cameraSafe', 'closedStack', 'outlines']) res[k] = st('UNKNOWN', 'not measured: the linkage has no solution over the full range');
+    for (const k of ['rigid', 'hinges', 'flatWhenClosed', 'insidePage', 'foldDirection', 'intersections', 'clearance', 'smooth', 'lifts', 'straps', 'cameraSafe', 'closedStack', 'outlines', 'tabs']) res[k] = st('UNKNOWN', 'not measured: the linkage has no solution over the full range');
     return finish(K, res);
   }
   const { hinges } = probes(K);
@@ -360,7 +360,7 @@ export function check(K, opts = {}) {
     const times = []; for (let t = 0; t <= film.duration + 1e-9; t += film.duration / 24) times.push(t);
     times.push(film.still);
     for (const t of times) {
-      const stage = stageAt(spec, t), F = solveAnchored(K, stage.deg).frames;
+      const stage = stageAt(spec, t), F = moveTabs(K, solveAnchored(K, stage.deg).frames, stage.tabs);
       // While the book is less than half open the whole book is the subject.
       const list = stage.deg < spec.open * 0.5 ? Object.values(panels) : watched;
       for (const P of list) for (const p of P.outline) {
@@ -410,7 +410,45 @@ export function check(K, opts = {}) {
   }
   res.outlines = st(bo.length ? 'FAIL' : 'PASS', bo.length ? bo.slice(0, 6).join('; ') : `${Object.keys(panels).length} outlines are simple and reach every hinge`);
 
-  // 15. fabrication is never certified here
+  // 15. hand-pulled tabs: they wait until the book stands open, the pin stays on its panel and nothing is hit on the way
+  const pulled = Object.values(panels).filter((P) => P.tab && film.tabs && film.tabs[P.mech]);
+  if (!pulled.length) res.tabs = st('N/A', 'no tab is pulled in the film');
+  else {
+    const wrong = new Set(), near = { v: Infinity }, seen = {}, last = Math.round(film.duration * film.fps);
+    for (let i = 0; i <= last; i++) {
+      const t = i / film.fps, stage = stageAt(spec, t);
+      const moved = pulled.filter((P) => { const q = stage.tabs[P.mech]; return Math.abs(q.dx) + Math.abs(q.dy) + Math.abs(q.deg) > 1e-9; });
+      if (!moved.length) continue;
+      const F = moveTabs(K, { ...src.frames(stage.deg) }, stage.tabs), B = Object.fromEntries(ids.map((id) => [id, bbox(id, F[id])]));
+      const close = (v, P, b) => { if (v < near.v) Object.assign(near, { v, pair: [P.id, b], t }); if (v < T) wrong.add(`${P.mech} comes within ${f3(Math.max(0, v))} mm of ${b}`); };
+      for (const P of moved) {
+        const q = stage.tabs[P.mech], r = seen[P.mech] = seen[P.mech] || { first: t, slide: [0, 0], turn: [0, 0] }, host = panels[P.rides];
+        r.slide = [Math.min(r.slide[0], q.dx), Math.max(r.slide[1], q.dx)]; r.turn = [Math.min(r.turn[0], q.deg), Math.max(r.turn[1], q.deg)];
+        if (stage.deg < P.tab.from - 1e-9) wrong.add(`${P.mech} is pulled while the book is still opening, before ${P.tab.from} deg`);
+        const pin = [P.tab.pin[0] + q.dx, P.tab.pin[1] + q.dy];
+        if (!inPanel(pin, host) || panelEdgeDist(pin, host) < 1) wrong.add(`${P.mech} pin leaves ${P.rides}`);
+        for (const b of ids) {
+          if (b === P.id || b === P.rides) continue;
+          if (body(b) === body(P.id)) { // another sheet in the same layer of the same panel
+            if (panels[b].layer === P.layer && samp[P.id].some((p) => { const w = toLocal(F[b], at(F[P.id], p[0], p[1])); return inPanel([w[0], w[1]], panels[b]); })) wrong.add(`${P.mech} slides into ${b}`);
+            continue;
+          }
+          if (panels[b].kind === 'page') { // the sheet stays above both pages
+            const up = F[b].z.map((v) => v * panels[b].front);
+            close(Math.min(...P.outline.map((p) => dot(sub(at(F[P.id], p[0], p[1]), F[b].o), up))), P, b);
+            continue;
+          }
+          if (B[P.id][0].some((v, k) => v > B[b][1][k] + T) || B[b][0].some((v, k) => v > B[P.id][1][k] + T)) continue;
+          if (crossing(P, F[P.id], panels[b], F[b], edges[P.id], edges[b]).depth > crossTol) { wrong.add(`${P.mech} cuts through ${b}`); continue; }
+          close(panelGap(panels, samp, F, P.id, b, T, (w) => sharedHingeContact(nbr, hinges, panels, F, P.id, b, w, Math.max(2.5, 10 * T))).v, P, b);
+        }
+      }
+    }
+    const what = Object.entries(seen).map(([k, r]) => `${k} slides ${f3(r.slide[1] - r.slide[0])} mm and turns ${f3(r.turn[1] - r.turn[0])} deg from ${f3(r.first)} s`).join(', ');
+    res.tabs = st(wrong.size ? 'FAIL' : 'PASS', wrong.size ? [...wrong].slice(0, 4).join('; ') : `${what || 'no tab moves'}${near.pair ? `; tightest gap ${f3(near.v)} mm (${near.pair.join(' / ')} at ${f3(near.t)} s)` : ''}`, { tightest: Number.isFinite(near.v) ? near.v : null, ranges: seen });
+  }
+
+  // 16. fabrication is never certified here
   return finish(K, res);
 }
 

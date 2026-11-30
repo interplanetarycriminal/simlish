@@ -1,35 +1,39 @@
 %% render: auto
 %% title: Collection provenance
-%% desc: Thirteen collections, one research-derived pair and one research list make 133. The V15+ edition adds 18 opt-in references.
+%% desc: Fourteen collections, one research-derived pair and one research list make 147. Two further articles (O, R) added no reference.
 flowchart TD
-    %% rank: CF 1
     %% rank: H 1
     %% rank: N 1
-    %% rank: T 2
+    %% rank: O 1
     %% rank: P 2
+    %% rank: T 2
     %% rank: S 2
     %% rank: W 3
     %% rank: I 3
     %% rank: X 4
     AB["First two posts (A, B) • 15 + 15, 5 shared: 25"]:::slate
-    JM["Film, artistry, studio • J 12, K 13, L 8, M 10: 43"]:::teal
-    H["Spatial and Blender • G 7, H 1: 8"]:::amber
     CF["3D, cinema, games, motion • C 7, D 9, E 16, F 6: 38"]:::blue
+    JM["Film, artistry, studio • J 12, K 13, L 8, M 10: 43"]:::teal
+    Q["World building • Q 15"]:::blue
+    H["Spatial and Blender • G 7, H 1: 8"]:::amber
     N["Draw to post • N 7"]:::rose
+    O["Learning, directing (O, R) • articles, nothing new"]:::slate
     P["Unreal article (P) • 2, research-derived"]:::amber
-    T["Collection-associated • 25 + 38 + 43 + 8 + 7 = 121"]:::purple
-    S["Supplementary • 10, from research"]:::slate
-    W["Standard registry • 133 references"]:::green
+    T["Collection-associated • 25 + 38 + 43 + 15 + 8 + 7 = 136"]:::purple
+    S["Supplementary • 9, from research"]:::slate
+    W["Standard registry • 147 references"]:::green
     I["Opt-in module (I) • 18, own registry"]:::slate
-    X["V15+ edition • 151 references"]:::green
+    X["V16+ edition • 165 references"]:::green
     AB -->|25| T
     CF -->|38| T
     JM -->|43| T
+    Q -->|15| T
     H -->|8| T
     N -->|7| T
+    O -.->|0| T
     P -->|2| W
-    T -->|121| W
-    S -.->|10| W
+    T -->|136| W
+    S -.->|9| W
     W --> X
     I -.->|separate| X
     classDef slate fill:#edf2f7,stroke:#596b84,color:#142137

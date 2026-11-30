@@ -1,0 +1,130 @@
+{
+ "schema": "lull-hill-timing/1",
+ "source": "film/events.json",
+ "title": "A Good Wind",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": "30",
+ "frames": 360,
+ "sample_rate": 48000,
+ "samples": 576000,
+ "frames_per_beat": "20",
+ "shots": [
+  {
+   "id": "S1",
+   "start": 0,
+   "end": 80
+  },
+  {
+   "id": "S2",
+   "start": 80,
+   "end": 160
+  },
+  {
+   "id": "S3",
+   "start": 160,
+   "end": 220
+  },
+  {
+   "id": "S4",
+   "start": 220,
+   "end": 280
+  },
+  {
+   "id": "S5",
+   "start": 280,
+   "end": 360
+  }
+ ],
+ "events": [
+  {
+   "id": "lamp",
+   "beat": "2",
+   "frame": 40,
+   "sample": 64000,
+   "voice": "lamp"
+  },
+  {
+   "id": "stitch-1",
+   "beat": "5",
+   "frame": 100,
+   "sample": 160000,
+   "voice": "stitch",
+   "note": "G4"
+  },
+  {
+   "id": "stitch-2",
+   "beat": "6",
+   "frame": 120,
+   "sample": 192000,
+   "voice": "stitch",
+   "note": "B4"
+  },
+  {
+   "id": "stitch-3",
+   "beat": "7",
+   "frame": 140,
+   "sample": 224000,
+   "voice": "stitch",
+   "note": "D5"
+  },
+  {
+   "id": "snip",
+   "beat": "15/2",
+   "frame": 150,
+   "sample": 240000,
+   "voice": "snip"
+  },
+  {
+   "id": "chime",
+   "beat": "9",
+   "frame": 180,
+   "sample": 288000,
+   "voice": "chime"
+  },
+  {
+   "id": "look-up",
+   "beat": "19/2",
+   "frame": 190,
+   "sample": 304000,
+   "voice": null
+  },
+  {
+   "id": "smile",
+   "beat": "41/4",
+   "frame": 205,
+   "sample": 328000,
+   "voice": "warm"
+  },
+  {
+   "id": "latch",
+   "beat": "45/4",
+   "frame": 225,
+   "sample": 360000,
+   "voice": "door"
+  },
+  {
+   "id": "wind",
+   "beat": "53/4",
+   "frame": 265,
+   "sample": 424000,
+   "voice": "lift"
+  },
+  {
+   "id": "rise",
+   "beat": "29/2",
+   "frame": 290,
+   "sample": 464000,
+   "voice": "rise"
+  },
+  {
+   "id": "home",
+   "beat": "17",
+   "frame": 340,
+   "sample": 544000,
+   "voice": "home"
+  }
+ ]
+}

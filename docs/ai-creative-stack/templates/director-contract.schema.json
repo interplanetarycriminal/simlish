@@ -1,0 +1,533 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/interplanetarycriminal/simlish/docs/ai-creative-stack/templates/director-contract.schema.json",
+  "title": "Director contract",
+  "description": "One short film: what must change in each shot, the numbers that control it, the one event list picture and sound share, and the evidence for the finished file. A schema pass means the contract is complete in shape. It never means the film is good, that a tool ran, or that a person watched it. Rules between fields, and the hashes of evidence files, are checked by scripts/check-director-contract.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "film_id", "status", "intent", "style", "format", "controls", "timebase", "events", "audio", "world", "shots", "roles", "caps", "revisions", "deviations", "approvals", "sources", "deliverable", "evidence", "human_playback"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "film_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "status": {"enum": ["planned", "approved", "in_production", "in_review", "awaiting_playback", "finished", "stopped"]},
+    "blocker": {"type": ["string", "null"], "minLength": 12, "description": "Required when status is stopped: what stopped the work and what would restart it."},
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["audience", "response", "story", "original_identity", "forbidden_motifs", "rights"],
+      "properties": {
+        "audience": {"$ref": "#/$defs/sentence"},
+        "response": {"$ref": "#/$defs/sentence", "description": "What the viewer should feel or know at the last frame."},
+        "story": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["beginning", "development", "payoff"],
+          "properties": {
+            "beginning": {"$ref": "#/$defs/part"},
+            "development": {"$ref": "#/$defs/part"},
+            "payoff": {"$ref": "#/$defs/part"}
+          }
+        },
+        "original_identity": {"$ref": "#/$defs/reason", "description": "What is ours: character, world, mark. Never a reference film or a real performer."},
+        "forbidden_motifs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/name"}},
+        "rights": {"$ref": "#/$defs/sentence"}
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["design_md", "palette", "style_frame", "storyboard"],
+      "properties": {
+        "design_md": {"$ref": "#/$defs/file_or_pending"},
+        "palette": {"type": "object", "minProperties": 2, "propertyNames": {"pattern": "^[a-z][a-z0-9-]*$"}, "additionalProperties": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}},
+        "style_frame": {"$ref": "#/$defs/file_or_pending"},
+        "storyboard": {"$ref": "#/$defs/file_or_pending"}
+      }
+    },
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "rational_fps", "frames", "loop", "draft"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 16},
+        "height": {"type": "integer", "minimum": 16},
+        "rational_fps": {"$ref": "#/$defs/rate"},
+        "frames": {"type": "integer", "minimum": 1, "description": "N. The film is frames 0 to N-1."},
+        "loop": {"enum": ["seamless", "cut", "none"]},
+        "draft": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width", "height", "rational_fps"],
+          "properties": {"width": {"type": "integer", "minimum": 16}, "height": {"type": "integer", "minimum": 16}, "rational_fps": {"$ref": "#/$defs/rate"}}
+        }
+      }
+    },
+    "controls": {
+      "type": "object",
+      "description": "The numbers this film chose. A value that differs from the starting value is logged in deviations.",
+      "additionalProperties": false,
+      "required": ["still_region_gray_change", "still_run_frames", "contact_sheet_step_frames", "reading_seconds_per_word", "reading_base_seconds", "max_wide_share", "max_hold_share", "max_sound_offset_frames", "all_wide_approved_by"],
+      "properties": {
+        "still_region_gray_change": {"type": "number", "exclusiveMinimum": 0},
+        "still_run_frames": {"type": "integer", "minimum": 2},
+        "contact_sheet_step_frames": {"type": "integer", "minimum": 1},
+        "reading_seconds_per_word": {"type": "number", "exclusiveMinimum": 0},
+        "reading_base_seconds": {"type": "number", "minimum": 0},
+        "max_wide_share": {"type": "number", "minimum": 0, "maximum": 1},
+        "max_hold_share": {"type": "number", "minimum": 0, "maximum": 1},
+        "max_sound_offset_frames": {"type": "integer", "minimum": 0},
+        "all_wide_approved_by": {"type": ["string", "null"], "minLength": 2, "description": "Person who accepts a film with no subject-sized shot, for example a terrain fly-through."}
+      }
+    },
+    "timebase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sample_rate", "bpm", "beat_zero_frame", "rounding", "generated_timing"],
+      "properties": {
+        "sample_rate": {"enum": [44100, 48000, 96000]},
+        "bpm": {"anyOf": [{"$ref": "#/$defs/rate"}, {"type": "null"}]},
+        "beat_zero_frame": {"type": "integer", "minimum": 0},
+        "rounding": {"const": "half_up_once"},
+        "generated_timing": {"$ref": "#/$defs/file_or_pending"}
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "shot_id", "frame", "beat", "what", "sound", "silent_reason"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "shot_id": {"$ref": "#/$defs/id"},
+          "frame": {"type": "integer", "minimum": 0},
+          "beat": {"anyOf": [{"$ref": "#/$defs/rational"}, {"type": "null"}]},
+          "what": {"$ref": "#/$defs/sentence"},
+          "sound": {"anyOf": [{"$ref": "#/$defs/cue"}, {"type": "null"}]},
+          "silent_reason": {"type": ["string", "null"], "minLength": 8, "pattern": "\\S"}
+        },
+        "oneOf": [
+          {"properties": {"sound": {"type": "object"}, "silent_reason": {"type": "null"}}},
+          {"properties": {"sound": {"type": "null"}, "silent_reason": {"type": "string"}}}
+        ]
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "silent_reason", "beds", "targets", "rights"],
+      "properties": {
+        "mode": {"enum": ["mixed", "silent"]},
+        "silent_reason": {"type": ["string", "null"], "minLength": 8},
+        "beds": {"type": "array", "items": {"$ref": "#/$defs/cue"}},
+        "targets": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["integrated_lufs", "tolerance_lu", "true_peak_max_dbtp", "measured_on", "target_source"],
+              "properties": {
+                "integrated_lufs": {"type": "number", "minimum": -70, "maximum": 0},
+                "tolerance_lu": {"type": "number", "exclusiveMinimum": 0, "maximum": 4},
+                "true_peak_max_dbtp": {"type": "number", "maximum": 0},
+                "measured_on": {"const": "encoded_file"},
+                "target_source": {"$ref": "#/$defs/sentence", "description": "Where the target came from and when it was checked. A starting value says so."}
+              }
+            }
+          ]
+        },
+        "rights": {"$ref": "#/$defs/sentence"}
+      },
+      "if": {"properties": {"mode": {"const": "mixed"}}},
+      "then": {"properties": {"targets": {"type": "object"}, "silent_reason": {"type": "null"}}},
+      "else": {"properties": {"targets": {"type": "null"}, "silent_reason": {"type": "string"}, "beds": {"maxItems": 0}}}
+    },
+    "world": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "manifest", "authority"],
+          "properties": {
+            "kind": {"enum": ["room_first", "terrain_first", "other"]},
+            "manifest": {"$ref": "#/$defs/file_or_pending"},
+            "authority": {"const": "read_only", "description": "The film reads the world. It never changes gameplay state or the manifest."}
+          }
+        }
+      ]
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "start_frame", "end_frame", "story_change", "intent", "subject", "action", "camera", "lens", "focus", "subject_size", "wide_exception", "palette", "materials", "lighting", "motion", "event_ids", "no_event_reason", "allowed_text", "forbidden_motifs", "transition_out"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "start_frame": {"type": "integer", "minimum": 0},
+          "end_frame": {"type": "integer", "minimum": 1, "description": "Exclusive."},
+          "story_change": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["before", "after"],
+            "properties": {"before": {"$ref": "#/$defs/sentence"}, "after": {"$ref": "#/$defs/sentence"}}
+          },
+          "intent": {"$ref": "#/$defs/reason", "description": "The quality the numbers serve, in words."},
+          "subject": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "reads_as"],
+            "properties": {"id": {"$ref": "#/$defs/id"}, "reads_as": {"$ref": "#/$defs/sentence"}}
+          },
+          "action": {"$ref": "#/$defs/sentence"},
+          "camera": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["position_m", "target_m", "move", "move_reason"],
+            "properties": {
+              "position_m": {"$ref": "#/$defs/vec3"},
+              "target_m": {"$ref": "#/$defs/vec3"},
+              "move": {"enum": ["locked", "pan", "tilt", "push", "pull", "track", "orbit", "crane", "handheld", "path"]},
+              "move_reason": {"$ref": "#/$defs/reason"}
+            }
+          },
+          "lens": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["focal_mm", "sensor_width_mm", "sensor_height_mm", "horizontal_fov_deg"],
+            "properties": {
+              "focal_mm": {"type": "number", "exclusiveMinimum": 0},
+              "sensor_width_mm": {"type": "number", "exclusiveMinimum": 0},
+              "sensor_height_mm": {"type": "number", "exclusiveMinimum": 0},
+              "horizontal_fov_deg": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 180}
+            }
+          },
+          "focus": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["target", "distance_m", "depth"],
+            "properties": {"target": {"$ref": "#/$defs/name"}, "distance_m": {"type": ["number", "null"], "exclusiveMinimum": 0}, "depth": {"enum": ["deep", "shallow"]}}
+          },
+          "subject_size": {
+            "anyOf": [
+              {"type": "null"},
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["axis", "min_px", "measure", "at_frames"],
+                "properties": {
+                  "axis": {"enum": ["width", "height"]},
+                  "min_px": {"type": "integer", "minimum": 8},
+                  "measure": {"const": "visible_mask", "description": "Pixels of the subject that are on screen and not covered. Projected bounds are not accepted."},
+                  "at_frames": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 0}}
+                }
+              }
+            ]
+          },
+          "wide_exception": {
+            "anyOf": [
+              {"type": "null"},
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["reason", "approved_by", "landmark", "axis", "min_px", "at_frames"],
+                "properties": {
+                  "reason": {"$ref": "#/$defs/reason"},
+                  "approved_by": {"$ref": "#/$defs/name"},
+                  "landmark": {"$ref": "#/$defs/name", "description": "What must read instead of the subject: a silhouette, a window, a ridge."},
+                  "axis": {"enum": ["width", "height"]},
+                  "min_px": {"type": "integer", "minimum": 8},
+                  "at_frames": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 0}}
+                }
+              }
+            ]
+          },
+          "palette": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+          "materials": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "parameters"], "properties": {"name": {"$ref": "#/$defs/name"}, "parameters": {"type": "object"}}}},
+          "lighting": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "changes_at"],
+            "properties": {"key": {"$ref": "#/$defs/sentence"}, "changes_at": {"type": "array", "items": {"$ref": "#/$defs/id"}}}
+          },
+          "motion": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["region", "kind", "moving", "holds"],
+              "properties": {
+                "region": {"$ref": "#/$defs/id"},
+                "kind": {"enum": ["subject", "camera", "background", "effects"]},
+                "moving": {"type": "array", "items": {"$ref": "#/$defs/interval"}},
+                "holds": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["from", "to", "reason"],
+                    "properties": {"from": {"type": "integer", "minimum": 0}, "to": {"type": "integer", "minimum": 1}, "reason": {"$ref": "#/$defs/reason"}}
+                  }
+                }
+              }
+            },
+            "allOf": [
+              {"contains": {"properties": {"kind": {"const": "subject"}}}},
+              {"contains": {"properties": {"kind": {"const": "camera"}}}}
+            ]
+          },
+          "event_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+          "no_event_reason": {"type": ["string", "null"], "minLength": 12},
+          "allowed_text": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["text", "from", "to", "short_reason"],
+              "properties": {"text": {"type": "string", "minLength": 1}, "from": {"type": "integer", "minimum": 0}, "to": {"type": "integer", "minimum": 1}, "short_reason": {"type": ["string", "null"], "minLength": 12}}
+            }
+          },
+          "forbidden_motifs": {"type": "array", "items": {"$ref": "#/$defs/name"}},
+          "transition_out": {"$ref": "#/$defs/name"}
+        },
+        "oneOf": [
+          {"properties": {"subject_size": {"type": "object"}, "wide_exception": {"type": "null"}}},
+          {"properties": {"subject_size": {"type": "null"}, "wide_exception": {"type": "object"}}}
+        ]
+      }
+    },
+    "roles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["director", "timing", "layout", "animation", "look", "reviewer"],
+      "properties": {
+        "director": {"$ref": "#/$defs/role"},
+        "timing": {"$ref": "#/$defs/role"},
+        "layout": {"$ref": "#/$defs/role"},
+        "animation": {"$ref": "#/$defs/role"},
+        "look": {"$ref": "#/$defs/role"},
+        "reviewer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["owner", "kind", "mode"],
+          "properties": {"owner": {"$ref": "#/$defs/name"}, "kind": {"enum": ["person", "agent"]}, "mode": {"enum": ["independent_person", "independent_agent", "same_agent_second_pass"]}}
+        }
+      }
+    },
+    "caps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["approval_stills", "parallel_renders", "revisions_per_shot", "wall_clock_hours", "spend", "raises"],
+      "properties": {
+        "approval_stills": {"type": "integer", "minimum": 1},
+        "parallel_renders": {"type": "integer", "minimum": 1},
+        "revisions_per_shot": {"type": "integer", "minimum": 0},
+        "wall_clock_hours": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "spend": {"type": ["string", "null"]},
+        "raises": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["cap", "shot_id", "to", "raised_by", "reason"],
+            "properties": {"cap": {"enum": ["approval_stills", "parallel_renders", "revisions_per_shot", "wall_clock_hours", "spend"]}, "shot_id": {"type": ["string", "null"]}, "to": {"type": ["number", "string"]}, "raised_by": {"$ref": "#/$defs/name"}, "reason": {"$ref": "#/$defs/reason"}}
+          }
+        }
+      }
+    },
+    "revisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["shot_id", "number", "failed_check", "changed"],
+        "properties": {"shot_id": {"$ref": "#/$defs/id"}, "number": {"type": "integer", "minimum": 1}, "failed_check": {"$ref": "#/$defs/name"}, "changed": {"$ref": "#/$defs/sentence"}}
+      }
+    },
+    "deviations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["control", "shot_id", "starting_value", "used_value", "reason"],
+        "properties": {"control": {"$ref": "#/$defs/name"}, "shot_id": {"type": ["string", "null"]}, "starting_value": {"type": "string", "minLength": 1}, "used_value": {"type": "string", "minLength": 1}, "reason": {"$ref": "#/$defs/reason"}}
+      }
+    },
+    "approvals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["style_frame", "storyboard", "first_shot", "draft", "final"],
+      "properties": {
+        "style_frame": {"$ref": "#/$defs/approval"},
+        "storyboard": {"$ref": "#/$defs/approval"},
+        "first_shot": {"$ref": "#/$defs/approval"},
+        "draft": {"$ref": "#/$defs/approval"},
+        "final": {"$ref": "#/$defs/approval"}
+      }
+    },
+    "sources": {"anyOf": [{"$ref": "#/$defs/file"}, {"type": "null"}], "description": "A manifest of everything the film was rendered from: scene revision, assets, tool versions, seeds."},
+    "deliverable": {"anyOf": [{"$ref": "#/$defs/file"}, {"type": "null"}], "description": "The exact encoded file that is delivered."},
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stream", "shot_durations", "subject_size", "freeze", "region_motion", "seek_order", "loop_seam", "final_frame", "event_sync", "loudness", "true_peak", "contacts", "contact_sheet", "focus_and_clipping", "text_legibility"],
+      "properties": {
+        "stream": {"$ref": "#/$defs/measured"},
+        "shot_durations": {"$ref": "#/$defs/measured"},
+        "subject_size": {"$ref": "#/$defs/measured"},
+        "freeze": {"$ref": "#/$defs/measured"},
+        "region_motion": {"$ref": "#/$defs/measured"},
+        "seek_order": {"$ref": "#/$defs/measured"},
+        "loop_seam": {"$ref": "#/$defs/measured"},
+        "final_frame": {"$ref": "#/$defs/measured"},
+        "event_sync": {"$ref": "#/$defs/measured"},
+        "loudness": {"$ref": "#/$defs/measured"},
+        "true_peak": {"$ref": "#/$defs/measured"},
+        "contacts": {"$ref": "#/$defs/measured"},
+        "contact_sheet": {"$ref": "#/$defs/viewed"},
+        "focus_and_clipping": {"$ref": "#/$defs/viewed"},
+        "text_legibility": {"$ref": "#/$defs/viewed"}
+      }
+    },
+    "human_playback": {
+      "description": "A person watched and listened. Kept apart from the evidence slots on purpose: no meter, still, hash or agent statement can move it from pending.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "basis", "person", "date", "device", "full_speed", "sound_heard", "phone_size", "film_sha256", "notes"],
+      "properties": {
+        "state": {"enum": ["pending", "accepted", "rejected"]},
+        "basis": {"enum": ["watched", null]},
+        "person": {"type": ["string", "null"], "minLength": 2},
+        "date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "device": {"type": ["string", "null"], "minLength": 3},
+        "full_speed": {"type": ["boolean", "null"]},
+        "sound_heard": {"type": ["boolean", "null"]},
+        "phone_size": {"type": ["boolean", "null"]},
+        "film_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "notes": {"type": ["string", "null"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"state": {"const": "pending"}}},
+          "then": {"properties": {"basis": {"type": "null"}, "person": {"type": "null"}, "date": {"type": "null"}, "full_speed": {"type": "null"}, "sound_heard": {"type": "null"}, "film_sha256": {"type": "null"}}},
+          "else": {"properties": {"basis": {"const": "watched"}, "person": {"type": "string"}, "date": {"type": "string"}, "device": {"type": "string"}, "full_speed": {"const": true}, "phone_size": {"type": "boolean"}, "sound_heard": {"type": "boolean"}, "film_sha256": {"type": "string"}, "notes": {"type": "string", "minLength": 12}}}
+        },
+        {"if": {"properties": {"state": {"const": "accepted"}}}, "then": {"properties": {"phone_size": {"const": true}}}}
+      ]
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "stopped"}}}, "then": {"required": ["blocker"], "properties": {"blocker": {"type": "string"}}}},
+    {"if": {"properties": {"status": {"const": "planned"}}}, "then": {"properties": {"deliverable": {"type": "null"}, "evidence": {"$ref": "#/$defs/none_measured"}, "human_playback": {"properties": {"state": {"const": "pending"}}}}}},
+    {"if": {"properties": {"status": {"enum": ["awaiting_playback", "finished"]}}}, "then": {"properties": {"sources": {"type": "object"}, "deliverable": {"type": "object"}, "evidence": {"$ref": "#/$defs/all_settled"}}}},
+    {"if": {"properties": {"status": {"const": "awaiting_playback"}}}, "then": {"properties": {"human_playback": {"properties": {"state": {"const": "pending"}}}}}},
+    {"if": {"properties": {"status": {"const": "finished"}}}, "then": {"properties": {"human_playback": {"properties": {"state": {"const": "accepted"}}}, "approvals": {"properties": {"draft": {"properties": {"state": {"const": "approved"}}}, "final": {"properties": {"state": {"const": "approved"}, "by_kind": {"const": "person"}}}}}}}},
+    {"if": {"properties": {"status": {"enum": ["in_review", "awaiting_playback", "finished"]}}}, "then": {"properties": {"approvals": {"properties": {"first_shot": {"properties": {"state": {"const": "approved"}}}}}}}},
+    {"if": {"properties": {"status": {"enum": ["approved", "in_production", "in_review", "awaiting_playback", "finished"]}}}, "then": {"properties": {"approvals": {"properties": {"style_frame": {"properties": {"state": {"const": "approved"}}}, "storyboard": {"properties": {"state": {"const": "approved"}}}}}}}}
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"},
+    "name": {"type": "string", "pattern": "\\S.*\\S"},
+    "sentence": {"type": "string", "minLength": 8, "pattern": "\\S\\s+\\S"},
+    "reason": {"type": "string", "minLength": 16, "pattern": "[A-Za-z]{2,}\\W+[A-Za-z]{2,}"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "vec3": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+    "interval": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}, "description": "Film frames, end exclusive."},
+    "rate": {"type": "object", "additionalProperties": false, "required": ["num", "den"], "properties": {"num": {"type": "integer", "minimum": 1}, "den": {"type": "integer", "minimum": 1}}},
+    "rational": {"type": "object", "additionalProperties": false, "required": ["num", "den"], "properties": {"num": {"type": "integer", "minimum": 0}, "den": {"type": "integer", "minimum": 1}}},
+    "relpath": {"type": "string", "pattern": "^(?![A-Za-z]:)(?![/\\\\])(?!.*\\.\\.).+$", "description": "Relative to the contract. No drive letters, no leading slash, no parent folders."},
+    "file": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {"path": {"$ref": "#/$defs/relpath"}, "sha256": {"$ref": "#/$defs/sha256"}}},
+    "file_or_pending": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {"path": {"$ref": "#/$defs/relpath"}, "sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]}}},
+    "part": {"type": "object", "additionalProperties": false, "required": ["shot_ids", "change"], "properties": {"shot_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}, "change": {"$ref": "#/$defs/sentence"}}},
+    "role": {"type": "object", "additionalProperties": false, "required": ["owner", "kind"], "properties": {"owner": {"$ref": "#/$defs/name"}, "kind": {"enum": ["person", "agent"]}}},
+    "cue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cue", "bus", "sample", "length_samples", "offset_samples", "offset_reason", "overlap_reason", "file"],
+      "properties": {
+        "cue": {"$ref": "#/$defs/id"},
+        "bus": {"$ref": "#/$defs/id"},
+        "sample": {"type": "integer", "minimum": 0},
+        "length_samples": {"type": "integer", "minimum": 1},
+        "offset_samples": {"type": "integer"},
+        "offset_reason": {"type": ["string", "null"], "minLength": 12},
+        "overlap_reason": {"type": ["string", "null"], "minLength": 12},
+        "file": {"$ref": "#/$defs/file_or_pending"}
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "by", "by_kind", "date", "artifact"],
+      "properties": {
+        "state": {"enum": ["pending", "approved", "rejected"]},
+        "by": {"type": ["string", "null"], "minLength": 2},
+        "by_kind": {"enum": ["person", "agent", null]},
+        "date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "artifact": {"anyOf": [{"$ref": "#/$defs/file"}, {"type": "null"}]}
+      },
+      "if": {"properties": {"state": {"const": "pending"}}},
+      "then": {"properties": {"by": {"type": "null"}, "by_kind": {"type": "null"}, "date": {"type": "null"}, "artifact": {"type": "null"}}},
+      "else": {"properties": {"by": {"type": "string"}, "by_kind": {"type": "string"}, "date": {"type": "string"}, "artifact": {"type": "object"}}}
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "shot_id", "frame", "pointer", "value", "unit", "op", "target", "tolerance"],
+      "properties": {
+        "name": {"$ref": "#/$defs/id"},
+        "shot_id": {"type": ["string", "null"]},
+        "frame": {"type": ["integer", "null"]},
+        "pointer": {"type": "string", "pattern": "^(/[^/]+)+$", "description": "JSON pointer of the value inside the evidence file."},
+        "value": {"type": "number"},
+        "unit": {"type": "string", "minLength": 1},
+        "op": {"enum": ["ge", "le", "eq", "within"]},
+        "target": {"type": "number"},
+        "tolerance": {"type": ["number", "null"], "minimum": 0}
+      }
+    },
+    "result": {"enum": ["PASS", "FAIL", "UNKNOWN", "N/A"]},
+    "measured": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result", "reason", "tool", "command", "stage", "of_sha256", "file", "measurements"],
+      "properties": {
+        "result": {"$ref": "#/$defs/result"},
+        "reason": {"type": ["string", "null"], "minLength": 5},
+        "tool": {"type": ["string", "null"], "minLength": 3},
+        "command": {"type": ["string", "null"], "minLength": 3},
+        "stage": {"enum": ["source", "draft", "final", null]},
+        "of_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}], "description": "Hash of what was measured: the deliverable for final, sources for source, the draft file for draft."},
+        "file": {"anyOf": [{"$ref": "#/$defs/file"}, {"type": "null"}]},
+        "measurements": {"type": "array", "items": {"$ref": "#/$defs/measurement"}}
+      },
+      "if": {"properties": {"result": {"enum": ["PASS", "FAIL"]}}},
+      "then": {"properties": {"tool": {"type": "string"}, "command": {"type": "string"}, "stage": {"type": "string"}, "of_sha256": {"type": "string"}, "file": {"type": "object"}, "measurements": {"minItems": 1}}},
+      "else": {"properties": {"reason": {"type": "string"}, "measurements": {"maxItems": 0}, "file": {"type": "null"}}}
+    },
+    "viewed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result", "reason", "viewed_by", "frames", "stage", "of_sha256", "file"],
+      "properties": {
+        "result": {"$ref": "#/$defs/result"},
+        "reason": {"type": ["string", "null"], "minLength": 5},
+        "viewed_by": {"type": ["string", "null"], "minLength": 2},
+        "frames": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "stage": {"enum": ["draft", "final", null]},
+        "of_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}], "description": "Hash of what was measured: the deliverable for final, sources for source, the draft file for draft."},
+        "file": {"anyOf": [{"$ref": "#/$defs/file"}, {"type": "null"}]}
+      },
+      "if": {"properties": {"result": {"enum": ["PASS", "FAIL"]}}},
+      "then": {"properties": {"viewed_by": {"type": "string"}, "frames": {"minItems": 1}, "stage": {"type": "string"}, "of_sha256": {"type": "string"}, "file": {"type": "object"}}},
+      "else": {"properties": {"reason": {"type": "string"}, "frames": {"maxItems": 0}, "file": {"type": "null"}}}
+    },
+    "none_measured": {"additionalProperties": {"properties": {"result": {"enum": ["UNKNOWN", "N/A"]}}}},
+    "all_settled": {"additionalProperties": {"properties": {"result": {"enum": ["PASS", "N/A"]}}}}
+  }
+}

@@ -1,29 +1,23 @@
 # AI Creative Engineering Stack
 
-> **Edition: V15+, integrated (30 November 2026).** The V15 Standard catalogue (133 references) plus the opt-in software-analysis module (18 references, numbers 132 to 149), kit/oraclegate and workflows 38 and 39: 151 references in all. The Standard edition is kept as a separate copy without them.
+> **Edition: V16.3+, integrated (30 November 2026).** The V16.3 Standard catalogue (148 references) plus the opt-in software-analysis module (18 references, numbers 132 to 149), kit/oraclegate and workflows 38 and 39: 166 references in all. The Standard edition is kept as a separate copy without them.
 
-A capability catalogue and operating system for coding agents and creative engineers. It takes a brief through creative direction, frontend, interactive lessons, AI-assisted 3D, verifiable Blender engineering, characters and performance, illustration and paper worlds, spatial capture, expressive motion, code-driven and cinematic film, game development and proof that the result behaves, using the fewest tools that do the job well. A strategy layer governs how agents plan, delegate, monitor and record that work.
+A capability catalogue and operating system for coding agents and creative engineers. It takes a brief through creative direction, frontend, interactive lessons, AI-assisted 3D, verifiable Blender engineering, characters and performance, illustration and paper worlds, rooms, towns and terrain, spatial capture, expressive motion, code-driven and cinematic film, game development and proof that the result behaves, using the fewest tools that do the job well. A strategy layer governs how agents plan, delegate, monitor and record that work.
 
-**133 references · 133 guides · 28 kit tools of our own · 4 kit skills · 39 workflows · 13 guide areas · 6 fixtures · 77 diagrams · 10 checked contracts**, plus an opt-in [software-analysis module](docs/optional/software-analysis/README.md) of 18 references kept apart from the creative catalogue
+**148 references · 148 guides · 33 kit tools of our own · 4 kit skills · 47 workflows · 16 guide areas · 8 fixtures · 91 diagrams · 12 checked contracts**, plus an opt-in [software-analysis module](docs/optional/software-analysis/README.md) of 18 references kept apart from the creative catalogue
 
 The strongest outcome is not the most tools invoked. It is the minimum coherent toolchain that produces an exceptional, validated artifact.
 
 ## Our own versions: the kit
 
-[`kit/`](kit/README.md) holds original, working implementations of what the catalogue's key tools do, written for this catalogue rather than copied from upstream. There are 28 tools and 4 skills:
+[`kit/`](kit/README.md) holds original, working implementations of what the catalogue's key tools do, written for this catalogue rather than copied from upstream. There are 33 tools and 4 skills:
 
 - **3D assets:** image to inflated mesh, budgeted remesh, auto-rig, tileable PBR materials, texture atlases (atlaspack), Gaussian splats and batch pipelines, with meshgate measuring any mesh against a spec.
 - **Characters:** retarget (motion onto a rig, with foot-contact locking), springbake (deterministic cloaks and tails) and charbudget (a delivered GLB counted against its budget).
 - **Paper, loops and lessons:** popup (pop-up books from real fold kinematics), loopgate (seams, seeking, alpha edges and flicker) and lessonkit (interactive lessons checked against one tested model).
-- **Film and design:** a frame-exact renderer, a silence-cutting editor, sketchy SVG drawing, a design linter, token extraction, `DESIGN.md` lint and export, frozen parameter presets and measured rooms.
-- **Proof and planning:** runtimegate (build, asset and runtime gates bound to hashed evidence), workledger for the [strategy layer](docs/strategy/README.md), oraclegate (a utility against an answer key locked by hash), a project graph, a decision log and a spec-to-tasks flow.
-
-Each tool has a test that builds its own fixtures; `python kit/run-tests.py` runs them all.
-
-- **3D assets:** image to inflated mesh, budgeted remesh, auto-rig, tileable PBR materials, texture atlases (atlaspack), Gaussian splats and batch pipelines, with meshgate measuring any mesh against a spec.
-- **Characters:** retarget (motion onto a rig, with foot-contact locking), springbake (deterministic cloaks and tails) and charbudget (a delivered GLB counted against its budget).
-- **Paper, loops and lessons:** popup (pop-up books from real fold kinematics), loopgate (seams, seeking, alpha edges and flicker) and lessonkit (interactive lessons checked against one tested model).
-- **Film and design:** a frame-exact renderer, a silence-cutting editor, sketchy SVG drawing, a design linter, token extraction, `DESIGN.md` lint and export, frozen parameter presets and measured rooms.
+- **Worlds:** worldkit (rooms, openings, props and walks, measured back from the geometry), terrainkit (elevation grids to metric tiles and printable solids) and treeforge (seeded trees inside a triangle budget).
+- **Shaders:** shaderkit, which indexes, assembles, checks and renders the 327 included [GLSL Studies](library/glsl-studies/README.md) and works out which license notices travel with each file.
+- **Film and design:** filmgate (what a finished film must prove), a frame-exact renderer, a silence-cutting editor, sketchy SVG drawing, a design linter, token extraction, `DESIGN.md` lint and export, frozen parameter presets and measured rooms.
 - **Proof and planning:** runtimegate (build, asset and runtime gates bound to hashed evidence), workledger for the [strategy layer](docs/strategy/README.md), oraclegate (a utility against an answer key locked by hash), a project graph, a decision log and a spec-to-tasks flow.
 
 Each tool has a test that builds its own fixtures; `python kit/run-tests.py` runs them all.
@@ -42,9 +36,9 @@ against QUALITY_GATES.md, refine, and deliver sources, commands, versions and ev
 Say "tested" only for what you ran. Never send private data to a service I did not approve.
 ```
 
-## Where the 133 came from
+## Where the 148 came from
 
-![Collection provenance: 25 from the first two posts, 38 from the 3D, cinema, games and motion posts, 43 from the filmmaking, Blender artistry, code-driven cinema and character-studio posts, 8 from the spatial and Blender collections, 7 from draw to post, 2 research-derived from the Unreal article and 10 supplementary](docs/diagrams/collection-provenance.svg)
+![Collection provenance: 25 from the first two posts, 38 from the 3D, cinema, games and motion posts, 43 from the filmmaking, Blender artistry, code-driven cinema and character-studio posts, 8 from the spatial and Blender collections, 7 from draw to post, 15 from world building, 2 research-derived from the Unreal article, 1 added directly and 9 supplementary](docs/diagrams/collection-provenance.svg)
 
 | Group | Count | Attribution |
 | --- | --- | --- |
@@ -54,13 +48,16 @@ Say "tested" only for what you ran. Never send private data to a service I did n
 | J: filmmaking (V8) · K: Blender technical artistry (V9) | 12 + 13 | User-supplied transcripts |
 | L: code-driven cinema · M: character studio (V10) | 8 (Video Shotcraft promoted) + 10 | User-supplied transcripts |
 | N: draw to post (V13) | 7 | User-supplied transcript |
-| **Collection-associated** | **121** | |
+| Q: world building (V16) | 15 (TRELLIS.2 promoted) | User-supplied transcript; the post URL is not established |
+| **Collection-associated** | **136** | |
 | O: interactive learning (V14) | 0 new | An article about Anatomy, read through a mirror |
 | P: Unreal runtime (V15) | 2 | Research-derived: Unreal Engine (gated) and CraftBench-UE |
-| Supplementary | 10 | Not from any post |
-| **Standard registry** | **133** | 131 verified, 1 redirected, 1 gated |
+| R: directing article (V16.1) | 0 new | Read through a mirror; seven of its links were already here |
+| Supplementary | 9 | Not from any post |
+| S: added directly | 1 | GLSL Studies, supplied by the user; its sources are included in library/ |
+| **Standard registry** | **148** | 146 verified, 1 redirected, 1 gated |
 
-Every reference keeps the manual's stable number: 1 to 131, 150 and 151. Numbers 132 to 149 belong to the opt-in module in the V15+ edition, and [id-migration.json](registry/id-migration.json) records the seven numbers that changed. [SOURCES.md](SOURCES.md) has the details; [manual corrections](docs/manual-corrections.md) lists where the pinned evidence differs from the manual, and the [pattern crosswalk](docs/pattern-crosswalk.md) maps all 73 of its workflow patterns. [Editable source](docs/diagrams/collection-provenance.mmd)
+Every reference keeps the manual's stable number: 1 to 131 and 150 to 165. Numbers from 901 are references added directly. Numbers 132 to 149 belong to the opt-in module in the V16.3+ edition, and [id-migration.json](registry/id-migration.json) records the seven numbers that changed. [SOURCES.md](SOURCES.md) has the details; [manual corrections](docs/manual-corrections.md) lists where the pinned evidence differs from the manual, and the [pattern crosswalk](docs/pattern-crosswalk.md) maps all 80 of its workflow patterns. [Editable source](docs/diagrams/collection-provenance.mmd)
 
 ## Architecture
 
@@ -114,6 +111,24 @@ The [character studio](docs/character-studio/README.md) runs five roles with sep
 
 [Interactive learning](docs/interactive-learning/README.md) starts every lesson with a tested model and draws everything from it. [kit/lessonkit](kit/lessonkit/README.md) proves the picture agrees with the numbers. [Editable source](docs/diagrams/model-first-learning.mmd)
 
+## Worlds: rooms, towns, terrain
+
+![One scene manifest feeds a room or terrain source, props and vegetation, checks, and then the runtime, the film or the print](docs/diagrams/world-pipeline.svg)
+
+[World building](docs/world-building/README.md) starts from a manifest with units, anchors and stable IDs, picks one [representation](docs/world-building/representations.md) per purpose and keeps [real terrain](docs/world-building/geodata-and-terrain.md) in meters with its source terms attached. [kit/worldkit](kit/worldkit/README.md) builds and walks a room, [kit/terrainkit](kit/terrainkit/README.md) proves tile seams and printable solids, [kit/treeforge](kit/treeforge/README.md) grows trees inside a budget, and the [miniature-world fixture](fixtures/miniature-world/README.md) joins them. [Editable source](docs/diagrams/world-pipeline.mmd)
+
+## Shaders
+
+![A standalone study or a hosted module goes through shaderkit to a live page, a three.js pass, film frames or baked plates](docs/diagrams/shader-routes.svg)
+
+[Procedural shaders](docs/shaders/README.md) covers the one third-party library this catalogue includes whole: [GLSL Studies](library/glsl-studies/README.md) by Gökay Aydoğan (MIT), 327 fragment shaders from woven cloth to glacial terrain, kept byte for byte at a pinned commit. [kit/shaderkit](kit/shaderkit/README.md) is our harness for it. [Editable source](docs/diagrams/shader-routes.mmd)
+
+## Directing: proving a film is finished
+
+![Story and shot contract, one event clock, stills, a draft measured for motion, size, sound and seams, then playback; every failure returns to the smallest fix](docs/diagrams/directing-loop.svg)
+
+[Directing](docs/directing/README.md) turns a brief into a shot contract with numbers, writes [one clock](docs/directing/timebase-and-sound.md) before anything moves, and lists the [evidence](docs/directing/evidence.md) a finished film must carry. [kit/filmgate](kit/filmgate/README.md) measures it from the real file: frozen subjects that a moving camera hides, subject size, held frames, loop seams, loudness after encoding and sync. [Editable source](docs/diagrams/directing-loop.mmd)
+
 ## Runtime proof
 
 ![Frozen cases, then a build gate, an asset gate and a runtime gate on one hashed build; every failure returns to the smallest repair](docs/diagrams/runtime-gates.svg)
@@ -147,21 +162,26 @@ Most catalogue claims come from reading pinned documentation. These were run, an
 | [designmd](kit/designmd/README.md), [tunepanel](kit/tunepanel/README.md), [roomkit](kit/roomkit/README.md): the V11 kit tools | 65, 51 and 49 checks pass; designmd was also cross-checked against the official DESIGN.md CLI 0.4.0, which missed circular references and motion problems |
 | [meshgate](kit/meshgate/README.md): the V12 kit tool, on 21 fixture runs and a real Blender 5.2.2 runtime | 78 checks pass. On the same 15 fixtures the V12 starter caught 1 of 6 defects and wrongly failed 3 clean files; meshgate caught 6 of 6 and failed none |
 | [Workflow 21 example](docs/workflows/measured-blender-part.md#what-the-example-measured): a 20 mm beveled cube with a 6 mm hole, built headless and measured evaluated and exported | Every gate passes; minimum wall 6.11 mm where the bevel thins the lip; target import not run |
-| [Character studio](fixtures/character-studio/README.md): an original armored character built by five scripted roles, three actions, sockets, effects, a playable scene and a film | 51 of 51 checks pass |
+| [Character studio](fixtures/character-studio/README.md): an original armored character built by five scripted roles, three actions, sockets, effects, a playable scene and a film | 54 of 54 checks pass |
 | [Runtime door](fixtures/runtime-door/README.md): one contract of 127 assertions against three.js, Unreal 5.7.3 C++ and Unreal Blueprint | All three pass with no spread over three runs; eight planted defects fail exactly as predicted before the lock |
 | [retarget](kit/retarget/README.md): motion onto two rigs, closed-form checks, contact locking | 72/72. Worst foot slide on the small character falls from 43.9 mm to 0 |
 | [charbudget](kit/charbudget/README.md), [springbake](kit/springbake/README.md), [atlaspack](kit/atlaspack/README.md) | 97/97, 42/42 and 47/47. Atlasing cut materials from 7 to 4 but raised texture memory |
 | [popup](kit/popup/README.md): pop-up book kinematics, film, GLB and cut pattern | 38/38. Agrees with an independent solver to 5.5e-12 mm |
-| [loopgate](kit/loopgate/README.md): loops, seeking, alpha and flicker | 77/77. No clean case flagged, including a hard cut and a fast loop |
+| [loopgate](kit/loopgate/README.md): loops, seeking, alpha and flicker | 92/92. No clean case flagged, including a hard cut and a fast loop; from V16 it also catches a loop that ticks backward |
 | [lessonkit](kit/lessonkit/README.md): two lessons checked in a browser, and the V14 package's page | 61/61 |
 | [runtimegate](kit/runtimegate/README.md) against the V15 starter | 133/133. Of 64 planted tricks the starter catches 22, runtimegate all 64 |
-| [Contracts](scripts/check-contracts.py): 10 schemas with examples and running fixtures | 33 of 33 planted defects rejected |
+| [Miniature world](fixtures/miniature-world/README.md): one manifest as a furnished room on a hill, a small game and a twelve second film | 50 of 50 checks pass; human playback pending |
+| [World tools](fixtures/world-tools/README.md): EZ-Tree, model-viewer and both KayKit packs in a browser | 67 of 67 gates and 17 of 17 planted controls pass; 49 upstream limits recorded |
+| [worldkit](kit/worldkit/README.md), [terrainkit](kit/terrainkit/README.md), [treeforge](kit/treeforge/README.md) | 53/53, 78/78 and 88/88. 145 planted world defects caught, 30 clean controls not flagged |
+| [filmgate](kit/filmgate/README.md): films measured against a director contract | 151/151. 90 planted defects caught, 20 clean films not flagged; it failed all three of our own films; the findings are listed in its README |
+| [Director contract](scripts/check-director-contract.py): shape, rules between fields, evidence hashes | 6 clean contracts accepted, 81 of 81 planted defects rejected for the predicted reason |
+| [Contracts](scripts/check-contracts.py): 12 schemas with examples and running fixtures | 41 of 41 planted defects rejected, besides the director contract's 81 |
 
-21 of the 133 references have a passing smoke test. No upstream image-to-3D, rigging, motion, audio, texturing or splatting model was run, and no weights were downloaded; their requirements are in [HARDWARE.md](HARDWARE.md). Godot, Bevy, Jolt, Nakama, the desktop editors, the Blender add-ons and the film skills were not run. Unreal was run headless for the door only. The kit's own versions of the steps were run and tested: see [kit/](kit/README.md).
+26 of the 148 references have a passing smoke test. No upstream image-to-3D, rigging, motion, audio, texturing or splatting model was run, and no weights were downloaded; their requirements are in [HARDWARE.md](HARDWARE.md). Godot, Bevy, Jolt, Nakama, the desktop editors, the Blender add-ons and the film skills were not run. Unreal was run headless for the door only. The kit's own versions of the steps were run and tested: see [kit/](kit/README.md).
 
 ## Capabilities and alternatives
 
-![Capability matrix: 133 references against 46 capabilities](docs/diagrams/capability-matrix.svg)
+![Capability matrix: 148 references against 51 capabilities](docs/diagrams/capability-matrix.svg)
 
 [Editable source](docs/diagrams/capability-matrix.mmd), generated from the registry.
 
@@ -173,14 +193,17 @@ Most catalogue claims come from reading pinned documentation. These were run, an
 
 | You need | Open |
 | --- | --- |
-| A guide for one tool | [REPOSITORIES.md](REPOSITORIES.md): 133 numbered guides with pinned evidence, hardware, licenses, craft notes and smoke-test status |
-| A workflow | [WORKFLOWS.md](WORKFLOWS.md): 39, from a marketing site to a measured Blender part, a five-role character, a pop-up world, a lesson with a tested model and a proven gameplay feature |
+| A guide for one tool | [REPOSITORIES.md](REPOSITORIES.md): 148 numbered guides with pinned evidence, hardware, licenses, craft notes and smoke-test status |
+| A workflow | [WORKFLOWS.md](WORKFLOWS.md): 47, from a marketing site to a measured Blender part, a five-role character, a pop-up world, a lesson with a tested model and a proven gameplay feature |
 | Games, motion, film | [Game development](docs/game-development/README.md), [expressive motion](docs/expressive-motion/README.md), [cinematic pipeline](docs/cinematic-pipeline/README.md) |
 | Boards, measured rooms, design contracts, tuning | [Visual direction and spatial production](docs/visual-spatial/README.md) |
 | Blender scripts and meshes you can prove | [Verifiable Blender engineering](docs/verifiable-blender/README.md): pinned runtime, measured gates, asset profiles, bridge security |
 | Characters, performance, artistry | [Character performance](docs/character-performance/README.md), [technical artistry](docs/blender-technical-artistry/README.md), [character studio](docs/character-studio/README.md) |
 | Illustration, paper, lessons | [Illustration and paper](docs/illustration-paper/README.md), [interactive learning](docs/interactive-learning/README.md) |
+| Rooms, towns, terrain and captured places | [World building](docs/world-building/README.md), [kit/worldkit](kit/worldkit/README.md) and [kit/terrainkit](kit/terrainkit/README.md) |
+| A picture or material drawn in a shader | [Procedural shaders](docs/shaders/README.md), [kit/shaderkit](kit/shaderkit/README.md) and the included [library](library/README.md) |
 | Films made in code | [Code-driven cinema](docs/code-driven-cinema/README.md) and the [cinematic pipeline](docs/cinematic-pipeline/README.md) |
+| Directing a film and proving it is finished | [Directing](docs/directing/README.md) and [kit/filmgate](kit/filmgate/README.md) |
 | Proof that something behaves | [Runtime verification](docs/runtime-verification/README.md) and [kit/runtimegate](kit/runtimegate/README.md) |
 | Checking a utility against an answer key | [Workflow 38](docs/workflows/spec-oracle-conformance.md) and [kit/oraclegate](kit/oraclegate/README.md) |
 | Authorized analysis of software you own (opt-in) | The [optional software-analysis module](docs/optional/software-analysis/README.md) and [workflow 39](docs/workflows/owned-build-diagnostics.md) |
@@ -203,11 +226,13 @@ ComfyUI-3D-Pack's installer pulls unhashed prebuilt wheels and can replace PyTor
 
 ## Known limitations
 
-- Source A and B attribution is provisional, because the posts were recovered from mirrors. Sources D to G and J to N come from transcripts without post URLs.
-- The articles behind sources H, O and P were read through mirrors, not the X pages themselves. Its benchmark and cost figures are author-reported and were not reproduced. The strategy practices are not attributed to it.
+- Source A and B attribution is provisional, because the posts were recovered from mirrors. Sources D to G, J to N and Q come from transcripts without post URLs.
+- The articles behind sources H, O, P and R were read through mirrors, not the X pages themselves. Source H's benchmark and cost figures are author-reported and were not reproduced. The strategy practices are not attributed to it.
 - Physics repeatability was measured on one machine only; nothing here claims cross-platform determinism.
 - The 18 opt-in software-analysis references (source I) come from a user-supplied transcript; the X post was not readable. None was installed or run, by policy, and the post's claims of universal app reconstruction are not repeated.
 - The character fixture, the lessons and the paper world are original examples made here. Nobody outside this work has judged them, and no learner has tested a lesson.
+- Nobody has watched or listened to the new films. Their measured checks pass; human playback is pending, and the contracts say so.
+- Of the fourteen V16 references, only EZ-Tree, model-viewer and the KayKit packs were run. All terrain data is synthetic.
 - Unreal was run in the editor only (5.7.3, headless). Nothing was cooked or packaged, and 5.8 and 5.9 facts come from Epic's documentation.
 - Hardware figures are what upstream documents; they were not measured here.
 - Hosted services and gated models were not exercised.
@@ -219,13 +244,14 @@ ComfyUI-3D-Pack's installer pulls unhashed prebuilt wheels and can replace PyTor
 ```sh
 python scripts/validate-registry.py        # schema, counts, URL lists, mirrored links, guides current
 python scripts/validate-documentation.py   # required files, links, diagrams, workflows, secrets, private paths
-python scripts/check-contracts.py                 # 10 contract schemas against examples, fixtures and planted defects
-python scripts/build-guides.py             # regenerate 133 guides, the index and the URL lists from the registry
+python scripts/check-contracts.py                 # 12 contract schemas against examples, fixtures and planted defects
+python scripts/build-guides.py             # regenerate 148 guides, the index and the URL lists from the registry
 python scripts/render-diagrams.py          # regenerate SVGs from .mmd sources
 python scripts/render-matrix.py            # regenerate the capability matrix from the registry
 python scripts/check-repositories.py       # upstream URL, branch and archive drift (GITHUB_TOKEN optional)
-python kit/run-tests.py                    # the kit's 28 tool tests
+python kit/run-tests.py                    # the kit's 33 tool tests
 (cd fixtures/game-dev && npm ci --ignore-scripts --legacy-peer-deps && node run.mjs)
 (cd fixtures/expressive-motion && node run.mjs)
+(cd fixtures/world-tools && node run.mjs)            # needs network for the pinned CDN builds
 (cd fixtures/runtime-door && python run.py --skip-unreal)   # add --work <folder> for the Unreal part
 ```

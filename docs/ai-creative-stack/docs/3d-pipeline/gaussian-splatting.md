@@ -85,4 +85,8 @@ Converting splats to a mesh is possible but lossy. [ComfyUI-3D-Pack](../reposito
 
 The converted mesh re-enters the mesh pipeline at the start: [asset validation](asset-validation.md), [retopology](retopology.md), then [UVs and materials](uv-and-materials.md). Keep the splat as its own stage; never overwrite it with the conversion.
 
+## Editing and placing a splat
+
+[SuperSplat](../repositories/supersplat.md) crops, cleans and exports splats (PLY, SPLAT, SOG, SPZ or an HTML viewer) in a WebGPU browser. It does not make a mesh. [Workflow 44](../workflows/captured-environment.md) decides what a capture becomes inside a world, and keeps its collider a separate mesh.
+
 [Editable diagram](../diagrams/mesh-vs-gaussian.mmd)

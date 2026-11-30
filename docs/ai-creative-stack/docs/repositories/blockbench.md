@@ -2,7 +2,7 @@
 
 Use for building low-poly 3D models with pixel art textures and animations, then exporting them as glTF/GLB, FBX, OBJ, Collada or STL, or as Minecraft Java and Bedrock formats.
 
-> #51 · Game development · Source E (games) · smoke test: **not run**
+> #51 · Game development · Source E (games), also listed in Source Q (world building, V16) · smoke test: **not run**
 
 ## Evidence and maintenance
 
@@ -57,7 +57,7 @@ End users download the app from blockbench.net.
 | Primary | 3D authoring, Texturing |
 | Supporting | Animation, Pixel art, Rigging |
 
-Skip when you need high-poly sculpting, retopology or photoreal materials; Blockbench targets low-poly models with pixel art textures. Consider [blender-mcp](blender-mcp.md), [blender-skills](blender-skills.md). Complementary tools include [three-js](three-js.md), [react-three-fiber](react-three-fiber.md), [godot](godot.md), [babylonjs](babylonjs.md), [pixelorama](pixelorama.md), [godot-mcp](godot-mcp.md), [bevy](bevy.md).
+Skip when you need high-poly sculpting, retopology or photoreal materials; Blockbench targets low-poly models with pixel art textures. Consider [blender-mcp](blender-mcp.md), [blender-skills](blender-skills.md), [goxel](goxel.md). Complementary tools include [three-js](three-js.md), [react-three-fiber](react-three-fiber.md), [godot](godot.md), [babylonjs](babylonjs.md), [pixelorama](pixelorama.md), [godot-mcp](godot-mcp.md), [bevy](bevy.md).
 
 ## Craft notes
 

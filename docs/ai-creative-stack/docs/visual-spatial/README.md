@@ -51,3 +51,7 @@ These are this catalogue's proposals, not upstream formats. Use stable IDs and v
 - Freeze parameters before final renders, then render the same frame twice and confirm the images are identical.
 - Use Anatomy for explaining mechanisms, and never let a figure redefine how the real thing behaves.
 - Choose one film director and one compositor. Do not run cinetic, Huashu Motion and Video Shotcraft on the same film.
+
+## Beyond one measured room
+
+This page covers a room that already exists, checked against photographs. A world with several rooms, ground, props and paths has its own manifest and checks: see [world building](../world-building/README.md) and workflows [40](../workflows/furnished-room.md) to [45](../workflows/miniature-film-showcase.md).

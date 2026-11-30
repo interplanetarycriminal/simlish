@@ -3,6 +3,7 @@
 //
 //   node popup.mjs check  <spec.json> [--json report.json] [--step 1] [--clear-from 30] [--poses poses.json]
 //   node popup.mjs poses  <spec.json> --angles 0,45,90,180 [--out poses.json]
+//   node popup.mjs poses  <spec.json> --times 0,4.5,6.5 [--out poses.json]     at film times, with the hand-pulled tabs
 //   node popup.mjs html   <spec.json> [--out scene.html]       seekable Three.js scene (window.seek, window.duration)
 //   node popup.mjs glb    <spec.json> [--out scene.glb]        fold baked as rigid node animation (needs Chrome for textures)
 //   node popup.mjs svg    <spec.json> [--out pattern.svg]      printable cut-and-fold pattern, not verified for fabrication
@@ -16,9 +17,9 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { compile, solve, solveAnchored, at, SpecError, LockError } from './core.mjs';
+import { compile, solve, solveAnchored, moveTabs, at, SpecError, LockError } from './core.mjs';
 import { check } from './check.mjs';
-import { filmOf } from './stage.mjs';
+import { filmOf, stageAt } from './stage.mjs';
 import { buildHtml, THREE_URL } from './bundle.mjs';
 import { buildGlb, buildPattern, packAtlas } from './export.mjs';
 import { findChrome, serve, launch, evaluate, open, screenshot } from '../../fixtures/lib/cdp.mjs';
@@ -51,12 +52,13 @@ export function report(r) {
   return { PASS: 0, FAIL: 1, UNKNOWN: 2 }[r.verdict];
 }
 
-/** Poses for other tools: outline points of every panel in the book frame, per angle. */
-export function poses(K, angles, anchored = false) {
+/** Poses for other tools: outline points of every panel in the book frame, per angle, or per film time with the tabs where the film has them. */
+export function poses(K, angles, anchored = false, times = null) {
   const rec = { tool: 'popup', units: 'mm', anchored, angles: [] };
-  for (const deg of angles) {
-    const s = anchored ? solveAnchored(K, deg) : solve(K, deg);
-    rec.angles.push({ deg, panels: Object.fromEntries(Object.values(K.panels).map((P) => [P.id, P.outline.map((p) => at(s.frames[P.id], p[0], p[1]))])), hinges: s.hinges.map((h) => ({ id: h.id, kind: h.kind, panels: h.panels, angle: h.angle })), creases: Object.fromEntries(Object.entries(s.creases).map(([k, c]) => [k, { O: c.O, d: c.d, theta: c.theta }])), straps: s.straps.map((q) => ({ id: q.id, chord: q.chord, slide: q.slide, turn: q.turn, anchor: q.anchor, slot: q.slot, pin: q.pin })) });
+  for (const st of times ? times.map((t) => stageAt(K.spec, t)) : angles.map((deg) => ({ deg }))) {
+    const deg = st.deg, s = anchored ? solveAnchored(K, deg) : solve(K, deg);
+    if (times) moveTabs(K, s.frames, st.tabs);
+    rec.angles.push({ ...(times ? { t: st.t } : {}), deg, panels: Object.fromEntries(Object.values(K.panels).map((P) => [P.id, P.outline.map((p) => at(s.frames[P.id], p[0], p[1]))])), hinges: s.hinges.map((h) => ({ id: h.id, kind: h.kind, panels: h.panels, angle: h.angle })), creases: Object.fromEntries(Object.entries(s.creases).map(([k, c]) => [k, { O: c.O, d: c.d, theta: c.theta }])), straps: s.straps.map((q) => ({ id: q.id, chord: q.chord, slide: q.slide, turn: q.turn, anchor: q.anchor, slot: q.slot, pin: q.pin })) });
   }
   rec.outlines = Object.fromEntries(Object.values(K.panels).map((P) => [P.id, P.outline]));
   return rec;
@@ -131,7 +133,7 @@ async function paintAtlas(K, artFile, layout, quality = 0.82) {
 
 async function main() {
   const o = args(process.argv.slice(2)), [cmd, file] = o._;
-  if (!cmd || o.help) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 15).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return cmd ? 0 : 3; }
+  if (!cmd || o.help) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 16).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return cmd ? 0 : 3; }
   if (cmd === 'make') {
     if (!file || !existsSync(file)) throw new InputError(`scene module not found: ${file}`);
     const m = await import(pathToFileURL(resolve(file)).href), spec = m.buildSpec();
@@ -152,8 +154,9 @@ async function main() {
   }
   if (cmd === 'poses') {
     const angles = String(o.angles || `0,${K.spec.open / 2},${K.spec.open}`).split(',').map(Number);
-    const rec = poses(K, angles, !!o.anchored), p = outPath(o, `${name}.poses.json`);
-    writeFileSync(p, JSON.stringify(rec) + '\n'); console.log(`${angles.length} angles, ${Object.keys(rec.outlines).length} panels`); return 0;
+    const times = o.times ? String(o.times).split(',').map(Number) : null;
+    const rec = poses(K, angles, !!o.anchored, times), p = outPath(o, `${name}.poses.json`);
+    writeFileSync(p, JSON.stringify(rec) + '\n'); console.log(`${rec.angles.length} ${times ? 'times' : 'angles'}, ${Object.keys(rec.outlines).length} panels`); return 0;
   }
   if (cmd === 'html') { const p = outPath(o, `${name}.html`); writeFileSync(p, buildHtml(raw, artFile)); console.log(`wrote ${name} scene (${THREE_URL.split('/').slice(-3)[0]})`); return 0; }
   if (cmd === 'svg') {

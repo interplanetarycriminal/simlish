@@ -265,7 +265,11 @@ export function compile(raw) {
       if (!m.panel) throw new SpecError(`${m.id}: arm needs panel`);
       num(m.layer ?? 1, `${m.id}.layer`);
       if (!isPoly(m.outline)) throw new SpecError(`${m.id}: arm needs an outline`);
-      addPanel(`${m.id}.arm`, { kind: 'arm', outline: m.outline, holes: m.holes || [], rides: m.panel, layer: m.layer ?? 1, art: m.art || `${m.id}.arm`, mech: m.id });
+      if (m.tab !== undefined) { // a hand-pulled tab: the arm hangs on a pin that slides and turns in the plane of its panel
+        if (!m.tab || !Array.isArray(m.tab.pin) || m.tab.pin.length !== 2 || !m.tab.pin.every(Number.isFinite)) throw new SpecError(`${m.id}.tab.pin must be [x, y]`);
+        m.tab.from = num(m.tab.from ?? 170, `${m.id}.tab.from`, 0, 180);
+      }
+      addPanel(`${m.id}.arm`, { kind: 'arm', outline: m.outline, holes: m.holes || [], rides: m.panel, layer: m.layer ?? 1, art: m.art || `${m.id}.arm`, mech: m.id, tab: m.tab });
       pieces.push({ id: m.id, mech: m.id, chain: [{ panel: `${m.id}.arm`, kind: 'flat' }], mirror: false });
     } else if (m.type === 'rotor') {
       m.carrier = m.carrier ?? 'B'; if (!['A', 'B'].includes(m.carrier)) throw new SpecError(`${m.id}.carrier must be A or B`);
@@ -286,7 +290,22 @@ export function compile(raw) {
     if (!host || host.kind === 'arm') throw new SpecError(`${p.id}: no foldable panel called ${p.rides}`);
     p.front = host.front; p.body = p.rides; p.lift = p.layer * spec.paper.thickness * 1.02 * host.front;
   }
+  for (const id of Object.keys((spec.film && spec.film.tabs) || {})) if (!panels[`${id}.arm`] || !panels[`${id}.arm`].tab) throw new SpecError(`film.tabs names ${id}, which is not an arm with a tab`);
   return { spec, mechs, panels, pieces };
+}
+
+/**
+ * Pull the tabs: move each named arm in the plane of its own panel. `tabs` is { id: { dx, dy, deg } }, with the pin
+ * moved by (dx, dy) mm and the sheet turned about it. Changes `frames` in place; the sheet stays rigid and in its layer.
+ */
+export function moveTabs(K, frames, tabs) {
+  for (const [id, q] of Object.entries(tabs || {})) {
+    if (!q.dx && !q.dy && !q.deg) continue;
+    const P = K.panels[`${id}.arm`], f = frames[P.id], a = q.deg * DEG, c = Math.cos(a), s = Math.sin(a), [px, py] = P.tab.pin;
+    const x = f.x.map((v, i) => v * c + f.y[i] * s), y = f.y.map((v, i) => v * c - f.x[i] * s);
+    frames[P.id] = { ...f, x, y, o: f.o.map((v, i) => v + f.x[i] * (px + q.dx) + f.y[i] * (py + q.dy) - x[i] * px - y[i] * py) };
+  }
+  return frames;
 }
 
 /** Solve every panel frame at opening angle `deg`. Frames map local (x, y, z) to o + x X + y Y + z Z. */

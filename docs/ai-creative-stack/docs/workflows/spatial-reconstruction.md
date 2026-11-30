@@ -68,4 +68,8 @@ Apply the [quality gates](../../QUALITY_GATES.md): **Gaussian reconstruction** (
 
 Rights and consent record, capture log with removals, COLMAP sparse model, training command and config, approved Gaussian PLY, held-out renders and metrics, viewer evidence on the target device, and, if made, the converted mesh with its loss record and validator report.
 
+## Where this goes next
+
+A capture used inside a larger world follows [workflow 44, captured environment](captured-environment.md): rights first, scale against a known length, a separate collision proxy. [SuperSplat](../repositories/supersplat.md) edits the splat.
+
 [Editable diagram](../diagrams/spatial-reconstruction.mmd)

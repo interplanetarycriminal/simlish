@@ -1,0 +1,395 @@
+{
+ "pass": true,
+ "checks": [
+  {
+   "name": "ECEF at the equator and poles",
+   "pass": true,
+   "detail": "max 7.8e-10 m"
+  },
+  {
+   "name": "h = 0 lies on the ellipsoid and h runs along its gradient",
+   "pass": true,
+   "detail": "1.8e-09 m"
+  },
+  {
+   "name": "ECEF to geodetic inverts 4,000 random points",
+   "pass": true,
+   "detail": "2.1e-14 deg, 3.4e-09 m"
+  },
+  {
+   "name": "ENU axes match finite differences of the surface",
+   "pass": true,
+   "detail": "2.1e-10"
+  },
+  {
+   "name": "ENU is right-handed and orthonormal",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "curvature drop at 20 km",
+   "pass": true,
+   "detail": "31.41 m against 31.41 m"
+  },
+  {
+   "name": "UTM northing on the central meridian is the meridian arc",
+   "pass": true,
+   "detail": "3.7e-09 m against Gauss-Legendre"
+  },
+  {
+   "name": "UTM forward against complex numeric integration",
+   "pass": true,
+   "detail": "3.5e-08 m at 8 points"
+  },
+  {
+   "name": "control: a series cut after two terms is noticed",
+   "pass": true,
+   "detail": "7.8e-03 m"
+  },
+  {
+   "name": "UTM inverse returns 3,000 points",
+   "pass": true,
+   "detail": "4.3e-14 deg"
+  },
+  {
+   "name": "UTM scale and convergence match finite differences",
+   "pass": true,
+   "detail": "scale 1.6e-09, convergence 6.1e-09 deg"
+  },
+  {
+   "name": "UTM zones with the Norway and Svalbard rules",
+   "pass": true,
+   "detail": "[32, 32, 33, 56, 1, 1, 60]"
+  },
+  {
+   "name": "southern false northing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "GeoTIFF samples survive every layout",
+   "pass": true,
+   "detail": "10 layouts"
+  },
+  {
+   "name": "pixel-is-area puts the first post half a pixel in",
+   "pass": true,
+   "detail": "(500015.0, 5199985.0)"
+  },
+  {
+   "name": "pixel-is-point does not",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a Pillow-written geographic GeoTIFF reads the same, nodata becomes a hole",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "ESRI ASCII corner registration and nodata",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "ESRI ASCII center registration",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "short grid, truncated TIFF, LZW and a TIFF without placement are refused",
+   "pass": true,
+   "detail": "{'bad.asc': 'bad.asc promises 3 x 2 = 6 samples and has 5', 'cut.tif': 'cut.tif is truncated', 'lzw.tif': 'lzw.tif: compression 5 is not supported (only none and deflate)', 'plain.tif': 'plain.tif is a plain TIFF without GeoTIFF placement tags'}"
+  },
+  {
+   "name": "npy and CSV need spacing and row order, then agree",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "degrees declared as UTM meters are refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "an ASCII grid with no CRS is unknown, and said to look like degrees",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "that grid declared local meters is refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a metric grid declared geographic is refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "control: a small local metric grid is accepted as local",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a grid without a vertical unit is refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a grid without a vertical datum is refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "geographic posts land where an independent solve says",
+   "pass": true,
+   "detail": "worst height difference 0.0281 m over 60 posts (bilinear error of a 90 m grid included)"
+  },
+  {
+   "name": "extent is meters, narrower east-west than north-south",
+   "pass": true,
+   "detail": "[np.float64(-3796.2), np.float64(-5558.0), np.float64(3763.8), np.float64(5542.0)]"
+  },
+  {
+   "name": "origin, datums, source extent and spacing are kept",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "ENU and UTM frames give the same ground at the same place",
+   "pass": true,
+   "detail": "11.50 and 11.51 m; grid distance is ENU distance x scale / (1 + h/R) within 1e-5; 30.4 m apart in grid coordinates"
+  },
+  {
+   "name": "feet become meters",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "curvature is included only when asked for",
+   "pass": true,
+   "detail": "corner drop 3.552 m, sphere estimate 3.556 m"
+  },
+  {
+   "name": "slope of a plane, borders included",
+   "pass": true,
+   "detail": "19.8270 deg"
+  },
+  {
+   "name": "hillshade is the cosine to the sun",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a west sun lights the west side",
+   "pass": true,
+   "detail": "1.00 and 0.00"
+  },
+  {
+   "name": "resampling keeps a plane exactly",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "heights on the triangles are exact for a plane",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "nodata policy fail refuses",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "policy hole leaves holes, not spikes",
+   "pass": true,
+   "detail": "2004 triangles; one post takes 6, a 3 x 4 block takes 38"
+  },
+  {
+   "name": "policy fill interpolates and records what it invented",
+   "pass": true,
+   "detail": "{'filled_posts': 13, 'farthest_source_m': 4.0, 'method': 'linear'}"
+  },
+  {
+   "name": "fill without a method is refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a hole is not smeared by sampling",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "same seed, same bytes, another process too; another seed differs",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "tiles generated apart meet exactly",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "vertical exaggeration multiplies and travels in the sidecar",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a heightfield that no longer matches its hash is refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "tiles share their edge posts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "control: equal LOD has no crack",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "crack between LOD 1 and 2 is measured",
+   "pass": true,
+   "detail": "0.7339 m, 16 T-junctions"
+  },
+  {
+   "name": "stitched edge, LOD 1 to 2",
+   "pass": true,
+   "detail": "gap 0.0 m, smallest plan triangle 0.500 m2, total plan area 1024.000000 m2"
+  },
+  {
+   "name": "crack between LOD 1 and 4 is measured",
+   "pass": true,
+   "detail": "2.3679 m, 24 T-junctions"
+  },
+  {
+   "name": "stitched edge, LOD 1 to 4",
+   "pass": true,
+   "detail": "gap 0.0 m, smallest plan triangle 0.500 m2, total plan area 1024.000000 m2"
+  },
+  {
+   "name": "a deep skirt hides the crack, a shallow one does not",
+   "pass": true,
+   "detail": "open 0.0 and 2.3579 m"
+  },
+  {
+   "name": "a 2 cm seam step is measured",
+   "pass": true,
+   "detail": "0.0200 m at -22.0"
+  },
+  {
+   "name": "LOD error is the largest vertical distance",
+   "pass": true,
+   "detail": "5.592 m"
+  },
+  {
+   "name": "tiles command: none fails, stitch and skirt pass",
+   "pass": true,
+   "detail": "[1, 0, 0]"
+  },
+  {
+   "name": "tilted plane prints at the right size and volume",
+   "pass": true,
+   "detail": "[120.0, 80.0, 59.0] mm, 297600.0 mm3, closed form 297600.0"
+  },
+  {
+   "name": "its check passes",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "the sidecar carries units, scale, both exaggerations, georeference and rights",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a hill on a 60 mm bed: 2 x 2 tiles, slots, every check passes",
+   "pass": true,
+   "detail": "32 checks, []"
+  },
+  {
+   "name": "the joining key fits both slots with its clearance",
+   "pass": true,
+   "detail": "[9.6, 7.1, 1.8]"
+  },
+  {
+   "name": "a flat block is 4 mm thick, 2 mm at the slots, and each slot removes its own volume",
+   "pass": true,
+   "detail": "thickness [2.0], removed [150.0, 150.0, 150.0, 150.0] mm3 (two slots of 7.5 x 5.0 x 2.0 mm)"
+  },
+  {
+   "name": "defect: missing triangle",
+   "pass": true,
+   "detail": "['hills_c0_r0.stl: watertight (trimesh)', 'hills_c0_r0.stl: volume', 'hills_c0_r0.stl: meshgate']"
+  },
+  {
+   "name": "defect: flipped triangle",
+   "pass": true,
+   "detail": "['hills_c0_r0.stl: watertight (trimesh)', 'hills_c0_r0.stl: meshgate']"
+  },
+  {
+   "name": "defect: no sidecar",
+   "pass": true,
+   "detail": "['hills_c0_r0.stl: sidecar']"
+  },
+  {
+   "name": "defect: sidecar with the wrong unit",
+   "pass": true,
+   "detail": "['hills_c0_r0.stl: sidecar']"
+  },
+  {
+   "name": "defect: edited file, old hash",
+   "pass": true,
+   "detail": "['hills_c0_r0.stl: sidecar']"
+  },
+  {
+   "name": "defect: joint face 0.3 mm off",
+   "pass": true,
+   "detail": "['joint c0r0-c1r0']"
+  },
+  {
+   "name": "defect: top pushed through the base",
+   "pass": true,
+   "detail": "['hills_c0_r0.stl: size', 'hills_c0_r0.stl: volume', 'hills_c0_r0.stl: thickness']"
+  },
+  {
+   "name": "defect: shifted joint wall",
+   "pass": true,
+   "detail": "['hills_c0_r0.stl: size', 'hills_c0_r0.stl: volume', 'hills_c0_r0.stl: thickness']"
+  },
+  {
+   "name": "defect: missing tile file",
+   "pass": true,
+   "detail": "['hills_c1_r1.stl: file']"
+  },
+  {
+   "name": "a base under the minimum is refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a slot that leaves too little is refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "nodata in a solid is refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "a cell larger than the bed is refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "exit codes",
+   "pass": true,
+   "detail": "{'unknown CRS': 2, 'wrong CRS': 3, 'missing file': 3, 'bad flag': 3, 'no attribution': 2, 'complete': 0}"
+  }
+ ]
+}

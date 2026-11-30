@@ -83,3 +83,7 @@ Producer, consumer, file and version consumed, format and exporter settings, up 
 - **Effects are not in a Blender GLB.** They are runtime particles, or assets for a runtime such as [Effekseer](../repositories/effekseer.md), whose own editor can write a vendor extension that only its loaders read.
 
 The contract and its tested example are in the [character studio guide](../character-studio/export-and-effects.md) and [fixture](../../fixtures/character-studio/README.md). Count what you deliver with [kit/charbudget](../../kit/charbudget/README.md).
+
+## Terrain and worlds
+
+Terrain keeps its coordinate system, datums, origin, cell size and nodata policy in a sidecar; the scene holds local meters. East, north, up becomes (x, y, z) = (east, up, -north) in a Y-up runtime. STL carries no unit and no coordinate system, so a print needs its scale and exaggeration written beside it. See [geodata and terrain](../world-building/geodata-and-terrain.md).

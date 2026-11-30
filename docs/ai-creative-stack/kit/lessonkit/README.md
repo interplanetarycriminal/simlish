@@ -32,7 +32,7 @@ Both use one visual rule. Red ink is what you turn or change, blue ink is what f
 | `checks.mjs` | The lesson's own independent checks of the model and of the drawn page. Without it the model is UNKNOWN |
 | `index.html` | Loads the player |
 
-A **stage** has a caption, a rate (model seconds per story second), layers to show, inputs to set, an optional camera move and an optional prediction. Its beat is a settled moment. Its transition runs in the 1.2 s before the beat, and the caption changes first. What the learner does is an event at a story time, so any moment can be replayed and a seek never depends on history. Until the question is answered or skipped, the answer is masked in the readouts, the words, the labels and the drawing, and the inputs are locked. Play, the slider, the stage list and Next stop there too. The right option is the one the model computes.
+A **stage** has a caption, optionally a shorter `film_caption` (and its prediction a `film_reveal`) for the film, which cannot be paused, a rate (model seconds per story second), layers to show, inputs to set, an optional camera move and an optional prediction. Its beat is a settled moment. Its transition runs in the 1.2 s before the beat, and the caption changes first. What the learner does is an event at a story time, so any moment can be replayed and a seek never depends on history. Until the question is answered or skipped, the answer is masked in the readouts, the words, the labels and the drawing, and the inputs are locked. Play, the slider, the stage list and Next stop there too. The right option is the one the model computes.
 
 ## Use
 
@@ -53,7 +53,7 @@ Exit codes: 0 pass, 1 fail, 2 needs review (a check is UNKNOWN), 3 bad input. `s
 
 | Group | Check | How |
 | --- | --- | --- |
-| contract | Schema, ranges, state paths, one correct option per question, no clocks or chance in source, **no typed numbers in captions** | Read from the files |
+| contract | Schema, ranges, state paths, one correct option per question, no clocks or chance in source, **no typed numbers in captions**, film words readable in their time (0.3 s a word plus 0.5 s, title, question and options included) | Read from the files, words counted as the model fills them |
 | model | Expected cases, purity, finite everywhere, invalid inputs refused, declared properties (monotonic, equal, symmetric, conserved, limit, bounds), continuity at 30 fps, the lesson's independent method | Node, seeded |
 | clock | Model time at each story time | Stepped integration of the declared rates against the player's closed form |
 | readouts | Every readout, figure label and number in the description equals the model | 14 random seeks with random inputs plus 8 input corners, set on the page's own controls, parsed from the DOM, within displayed rounding |
@@ -92,7 +92,20 @@ Result on 2026-11-30 (Windows 11, Node 24.14, Chrome 158 headless with software 
 
 The overlap measure has its own control. A gear turned half a degree into its driver measures 0.328 mm of overlap where geometry gives 0.328, and 0.272 the other way, after the backlash is used up.
 
-The kept films in `out/films/` are the 1280x720, 30 fps renders scaled to 960x540 at 24 fps (`ffmpeg -vf scale=960:540:flags=lanczos,fps=24 -crf 34`) to keep the folder under 2 MB. `out/stills/` holds phone and desktop views.
+**Films redone later on 2026-11-30, and what was rerun.** kit/filmgate failed the gears film, so both kept films were rendered again by the page itself at 24 fps and 960x540 (gears 864 frames, straightline 1008), tagged BT.709, with short film captions, a 5% margin and larger, darker readout labels. A film frame is now painted whole, which removes the antialiasing differences between visits. `out/result.json` and the table above are the earlier full run and were **not** rerun.
+
+| Rerun after the change | Result |
+| --- | --- |
+| `validate` on both lessons | gears 28 of 28, straightline 26 of 26, each with the new reading-time check |
+| Planted in the film text: a long caption, a typed number, an unknown path | 3 of 3 caught by the check written for them |
+| `film` on both lessons | 15 of 15 probe frames byte-identical to fresh live seeks and 15 of 15 digests, each. Encoded frames at CRF 20: 31.8 dB (gears) and 32.3 dB (straightline), limit 30. All 4 checks pass on both |
+| Kept film against live seeks, frame count and tags | Both pass: 31.7 dB each, at least 11.2 and 8.8 dB better than 0.7 s later |
+| Every twelfth frame of the kept files against the captured frames, in RGB | At least 30.3 dB (gears) and 31.7 dB (straightline). 4:2:0 color alone limits these pages to about 33 dB |
+| `check lessons/straightline --only layout,predict,names` (its answer labels are shorter) | 34 of 34 pass (with the contract and model checks) |
+
+Not rerun: everything else in `test.mjs`, including the planted page defects and the full browser checks of gears.
+
+The kept films are those captured frames encoded once with framecap's color filter and x264 `veryslow`, `-tune animation`, CRF 26, which keeps `out/` at 4.7 MB. `out/stills/` holds phone and desktop views.
 
 **The V14 package's own gears example**, run unmodified through `adapters/v14-gears.mjs`: 26 pass, 9 fail, 1 unknown, 2 not applicable. The package claimed model tests only, and those claims hold.
 
@@ -112,7 +125,7 @@ The nine failing checks are: text description from state, description changes wi
 
 - **Captions went false during transitions.** Inputs first ramped in the second before a beat, under the old caption. At one film frame the page said 33 teeth push 22 "round twice" while the readout said 9 rpm. The time contract's rule that a beat is settled needs a partner: the caption changes when the transition starts. That bug also led to the rule against typed numbers.
 - **A masked readout is not enough.** The one-second arrow would show the hidden speed, so the view hides it too, and the prediction check reads the drawing as well as the text.
-- **Byte equality is too strict for SVG in Chrome.** Two visits to one state, with identical DOM, differ by 1 to 7 antialiasing pixels, because Chrome repaints only what changed. Comparisons allow 25 pixels. A wall clock in the view changes thousands.
+- **Byte equality is too strict for SVG in Chrome** outside film mode. Two visits to one state, with identical DOM, differ by 1 to 7 antialiasing pixels, because Chrome repaints only what changed. Comparisons allow 25 pixels. A wall clock in the view changes thousands.
 - **A hand-worked expected value was wrong.** 105.6257 instead of 105.6268. The check failed the model, and the arithmetic was at fault.
 - **Two state values held one fact** (the rim arc length, and OP times OQ). Bending each value in turn showed that the picture used the other copy.
 - **Marks must be isolated before their pixels are measured.** With labels and rods on top, the center of a correct joint looked 2 px off.

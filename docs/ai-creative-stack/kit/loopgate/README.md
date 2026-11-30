@@ -1,6 +1,6 @@
 # loopgate
 
-Checks that a loop, a film or a seekable page is technically sound, and says so with numbers. Point it at a folder of frames, a video or a page. Each of 15 checks returns PASS, FAIL, UNKNOWN or N/A.
+Checks that a loop, a film or a seekable page is technically sound, and says so with numbers. Point it at a folder of frames, a video or a page. Each of 16 checks returns PASS, FAIL, UNKNOWN or N/A.
 
 It stands in for the review passes that V13's motion references describe and leave to the reader: the seam, alpha and container rules of the illustration-motion contract, **mg-styles-15**'s render review, and the edge and flicker inspection asked for around **rembg** and **Real-ESRGAN** output. It is our own code, written from the checks' definitions.
 
@@ -29,6 +29,7 @@ Exit 0 pass, 1 a check failed, 2 a required check is unknown, 3 bad input. `colo
 | `seam` | Does the last frame lead into the first? | The last-to-first difference and flow length against the steps next to the seam and the spread of ordinary steps, with hard cuts set aside. Zero is not the target |
 | `seamVelocity` | Does the motion carry through? | Change of the optical-flow field across the seam against ordinary changes, backed by difference energy; falls back to the latter where flow does not explain the picture |
 | `terminalDuplicate` | Is the first frame stored again at the end? | Seam step against neighbouring steps, byte identity |
+| `overrun` | Does the loop run past its own period? | The last m frames replay the first m, and frame m is not frame 0, so the wrap jumps back. Measured only where the picture ever changes, so a small subject counts |
 | `repeats` | Do frames freeze or repeat? | Still steps inside motion. Holds and animation on twos are UNKNOWN until declared with `--hold` or `--cadence` |
 | `dropped` | Is a frame missing? | One step about twice its steady neighbours that flow still explains. A hard cut is not explained by flow, so it is not a drop |
 | `seek` | Does the page draw the same frame in any order? | Hashes in order, shuffled and after a fresh load |
@@ -86,5 +87,6 @@ Found while building it: a five-fold symmetric test wheel hid a 65 degree seam j
 - A film matted on pure black and stored as straight is the same data as premultiplied, and is reported as such.
 - `alphaFringe` needs solid color beside the edge. Hair, smoke and glass have none and report UNKNOWN.
 - `maskFlicker` aligns shift and turn only. An outline that truly deforms by more than about 6 pixels per frame reports UNKNOWN rather than FAIL.
+- `repeats` looks at whole frames. It passed a film whose actor froze while the camera followed it, and a one-second freeze under grain. Use kit/filmgate or a subject mask for those.
 - H.264 noise hides freezes whose neighbours barely move.
 - Seek determinism holds for one machine, one Chrome build and software WebGL.

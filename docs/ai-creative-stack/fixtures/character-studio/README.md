@@ -1,6 +1,6 @@
 # Character studio fixture
 
-One original armored character, made by five roles with separate write scopes, delivered as a GLB, played in Three.js and filmed as an 18 second teaser. It is the executable proof of the [five-role character studio](../../docs/character-studio/README.md) and [its workflow](../../docs/workflows/character-studio.md) (manual V10, section 7).
+One original armored character, made by five roles with separate write scopes, delivered as a GLB, played in Three.js and filmed as a 19.25 second teaser. It is the executable proof of the [five-role character studio](../../docs/character-studio/README.md) and [its workflow](../../docs/workflows/character-studio.md) (manual V10, section 7).
 
 ![Skerry Vane hovering at dusk with her lantern lit, the dark lighthouse behind her](out/hero.jpg)
 
@@ -49,7 +49,7 @@ To play, serve this folder over HTTP and open `index.html`. Space lifts off or l
 
 ## Results
 
-`node run.mjs --film`, then `node run.mjs` from the cleaned folder, on 2026-11-30: **pass, 51 of 51 checks, 17 of them planted defects** ([out/result.json](out/result.json)). Blender 5.2.2 LTS, Chrome 158 with SwiftShader, three r187, FFmpeg 7.1, Windows 11, i9-12900KF under shared load.
+`node run.mjs --film` on 2026-11-30, after the teaser was repaired: **pass, 54 of 54 checks, 18 of them planted defects** ([out/result.json](out/result.json)). Blender 5.2.2 LTS, Chrome 158 with SwiftShader, three r187, FFmpeg 7.1, Windows 11, i9-12900KF under shared load.
 
 | Check | Result |
 | --- | --- |
@@ -62,10 +62,10 @@ To play, serve this folder over HTTP and open `index.html`. Space lifts off or l
 | Armor clearance | 803 pairs in bind, 7 named poses and every fourth frame. Deepest 1.9 mm, tolerance 4 mm |
 | State machine | 21-row contract table, a played session through all four states, 9 kinds of invalid input rejected, 60 random sessions with 3,761 inputs |
 | Events | Exactly once per action, once per cycle in the loop, under 138 ways of cutting the clock and in a replayed session |
-| Film | Byte-identical frames in order, out of order and in a fresh browser; a `#t=` link opens on the same digest |
+| Film | Byte-identical frames in order, out of order, in a fresh browser and after two reloads that created the materials in different orders; a `#t=` link opens on the same digest |
 | Play page | Real key events lift off, light all beacons, get refused over water, return and land |
 | Budget (`renderer.info`) | Character 56,088 triangles and 111 draws. Scene peak with shadows 112,158 triangles, 213 draws, 281 particles, 22 textures. GLB 1.68 MB, textures 135 KB |
-| Teaser | 432 frames, 1280x720, 24 fps, 1.84 MB, AAC sound. Six sound cues start within 40 ms of their film time |
+| Teaser | 462 frames, 1280x720, 24 fps, 2.03 MB, BT.709 and tagged. AAC sound at -14.3 LUFS with a true peak of -2.7 dBTP after encoding. Six sound cues start within 40 ms of their film time |
 
 | Planted defect | Caught by |
 | --- | --- |
@@ -75,9 +75,10 @@ To play, serve this folder over HTTP and open `index.html`. Space lifts off or l
 | Shoulder bell 3 cm into the chest | Clearance |
 | Land during lift-off; landing over water; double fire on a boundary; forgotten loop cycles | Logic checks |
 | Socket moved 4 mm; loop ends 1 cm high; landing floats 12 mm; feet drift 3 cm | Three.js measures on patched GLB copies |
+| The same meshes drawn in reverse order | Pixels change in all 8 probes, the digest does not |
 | Unseeded jitter; half the budget; one draw over budget; sound half a second late | Digest; budget; sound onset |
 
-**Code-only against offline 3D.** The same character and event levels cost 0.87 s per 1280x720 frame through software WebGL and framecap (seek, at least two captures, PNG), and 16.3 s for one 128-sample Cycles frame. The teaser's 432 frames took 377 s. A Cycles film was not rendered.
+**Code-only against offline 3D.** The same character and event levels cost 0.87 s per 1280x720 frame through software WebGL and framecap (seek, at least two captures, PNG) and 16.3 s for one 128-sample Cycles frame when first measured. The repaired teaser was rendered on a PC at full shared load: 2.5 s per frame, 1,151 s for 462 frames, and 50 s for the Cycles frame. A Cycles film was not rendered.
 
 ## What the run taught
 
@@ -88,8 +89,12 @@ To play, serve this folder over HTTP and open `index.html`. Space lifts off or l
 5. **Only flying found the stick bug.** The table and random sessions passed while the stick was clamped per axis, which bent diagonal headings. The keyboard flight to a beacon showed it.
 6. **Cut on the action.** The first edit cut to the low shot after the crouch, so the hold read as a freeze. Starting it 0.2 s earlier shows the weight go down before the launch.
 7. **An unshadowed rim light leaks.** It flashed the gallery deck white under the head at touchdown. Turning lights off one at a time on the paused frame found it.
+8. **Draw order followed load order.** Three.js sorts opaque objects by material id, and ids follow the order in which the GLB's textures happen to decode. Where surfaces share a depth the last one drawn wins, so 1 to 201 edge pixels per frame changed with a reload while the digest stayed the same. `main.js` now sorts by name.
+9. **[filmgate](../../kit/filmgate/README.md) failed the first teaser.** A still actor under a moving camera reads as a freeze, so `film.js` now acts the two grounded shots over the pose: she lifts her head and starts at her own lens, then turns to the tower as it lights. Feet and legs stay with the clip. It also found words that left too soon, a pennant cut by the frame, untagged color and a mix 4 LU under its target.
 
 ## Limits
+
+- The acting layer in shots 1 and 8 is not in the GLB and was not run through the armor clearance check. It was judged by eye on close crops.
 
 - One machine. Byte equality is claimed for this host, browser build and software backend only.
 - Soles dip up to 3 mm between 24 fps keys because joint rotations interpolate linearly. Frames on keys are exact.

@@ -71,5 +71,6 @@ The test synthesizes a 10 s fixture: a `testsrc2` picture at 30 fps and 48 kHz a
 | `clickFree`: independent decode, peak jump at each join below 0.002 | pass: 0.000004 and 0.000003 (the hum's own jump is 0.000136) |
 | `avSync`: each on/off edge of the white square matches the tone edge | pass: 0 frames off at all 6 edges |
 | `controlClicks`: the same cuts with `--fade 0` must fail the self-check | pass: exit 1, a 0.011 jump at the first join was caught |
+| `colorTags`: sources tagged BT.709, tagged BT.601 and untagged keep their own tags and stored colors; nothing is forced to BT.709 | pass, plane drift 0.0 |
 
 The control's second join stepped only 0.0017, below the 0.002 floor, so it was not flagged. That step is about -55 dBFS. The fixture and control files are deleted after the test; `out/` keeps the cut, its EDL and reports (about 290 KB).

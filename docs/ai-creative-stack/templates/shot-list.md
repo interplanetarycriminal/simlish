@@ -6,7 +6,9 @@ One timeline authority owns this list. Every asset entry names the version it us
 | --- | --- |
 | Project | |
 | Resolution | |
-| Frame rate | |
+| Director contract | Path and hash, or why none |
+| Frame rate (fraction) | |
+| Frames (N, shown 0 to N-1) | |
 | Duration | |
 | Color space and transfer | |
 | Audio sample rate | |
@@ -15,9 +17,9 @@ One timeline authority owns this list. Every asset entry names the version it us
 
 ## Shots
 
-| # | Start | Duration | Framing and lens | Camera move and curve | Subject and action | Assets (id@version) | Transition out | Audio cue |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 00:00.0 | | | | | | | |
+| # | Start frame | End frame (exclusive) | Change (before, after) | Framing, lens and sensor | Camera move and curve | Subject, action and visible size | Moves and holds | Assets (id@version) | Transition out | Event IDs |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0 | | | | | | | | | |
 
 ## Rules
 

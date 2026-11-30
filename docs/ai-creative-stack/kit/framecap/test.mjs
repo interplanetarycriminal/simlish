@@ -8,10 +8,15 @@
 // (b) --alpha: ProRes 4444 .mov and a PNG sequence; alpha present, corners transparent, subject opaque.
 // (c) --audio: a generated 2 s sine is muxed; the audio stream exists with the right duration.
 // (d) Time contract: a canvas page with window.__scene.seek(t) is driven frame by frame.
+// (e) GSAP timeline.
+// (f) Color: vivid patches come back with the BT.709 matrix the file names, in MP4 and ProRes. Control: the plain
+//     FFmpeg encode of the same frames must miss both the tags and the colors.
+// (g) PNG sequences: an opaque page passes without --alpha, and an opaque page with --alpha fails.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verify } from './framecap.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, 'out');
@@ -170,6 +175,65 @@ await check('gsapTimeline', async () => {
     worst = Math.max(worst, Math.abs(sx / sw + 0.5 - (80 + 300 * i / 24 + 20)));
   }
   return { pass: rep.pass && rep.mode === 'gsap' && n === 24 && worst <= 1.5, mode: rep.mode, frames: n, worstErrorPx: Number(worst.toFixed(3)), framecapChecks: rep.checks };
+});
+
+// ---------- (f) color ----------
+const PATCHES = [[230, 20, 20], [20, 200, 60], [30, 60, 230], [240, 200, 20], [20, 200, 220], [220, 40, 200], [255, 255, 255], [16, 16, 16]];
+writeFileSync(join(PAGES, 'patches.html'), `<!doctype html><html><head><style>html,body{margin:0;background:#000;overflow:hidden}i{position:absolute;top:0;width:80px;height:120px}</style></head><body>
+${PATCHES.map((c, k) => `<i style="left:${k * 80}px;background:rgb(${c})"></i>`).join('')}<script>window.__scene = { duration: 1, seek() {} };</script></body></html>`);
+
+/** Center of each patch, decoded to planes by FFmpeg and turned back to RGB here with a chosen matrix. */
+function patchColors(file, matrix) {
+  const W = 640, H = 120, [kr, kb] = matrix === 'bt709' ? [0.2126, 0.0722] : [0.299, 0.114];
+  const raw = decode(file, 'yuv444p', []).subarray(0, W * H * 3);
+  return PATCHES.map((_, k) => {
+    const m = [0, 0, 0];
+    for (let y = 40; y < 80; y++) for (let x = k * 80 + 20; x < k * 80 + 60; x++) for (let c = 0; c < 3; c++) m[c] += raw[c * W * H + y * W + x] / 1600;
+    const Y = ((m[0] - 16) * 255) / 219, U = ((m[1] - 128) * 255) / 224, V = ((m[2] - 128) * 255) / 224;
+    const r = Y + 2 * (1 - kr) * V, b = Y + 2 * (1 - kb) * U;
+    return [r, (Y - kr * r - kb * b) / (1 - kr - kb), b];
+  });
+}
+const worstOf = (got) => Math.max(...got.flatMap((c, k) => c.map((v, j) => Math.abs(v - PATCHES[k][j]))));
+const tagsOf = (file) => JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_range,color_space,color_transfer,color_primaries', '-of', 'json', file]).toString()).streams[0];
+
+await check('colorMp4', async () => {
+  const out = join(OUT, 'patches.mp4');
+  const rep = framecap([join(PAGES, 'patches.html'), '--duration', '0.5', '--fps', '12', '--size', '640x120', '--crf', '12', '--out', out, '--keep-frames']);
+  const tags = tagsOf(out), worst = worstOf(patchColors(out, 'bt709'));
+  // The control: the same frames through FFmpeg's defaults, as framecap encoded them before.
+  const plain = join(OUT, 'control-untagged.mp4');
+  execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-framerate', '12', '-i', join(`${out}.frames`, 'f%05d.png'), '-c:v', 'libx264', '-crf', '12', '-pix_fmt', 'yuv420p', plain]);
+  const control = { tags: tagsOf(plain), worstAs709: worstOf(patchColors(plain, 'bt709')), worstAs601: worstOf(patchColors(plain, 'bt601')), checks: verify(plain, { width: 640, height: 120, fps: 12, frames: 6, duration: 0.5 }).checks };
+  rmSync(`${out}.frames`, { recursive: true, force: true });
+  rmSync(plain);
+  const tagged = tags.color_space === 'bt709' && tags.color_primaries === 'bt709' && tags.color_transfer === 'bt709' && tags.color_range === 'tv';
+  const controlFails = !control.tags.color_space && control.worstAs709 > 15 && control.worstAs601 < 4 && control.checks.color === false && control.checks.frames === true;
+  return { pass: rep.pass && rep.checks.color && tagged && worst < 4 && controlFails, tags, worstLevels: Number(worst.toFixed(2)), control: { ...control, worstAs709: Number(control.worstAs709.toFixed(1)), worstAs601: Number(control.worstAs601.toFixed(2)) } };
+});
+
+await check('colorProres', async () => {
+  const out = join(OUT, 'patches.mov');
+  const rep = framecap([join(PAGES, 'patches.html'), '--duration', '0.25', '--fps', '12', '--size', '640x120', '--format', 'mov', '--out', out]);
+  const tags = tagsOf(out), worst = worstOf(patchColors(out, 'bt709'));
+  rmSync(out);
+  return { pass: rep.pass && rep.checks.color && tags.color_space === 'bt709' && tags.color_primaries === 'bt709' && tags.color_transfer === 'bt709' && worst < 4, tags, worstLevels: Number(worst.toFixed(2)), note: 'MOV has no range field for ProRes' };
+});
+
+// ---------- (g) PNG sequences with and without alpha ----------
+await check('opaquePng', async () => {
+  const out = join(OUT, 'opaque-png');
+  const rep = framecap([join(PAGES, 'patches.html'), '--duration', '0.25', '--fps', '12', '--size', '640x120', '--format', 'png', '--out', out]);
+  const n = readdirSync(out).filter((f) => f.endsWith('.png')).length;
+  // The same opaque page asked for with --alpha must not pass.
+  const bad = join(OUT, 'opaque-alpha');
+  const r = spawnSync(process.execPath, [join(HERE, 'framecap.mjs'), join(PAGES, 'patches.html'), '--duration', '0.25', '--fps', '12', '--size', '640x120', '--alpha', '--format', 'png', '--out', bad], { cwd: HERE, encoding: 'utf8' });
+  const badRep = JSON.parse(readFileSync(`${bad}.report.json`, 'utf8'));
+  const badMov = join(OUT, 'opaque-alpha.mov');
+  const m = spawnSync(process.execPath, [join(HERE, 'framecap.mjs'), join(PAGES, 'patches.html'), '--duration', '0.25', '--fps', '12', '--size', '640x120', '--alpha', '--out', badMov], { cwd: HERE, encoding: 'utf8' });
+  const movRep = JSON.parse(readFileSync(`${badMov}.report.json`, 'utf8'));
+  for (const f of [out, bad, badMov, `${out}.report.json`, `${bad}.report.json`, `${badMov}.report.json`]) rmSync(f, { recursive: true, force: true });
+  return { pass: rep.pass && n === 3 && !('alpha' in rep.checks) && r.status === 1 && badRep.checks.alpha === false && badRep.checks.frames && m.status === 1 && movRep.checks.alpha === false, opaque: { exit: 0, checks: rep.checks }, opaqueWithAlpha: { exit: r.status, checks: badRep.checks, pngColorType: badRep.probe.colorType }, opaqueMovWithAlpha: { exit: m.status, checks: movRep.checks } };
 });
 
 let bytes = 0;

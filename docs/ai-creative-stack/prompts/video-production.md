@@ -1,3 +1,3 @@
 # video production
 
-Choose one timeline authority and define frame rate, audio, captions and export targets. Inspect a preview and stream metadata. Follow the [activation prompt](activate-creative-agent.md), select only the required tools and record the acceptance evidence.
+Choose one timeline authority and define frame rate, audio, captions and export targets. If the film tells a story, write the [director contract](../templates/director-contract.json) first and follow the [film director prompt](film-director.md); if it does not, say so in one line. Judge a motion draft at speed, not only stills. Measure the encoded file: decoded frames, cuts, event sync, loudness and true peak. Leave human playback pending until a person has watched it with sound. Follow the [activation prompt](activate-creative-agent.md), select only the required tools and record the acceptance evidence.

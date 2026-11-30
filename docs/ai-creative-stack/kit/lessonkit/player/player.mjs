@@ -183,7 +183,8 @@ export async function mount({ root, lesson, model, view }) {
     }
     words.textContent = fillTemplate(lesson.words, scope, hidden);
     const capKey = `${stage.id}`;
-    const capBody = fillTemplate(stage.caption, scope, hidden);
+    // A film cannot be paused, so it shows the stage's shorter caption where the lesson has one, filled from the same state.
+    const capBody = fillTemplate((film && stage.film_caption) || stage.caption, scope, hidden);
     if (capTitle.textContent !== stage.title) capTitle.textContent = stage.title;
     if (capText.textContent !== capBody) capText.textContent = capBody;
     if (lastStage !== capKey) {
@@ -254,7 +255,7 @@ export async function mount({ root, lesson, model, view }) {
     else {
       const said = m.answered && m.answered.choice !== null && m.answered.choice !== undefined;
       const lead = said ? (m.answered.choice === right ? 'You had it. ' : `You said ${p.options[m.answered.choice].label}. `) : '';
-      verdict.textContent = lead + fillTemplate(p.reveal, m.scope);
+      verdict.textContent = lead + fillTemplate((film && p.film_reveal) || p.reveal, m.scope);
     }
   }
 
@@ -262,7 +263,9 @@ export async function mount({ root, lesson, model, view }) {
   const pendingGate = () => stages.find((st) => st.gate !== null && !events.some((e) => e.predict === st.id));
   const bound = (t) => { const g = film ? null : pendingGate(); const top = open_ ? Math.max(t, 0) : Math.min(duration, t); return g ? Math.min(top, g.gate) : top; };
 
-  function set(t) { T = Math.max(0, t); draw(); }
+  function set(t) { T = Math.max(0, t); draw(); if (film) paintWhole(); }
+  // Chrome repaints only what changed, and antialiased edges then depend on the frame before. A film frame is painted whole.
+  function paintWhole() { const page = root.firstElementChild; page.style.display = 'none'; void page.offsetHeight; page.style.display = ''; }
   function userSeek(t) {
     const wasPlaying = !!playing;
     const to = bound(Math.min(t, duration));

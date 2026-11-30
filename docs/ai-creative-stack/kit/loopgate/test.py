@@ -60,7 +60,7 @@ def main():
     w = lambda name, frames, **k: F.write(work / name, frames, **k)  # noqa: E731
     seam = dict(loop="seamless")
     base = F.seamless()
-    LOOP = ("seam", "seamVelocity", "terminalDuplicate", "repeats", "dropped", "sequence")
+    LOOP = ("seam", "seamVelocity", "terminalDuplicate", "overrun", "repeats", "dropped", "sequence")
 
     # ------------------------------------------------------------------ clean loops and films
     d_base = w("seamless", base)
@@ -71,6 +71,14 @@ def main():
     clean_case("eased_rest_at_seam", F.eased_loop(), seam, LOOP)
     clean_case("fast_motion_loop", F.fast_loop(), seam, LOOP)
     clean_case("grain_loop", F.grain_loop(), seam, LOOP)
+    # symmetric subjects: the true period is one spoke, not one turn
+    for name, n in (("spokes_one_period", 48), ("spokes_two_periods", 96)):
+        clean_case(name, F.spokes(n), seam, ("seam", "overrun", "repeats"))
+    rep = reports["blink"] = L.check(F.blink_at_both_ends(), seam, "blink")
+    ok("clean_same_gesture_at_both_ends", rep["checks"]["overrun"]["status"] == "PASS", rep["checks"]["overrun"]["detail"])
+    for n in (48, 96):
+        rep = L.check(F.small_hero(n), seam, "small")
+        ok(f"clean_small_hero_{n}", rep["checks"]["overrun"]["status"] == "PASS", rep["checks"]["overrun"]["detail"])
     d_cuts = w("cuts", F.hard_cuts())
     rep = clean_case("hard_cut_film", d_cuts, {}, ("repeats", "dropped"))
     ok("truth_cuts", rep["motion"]["cuts"] == [15, 31], f"hard cuts found after frames {rep['motion']['cuts']} (shots are 16 frames long)")
@@ -91,6 +99,20 @@ def main():
     planted("duplicate_terminal", F.duplicate_end(), seam, "terminalDuplicate", also=("seamVelocity",))
     planted("eased_seam_jump", F.eased_seam_jump(), seam, "seamVelocity", also=("seam",))
     planted("cut_at_undeclared_seam", d_cuts, seam, "seam", also=("seamVelocity",))
+    # the loop runs past its period and ticks backward; on a symmetric wheel that tick is as long as an ordinary step
+    for extra in (2, 3, 12):
+        rep = planted(f"overrun_{extra}", F.spokes(48 + extra), seam, "overrun", also=("seam", "seamVelocity"))
+        o = rep["checks"]["overrun"]
+        ok(f"truth_overrun_{extra}", o.get("overrun") == extra and o.get("suggestedFrames") == 48, f"measured {o.get('overrun')} extra frames, suggests {o.get('suggestedFrames')} (period 48 by construction)")
+        if extra == 2:
+            others = {k: rep["checks"][k]["status"] for k in ("seam", "seamVelocity", "terminalDuplicate")}
+            ok("no_seam_check_fails_on_the_two_frame_overrun", "FAIL" not in others.values(), others)
+    rep = planted("overrun_small_hero", F.small_hero(50), seam, "overrun", also=("seam", "seamVelocity", "terminalDuplicate"))
+    mp4 = F.encode(w("overrun", F.spokes(50)), work / "overrun.mp4")
+    planted("overrun_mp4", mp4, seam, "overrun", also=("seam", "seamVelocity"))
+    ok48 = F.encode(w("spokes48", F.spokes(48)), work / "spokes48.mp4")
+    rep = L.check(ok48, seam)
+    ok("clean_spokes_mp4", rep["checks"]["overrun"]["status"] == "PASS", rep["checks"]["overrun"]["detail"])
     planted("frozen_run", F.freeze(base, 18, 4), {}, "repeats", also=("dropped",))
     planted("one_repeated_frame", F.stutter(base, 22), {}, "repeats")
     planted("broken_cadence", F.drop(F.on_twos(), 17), dict(cadence=2), "repeats")

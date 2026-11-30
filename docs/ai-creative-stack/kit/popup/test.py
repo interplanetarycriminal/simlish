@@ -277,6 +277,42 @@ def main():
     ok("glb_pose", e < 2e-3 and abs(ext[0] - 0.306) < 0.002 and abs(ext[2] - 0.206) < 0.002, f"open pose differs {e:.1e} mm from the solver; assembly is {ext[0] * 1000:.1f} x {ext[2] * 1000:.1f} mm (two 150 x 200 pages plus 3 mm board overhang)")
     del f_open
 
+    # ---------------------------------------------------------- hand-pulled tabs: read back from the poses, against the tracks worked out here
+    ease = {"inOut": lambda k: 4 * k ** 3 if k < 0.5 else 1 - (2 - 2 * k) ** 3 / 2, "sine": lambda k: math.sin(math.pi * k / 2) ** 2}
+
+    def track(keys, t):
+        if not keys or t <= keys[0][0]:
+            return keys[0][1] if keys else 0.0
+        for (t0, v0, *_), (t1, v1, e) in zip(keys[:-1], keys[1:]):
+            if t <= t1:
+                return v0 + (v1 - v0) * ease[e]((t - t0) / (t1 - t0))
+        return keys[-1][1]
+
+    tt = [4.0] + [i / 24 for i in range(98, 157)]
+    popup("poses", SPEC, "--times", ",".join(f"{t:.10f}" for t in tt), "--out", pf)
+    tab = {k: 0.0 for k in ("rigid", "plane", "pin", "turn", "rest")}
+    travel = {}
+    for rec in json.loads(pf.read_text(encoding="utf-8"))["angles"]:
+        for name in ("boat", "whale"):
+            host, pin, q = m[name]["panel"], np.array(m[name]["tab"]["pin"], float), raw["film"]["tabs"][name]
+            L, A = np.array(outl[f"{name}.arm"], float), np.array(rec["panels"][f"{name}.arm"], float)
+            d = lambda P: np.linalg.norm(P[:, None] - P[None], axis=2)  # noqa: E731
+            tab["rigid"] = max(tab["rigid"], float(np.abs(d(L) - d(A)).max()))
+            h, a = world(rec, host), world(rec, f"{name}.arm")
+            O, X, Y = h(0, 0), h(1, 0) - h(0, 0), h(0, 1) - h(0, 0)
+            N = np.cross(X, Y)
+            tab["plane"] = max(tab["plane"], float(np.abs(np.abs((A - O) @ N) - 0.45 * 1.02).max()))  # one sheet and a hair behind its panel
+            p, x = a(*pin) - O, a(*(pin + [1, 0])) - a(*pin)
+            got = np.array([p @ X, p @ Y]) - pin
+            tab["pin"] = max(tab["pin"], float(np.abs(got - [track(q.get("dx"), rec["t"]), track(q.get("dy"), rec["t"])]).max()))
+            ang = math.degrees(math.atan2(x @ Y, x @ X))
+            tab["turn"] = max(tab["turn"], abs(ang - track(q.get("deg"), rec["t"])))
+            if rec["t"] <= 4.0:
+                tab["rest"] = max(tab["rest"], float(np.abs(got).max()), abs(ang))
+            travel.setdefault(name, []).append((got[0], ang))
+    still = min(max(abs(b[0] - a[0]) + abs(b[1] - a[1]) for n in travel for a, b in [(travel[n][i], travel[n][i + 6])]) for i in range(1, len(tt) - 6))
+    ok("tab_motion", max(tab.values()) < 1e-6 and still > 0.5, f"{len(tt)} film times: boat and whale stay rigid within {tab['rigid']:.1e} mm and in their layer within {tab['plane']:.1e} mm, pin within {tab['pin']:.1e} mm and turn within {tab['turn']:.1e} deg of the tracks, at rest before the book is open; in every quarter second one of them moves")
+
     # ---------------------------------------------------------- printable pattern read back
     r = popup("svg", SPEC, "--out", OUT / "lantern-rock.pattern.svg")
     svg = (OUT / "lantern-rock.pattern.svg").read_text(encoding="utf-8")
@@ -348,6 +384,9 @@ def main():
         ("never_rises", mech({**V, "phi": 90}), plain, "lifts"),
         ("stack_too_thick", lambda s: s.update(maxStack=1.5), raw, "closedStack"),
         ("too_close", mech(V, {**V, "id": "w", "at": -20.3}), plain, "clearance"),
+        ("tab_pulled_early", lambda s: s["film"]["tabs"]["boat"]["dx"].__setitem__(0, [2.4, 0]), raw, "tabs"),
+        ("tab_off_its_panel", lambda s: s["film"]["tabs"]["boat"]["dx"][-1].__setitem__(1, -95), raw, "tabs"),
+        ("tab_swings_into_the_page", lambda s: s["film"]["tabs"]["boat"]["deg"][2].__setitem__(1, -24), raw, "tabs"),
         ("bowtie_outline", mech({**V, "panels": {"A": {"outline": [[0, 0], [60, 0], [0, 40], [60, 40]]}}}), plain, "outlines"),
     ]
     for name, fn, base, target in planted:
@@ -371,7 +410,8 @@ def main():
     r2 = popup("check", work / "missing.json")
     (work / "broken.json").write_text("{")
     r3 = popup("check", work / "broken.json")
-    ok("bad_input", code == 3 and r2.returncode == 3 and r3.returncode == 3, f"unknown crease {code}, missing file {r2.returncode}, broken JSON {r3.returncode}")
+    code2, _ = variant("unknown_tab", lambda s: s["film"]["tabs"].update(tower={"deg": 3}), raw)
+    ok("bad_input", code == 3 and code2 == 3 and r2.returncode == 3 and r3.returncode == 3, f"unknown crease {code}, tab on a fixed panel {code2}, missing file {r2.returncode}, broken JSON {r3.returncode}")
 
     # collision onset against a formula: a thin center wall of height h on feet e grows through the ridge of a box of side w.
     # On the bisector the wall tip is at e cos(t) + sqrt(h^2 - e^2 sin^2 t) and the box ridge at 2 w cos(t), with t = half the opening.
@@ -438,12 +478,13 @@ def main():
     # ---------------------------------------------------------- committed film and files
     film = OUT / "lantern-rock.mp4"
     if film.exists():
-        pr = json.loads(subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-show_entries", "stream=width,height,r_frame_rate,nb_read_frames,duration", "-of", "json", str(film)], capture_output=True, text=True).stdout)["streams"][0]
+        pr = json.loads(subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-show_entries", "stream=width,height,r_frame_rate,nb_read_frames,duration,color_space,color_primaries,color_transfer,color_range", "-of", "json", str(film)], capture_output=True, text=True).stdout)["streams"][0]
         raw_v = subprocess.run(["ffmpeg", "-v", "error", "-i", str(film), "-vf", "scale=120:80", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
         fr = np.frombuffer(raw_v, np.uint8).reshape(-1, 80, 120, 3).astype(float)
         step = np.abs(np.diff(fr, axis=0)).mean((1, 2, 3))
-        ok("film", pr["nb_read_frames"] == "156" and pr["r_frame_rate"] == "24/1" and (pr["width"], pr["height"]) == (1200, 800) and step[12:96].min() > 0.02 and fr[-1].std() > 30,
-           f"{pr['width']}x{pr['height']}, {pr['nb_read_frames']} frames at {pr['r_frame_rate']}, every step from 0.5 to 4 s moves (smallest {step[12:96].min():.3f})")
+        tags = [pr.get(k) for k in ("color_space", "color_primaries", "color_transfer", "color_range")]
+        ok("film", tags == ["bt709", "bt709", "bt709", "tv"] and pr["nb_read_frames"] == "156" and pr["r_frame_rate"] == "24/1" and (pr["width"], pr["height"]) == (1200, 800) and step[12:96].min() > 0.02 and fr[-1].std() > 30,
+           f"{pr['width']}x{pr['height']}, {pr['nb_read_frames']} frames at {pr['r_frame_rate']}, tagged {', '.join(map(str, tags))}, every step from 0.5 to 4 s moves (smallest {step[12:96].min():.3f})")
     else:
         ok("film", False, "out/lantern-rock.mp4 is missing: run node popup.mjs film scenes/lantern-rock.json --out out/lantern-rock.mp4")
     html = (OUT / "lantern-rock.html").read_text(encoding="utf-8")

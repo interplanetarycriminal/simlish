@@ -1,0 +1,392 @@
+{
+ "tool": "filmgate",
+ "version": "1.0.0",
+ "title": "Lantern Rock",
+ "verdict": "UNKNOWN",
+ "measured": "PASS",
+ "film": {
+  "name": "lantern-rock.mp4",
+  "sha256": "7e6135fc4ce84c7022ffa6a9df46934f65896cf624b2a729625794181c4a0213",
+  "bytes": 823045,
+  "frames": 156,
+  "fps": "24",
+  "size": [
+   1200,
+   800
+  ],
+  "seconds": 6.5
+ },
+ "contract": {
+  "sha256": "afd20013884259d1cd4dbd2421c7bbe468d76d9bcecc43afff1686d9cb6034f6",
+  "shots": [
+   {
+    "id": "opens",
+    "start": 0,
+    "end": 50,
+    "enter": "start",
+    "subject": "book",
+    "wide": null,
+    "action": "the closed book rests, then opens to half",
+    "holds": [
+     {
+      "from": 0,
+      "to": 10,
+      "who": "book",
+      "why": "the scene rests on the closed cover until 0.4 s"
+     }
+    ]
+   },
+   {
+    "id": "rises",
+    "start": 50,
+    "end": 101,
+    "enter": "continuous",
+    "subject": "island",
+    "wide": null,
+    "action": "the island stands up out of the sea",
+    "holds": []
+   },
+   {
+    "id": "lit",
+    "start": 101,
+    "end": 156,
+    "enter": "continuous",
+    "subject": "island",
+    "wide": null,
+    "action": "the lamp is lit, the boat sails home and the whale waves",
+    "holds": []
+   }
+  ],
+  "events": [
+   {
+    "id": "opens",
+    "frame": 10,
+    "picture": true,
+    "sound": false
+   },
+   {
+    "id": "lamp",
+    "frame": 103,
+    "picture": true,
+    "sound": false
+   }
+  ]
+ },
+ "page": {
+  "page": "lantern-rock.html",
+  "pageSha256": "836a8c535fdd90cda28c1d6918510e6713070dc3885ac873b366fa64308cff76",
+  "chrome": "Chrome/158.0.8127.37",
+  "hook": "lantern-rock.js",
+  "hookSha256": "e5f6aad352680e6da4cfe65077469c47d1017918c2420e5f90922569a98c8efb",
+  "patchSha256": "f485f5d3bd688f71abd881cbef83286e6a2935ece58964bfd019a63d5eae0d78"
+ },
+ "tools": {
+  "ffmpeg": "7.1-essentials_build-www.gyan.dev",
+  "numpy": "2.5.1",
+  "opencv": "5.0.0"
+ },
+ "counts": {
+  "PASS": 18,
+  "FAIL": 0,
+  "UNKNOWN": 2,
+  "N/A": 13
+ },
+ "notes": [],
+ "checks": {
+  "evidence": {
+   "status": "PASS",
+   "detail": "film SHA-256 7e6135fc4ce84c70..., as the contract says",
+   "sha256": "7e6135fc4ce84c7022ffa6a9df46934f65896cf624b2a729625794181c4a0213",
+   "contract": "7e6135fc4ce84c7022ffa6a9df46934f65896cf624b2a729625794181c4a0213"
+  },
+  "container": {
+   "status": "PASS",
+   "detail": "156 frames at 24 fps, 1200x800, 6.500 s, h264 High yuv420p",
+   "fps": "24",
+   "frames": 156,
+   "headerFrames": 156,
+   "duration": 6.5,
+   "size": [
+    1200,
+    800
+   ],
+   "codec": "h264",
+   "profile": "High",
+   "pixFmt": "yuv420p",
+   "bitRate": 1012978
+  },
+  "decode": {
+   "status": "PASS",
+   "detail": "every stream decodes to the end, 156 frames, no error",
+   "errors": 0
+  },
+  "faststart": {
+   "status": "PASS",
+   "detail": "box order ftyp moov free mdat",
+   "order": [
+    "ftyp",
+    "moov",
+    "free",
+    "mdat"
+   ]
+  },
+  "colorTags": {
+   "status": "PASS",
+   "detail": "bt709, bt709, bt709, tv; page pixels agree with bt709",
+   "tags": {
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "range": "tv"
+   },
+   "missing": [],
+   "matrixUsed": "bt709",
+   "errorByMatrix": {
+    "bt601": 5.222,
+    "bt709": 3.4931
+   }
+  },
+  "cadence": {
+   "status": "PASS",
+   "detail": "frames evenly spaced, none repeated or dropped (loopgate timestamps, repeats, dropped)",
+   "loopgate": {
+    "timestamps": "PASS",
+    "repeats": "PASS",
+    "dropped": "PASS"
+   }
+  },
+  "coverage": {
+   "status": "PASS",
+   "detail": "3 shots cover frames 0 to 155 without gap or overlap",
+   "shots": 3
+  },
+  "cuts": {
+   "status": "PASS",
+   "detail": "no cut declared, none found",
+   "declared": [],
+   "found": [],
+   "fastMotion": [],
+   "extra": []
+  },
+  "freezeFrame": {
+   "status": "PASS",
+   "detail": "no undeclared still span of 0.5 s (freezedetect at -60 dB: 0 span(s); block motion: 0; declared holds: 0)",
+   "freezedetect": [],
+   "still": []
+  },
+  "freezeSubject": {
+   "status": "PASS",
+   "detail": "subjects keep moving apart from the camera in 3 shots",
+   "shots": {
+    "opens": {
+     "status": "PASS",
+     "frozen": [
+      [
+       0,
+       13
+      ]
+     ],
+     "detail": "book moves in 12 of 13 windows of 12 frames, 1 still span(s) inside declared holds or shorter than a freeze"
+    },
+    "rises": {
+     "status": "PASS",
+     "frozen": [],
+     "detail": "island moves in 13 of 13 windows of 12 frames"
+    },
+    "lit": {
+     "status": "PASS",
+     "frozen": [],
+     "detail": "island moves in 15 of 15 windows of 12 frames"
+    }
+   }
+  },
+  "holdBudget": {
+   "status": "PASS",
+   "detail": "declared holds cover 6% of the film",
+   "share": 0.0641
+  },
+  "subjectSize": {
+   "status": "PASS",
+   "detail": "visible width measured in 3 shots: opens 543 px, rises 471 px, lit 631 px",
+   "shots": {
+    "opens": {
+     "subject": "book",
+     "source": "page mask",
+     "need": 106.2,
+     "wide": false,
+     "samples": 18,
+     "minWidth": 450.0,
+     "p10": 451.75,
+     "median": 543.125,
+     "maxWidth": 586.25,
+     "medianHeight": 563.75,
+     "areaShare": 0.2493,
+     "shareBelow": 0.0,
+     "widestPiece": 546.25,
+     "status": "PASS",
+     "outsideSafe": 0
+    },
+    "rises": {
+     "subject": "island",
+     "source": "page mask",
+     "need": 106.2,
+     "wide": false,
+     "samples": 18,
+     "minWidth": 235.0,
+     "p10": 264.5,
+     "median": 471.25,
+     "maxWidth": 560.0,
+     "medianHeight": 261.25,
+     "areaShare": 0.0376,
+     "shareBelow": 0.0,
+     "widestPiece": 310.0,
+     "status": "PASS",
+     "outsideSafe": 0
+    },
+    "lit": {
+     "subject": "island",
+     "source": "page mask",
+     "need": 106.2,
+     "wide": false,
+     "samples": 19,
+     "minWidth": 556.25,
+     "p10": 557.5,
+     "median": 631.25,
+     "maxWidth": 717.5,
+     "medianHeight": 332.5,
+     "areaShare": 0.0811,
+     "shareBelow": 0.0,
+     "widestPiece": 418.75,
+     "status": "PASS",
+     "outsideSafe": 0
+    }
+   }
+  },
+  "wideExceptions": {
+   "status": "PASS",
+   "detail": "0 of 3 shots are exceptions, 0% of the film",
+   "exempt": [],
+   "share": 0.0
+  },
+  "framing": {
+   "status": "PASS",
+   "detail": "3 subjects and texts inside the 5% safe area, none clipped"
+  },
+  "eventList": {
+   "status": "PASS",
+   "detail": "2 events in order, inside the film, frames and samples exact",
+   "events": 2,
+   "bpm": null
+  },
+  "eventPicture": {
+   "status": "PASS",
+   "detail": "2 picture events seen at their frames",
+   "events": [
+    {
+     "id": "opens",
+     "kind": "start",
+     "frame": 10,
+     "status": "PASS",
+     "detail": "motion starts at frame 11 (+1)",
+     "measured": 11,
+     "strength": 81.2418
+    },
+    {
+     "id": "lamp",
+     "kind": "state",
+     "frame": 103,
+     "status": "PASS",
+     "detail": "page state first true at frame 104 (+1)",
+     "measured": 104
+    }
+   ]
+  },
+  "eventSound": {
+   "status": "N/A",
+   "detail": "no sounds declared"
+  },
+  "soundExtra": {
+   "status": "N/A",
+   "detail": "the film has no audio"
+  },
+  "audioStream": {
+   "status": "N/A",
+   "detail": "no audio declared and none present"
+  },
+  "audioLength": {
+   "status": "N/A",
+   "detail": "no audio to measure"
+  },
+  "loudness": {
+   "status": "N/A",
+   "detail": "no audio to measure"
+  },
+  "truePeak": {
+   "status": "N/A",
+   "detail": "no audio to measure"
+  },
+  "clipping": {
+   "status": "N/A",
+   "detail": "no audio to measure"
+  },
+  "silence": {
+   "status": "N/A",
+   "detail": "no audio to measure"
+  },
+  "balance": {
+   "status": "N/A",
+   "detail": "no audio to measure"
+  },
+  "readingTime": {
+   "status": "N/A",
+   "detail": "no text declared"
+  },
+  "textContrast": {
+   "status": "N/A",
+   "detail": "no text declared"
+  },
+  "pageMatch": {
+   "status": "PASS",
+   "detail": "10 frames drawn by the page match the film within 1.41 gray levels (worst 1.73), best at no time shift in 8 of 9 moving samples",
+   "median": 1.4113,
+   "worst": 1.7302,
+   "samples": 10,
+   "shifted": 1,
+   "errors": []
+  },
+  "seek": {
+   "status": "PASS",
+   "detail": "loopgate, 8 times spread over the film: 8 frames byte-identical in shuffled order and after a fresh load (window.seek)",
+   "probes": 8
+  },
+  "loopSeam": {
+   "status": "N/A",
+   "detail": "not declared as a loop"
+  },
+  "humanWatch": {
+   "status": "UNKNOWN",
+   "detail": "PENDING: no signed record by a person",
+   "state": "PENDING"
+  },
+  "humanListen": {
+   "status": "N/A",
+   "detail": "the film is silent by contract"
+  },
+  "humanPhone": {
+   "status": "UNKNOWN",
+   "detail": "PENDING: no signed record by a person",
+   "state": "PENDING"
+  }
+ },
+ "series": {
+  "ffFreeze": [],
+  "still": [],
+  "subjectMotion": {"opens":{"windows":[[0,12,false,0.0104,4.39,7.08],[3,15,true,0.0134,0,0],[6,18,true,0.0929,0,0],[9,21,true,0.1719,0,0],[12,24,true,0.1689,0,0],[15,27,true,0.3535,32.68,208.06],[18,30,true,0.4309,18.09,244.12],[21,33,true,0.5238,29.14,250.49],[24,36,true,0.5426,6.61,235.58],[27,39,true,0.5421,24.32,202.63],[30,42,true,0.5357,32.1,153.7],[33,45,true,0.5913,39.25,145.5],[36,48,true,0.6292,65.22,140.02]],"frozen":[[0,13]]},"rises":{"windows":[[50,62,true,0.6473,0,0],[53,65,true,0.6745,0,0],[56,68,true,0.6984,64.58,443.37],[59,71,true,0.6379,23.82,320.66],[62,74,true,0.5966,41.65,224.39],[65,77,true,0.5645,38.94,189.33],[68,80,true,0.5189,40.57,153.95],[71,83,true,0.4852,37.58,127.43],[74,86,true,0.4818,41.56,115.78],[77,89,true,0.4432,37.27,98.79],[80,92,true,0.4202,31.47,82.52],[83,95,true,0.3768,25.0,63.62],[86,98,true,0.3004,18.81,47.21]],"frozen":[]},"lit":{"windows":[[101,113,true,0.0398,1.26,20.7],[104,116,true,0.0635,1.96,34.79],[107,119,true,0.114,3.06,51.07],[110,122,true,0.096,3.78,67.53],[113,125,true,0.0603,4.22,80.67],[116,128,true,0.08,5.14,91.4],[119,131,true,0.0913,5.11,96.7],[122,134,true,0.0962,4.83,97.45],[125,137,true,0.1347,4.69,95.62],[128,140,true,0.0818,4.71,88.16],[131,143,true,0.1075,3.58,79.32],[134,146,true,0.0893,3.58,68.21],[137,149,true,0.0641,2.85,53.71],[140,152,true,0.0319,2.92,39.05],[143,155,true,0.0237,1.8,24.54]],"frozen":[]}},
+  "subjectWidth": {"opens":[[0,583.8],[3,583.8],[6,583.8],[9,582.5],[12,583.8],[15,586.2],[18,583.8],[21,573.8],[24,552.5],[27,533.8],[30,515.0],[33,496.2],[36,480.0],[39,467.5],[42,456.2],[45,452.5],[48,450.0],[49,450.0]],"rises":[[50,235.0],[53,248.8],[56,271.2],[59,296.2],[62,333.8],[65,321.2],[68,342.5],[71,410.0],[74,452.5],[77,490.0],[80,512.5],[83,530.0],[86,542.5],[89,552.5],[92,556.2],[95,558.8],[98,560.0],[100,557.5]],"lit":[[101,557.5],[104,556.2],[107,557.5],[110,562.5],[113,568.8],[116,581.2],[119,590.0],[122,605.0],[125,617.5],[128,631.2],[131,642.5],[134,656.2],[137,670.0],[140,687.5],[143,700.0],[146,706.2],[149,711.2],[152,717.5],[155,717.5]]},
+  "subjectBox": {"opens":{"0":[311.25,181.25,586.25,522.5],"3":[311.25,182.5,586.25,521.25],"6":[312.5,182.5,585.0,520.0],"9":[312.5,182.5,583.75,520.0],"12":[312.5,177.5,585.0,525.0],"15":[317.5,166.25,587.5,536.25],"18":[328.75,151.25,586.25,548.75],"21":[348.75,136.25,577.5,561.25],"24":[376.25,122.5,556.25,571.25],"27":[407.5,110.0,536.25,578.75],"30":[440.0,100.0,518.75,586.25],"33":[471.25,91.25,500.0,591.25],"36":[497.5,83.75,482.5,596.25],"39":[517.5,76.25,470.0,601.25],"42":[531.25,68.75,461.25,608.75],"45":[538.75,62.5,455.0,613.75],"48":[542.5,58.75,452.5,617.5],"49":[542.5,57.5,452.5,618.75]},"rises":{"50":[551.25,348.75,237.5,225.0],"53":[520.0,340.0,267.5,227.5],"56":[492.5,332.5,295.0,232.5],"59":[462.5,325.0,326.25,237.5],"62":[432.5,316.25,358.75,241.25],"65":[406.25,310.0,333.75,240.0],"68":[383.75,297.5,353.75,250.0],"71":[365.0,287.5,450.0,257.5],"74":[348.75,275.0,476.25,266.25],"77":[336.25,261.25,500.0,275.0],"80":[327.5,251.25,521.25,281.25],"83":[320.0,240.0,540.0,286.25],"86":[315.0,232.5,555.0,287.5],"89":[312.5,227.5,565.0,290.0],"92":[310.0,223.75,572.5,291.25],"95":[308.75,218.75,577.5,293.75],"98":[308.75,216.25,578.75,296.25],"100":[307.5,215.0,578.75,297.5]},"lit":{"101":[306.25,215.0,580.0,297.5],"104":[303.75,215.0,582.5,297.5],"107":[302.5,215.0,583.75,297.5],"110":[303.75,213.75,583.75,300.0],"113":[306.25,212.5,583.75,303.75],"116":[307.5,210.0,586.25,308.75],"119":[302.5,206.25,596.25,316.25],"122":[291.25,202.5,612.5,325.0],"125":[273.75,197.5,635.0,335.0],"128":[255.0,193.75,657.5,345.0],"131":[238.75,188.75,676.25,356.25],"134":[223.75,183.75,692.5,368.75],"137":[216.25,180.0,702.5,377.5],"140":[213.75,176.25,708.75,387.5],"143":[213.75,172.5,712.5,395.0],"146":[215.0,171.25,713.75,401.25],"149":[211.25,170.0,718.75,403.75],"152":[203.75,168.75,726.25,406.25],"155":[193.75,168.75,736.25,406.25]}},
+  "text": [],
+  "motion": [0.0,0.13,0.09,0.2,0.21,0.4,0.29,0.22,0.18,0.13,0.14,1.14,1.96,2.72,3.3,3.98,4.46,4.99,5.24,5.42,5.57,5.59,5.59,5.5,5.4,5.31,5.15,4.94,4.85,4.72,4.72,4.75,4.61,4.68,4.52,4.39,4.39,4.14,4.14,3.85,3.75,3.5,3.21,2.78,2.45,1.98,1.77,1.48,1.31,1.28,1.62,2.02,2.47,2.91,3.26,3.66,3.97,4.3,4.69,5.03,5.21,5.39,5.61,5.82,6.02,6.07,6.29,6.45,6.46,6.65,6.61,6.72,6.87,6.76,6.81,6.79,6.85,6.93,6.85,6.95,6.94,7.05,6.94,6.91,6.94,6.73,6.67,6.38,6.15,5.85,5.65,5.19,4.83,4.35,3.97,3.41,2.86,2.39,1.86,1.44,0.81,0.27,0.22,0.23,0.62,0.77,0.9,1.18,1.51,1.92,2.28,2.63,2.99,3.42,3.73,4.12,4.43,4.86,5.17,5.49,5.72,6.07,6.35,6.58,6.73,6.99,7.15,7.33,7.42,7.61,7.66,7.77,7.79,7.74,7.71,7.66,7.54,7.5,7.19,7.04,6.69,6.47,6.11,5.62,5.19,4.74,4.23,3.65,3.12,2.57,2.14,1.62,1.18,0.94,0.65,0.28],
+  "cuts": [],
+  "camera": [null,2.25,0.2,0.79,0.45,1.77,0.79,1.09,0.4,1.82,0.88,5.62,3.82,12.79,null,null,12.88,12.09,18.51,16.02,18.79,18.22,20.14,25.55,27.71,29.15,27.78,28.86,29.36,31.82,28.42,26.3,22.69,20.43,20.86,29.92,19.01,13.65,12.84,13.04,10.98,9.6,10.39,12.21,13.14,20.28,14.67,16.99,13.63,16.53,14.49,null,23.07,null,null,42.55,47.36,45.04,44.47,40.38,41.07,38.47,41.54,21.72,21.04,18.67,19.96,18.14,17.42,17.28,16.26,14.39,13.26,12.97,12.27,11.42,10.5,10.41,9.86,9.79,9.03,8.85,8.03,8.79,8.52,7.88,7.33,6.39,5.64,5.33,5.62,5.27,4.63,4.09,3.72,2.79,2.24,2.22,2.07,1.4,0.85,0.25,0.29,0.11,0.83,0.8,1.14,1.34,2.33,1.99,2.68,2.5,3.87,4.34,4.88,4.54,5.21,5.53,6.36,6.26,6.88,6.96,7.7,7.57,7.66,7.56,8.14,8.04,8.17,7.54,7.87,7.53,7.27,7.49,7.52,7.2,7.16,6.86,6.23,5.9,5.44,5.25,4.98,4.65,4.42,4.09,3.54,3.27,2.29,2.13,1.65,1.23,0.93,0.68,0.4,0.1]
+ }
+}

@@ -1,7 +1,7 @@
 {
   "tool": "framecap",
   "input": "out/lantern-rock.html",
-  "url": "http://127.0.0.1:50890/lantern-rock.html",
+  "url": "http://127.0.0.1:55628/lantern-rock.html",
   "chrome": "Chrome/158.0.8127.37",
   "width": 1200,
   "height": 800,
@@ -15,13 +15,14 @@
   "mode": "scene",
   "animations": 0,
   "settleCaptures": 156,
-  "captureSeconds": 1269.614,
+  "captureSeconds": 2034.975,
   "pass": true,
   "checks": {
     "frames": true,
     "size": true,
     "fps": true,
-    "duration": true
+    "duration": true,
+    "color": true
   },
   "probe": {
     "codec": "h264",
@@ -29,10 +30,16 @@
     "width": 1200,
     "height": 800,
     "fps": "24/1",
+    "color": {
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "range": "tv"
+    },
     "frames": 156,
     "videoDuration": 6.5,
     "containerDuration": 6.5,
     "audio": null
   },
-  "totalSeconds": 1274.077
+  "totalSeconds": 2037.785
 }

@@ -16,30 +16,30 @@
   {
    "id": "vfx-events",
    "path": "vfx-event-manifest.json",
-   "sha256": "de8a92e0548f5483df9b8b482f1482e9bd069ad7149fc0afdf9bcb1a462b41bc",
+   "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
    "license_ref": "original work"
   },
   {
    "id": "score",
    "path": "film/score.py",
-   "sha256": "9b258b6b7fbc5c2515f41b0acb8e0d736c751ff3c2212e84ab53b970a550a9ab",
+   "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
    "license_ref": "original work, synthesized"
   }
  ],
- "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p",
+ "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
  "alpha_mode": "none",
  "shot_id": "FILM",
  "route": "code",
- "note": "The Ninth Light, 18 s teaser. shots[] holds one manifest per shot and the offline still.",
+ "note": "The Ninth Light, 19.25 s teaser. shots[] holds one manifest per shot and the offline still.",
  "frame_start": 0,
- "frame_end": 432,
+ "frame_end": 462,
  "renderer": {
   "name": "framecap",
   "version": "Chrome/158.0.8127.37",
   "build": null,
   "clock": "seek(t)"
  },
- "scene_revision": "sha256:cbe746f295b4139204b2300540caa763a397e64c65cc45568b3e5b5efadcb984",
+ "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
  "seed": 903,
  "seeds": [
   903,
@@ -52,8 +52,8 @@
   {
    "kind": "video",
    "path": "out/teaser.mp4",
-   "sha256": "dda22ac6ff09e7fe2a89b5bec8520302eea730f69481a16d10c7e56c308d0618",
-   "frame_count": 432
+   "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
+   "frame_count": 462
   }
  ],
  "audio_cue_ids": [
@@ -90,13 +90,14 @@
    "threads": 24,
    "gpu": "not used (software WebGL, Cycles CPU)"
   },
-  "capture_seconds": 377.32,
-  "per_frame_seconds": 0.873,
+  "capture_seconds": 1151.339,
+  "per_frame_seconds": 2.492,
   "stream": {
    "frames": true,
    "size": true,
    "fps": true,
    "duration": true,
+   "color": true,
    "audioStream": true,
    "audioDuration": true
   },
@@ -108,11 +109,11 @@
  "comparison": {
   "question": "Code-only shot against offline 3D, same character and event levels",
   "code": {
-   "seconds_per_frame": 0.873,
-   "frames": 432
+   "seconds_per_frame": 2.492,
+   "frames": 462
   },
   "offline3d": {
-   "seconds_per_frame": 16.3,
+   "seconds_per_frame": 49.99,
    "frames": 1,
    "samples": 128
   },
@@ -137,17 +138,17 @@
     {
      "id": "vfx-events",
      "path": "vfx-event-manifest.json",
-     "sha256": "de8a92e0548f5483df9b8b482f1482e9bd069ad7149fc0afdf9bcb1a462b41bc",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
      "license_ref": "original work"
     },
     {
      "id": "score",
      "path": "film/score.py",
-     "sha256": "9b258b6b7fbc5c2515f41b0acb8e0d736c751ff3c2212e84ab53b970a550a9ab",
+     "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
      "license_ref": "original work, synthesized"
     }
    ],
-   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p",
+   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
    "alpha_mode": "none",
    "shot_id": "S1",
    "route": "code",
@@ -164,7 +165,7 @@
     "build": null,
     "clock": "seek(t)"
    },
-   "scene_revision": "sha256:cbe746f295b4139204b2300540caa763a397e64c65cc45568b3e5b5efadcb984",
+   "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
    "seed": 903,
    "seeds": [
     903,
@@ -177,7 +178,7 @@
     {
      "kind": "video",
      "path": "out/teaser.mp4",
-     "sha256": "dda22ac6ff09e7fe2a89b5bec8520302eea730f69481a16d10c7e56c308d0618",
+     "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
      "frame_count": 72,
      "film_frame_start": 0
     }
@@ -203,13 +204,14 @@
      "threads": 24,
      "gpu": "not used (software WebGL, Cycles CPU)"
     },
-    "capture_seconds": 377.32,
-    "per_frame_seconds": 0.873,
+    "capture_seconds": 1151.339,
+    "per_frame_seconds": 2.492,
     "stream": {
      "frames": true,
      "size": true,
      "fps": true,
      "duration": true,
+     "color": true,
      "audioStream": true,
      "audioDuration": true
     },
@@ -237,17 +239,17 @@
     {
      "id": "vfx-events",
      "path": "vfx-event-manifest.json",
-     "sha256": "de8a92e0548f5483df9b8b482f1482e9bd069ad7149fc0afdf9bcb1a462b41bc",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
      "license_ref": "original work"
     },
     {
      "id": "score",
      "path": "film/score.py",
-     "sha256": "9b258b6b7fbc5c2515f41b0acb8e0d736c751ff3c2212e84ab53b970a550a9ab",
+     "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
      "license_ref": "original work, synthesized"
     }
    ],
-   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p",
+   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
    "alpha_mode": "none",
    "shot_id": "S2",
    "route": "code",
@@ -264,7 +266,7 @@
     "build": null,
     "clock": "seek(t)"
    },
-   "scene_revision": "sha256:cbe746f295b4139204b2300540caa763a397e64c65cc45568b3e5b5efadcb984",
+   "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
    "seed": 903,
    "seeds": [
     903,
@@ -277,7 +279,7 @@
     {
      "kind": "video",
      "path": "out/teaser.mp4",
-     "sha256": "dda22ac6ff09e7fe2a89b5bec8520302eea730f69481a16d10c7e56c308d0618",
+     "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
      "frame_count": 24,
      "film_frame_start": 72
     }
@@ -303,13 +305,14 @@
      "threads": 24,
      "gpu": "not used (software WebGL, Cycles CPU)"
     },
-    "capture_seconds": 377.32,
-    "per_frame_seconds": 0.873,
+    "capture_seconds": 1151.339,
+    "per_frame_seconds": 2.492,
     "stream": {
      "frames": true,
      "size": true,
      "fps": true,
      "duration": true,
+     "color": true,
      "audioStream": true,
      "audioDuration": true
     },
@@ -337,23 +340,23 @@
     {
      "id": "vfx-events",
      "path": "vfx-event-manifest.json",
-     "sha256": "de8a92e0548f5483df9b8b482f1482e9bd069ad7149fc0afdf9bcb1a462b41bc",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
      "license_ref": "original work"
     },
     {
      "id": "score",
      "path": "film/score.py",
-     "sha256": "9b258b6b7fbc5c2515f41b0acb8e0d736c751ff3c2212e84ab53b970a550a9ab",
+     "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
      "license_ref": "original work, synthesized"
     }
    ],
-   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p",
+   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
    "alpha_mode": "none",
    "shot_id": "S3",
    "route": "code",
    "note": "low wide, crouch, hold and launch",
    "frame_start": 96,
-   "frame_end": 134,
+   "frame_end": 135,
    "handles": [
     0,
     0
@@ -364,7 +367,7 @@
     "build": null,
     "clock": "seek(t)"
    },
-   "scene_revision": "sha256:cbe746f295b4139204b2300540caa763a397e64c65cc45568b3e5b5efadcb984",
+   "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
    "seed": 903,
    "seeds": [
     903,
@@ -377,8 +380,8 @@
     {
      "kind": "video",
      "path": "out/teaser.mp4",
-     "sha256": "dda22ac6ff09e7fe2a89b5bec8520302eea730f69481a16d10c7e56c308d0618",
-     "frame_count": 38,
+     "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
+     "frame_count": 39,
      "film_frame_start": 96
     }
    ],
@@ -403,13 +406,14 @@
      "threads": 24,
      "gpu": "not used (software WebGL, Cycles CPU)"
     },
-    "capture_seconds": 377.32,
-    "per_frame_seconds": 0.873,
+    "capture_seconds": 1151.339,
+    "per_frame_seconds": 2.492,
     "stream": {
      "frames": true,
      "size": true,
      "fps": true,
      "duration": true,
+     "color": true,
      "audioStream": true,
      "audioDuration": true
     },
@@ -437,22 +441,22 @@
     {
      "id": "vfx-events",
      "path": "vfx-event-manifest.json",
-     "sha256": "de8a92e0548f5483df9b8b482f1482e9bd069ad7149fc0afdf9bcb1a462b41bc",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
      "license_ref": "original work"
     },
     {
      "id": "score",
      "path": "film/score.py",
-     "sha256": "9b258b6b7fbc5c2515f41b0acb8e0d736c751ff3c2212e84ab53b970a550a9ab",
+     "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
      "license_ref": "original work, synthesized"
     }
    ],
-   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p",
+   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
    "alpha_mode": "none",
    "shot_id": "S4",
    "route": "code",
    "note": "rising arc, overshoot and settle",
-   "frame_start": 134,
+   "frame_start": 135,
    "frame_end": 185,
    "handles": [
     0,
@@ -464,7 +468,7 @@
     "build": null,
     "clock": "seek(t)"
    },
-   "scene_revision": "sha256:cbe746f295b4139204b2300540caa763a397e64c65cc45568b3e5b5efadcb984",
+   "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
    "seed": 903,
    "seeds": [
     903,
@@ -477,9 +481,9 @@
     {
      "kind": "video",
      "path": "out/teaser.mp4",
-     "sha256": "dda22ac6ff09e7fe2a89b5bec8520302eea730f69481a16d10c7e56c308d0618",
-     "frame_count": 51,
-     "film_frame_start": 134
+     "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
+     "frame_count": 50,
+     "film_frame_start": 135
     }
    ],
    "audio_cue_ids": [
@@ -502,13 +506,14 @@
      "threads": 24,
      "gpu": "not used (software WebGL, Cycles CPU)"
     },
-    "capture_seconds": 377.32,
-    "per_frame_seconds": 0.873,
+    "capture_seconds": 1151.339,
+    "per_frame_seconds": 2.492,
     "stream": {
      "frames": true,
      "size": true,
      "fps": true,
      "duration": true,
+     "color": true,
      "audioStream": true,
      "audioDuration": true
     },
@@ -536,23 +541,23 @@
     {
      "id": "vfx-events",
      "path": "vfx-event-manifest.json",
-     "sha256": "de8a92e0548f5483df9b8b482f1482e9bd069ad7149fc0afdf9bcb1a462b41bc",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
      "license_ref": "original work"
     },
     {
      "id": "score",
      "path": "film/score.py",
-     "sha256": "9b258b6b7fbc5c2515f41b0acb8e0d736c751ff3c2212e84ab53b970a550a9ab",
+     "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
      "license_ref": "original work, synthesized"
     }
    ],
-   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p",
+   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
    "alpha_mode": "none",
    "shot_id": "S5",
    "route": "code",
    "note": "behind and to the side, beam sweep, beacons answer",
    "frame_start": 185,
-   "frame_end": 266,
+   "frame_end": 267,
    "handles": [
     0,
     0
@@ -563,7 +568,7 @@
     "build": null,
     "clock": "seek(t)"
    },
-   "scene_revision": "sha256:cbe746f295b4139204b2300540caa763a397e64c65cc45568b3e5b5efadcb984",
+   "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
    "seed": 903,
    "seeds": [
     903,
@@ -576,8 +581,8 @@
     {
      "kind": "video",
      "path": "out/teaser.mp4",
-     "sha256": "dda22ac6ff09e7fe2a89b5bec8520302eea730f69481a16d10c7e56c308d0618",
-     "frame_count": 81,
+     "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
+     "frame_count": 82,
      "film_frame_start": 185
     }
    ],
@@ -604,13 +609,14 @@
      "threads": 24,
      "gpu": "not used (software WebGL, Cycles CPU)"
     },
-    "capture_seconds": 377.32,
-    "per_frame_seconds": 0.873,
+    "capture_seconds": 1151.339,
+    "per_frame_seconds": 2.492,
     "stream": {
      "frames": true,
      "size": true,
      "fps": true,
      "duration": true,
+     "color": true,
      "audioStream": true,
      "audioDuration": true
     },
@@ -638,22 +644,22 @@
     {
      "id": "vfx-events",
      "path": "vfx-event-manifest.json",
-     "sha256": "de8a92e0548f5483df9b8b482f1482e9bd069ad7149fc0afdf9bcb1a462b41bc",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
      "license_ref": "original work"
     },
     {
      "id": "score",
      "path": "film/score.py",
-     "sha256": "9b258b6b7fbc5c2515f41b0acb8e0d736c751ff3c2212e84ab53b970a550a9ab",
+     "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
      "license_ref": "original work, synthesized"
     }
    ],
-   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p",
+   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
    "alpha_mode": "none",
    "shot_id": "S6",
    "route": "code",
    "note": "close, blink",
-   "frame_start": 266,
+   "frame_start": 267,
    "frame_end": 298,
    "handles": [
     0,
@@ -665,7 +671,7 @@
     "build": null,
     "clock": "seek(t)"
    },
-   "scene_revision": "sha256:cbe746f295b4139204b2300540caa763a397e64c65cc45568b3e5b5efadcb984",
+   "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
    "seed": 903,
    "seeds": [
     903,
@@ -678,9 +684,9 @@
     {
      "kind": "video",
      "path": "out/teaser.mp4",
-     "sha256": "dda22ac6ff09e7fe2a89b5bec8520302eea730f69481a16d10c7e56c308d0618",
-     "frame_count": 32,
-     "film_frame_start": 266
+     "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
+     "frame_count": 31,
+     "film_frame_start": 267
     }
    ],
    "audio_cue_ids": [
@@ -704,13 +710,14 @@
      "threads": 24,
      "gpu": "not used (software WebGL, Cycles CPU)"
     },
-    "capture_seconds": 377.32,
-    "per_frame_seconds": 0.873,
+    "capture_seconds": 1151.339,
+    "per_frame_seconds": 2.492,
     "stream": {
      "frames": true,
      "size": true,
      "fps": true,
      "duration": true,
+     "color": true,
      "audioStream": true,
      "audioDuration": true
     },
@@ -738,17 +745,17 @@
     {
      "id": "vfx-events",
      "path": "vfx-event-manifest.json",
-     "sha256": "de8a92e0548f5483df9b8b482f1482e9bd069ad7149fc0afdf9bcb1a462b41bc",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
      "license_ref": "original work"
     },
     {
      "id": "score",
      "path": "film/score.py",
-     "sha256": "9b258b6b7fbc5c2515f41b0acb8e0d736c751ff3c2212e84ab53b970a550a9ab",
+     "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
      "license_ref": "original work, synthesized"
     }
    ],
-   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p",
+   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
    "alpha_mode": "none",
    "shot_id": "S7",
    "route": "code",
@@ -765,7 +772,7 @@
     "build": null,
     "clock": "seek(t)"
    },
-   "scene_revision": "sha256:cbe746f295b4139204b2300540caa763a397e64c65cc45568b3e5b5efadcb984",
+   "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
    "seed": 903,
    "seeds": [
     903,
@@ -778,7 +785,7 @@
     {
      "kind": "video",
      "path": "out/teaser.mp4",
-     "sha256": "dda22ac6ff09e7fe2a89b5bec8520302eea730f69481a16d10c7e56c308d0618",
+     "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
      "frame_count": 56,
      "film_frame_start": 298
     }
@@ -805,13 +812,14 @@
      "threads": 24,
      "gpu": "not used (software WebGL, Cycles CPU)"
     },
-    "capture_seconds": 377.32,
-    "per_frame_seconds": 0.873,
+    "capture_seconds": 1151.339,
+    "per_frame_seconds": 2.492,
     "stream": {
      "frames": true,
      "size": true,
      "fps": true,
      "duration": true,
+     "color": true,
      "audioStream": true,
      "audioDuration": true
     },
@@ -839,23 +847,23 @@
     {
      "id": "vfx-events",
      "path": "vfx-event-manifest.json",
-     "sha256": "de8a92e0548f5483df9b8b482f1482e9bd069ad7149fc0afdf9bcb1a462b41bc",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
      "license_ref": "original work"
     },
     {
      "id": "score",
      "path": "film/score.py",
-     "sha256": "9b258b6b7fbc5c2515f41b0acb8e0d736c751ff3c2212e84ab53b970a550a9ab",
+     "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
      "license_ref": "original work, synthesized"
     }
    ],
-   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p",
+   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
    "alpha_mode": "none",
    "shot_id": "S8",
    "route": "code",
    "note": "final wide, the tower lights",
    "frame_start": 354,
-   "frame_end": 432,
+   "frame_end": 462,
    "handles": [
     0,
     0
@@ -866,7 +874,7 @@
     "build": null,
     "clock": "seek(t)"
    },
-   "scene_revision": "sha256:cbe746f295b4139204b2300540caa763a397e64c65cc45568b3e5b5efadcb984",
+   "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
    "seed": 903,
    "seeds": [
     903,
@@ -879,8 +887,8 @@
     {
      "kind": "video",
      "path": "out/teaser.mp4",
-     "sha256": "dda22ac6ff09e7fe2a89b5bec8520302eea730f69481a16d10c7e56c308d0618",
-     "frame_count": 78,
+     "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
+     "frame_count": 108,
      "film_frame_start": 354
     }
    ],
@@ -905,13 +913,14 @@
      "threads": 24,
      "gpu": "not used (software WebGL, Cycles CPU)"
     },
-    "capture_seconds": 377.32,
-    "per_frame_seconds": 0.873,
+    "capture_seconds": 1151.339,
+    "per_frame_seconds": 2.492,
     "stream": {
      "frames": true,
      "size": true,
      "fps": true,
      "duration": true,
+     "color": true,
      "audioStream": true,
      "audioDuration": true
     },
@@ -933,13 +942,13 @@
     {
      "id": "character-source",
      "path": "handoff/animator/anim.blend",
-     "sha256": "0751a7f8a527cebde551f0af60b05c92bce7b34bf9267020d1204d23b0e131b6",
+     "sha256": "379dee3b2a2441cc1b9818ca02e8292be55af406fc0c0e715c2d193aa9d3986c",
      "license_ref": "original work, rebuilt by run.mjs"
     },
     {
      "id": "vfx-events",
      "path": "vfx-event-manifest.json",
-     "sha256": "de8a92e0548f5483df9b8b482f1482e9bd069ad7149fc0afdf9bcb1a462b41bc",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
      "license_ref": "original work"
     }
    ],
@@ -960,14 +969,14 @@
     "build": "d13f752e3b9c",
     "clock": "blender-frame"
    },
-   "scene_revision": "sha256:f965809e8db6c89c9e8a2bded0592c273f878ed76c25369e525f513356015f23",
+   "scene_revision": "sha256:5b5e9eeadf920e603cc17e32eac82598988bcc3baf8f8d88a3fd0d188613780c",
    "seed": 9,
    "cache_policy": "none",
    "outputs": [
     {
      "kind": "still",
      "path": "out/hero.jpg",
-     "sha256": "ed2fabd2c4089f5c514413ec4d930cefbbc724be5d78be29c67bc22a1f9dddba",
+     "sha256": "799c99960e2ad5dc7bd4ba1c74646154fcb80b907858ed739f784e883f0db9f3",
      "frame_count": 1
     }
    ],
@@ -982,7 +991,7 @@
     "samples": 128,
     "denoiser": "OpenImageDenoise",
     "device": "CPU",
-    "seconds": 16.3,
+    "seconds": 49.99,
     "host": {
      "platform": "win32",
      "cpu": "12th Gen Intel(R) Core(TM) i9-12900KF",

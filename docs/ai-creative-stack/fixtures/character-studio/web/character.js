@@ -54,8 +54,11 @@ export class Character {
 
   duration(name) { return this.clips[name].duration; }
 
-  /** weights: [[action, seconds, weight], ...]. Grounded uses landing at its end. idle > 0 adds breathing at story time t. */
-  pose(weights, idle = 0, t = 0) {
+  /**
+   * weights: [[action, seconds, weight], ...]. Grounded uses landing at its end. idle > 0 adds breathing at story time t.
+   * act is optional { bone: [x, y, z] } in radians, added last: a film's acting for a shot that has no clip of its own.
+   */
+  pose(weights, idle = 0, t = 0, act = null) {
     for (const [b, q] of this.saved) b.quaternion.copy(q);
     this.saved.clear();
     for (const name of CLIPS) { this.actions[name].setEffectiveWeight(0); this.actions[name].enabled = false; }
@@ -71,6 +74,7 @@ export class Character {
     }
     this.mixer.update(0);
     if (idle > 0) this.idleLayer(idle, t);
+    if (act) this.actLayer(act);
     this.actor.updateMatrixWorld(true);
   }
 
@@ -85,6 +89,15 @@ export class Character {
     rot(chest, X, k * 0.014 * Math.sin(t * 1.9 - 0.5));
     rot(head, Y, k * (0.10 * Math.sin(t * 0.55) + 0.03 * Math.sin(t * 1.3)));
     vane.forEach((b, i) => rot(b, Z, k * (0.06 + 0.05 * i) * Math.sin(t * 5.2 - i * 0.95) * (0.75 + 0.25 * Math.sin(t * 0.8))));
+  }
+
+  actLayer(act) {
+    const q = new THREE.Quaternion(), e = new THREE.Euler();
+    for (const [name, r] of Object.entries(act)) {
+      const bone = this.bones[name];
+      if (!this.saved.has(bone)) this.saved.set(bone, bone.quaternion.clone());
+      bone.quaternion.multiply(q.setFromEuler(e.set(r[0], r[1], r[2], 'YXZ')));
+    }
   }
 
   /** Socket positions and thrust directions in actor space, sampled once, so particles can look up their birth place. */

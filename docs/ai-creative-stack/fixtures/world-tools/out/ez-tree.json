@@ -1,0 +1,1673 @@
+{
+ "tool": "ez-tree",
+ "date": "2026-11-30",
+ "chrome": "Chrome/158.0.8127.37",
+ "evidence": {
+  "pins": {
+   "npm": {
+    "version": "1.1.0",
+    "sha": "89083a033a354856acae05f8856bf37c6ebcfa9b",
+    "url": "https://cdn.jsdelivr.net/npm/@dgreenheck/ez-tree@1.1.0/build/ez-tree.es.js",
+    "sha256": "oIxRUEnvLyYG5XUjp12scPHuveV9XpchAdfc8PQtY6w="
+   },
+   "sha": {
+    "version": "unpublished; its CHANGELOG calls it 2.0.0",
+    "sha": "dcf309bd86bd521083d9c70f01f2de45fdc7c457",
+    "url": "https://esm.sh/gh/dgreenheck/ez-tree@dcf309bd86bd521083d9c70f01f2de45fdc7c457/src/lib/index.js?external=three",
+    "raw": "https://cdn.jsdelivr.net/gh/dgreenheck/ez-tree@dcf309bd86bd521083d9c70f01f2de45fdc7c457/"
+   },
+   "three": "0.187.0"
+  },
+  "builds": {
+   "npm": {
+    "label": "npm 1.1.0",
+    "info": {
+     "build": "npm",
+     "file": {
+      "url": "https://cdn.jsdelivr.net/npm/@dgreenheck/ez-tree@1.1.0/build/ez-tree.es.js",
+      "bytes": 4016624,
+      "sha256": "oIxRUEnvLyYG5XUjp12scPHuveV9XpchAdfc8PQtY6w=",
+      "hashMatchesPin": true
+     },
+     "three": "187",
+     "exports": [
+      "BarkType",
+      "Billboard",
+      "LeafType",
+      "Tree",
+      "TreePreset",
+      "TreeType",
+      "Trellis"
+     ],
+     "presets": [
+      "Ash Small",
+      "Ash Medium",
+      "Ash Large",
+      "Aspen Small",
+      "Aspen Medium",
+      "Aspen Large",
+      "Bush 1",
+      "Bush 2",
+      "Bush 3",
+      "Oak Small",
+      "Oak Medium",
+      "Oak Large",
+      "Pine Small",
+      "Pine Medium",
+      "Pine Large",
+      "Trellis"
+     ],
+     "modules": [
+      "https://cdn.jsdelivr.net/npm/@dgreenheck/ez-tree@1.1.0/build/ez-tree.es.js",
+      "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js",
+      "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/GLTFLoader.js",
+      "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/BufferGeometryUtils.js",
+      "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/SkeletonUtils.js",
+      "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/exporters/GLTFExporter.js"
+     ]
+    },
+    "presets": [
+     {
+      "name": "Ash Small",
+      "seed": 26867,
+      "triangles": 11072,
+      "branchTriangles": 5616,
+      "leafTriangles": 5456,
+      "vertices": 14618,
+      "matches": true,
+      "height": 48.878,
+      "spread": 43.64,
+      "belowGround": 0,
+      "trunkRadius": 0.81,
+      "materials": [
+       "MeshPhongMaterial",
+       "MeshPhongMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 400,
+      "fits16bit": true
+     },
+     {
+      "name": "Ash Medium",
+      "seed": 36330,
+      "triangles": 20000,
+      "branchTriangles": 9120,
+      "leafTriangles": 10880,
+      "vertices": 28399,
+      "matches": true,
+      "height": 77.387,
+      "spread": 65.782,
+      "belowGround": 0,
+      "trunkRadius": 2,
+      "materials": [
+       "MeshPhongMaterial",
+       "MeshPhongMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 378,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 1084,
+      "fits16bit": true
+     },
+     {
+      "name": "Ash Large",
+      "seed": 29919,
+      "triangles": 21512,
+      "branchTriangles": 11832,
+      "leafTriangles": 9680,
+      "vertices": 28098,
+      "matches": true,
+      "height": 96.013,
+      "spread": 85.149,
+      "belowGround": 0,
+      "trunkRadius": 3.03,
+      "materials": [
+       "MeshPhongMaterial",
+       "MeshPhongMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 1478,
+      "fits16bit": true
+     },
+     {
+      "name": "Aspen Small",
+      "seed": 36330,
+      "triangles": 3616,
+      "branchTriangles": 2496,
+      "leafTriangles": 1120,
+      "vertices": 3882,
+      "matches": true,
+      "height": 38.966,
+      "spread": 20.32,
+      "belowGround": 0,
+      "trunkRadius": 0.37,
+      "materials": [
+       "MeshPhongMaterial",
+       "MeshPhongMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 184,
+      "fits16bit": true
+     },
+     {
+      "name": "Aspen Medium",
+      "seed": 18020,
+      "triangles": 7200,
+      "branchTriangles": 5088,
+      "leafTriangles": 2112,
+      "vertices": 7600,
+      "matches": true,
+      "height": 70.905,
+      "spread": 33.062,
+      "belowGround": 0,
+      "trunkRadius": 0.72,
+      "materials": [
+       "MeshPhongMaterial",
+       "MeshPhongMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 400,
+      "fits16bit": true
+     },
+     {
+      "name": "Aspen Large",
+      "seed": 30631,
+      "triangles": 13668,
+      "branchTriangles": 7200,
+      "leafTriangles": 6468,
+      "vertices": 17797,
+      "matches": true,
+      "height": 102.29,
+      "spread": 47.568,
+      "belowGround": 0,
+      "trunkRadius": 1.11,
+      "materials": [
+       "MeshPhongMaterial",
+       "MeshPhongMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 664,
+      "fits16bit": true
+     },
+     {
+      "name": "Bush 1",
+      "seed": 45590,
+      "triangles": 13872,
+      "branchTriangles": 8880,
+      "leafTriangles": 4992,
+      "vertices": 16315,
+      "matches": true,
+      "height": 26.898,
+      "spread": 32.174,
+      "belowGround": -3.176,
+      "trunkRadius": 0.579,
+      "materials": [
+       "MeshPhongMaterial",
+       "MeshPhongMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 328,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 640,
+      "fits16bit": true
+     },
+     {
+      "name": "Bush 2",
+      "seed": 45590,
+      "triangles": 4760,
+      "branchTriangles": 3352,
+      "leafTriangles": 1408,
+      "vertices": 5191,
+      "matches": true,
+      "height": 30.84,
+      "spread": 34.787,
+      "belowGround": -0.019,
+      "trunkRadius": 0.579,
+      "materials": [
+       "MeshPhongMaterial",
+       "MeshPhongMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 352,
+      "fits16bit": true
+     },
+     {
+      "name": "Bush 3",
+      "seed": 31343,
+      "triangles": 16170,
+      "branchTriangles": 13674,
+      "leafTriangles": 2496,
+      "vertices": 15204,
+      "matches": true,
+      "height": 18.384,
+      "spread": 33.173,
+      "belowGround": -2.457,
+      "trunkRadius": 0.579,
+      "materials": [
+       "MeshPhongMaterial",
+       "MeshPhongMaterial"
+      ],
+      "degenerate": 198,
+      "badNormals": 0,
+      "against": 1092,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 1446,
+      "fits16bit": true
+     },
+     {
+      "name": "Oak Small",
+      "seed": 30895,
+      "triangles": 6806,
+      "branchTriangles": 3206,
+      "leafTriangles": 3600,
+      "vertices": 9544,
+      "matches": true,
+      "height": 44.668,
+      "spread": 36.834,
+      "belowGround": 0,
+      "trunkRadius": 1,
+      "materials": [
+       "MeshPhongMaterial",
+       "MeshPhongMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 384,
+      "fits16bit": true
+     },
+     {
+      "name": "Oak Medium",
+      "seed": 35729,
+      "triangles": 13806,
+      "branchTriangles": 3166,
+      "leafTriangles": 10640,
+      "vertices": 24060,
+      "matches": true,
+      "height": 64.732,
+      "spread": 53.533,
+      "belowGround": 0,
+      "trunkRadius": 1.41,
+      "materials": [
+       "MeshPhongMaterial",
+       "MeshPhongMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 872,
+      "fits16bit": true
+     },
+     {
+      "name": "Oak Large",
+      "seed": 23399,
+      "triangles": 22566,
+      "branchTriangles": 12006,
+      "leafTriangles": 10560,
+      "vertices": 30104,
+      "matches": true,
+      "height": 102.023,
+      "spread": 98.699,
+      "belowGround": 0,
+      "trunkRadius": 3,
+      "materials": [
+       "MeshPhongMaterial",
+       "MeshPhongMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 1494,
+      "fits16bit": true
+     },
+     {
+      "name": "Pine Small",
+      "seed": 11744,
+      "triangles": 18756,
+      "branchTriangles": 11112,
+      "leafTriangles": 7644,
+      "vertices": 22412,
+      "matches": true,
+      "height": 40.371,
+      "spread": 18.525,
+      "belowGround": 0,
+      "trunkRadius": 0.55,
+      "materials": [
+       "MeshPhongMaterial",
+       "MeshPhongMaterial"
+      ],
+      "degenerate": 8,
+      "badNormals": 0,
+      "against": 93,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 1100,
+      "fits16bit": true
+     },
+     {
+      "name": "Pine Medium",
+      "seed": 13977,
+      "triangles": 19872,
+      "branchTriangles": 10032,
+      "leafTriangles": 9840,
+      "vertices": 26111,
+      "matches": true,
+      "height": 51.138,
+      "spread": 31.966,
+      "belowGround": 0,
+      "trunkRadius": 1.05,
+      "materials": [
+       "MeshPhongMaterial",
+       "MeshPhongMaterial"
+      ],
+      "degenerate": 8,
+      "badNormals": 0,
+      "against": 41,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 992,
+      "fits16bit": true
+     },
+     {
+      "name": "Pine Large",
+      "seed": 44166,
+      "triangles": 19392,
+      "branchTriangles": 12192,
+      "leafTriangles": 7200,
+      "vertices": 22217,
+      "matches": true,
+      "height": 68.182,
+      "spread": 44.6,
+      "belowGround": 0,
+      "trunkRadius": 1.272,
+      "materials": [
+       "MeshPhongMaterial",
+       "MeshPhongMaterial"
+      ],
+      "degenerate": 8,
+      "badNormals": 0,
+      "against": 5,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 1208,
+      "fits16bit": true
+     },
+     {
+      "name": "Trellis",
+      "seed": 41563,
+      "triangles": 10296,
+      "branchTriangles": 7608,
+      "leafTriangles": 2688,
+      "vertices": 11060,
+      "matches": true,
+      "height": 36.289,
+      "spread": 28.201,
+      "belowGround": 0,
+      "trunkRadius": 0.27,
+      "materials": [
+       "MeshPhongMaterial",
+       "MeshPhongMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 360,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 576,
+      "fits16bit": true
+     }
+    ],
+    "determinism": {
+     "seeds": [
+      1,
+      2,
+      3,
+      35729,
+      99999,
+      123456
+     ],
+     "hashes": [
+      "ccb225419793889713c021c836490895dcc1b0454214f190e8cca5ca7e3a6596",
+      "55dca029624a5f74e8b955516f8a8a48d8853225a60b6b258a940b1f9fa27971",
+      "cd21f24743b9a8d83617d7dec1c4512a7606645b98bbe6ed8402e14a36527505",
+      "0df0a48b9bd5d6d30b8383ec8ed2ac5215d9c78ca90308e644cbbffcdb66a00e",
+      "0a9059fd8d3632c9d0b411472c53fd9b289e789ae270b70e927c7afbb544c60c",
+      "c0d073480c92fcbddb6e02a26b637d940320d29bef1f18aa0df79f0336dc2ac5"
+     ]
+    },
+    "textures": {
+     "list": [
+      {
+       "material": "branches",
+       "slot": "map",
+       "width": 1024,
+       "height": 1024,
+       "source": "data:image/jpeg;base64",
+       "colorSpace": "srgb"
+      },
+      {
+       "material": "branches",
+       "slot": "aoMap",
+       "width": 1024,
+       "height": 1024,
+       "source": "data:image/jpeg;base64",
+       "colorSpace": ""
+      },
+      {
+       "material": "branches",
+       "slot": "normalMap",
+       "width": 1024,
+       "height": 1024,
+       "source": "data:image/jpeg;base64",
+       "colorSpace": ""
+      },
+      {
+       "material": "branches",
+       "slot": "roughnessMap",
+       "width": 1024,
+       "height": 1024,
+       "source": "data:image/jpeg;base64",
+       "colorSpace": ""
+      },
+      {
+       "material": "leaves",
+       "slot": "map",
+       "width": 1024,
+       "height": 1024,
+       "source": "data:image/png;base64,",
+       "colorSpace": "srgb"
+      }
+     ],
+     "remoteImages": []
+    },
+    "lod": null,
+    "exports": {
+     "fresh": {
+      "bytes": 6880680,
+      "rawTris": 6806,
+      "ownTris": 6806,
+      "loaderTris": 6806,
+      "raw": [
+       36.83418655395508,
+       44.66810607910156,
+       36.260732650756836
+      ],
+      "own": [
+       36.83418655395508,
+       44.66810607910156,
+       36.260732650756836
+      ],
+      "loader": [
+       36.83418655395508,
+       44.66810607910156,
+       36.260732650756836
+      ],
+      "maxPosDiff": 0,
+      "meshes": [
+       {
+        "name": "mesh_0",
+        "material": "MeshStandardMaterial",
+        "map": true,
+        "alphaTest": 0,
+        "doubleSided": false,
+        "roughness": 1,
+        "metalness": 0
+       },
+       {
+        "name": "mesh_1",
+        "material": "MeshStandardMaterial",
+        "map": true,
+        "alphaTest": 0.5,
+        "doubleSided": true,
+        "roughness": 1,
+        "metalness": 0
+       }
+      ],
+      "uv": 2,
+      "normalsOk": 2,
+      "images": [
+       "image/png",
+       "image/png",
+       "image/png",
+       "image/png",
+       "image/png"
+      ],
+      "extrasBytes": 42,
+      "shaderInExtras": false,
+      "animations": 0,
+      "extensionsUsed": [
+       "KHR_texture_transform"
+      ],
+      "warnings": [
+       "GLTFExporter: Use MeshStandardMaterial or MeshBasicMaterial for best results.",
+       "THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.",
+       "GLTFExporter: Use MeshStandardMaterial or MeshBasicMaterial for best results."
+      ],
+      "geometryIdentical": true
+     },
+     "afterRender": {
+      "bytes": 6900336,
+      "rawTris": 6806,
+      "ownTris": 6806,
+      "loaderTris": 6806,
+      "raw": [
+       36.83418655395508,
+       44.66810607910156,
+       36.260732650756836
+      ],
+      "own": [
+       36.83418655395508,
+       44.66810607910156,
+       36.260732650756836
+      ],
+      "loader": [
+       36.83418655395508,
+       44.66810607910156,
+       36.260732650756836
+      ],
+      "maxPosDiff": 0,
+      "meshes": [
+       {
+        "name": "mesh_0",
+        "material": "MeshStandardMaterial",
+        "map": true,
+        "alphaTest": 0,
+        "doubleSided": false,
+        "roughness": 1,
+        "metalness": 0
+       },
+       {
+        "name": "mesh_1",
+        "material": "MeshStandardMaterial",
+        "map": true,
+        "alphaTest": 0.5,
+        "doubleSided": true,
+        "roughness": 1,
+        "metalness": 0
+       }
+      ],
+      "uv": 2,
+      "normalsOk": 2,
+      "images": [
+       "image/png",
+       "image/png",
+       "image/png",
+       "image/png",
+       "image/png"
+      ],
+      "extrasBytes": 19684,
+      "shaderInExtras": true,
+      "animations": 0,
+      "extensionsUsed": [
+       "KHR_texture_transform"
+      ],
+      "warnings": [
+       "GLTFExporter: Use MeshStandardMaterial or MeshBasicMaterial for best results.",
+       "THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.",
+       "GLTFExporter: Use MeshStandardMaterial or MeshBasicMaterial for best results."
+      ],
+      "geometryIdentical": true
+     }
+    },
+    "wind": {
+     "idle": {
+      "shaderMissingBeforeFirstRender": true,
+      "uTimeAtStart": 0,
+      "uTimeAfterIdle": 0,
+      "framesRendered": 32,
+      "strength": [
+       0.5,
+       0,
+       0.5
+      ],
+      "frequency": 0.5,
+      "scale": 70
+     },
+     "firstFrame": {
+      "firstUniform": 0,
+      "firstFrameIsAtT": false,
+      "uTimeAfterRegenerate": 0
+     },
+     "seek": [
+      {
+       "t": 0,
+       "uTime": 0,
+       "hash": "476c6c589fe549a543c3cb9391e2d11e5fb2bb4c706cab25658ae548193cba9f"
+      },
+      {
+       "t": 1,
+       "uTime": 1,
+       "hash": "63809afa76726b8cd3fd6d0076f2018abfad97ea4f88b5c7b3bc26a854a06f99"
+      },
+      {
+       "t": 3,
+       "uTime": 3,
+       "hash": "209fa74ca256b9c8444261d8e44410f73d425e092f8efad54735b82271c9e144"
+      },
+      {
+       "t": 1,
+       "uTime": 1,
+       "hash": "63809afa76726b8cd3fd6d0076f2018abfad97ea4f88b5c7b3bc26a854a06f99"
+      },
+      {
+       "t": 0,
+       "uTime": 0,
+       "hash": "476c6c589fe549a543c3cb9391e2d11e5fb2bb4c706cab25658ae548193cba9f"
+      },
+      {
+       "t": 7.25,
+       "uTime": 7.25,
+       "hash": "19929fed637413a2d8b5329d7b1ea6ef78ab372d5d237d82b361152f357edf1d"
+      },
+      {
+       "t": 1,
+       "uTime": 1,
+       "hash": "63809afa76726b8cd3fd6d0076f2018abfad97ea4f88b5c7b3bc26a854a06f99"
+      }
+     ],
+     "wallClock": [
+      {
+       "t": 0,
+       "uTime": 7.935200000047684,
+       "hash": "355e8348ed86f21434d8e69d1dd80e4db02166cb046cc344d3043a168c3fa87d"
+      },
+      {
+       "t": 1,
+       "uTime": 7.982599999904632,
+       "hash": "abe9ca800fbd271af3c5dd2b0c4d6cec5584ef99549dbe7b016140cca96667f3"
+      },
+      {
+       "t": 3,
+       "uTime": 8.028200000047685,
+       "hash": "f6edeee4094c726a5e813ca06620f7975d74877b9861577c936341e799e670a7"
+      },
+      {
+       "t": 1,
+       "uTime": 8.075700000047684,
+       "hash": "3eb13f463a60d264c607767dc1e2404a781ab371bc6b3b5238557c3f5b2ec00f"
+      },
+      {
+       "t": 0,
+       "uTime": 8.122400000095368,
+       "hash": "f1bc4ee29289e1058a348ea19d7b923da8da36a4c7a54cf747be4cab732079ab"
+      },
+      {
+       "t": 7.25,
+       "uTime": 8.169700000047683,
+       "hash": "416c834a0210d1bd36475526bed22246f612d29d2f52f2a9ff20c8040efcaad1"
+      },
+      {
+       "t": 1,
+       "uTime": 8.215299999952316,
+       "hash": "dc4f571f03f0f4915c0b1685173b1608c6b3ed24ff790750679fe8ebfe95bca3"
+      }
+     ],
+     "phase": [
+      {
+       "t": 0,
+       "cover": 16228,
+       "silhouetteDiff": 0,
+       "hash": "eaffa497457b480f010104574ad85335e2964c739d6d1010bf14015999a79335"
+      },
+      {
+       "t": 2.5,
+       "cover": 16399,
+       "silhouetteDiff": 0,
+       "hash": "18fe926e463409ea2d1087bf48d1bce5a147b0c8e0dad7941ac7f8ce15cf409e"
+      },
+      {
+       "t": 5,
+       "cover": 16313,
+       "silhouetteDiff": 0,
+       "hash": "6a90c9c187a25fc0b6fee1d519abe99cb5043e689f11c525669fc580e96419e9"
+      }
+     ]
+    },
+    "instancing": {
+     "library": {
+      "clones": [
+       4654,
+       4654,
+       4654
+      ],
+      "instanced": [
+       0,
+       4654,
+       0
+      ],
+      "pixelDiff": 9308
+     },
+     "patched": {
+      "clones": [
+       4654,
+       4654,
+       4654
+      ],
+      "instanced": [
+       4654,
+       4654,
+       4654
+      ],
+      "pixelDiff": 0
+     }
+    },
+    "clone": {
+     "originalChildren": 2,
+     "cloneChildren": 4,
+     "emptyMeshesInClone": 2,
+     "cloneLeavesMeshIsEmpty": true,
+     "cloneLeavesMeshIsChildWithGeometry": false
+    },
+    "forest": {
+     "instances": {
+      "calls": 2,
+      "triangles": 1361200,
+      "geometriesAdded": 2,
+      "texturesAdded": 0,
+      "softwareFrameMs": 551
+     },
+     "clones": {
+      "calls": 400,
+      "triangles": 1361200,
+      "geometriesAdded": 402,
+      "texturesAdded": 0,
+      "softwareFrameMs": 290
+     },
+     "unique": {
+      "calls": 400,
+      "triangles": 1361200,
+      "geometriesAdded": 400,
+      "texturesAdded": 0,
+      "softwareFrameMs": 319
+     }
+    },
+    "dense": {
+     "leafVertices": 453024,
+     "branchVertices": 16148,
+     "indexType": "Uint16Array",
+     "leafMaxIndex": 65535,
+     "branchMaxIndex": 16147,
+     "presetLeafCount": 10
+    }
+   },
+   "sha": {
+    "label": "commit dcf309b",
+    "info": {
+     "build": "sha",
+     "file": {
+      "url": "https://esm.sh/gh/dgreenheck/ez-tree@dcf309bd86bd521083d9c70f01f2de45fdc7c457/src/lib/index.js?external=three",
+      "bytes": 209,
+      "sha256": "xtO9vADx1S6AIv6E5MnZsKX+bN63WLYENi6JW82CDtA=",
+      "hashMatchesPin": null
+     },
+     "three": "187",
+     "exports": [
+      "Billboard",
+      "Tree",
+      "TreePreset",
+      "TreeType",
+      "Trellis"
+     ],
+     "presets": [
+      "Ash Small",
+      "Ash Medium",
+      "Ash Large",
+      "Aspen Small",
+      "Aspen Medium",
+      "Aspen Large",
+      "Bush 1",
+      "Bush 2",
+      "Bush 3",
+      "Oak Small",
+      "Oak Medium",
+      "Oak Large",
+      "Pine Small",
+      "Pine Medium",
+      "Pine Large",
+      "Trellis"
+     ],
+     "modules": [
+      "https://esm.sh/gh/dgreenheck/ez-tree@dcf309bd86bd521083d9c70f01f2de45fdc7c457/src/lib/index.js?external=three",
+      "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js",
+      "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/GLTFLoader.js",
+      "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/BufferGeometryUtils.js",
+      "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/SkeletonUtils.js",
+      "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/exporters/GLTFExporter.js",
+      "https://esm.sh/gh/dgreenheck/ez-tree@dcf309bd86bd521083d9c70f01f2de45fdc7c457/X-ZXRocmVl/es2022/src/lib/index.mjs"
+     ]
+    },
+    "presets": [
+     {
+      "name": "Ash Small",
+      "seed": 26867,
+      "triangles": 11072,
+      "branchTriangles": 5616,
+      "leafTriangles": 5456,
+      "vertices": 14618,
+      "matches": true,
+      "height": 49.395,
+      "spread": 28.841,
+      "belowGround": 0,
+      "trunkRadius": 0.81,
+      "materials": [
+       "MeshStandardMaterial",
+       "MeshStandardMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 400,
+      "fits16bit": true
+     },
+     {
+      "name": "Ash Medium",
+      "seed": 36330,
+      "triangles": 20000,
+      "branchTriangles": 9120,
+      "leafTriangles": 10880,
+      "vertices": 28399,
+      "matches": true,
+      "height": 83.69,
+      "spread": 60.659,
+      "belowGround": 0,
+      "trunkRadius": 2,
+      "materials": [
+       "MeshStandardMaterial",
+       "MeshStandardMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 1084,
+      "fits16bit": true
+     },
+     {
+      "name": "Ash Large",
+      "seed": 29919,
+      "triangles": 21512,
+      "branchTriangles": 11832,
+      "leafTriangles": 9680,
+      "vertices": 28098,
+      "matches": true,
+      "height": 95.815,
+      "spread": 82.097,
+      "belowGround": 0,
+      "trunkRadius": 3.03,
+      "materials": [
+       "MeshStandardMaterial",
+       "MeshStandardMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 1478,
+      "fits16bit": true
+     },
+     {
+      "name": "Aspen Small",
+      "seed": 36330,
+      "triangles": 3616,
+      "branchTriangles": 2496,
+      "leafTriangles": 1120,
+      "vertices": 3882,
+      "matches": true,
+      "height": 39.018,
+      "spread": 20.206,
+      "belowGround": 0,
+      "trunkRadius": 0.37,
+      "materials": [
+       "MeshStandardMaterial",
+       "MeshStandardMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 184,
+      "fits16bit": true
+     },
+     {
+      "name": "Aspen Medium",
+      "seed": 18020,
+      "triangles": 7200,
+      "branchTriangles": 5088,
+      "leafTriangles": 2112,
+      "vertices": 7600,
+      "matches": true,
+      "height": 70.274,
+      "spread": 31.406,
+      "belowGround": 0,
+      "trunkRadius": 0.72,
+      "materials": [
+       "MeshStandardMaterial",
+       "MeshStandardMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 400,
+      "fits16bit": true
+     },
+     {
+      "name": "Aspen Large",
+      "seed": 30631,
+      "triangles": 13668,
+      "branchTriangles": 7200,
+      "leafTriangles": 6468,
+      "vertices": 17797,
+      "matches": true,
+      "height": 104.967,
+      "spread": 44.692,
+      "belowGround": 0,
+      "trunkRadius": 1.11,
+      "materials": [
+       "MeshStandardMaterial",
+       "MeshStandardMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 664,
+      "fits16bit": true
+     },
+     {
+      "name": "Bush 1",
+      "seed": 45590,
+      "triangles": 13872,
+      "branchTriangles": 8880,
+      "leafTriangles": 4992,
+      "vertices": 16315,
+      "matches": true,
+      "height": 26.183,
+      "spread": 34.978,
+      "belowGround": -2.102,
+      "trunkRadius": 0.579,
+      "materials": [
+       "MeshStandardMaterial",
+       "MeshStandardMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 19,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 640,
+      "fits16bit": true
+     },
+     {
+      "name": "Bush 2",
+      "seed": 45590,
+      "triangles": 4760,
+      "branchTriangles": 3352,
+      "leafTriangles": 1408,
+      "vertices": 5191,
+      "matches": true,
+      "height": 31.064,
+      "spread": 28.175,
+      "belowGround": -0.032,
+      "trunkRadius": 0.579,
+      "materials": [
+       "MeshStandardMaterial",
+       "MeshStandardMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 352,
+      "fits16bit": true
+     },
+     {
+      "name": "Bush 3",
+      "seed": 31343,
+      "triangles": 16170,
+      "branchTriangles": 13674,
+      "leafTriangles": 2496,
+      "vertices": 15204,
+      "matches": true,
+      "height": 18.896,
+      "spread": 33.222,
+      "belowGround": -0.284,
+      "trunkRadius": 0.579,
+      "materials": [
+       "MeshStandardMaterial",
+       "MeshStandardMaterial"
+      ],
+      "degenerate": 199,
+      "badNormals": 0,
+      "against": 992,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 1448,
+      "fits16bit": true
+     },
+     {
+      "name": "Oak Small",
+      "seed": 30895,
+      "triangles": 6806,
+      "branchTriangles": 3206,
+      "leafTriangles": 3600,
+      "vertices": 9544,
+      "matches": true,
+      "height": 50.866,
+      "spread": 33.339,
+      "belowGround": 0,
+      "trunkRadius": 1,
+      "materials": [
+       "MeshStandardMaterial",
+       "MeshStandardMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 384,
+      "fits16bit": true
+     },
+     {
+      "name": "Oak Medium",
+      "seed": 35729,
+      "triangles": 13806,
+      "branchTriangles": 3166,
+      "leafTriangles": 10640,
+      "vertices": 24060,
+      "matches": true,
+      "height": 71.688,
+      "spread": 48.718,
+      "belowGround": 0,
+      "trunkRadius": 1.41,
+      "materials": [
+       "MeshStandardMaterial",
+       "MeshStandardMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 872,
+      "fits16bit": true
+     },
+     {
+      "name": "Oak Large",
+      "seed": 23399,
+      "triangles": 22566,
+      "branchTriangles": 12006,
+      "leafTriangles": 10560,
+      "vertices": 30104,
+      "matches": true,
+      "height": 108.075,
+      "spread": 92.517,
+      "belowGround": 0,
+      "trunkRadius": 3,
+      "materials": [
+       "MeshStandardMaterial",
+       "MeshStandardMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 0,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 1494,
+      "fits16bit": true
+     },
+     {
+      "name": "Pine Small",
+      "seed": 11744,
+      "triangles": 18756,
+      "branchTriangles": 11112,
+      "leafTriangles": 7644,
+      "vertices": 22412,
+      "matches": true,
+      "height": 40.374,
+      "spread": 17.737,
+      "belowGround": 0,
+      "trunkRadius": 0.55,
+      "materials": [
+       "MeshStandardMaterial",
+       "MeshStandardMaterial"
+      ],
+      "degenerate": 8,
+      "badNormals": 0,
+      "against": 77,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 1100,
+      "fits16bit": true
+     },
+     {
+      "name": "Pine Medium",
+      "seed": 13977,
+      "triangles": 19872,
+      "branchTriangles": 10032,
+      "leafTriangles": 9840,
+      "vertices": 26111,
+      "matches": true,
+      "height": 51.101,
+      "spread": 29.967,
+      "belowGround": 0,
+      "trunkRadius": 1.05,
+      "materials": [
+       "MeshStandardMaterial",
+       "MeshStandardMaterial"
+      ],
+      "degenerate": 8,
+      "badNormals": 0,
+      "against": 24,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 992,
+      "fits16bit": true
+     },
+     {
+      "name": "Pine Large",
+      "seed": 44166,
+      "triangles": 19392,
+      "branchTriangles": 12192,
+      "leafTriangles": 7200,
+      "vertices": 22217,
+      "matches": true,
+      "height": 68.516,
+      "spread": 44.278,
+      "belowGround": 0,
+      "trunkRadius": 1.272,
+      "materials": [
+       "MeshStandardMaterial",
+       "MeshStandardMaterial"
+      ],
+      "degenerate": 8,
+      "badNormals": 0,
+      "against": 14,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 1208,
+      "fits16bit": true
+     },
+     {
+      "name": "Trellis",
+      "seed": 41563,
+      "triangles": 10296,
+      "branchTriangles": 7608,
+      "leafTriangles": 2688,
+      "vertices": 11060,
+      "matches": true,
+      "height": 41.298,
+      "spread": 22.724,
+      "belowGround": 0,
+      "trunkRadius": 0.27,
+      "materials": [
+       "MeshStandardMaterial",
+       "MeshStandardMaterial"
+      ],
+      "degenerate": 0,
+      "badNormals": 0,
+      "against": 349,
+      "nan": 0,
+      "outOfRange": 0,
+      "openEdges": 576,
+      "fits16bit": true
+     }
+    ],
+    "determinism": {
+     "seeds": [
+      1,
+      2,
+      3,
+      35729,
+      99999,
+      123456
+     ],
+     "hashes": [
+      "2341249910d1940be72c14b01f1b656fc78a04c94d7ba03f55c41000a4fc3a92",
+      "b4cf9d60d4e50ae3e1a6fa67af433bfa3fb192238662098b78455b980c3f519d",
+      "e4339057b2128d9fb25f14da10a6b4186f88d722bb6b751aacfe54c0e96ccc3d",
+      "8a86b9db7ccc49a738bf3897932c91d0ce07c1f682aed98511e3fdb12b41ac36",
+      "a98b44c14652b44e94b249fa4ede4955bda4dfde8d1f0e186eb43377266250c6",
+      "8e33e2f223982a9aa8b12caea1d4cbea3516bf48cdd6a15e3930597dfd84d7e7"
+     ]
+    },
+    "textures": {
+     "list": [],
+     "remoteImages": []
+    },
+    "lod": {
+     "Oak Medium": {
+      "full": 13806,
+      "levels": [
+       {
+        "distance": 0,
+        "triangles": 13806,
+        "height": 71.68819427490234
+       },
+       {
+        "distance": 100,
+        "triangles": 6694,
+        "height": 72.74455261230469
+       },
+       {
+        "distance": 250,
+        "triangles": 3782,
+        "height": 72.95582580566406
+       }
+      ]
+     },
+     "Ash Large": {
+      "full": 21512,
+      "levels": [
+       {
+        "distance": 0,
+        "triangles": 21512,
+        "height": 95.81463623046875
+       },
+       {
+        "distance": 100,
+        "triangles": 8968,
+        "height": 97.71607971191406
+       },
+       {
+        "distance": 250,
+        "triangles": 4346,
+        "height": 97.01841735839844
+       }
+      ]
+     },
+     "Pine Medium": {
+      "full": 19872,
+      "levels": [
+       {
+        "distance": 0,
+        "triangles": 19872,
+        "height": 51.10086441040039
+       },
+       {
+        "distance": 100,
+        "triangles": 8248,
+        "height": 51.50825500488281
+       },
+       {
+        "distance": 250,
+        "triangles": 3456,
+        "height": 51.5897331237793
+       }
+      ]
+     },
+     "Aspen Small": {
+      "full": 3616,
+      "levels": [
+       {
+        "distance": 0,
+        "triangles": 3616,
+        "height": 39.01792526245117
+       },
+       {
+        "distance": 100,
+        "triangles": 1294,
+        "height": 38.158634185791016
+       },
+       {
+        "distance": 250,
+        "triangles": 592,
+        "height": 38.221866607666016
+       }
+      ]
+     },
+     "Bush 1": {
+      "full": 13872,
+      "levels": [
+       {
+        "distance": 0,
+        "triangles": 13872,
+        "height": 26.182912826538086
+       },
+       {
+        "distance": 100,
+        "triangles": 5484,
+        "height": 27.013416290283203
+       },
+       {
+        "distance": 250,
+        "triangles": 2742,
+        "height": 27.17951774597168
+       }
+      ]
+     }
+    },
+    "exports": {
+     "fresh": {
+      "bytes": 348852,
+      "rawTris": 6806,
+      "ownTris": 6806,
+      "loaderTris": 6806,
+      "raw": [
+       33.33859920501709,
+       50.866241455078125,
+       24.287768363952637
+      ],
+      "own": [
+       33.33859920501709,
+       50.866241455078125,
+       24.287768363952637
+      ],
+      "loader": [
+       33.33859920501709,
+       50.866241455078125,
+       24.287768363952637
+      ],
+      "maxPosDiff": 0,
+      "meshes": [
+       {
+        "name": "mesh_0",
+        "material": "MeshStandardMaterial",
+        "map": false,
+        "alphaTest": 0,
+        "doubleSided": false,
+        "roughness": 1,
+        "metalness": 0
+       },
+       {
+        "name": "mesh_1",
+        "material": "MeshStandardMaterial",
+        "map": false,
+        "alphaTest": 0.5,
+        "doubleSided": true,
+        "roughness": 1,
+        "metalness": 0
+       }
+      ],
+      "uv": 2,
+      "normalsOk": 2,
+      "images": [],
+      "extrasBytes": 42,
+      "shaderInExtras": false,
+      "animations": 0,
+      "extensionsUsed": [],
+      "warnings": [],
+      "geometryIdentical": true
+     },
+     "afterRender": {
+      "bytes": 348852,
+      "rawTris": 6806,
+      "ownTris": 6806,
+      "loaderTris": 6806,
+      "raw": [
+       33.33859920501709,
+       50.866241455078125,
+       24.287768363952637
+      ],
+      "own": [
+       33.33859920501709,
+       50.866241455078125,
+       24.287768363952637
+      ],
+      "loader": [
+       33.33859920501709,
+       50.866241455078125,
+       24.287768363952637
+      ],
+      "maxPosDiff": 0,
+      "meshes": [
+       {
+        "name": "mesh_0",
+        "material": "MeshStandardMaterial",
+        "map": false,
+        "alphaTest": 0,
+        "doubleSided": false,
+        "roughness": 1,
+        "metalness": 0
+       },
+       {
+        "name": "mesh_1",
+        "material": "MeshStandardMaterial",
+        "map": false,
+        "alphaTest": 0.5,
+        "doubleSided": true,
+        "roughness": 1,
+        "metalness": 0
+       }
+      ],
+      "uv": 2,
+      "normalsOk": 2,
+      "images": [],
+      "extrasBytes": 42,
+      "shaderInExtras": false,
+      "animations": 0,
+      "extensionsUsed": [],
+      "warnings": [],
+      "geometryIdentical": true
+     }
+    },
+    "wind": {
+     "idle": {
+      "shaderMissingBeforeFirstRender": true,
+      "uTimeAtStart": 0,
+      "uTimeAfterIdle": 0,
+      "framesRendered": 29,
+      "strength": [
+       0.5,
+       0,
+       0.5
+      ],
+      "frequency": 0.5,
+      "scale": 70
+     },
+     "firstFrame": {
+      "firstUniform": 0,
+      "firstFrameIsAtT": false,
+      "uTimeAfterRegenerate": 0
+     },
+     "seek": [
+      {
+       "t": 0,
+       "uTime": 0,
+       "hash": "4e0a16f2f8e372ead5ae683e26ac939434cacb1595222651d3c5341607cd28a4"
+      },
+      {
+       "t": 1,
+       "uTime": 1,
+       "hash": "44f0e59a870227f39a822c5d0fcf181882410eab89a676279e67b30d3b8cd856"
+      },
+      {
+       "t": 3,
+       "uTime": 3,
+       "hash": "fc4b77893275fc3b9ab4b7ad3b81456d936173dea1be163d603c0ebb0cf08ed2"
+      },
+      {
+       "t": 1,
+       "uTime": 1,
+       "hash": "44f0e59a870227f39a822c5d0fcf181882410eab89a676279e67b30d3b8cd856"
+      },
+      {
+       "t": 0,
+       "uTime": 0,
+       "hash": "4e0a16f2f8e372ead5ae683e26ac939434cacb1595222651d3c5341607cd28a4"
+      },
+      {
+       "t": 7.25,
+       "uTime": 7.25,
+       "hash": "df86ff4dbec01d0c6cbf53765459342f6e59d5861ff7b286ac4e5560721db662"
+      },
+      {
+       "t": 1,
+       "uTime": 1,
+       "hash": "44f0e59a870227f39a822c5d0fcf181882410eab89a676279e67b30d3b8cd856"
+      }
+     ],
+     "wallClock": [
+      {
+       "t": 0,
+       "uTime": 8.135299999952316,
+       "hash": "71a0f30e582153883bb0a6d4960638cf0d407c1d5e1c474f8bc5f629c8912b59"
+      },
+      {
+       "t": 1,
+       "uTime": 8.182599999904632,
+       "hash": "1fade6707b842ef471a5ceb3e3b20d7ff23cb601f8732ae858feaa0c4ebedeb6"
+      },
+      {
+       "t": 3,
+       "uTime": 8.230099999904633,
+       "hash": "5a46bacd62c437a3fad39ad908a1967da360c9ac349472bd7ea61bc3aa97a02c"
+      },
+      {
+       "t": 1,
+       "uTime": 8.290700000047684,
+       "hash": "940f526cda6ea06a49632b34e83305374c2456e7063e4ff1237cad615a81f99e"
+      },
+      {
+       "t": 0,
+       "uTime": 8.337599999904633,
+       "hash": "42484cd7d4fc79d2313b3368aa3097ee0499a4efdbbb17f9751a3586792e8576"
+      },
+      {
+       "t": 7.25,
+       "uTime": 8.385,
+       "hash": "4d1850f12a3999586ae9ff90441ca4ae2862c499f3dd9e13e221e85eec58b3f8"
+      },
+      {
+       "t": 1,
+       "uTime": 8.431399999856948,
+       "hash": "d8d373842976f28562d432572ad483489894673e2116ac97a9a339f1fa1b8434"
+      }
+     ],
+     "phase": [
+      {
+       "t": 0,
+       "cover": 21149,
+       "silhouetteDiff": 0,
+       "hash": "de416f521f8f0fcbce59c9b94e2f6613b3f837ebd4550cc2f300c318afeabb05"
+      },
+      {
+       "t": 2.5,
+       "cover": 21179,
+       "silhouetteDiff": 0,
+       "hash": "d38092b7f72084ec087897de12a75c5e63faa8fcb8bf50fb84797936e32e54f5"
+      },
+      {
+       "t": 5,
+       "cover": 21224,
+       "silhouetteDiff": 0,
+       "hash": "988473d4a0213449f28c632ecaad487ccde1ee441eca611822ccdd2063f27e94"
+      }
+     ]
+    },
+    "instancing": {
+     "library": {
+      "clones": [
+       6074,
+       6074,
+       6074
+      ],
+      "instanced": [
+       0,
+       6074,
+       0
+      ],
+      "pixelDiff": 12148
+     },
+     "patched": {
+      "clones": [
+       6074,
+       6074,
+       6074
+      ],
+      "instanced": [
+       6074,
+       6074,
+       6074
+      ],
+      "pixelDiff": 0
+     }
+    },
+    "clone": {
+     "originalChildren": 2,
+     "cloneChildren": 4,
+     "emptyMeshesInClone": 2,
+     "cloneLeavesMeshIsEmpty": true,
+     "cloneLeavesMeshIsChildWithGeometry": false
+    },
+    "forest": {
+     "instances": {
+      "calls": 2,
+      "triangles": 1361200,
+      "geometriesAdded": 2,
+      "texturesAdded": 0,
+      "softwareFrameMs": 559
+     },
+     "clones": {
+      "calls": 400,
+      "triangles": 1361200,
+      "geometriesAdded": 402,
+      "texturesAdded": 0,
+      "softwareFrameMs": 364
+     },
+     "unique": {
+      "calls": 400,
+      "triangles": 1361200,
+      "geometriesAdded": 400,
+      "texturesAdded": 0,
+      "softwareFrameMs": 360
+     }
+    },
+    "dense": {
+     "leafVertices": 453024,
+     "branchVertices": 16148,
+     "indexType": "Uint16Array",
+     "leafMaxIndex": 65535,
+     "branchMaxIndex": 16147,
+     "presetLeafCount": 10
+    }
+   }
+  }
+ }
+}

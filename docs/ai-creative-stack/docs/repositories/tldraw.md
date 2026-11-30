@@ -2,7 +2,7 @@
 
 Use for building an infinite-canvas app in React (whiteboard, diagramming, storyboard or node-based tool) with custom shapes, tools and bindings, self-hosted real-time collaboration, and an Editor API that code or an AI agent can drive.
 
-> #119 · Visual direction and spatial production · Source G (visual and spatial production) · smoke test: **not run**
+> #119 · Visual direction and spatial production · Source G (visual and spatial production), also listed in Source R (directing article, V16.1) · smoke test: **not run**
 
 ## Evidence and maintenance
 

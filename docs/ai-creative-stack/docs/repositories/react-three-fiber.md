@@ -55,7 +55,7 @@ npm install three @types/three @react-three/fiber
 | Primary | 3D rendering, Frontend implementation |
 | Supporting | Animation, Prototyping |
 
-Skip if your app is on React 18 and cannot upgrade; R3F 9 at this commit requires React >=19 <19.4, so use R3F 8 instead. Consider [babylonjs](babylonjs.md). Complementary tools include [three-js](three-js.md), [theatre](theatre.md), [motion](motion.md), [rapier](rapier.md), [colyseus](colyseus.md), [blockbench](blockbench.md), [howler](howler.md), [reanimate](reanimate.md).
+Skip if your app is on React 18 and cannot upgrade; R3F 9 at this commit requires React >=19 <19.4, so use R3F 8 instead. Consider [babylonjs](babylonjs.md), [model-viewer](model-viewer.md). Complementary tools include [three-js](three-js.md), [theatre](theatre.md), [motion](motion.md), [rapier](rapier.md), [colyseus](colyseus.md), [blockbench](blockbench.md), [howler](howler.md), [reanimate](reanimate.md), [ez-tree](ez-tree.md), [glsl-studies](glsl-studies.md).
 
 ## Craft notes
 

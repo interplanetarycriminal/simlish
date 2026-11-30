@@ -167,7 +167,9 @@ def film(doc, name, fps=15, size=(300, 420)):
             d.text((size[0] + 12, 10), "with springbake", font=font(17, True), fill=(250, 250, 250))
             d.text((2 * size[0] - 12, size[1] - 28), f"{k / fps:.2f} s", font=font(15), fill=(240, 242, 245), anchor="ra")
             im.save(Path(td) / f"{k:04d}.png")
-        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-framerate", str(fps), "-i", str(Path(td) / "%04d.png"), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24", "-movflags", "+faststart", str(OUT / "cloak.mp4")], check=True)
+        # RGB to BT.709 limited range, and say so in the file: FFmpeg's default is untagged BT.601
+        color = "scale=in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709"
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-framerate", str(fps), "-i", str(Path(td) / "%04d.png"), "-vf", color, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24", "-movflags", "+faststart", str(OUT / "cloak.mp4")], check=True)
 
 
 if __name__ == "__main__":
