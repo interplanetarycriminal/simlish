@@ -1,0 +1,9 @@
+{
+  "asset_id": "torus",
+  "profile": "closed",
+  "bounds_m": null,
+  "tolerance_abs_m": 1e-06,
+  "expected_components": 1,
+  "min_wall_m": 0.001,
+  "metres_per_unit": 1.0
+}

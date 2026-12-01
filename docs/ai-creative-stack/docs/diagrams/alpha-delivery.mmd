@@ -1,0 +1,33 @@
+%% render: auto
+%% title: Alpha and output routing
+%% desc: Cut only what lacks clean alpha, check edges and adjacent frames, then match the format to the target.
+flowchart TD
+    A["Authorized raster • rights recorded"]:::purple
+    B{"Alpha already clean?"}:::slate
+    C["Cut mask • rembg or by hand"]:::amber
+    D["Keep RGBA • straight, original kept"]:::blue
+    E["Edge review • light and dark mattes"]:::teal
+    F{"Moving frames?"}:::slate
+    G["Temporal check • adjacent frames"]:::teal
+    H{"Upscale needed?"}:::slate
+    I["Upscale • color and alpha apart"]:::amber
+    J["Compose and deliver • verified"]:::green
+    A --> B
+    B -->|no| C
+    B -->|yes| D
+    C --> D
+    D --> E
+    E --> F
+    F -->|yes| G
+    F -->|no| H
+    G --> H
+    H -->|yes| I
+    H -->|no| J
+    I --> J
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

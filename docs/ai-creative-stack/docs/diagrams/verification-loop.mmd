@@ -1,0 +1,34 @@
+%% render: auto
+%% title: Verification loop
+%% desc: Numbers before pictures, the file before delivery. Every failure goes to the smallest patch, then reruns.
+%% rank: P 1
+flowchart TD
+    A["Spec and pinned runtime • parameters, Blender version"]:::purple
+    B["Reviewed script • bpy.data and bmesh"]:::slate
+    P["Smallest patch • named constants first"]:::rose
+    C["Isolated headless Blender • --python-exit-code 1"]:::amber
+    D{"Runtime and numeric gates pass?"}:::slate
+    E["Contact sheet • six views"]:::blue
+    F{"Visual acceptance?"}:::slate
+    G["Export and independent check • meshgate, trimesh"]:::teal
+    H{"Target import passes?"}:::slate
+    I["Deliver evidence • reports, sheet, hashes"]:::green
+    A --> B
+    B --> C
+    P -.->|rerun| C
+    C --> D
+    D -->|yes| E
+    D -->|no| P
+    E --> F
+    F -->|yes| G
+    F -->|no| P
+    G --> H
+    H -->|yes| I
+    H -->|no| P
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

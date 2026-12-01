@@ -1,0 +1,31 @@
+%% render: auto
+%% title: Where a shader study can go
+%% desc: A study is a lit picture or a function. It reaches other tools as frames, plates or a wrapped pass, never as geometry.
+flowchart TD
+    %% rank: S 0
+    %% rank: M 0
+    %% rank: H 1
+    %% rank: P 2
+    %% rank: T 2
+    %% rank: F 2
+    %% rank: B 2
+    S["Standalone study • 230 files"]:::purple
+    M["Function module • 97 files"]:::amber
+    H["kit shaderkit • assemble, host, check"]:::green
+    P["Live page • WebGL2 canvas"]:::blue
+    T["three.js pass • material or texture"]:::blue
+    F["Film • frames by index, framecap"]:::teal
+    B["Plates • color, height, normal"]:::amber
+    S --> H
+    M -->|needs a host| H
+    H --> P
+    H --> T
+    H --> F
+    H -.->|files| B
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

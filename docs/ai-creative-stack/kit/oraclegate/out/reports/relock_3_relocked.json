@@ -1,0 +1,145 @@
+{
+  "tool": "oraclegate",
+  "version": "1.0.0",
+  "command": "run",
+  "date": "2026-11-29T11:14:18+00:00",
+  "verdict": "PASS",
+  "provisional": false,
+  "reasons": [],
+  "cases_file": "out/fixtures/relock_cases.json",
+  "oracle_sha256": "8bd76b8f09bafd4c09973dd7a41e69abdb81aeccf71dde7b517b692a7283b451",
+  "lock": {
+    "status": "relocked",
+    "locked_sha256": "8bd76b8f09bafd4c09973dd7a41e69abdb81aeccf71dde7b517b692a7283b451",
+    "previous_sha256": "1d8361213cd8fe858baeb429c023bbf6f140b76c28f477e83e56d53caa95b563",
+    "current_sha256": "8bd76b8f09bafd4c09973dd7a41e69abdb81aeccf71dde7b517b692a7283b451",
+    "reason": "spec section 2: 60 frames at 30000/1001 fps is 60*1001/30000 = 1001/500 s; the fixture had a typo",
+    "relock_history_length": 1,
+    "path": "out/fixtures/relock_cases.oracle.lock"
+  },
+  "implementation": {
+    "cmd": "python out/fixtures/frame_ok.py",
+    "python_substituted": true,
+    "timeout_s": 10.0,
+    "receives": "one case input as JSON on stdin; never the expected values"
+  },
+  "compare_default": "exact",
+  "counts": {
+    "valid": 5,
+    "valid_passed": 5,
+    "invalid": 5,
+    "invalid_passed": 5,
+    "failed": 0,
+    "timeouts": 0
+  },
+  "failed_ids": [],
+  "oracle": {
+    "source": "V12-plus software-analysis example: oracle_cases.json and the invalid inputs of test_frame_clock.py",
+    "establishes": "timestamp(frame, fps_num, fps_den) = frame * fps_den / fps_num seconds as a reduced fraction"
+  },
+  "limits": {
+    "domain": "non-negative integer frame; positive integer fps_num and fps_den",
+    "unresolved": [
+      "frames above 2^53",
+      "variable frame rate"
+    ],
+    "coverage_note": "A passing suite is limited evidence, not proof of equivalence. It covers only the listed cases inside the stated domain. Behavior outside them, and the items listed as unresolved, is untested."
+  },
+  "results": [
+    {
+      "id": "frame0_30fps",
+      "kind": "valid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.126,
+      "compare": "exact",
+      "reason": "output matches expected"
+    },
+    {
+      "id": "frame30_30fps",
+      "kind": "valid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.108,
+      "compare": "exact",
+      "reason": "output matches expected"
+    },
+    {
+      "id": "frame1_24fps",
+      "kind": "valid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.117,
+      "compare": "exact",
+      "reason": "output matches expected"
+    },
+    {
+      "id": "frame30000_ntsc",
+      "kind": "valid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.117,
+      "compare": "exact",
+      "reason": "output matches expected"
+    },
+    {
+      "id": "frame60_ntsc",
+      "kind": "valid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.133,
+      "compare": "exact",
+      "reason": "output matches expected"
+    },
+    {
+      "id": "negative_frame",
+      "kind": "invalid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.116,
+      "reason": "rejected (error object)",
+      "rejected_by": "error object",
+      "message": "invalid frame or rate"
+    },
+    {
+      "id": "zero_fps",
+      "kind": "invalid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.12,
+      "reason": "rejected (error object)",
+      "rejected_by": "error object",
+      "message": "invalid frame or rate"
+    },
+    {
+      "id": "negative_den",
+      "kind": "invalid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.113,
+      "reason": "rejected (error object)",
+      "rejected_by": "error object",
+      "message": "invalid frame or rate"
+    },
+    {
+      "id": "bool_frame",
+      "kind": "invalid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.116,
+      "reason": "rejected (error object)",
+      "rejected_by": "error object",
+      "message": "integer inputs required"
+    },
+    {
+      "id": "float_fps",
+      "kind": "invalid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.122,
+      "reason": "rejected (error object)",
+      "rejected_by": "error object",
+      "message": "integer inputs required"
+    }
+  ]
+}

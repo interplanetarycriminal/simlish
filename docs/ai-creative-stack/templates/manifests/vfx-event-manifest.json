@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "character_id": "example",
+ "source_glb": {
+  "path": "body_v003.glb",
+  "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+ },
+ "time": {
+  "unit": "seconds",
+  "fps": {
+   "num": 24,
+   "den": 1
+  },
+  "origin": "action start",
+  "root_motion_default": "gameplay"
+ },
+ "sockets": [
+  {
+   "name": "socket_thruster_l",
+   "parent_bone": "back_l",
+   "local_transform": {
+    "translation_m": [
+     0.1,
+     0,
+     -0.05
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "emit_axis": [
+    0,
+    -1,
+    0
+   ]
+  }
+ ],
+ "effects": [
+  {
+   "id": "glow",
+   "kind": "emissive",
+   "implementation": {
+    "runtime": "three-native"
+   },
+   "budget": {
+    "max_particles": 0
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "lift_off.glow",
+   "action": "lift_off",
+   "time": 0.25,
+   "socket": "socket_thruster_l",
+   "effect": "glow",
+   "lifecycle": "start",
+   "intensity_curve": {
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0
+     ],
+     [
+      0.4,
+      1
+     ]
+    ]
+   },
+   "root_motion_authority": "gameplay",
+   "targets": [
+    "three",
+    "film"
+   ]
+  }
+ ]
+}

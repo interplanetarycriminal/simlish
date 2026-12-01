@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>model-viewer probe</title>
+<style>
+  body { margin: 0; background: #e8e2d6; font: 14px/1.4 system-ui, sans-serif; }
+  model-viewer { width: 400px; height: 400px; background: #e8e2d6; }
+  .row { display: flex; }
+  #before { position: absolute; left: -999px; }
+</style>
+<button id="before" type="button">focus start</button>
+<div id="stage" class="row"></div>
+<script type="module">
+  import { PINS, boot, cdn, contactSheet, fetchedModules, sha256hex } from './shared.js';
+
+  boot(async () => {
+    const file = await cdn(PINS.model_viewer);
+    await import(PINS.model_viewer.url);
+    await customElements.whenDefined('model-viewer');
+    const Cls = customElements.get('model-viewer');
+    const stage = document.getElementById('stage');
+    const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    const raf = () => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+    const events = [];
+    let mv = null;
+
+    /** Build one element. Resolves on its load event, or reports the error event or a timeout. */
+    function build(attrs, { wait = true, limit = 45000 } = {}) {
+      if (mv) mv.remove();
+      events.length = 0;
+      mv = document.createElement('model-viewer');
+      for (const [k, v] of Object.entries(attrs)) mv.setAttribute(k, v === true ? '' : v);
+      const t0 = performance.now();
+      const done = new Promise((ok) => {
+        for (const name of ['load', 'error', 'progress', 'poster-dismissed', 'model-visibility', 'ar-status', 'finished', 'loop', 'camera-change', 'play', 'pause']) {
+          mv.addEventListener(name, (e) => {
+            events.push({ name, ms: Math.round(performance.now() - t0), detail: e.detail && JSON.parse(JSON.stringify({ type: e.detail.type, totalProgress: e.detail.totalProgress, status: e.detail.status, source: e.detail.source, visible: e.detail.visible })) });
+            if (name === 'load' || name === 'error') ok(name);
+          });
+        }
+        setTimeout(() => ok('timeout'), limit);
+      });
+      stage.append(mv);
+      return wait ? done : Promise.resolve('not waited');
+    }
+    const decode = async (blob) => {
+      const bmp = await createImageBitmap(blob);
+      const c = new OffscreenCanvas(bmp.width, bmp.height), g = c.getContext('2d');
+      g.drawImage(bmp, 0, 0);
+      const d = g.getImageData(0, 0, bmp.width, bmp.height);
+      return { w: bmp.width, h: bmp.height, data: d.data };
+    };
+    const shots = {};
+    const grab = async (key) => {
+      const p = await decode(await mv.toBlob({ mimeType: 'image/png' }));
+      if (key) shots[key] = p;
+      let ink = 0;
+      for (let i = 3; i < p.data.length; i += 4) if (p.data[i] > 8) ink++;
+      return { w: p.w, h: p.h, hash: await sha256hex(p.data), inkPixels: ink };
+    };
+    const num = (v) => Math.round(v * 1e6) / 1e6;
+
+    window.__mv = {
+      info: () => ({ file, modules: fetchedModules() }),
+      // Set-only in 4.4.0: reading it back gives undefined, so nothing is returned here.
+      setMinimumRenderScale: (v) => { Cls.minimumRenderScale = v; return true; },
+      async load(attrs) {
+        const how = await build(attrs);
+        await raf();
+        if (how !== 'load') return { how, events: events.slice(0, 12) };
+        const d = mv.getDimensions(), c = mv.getBoundingBoxCenter(), o = mv.getCameraOrbit();
+        return { how, loadMs: events.find((e) => e.name === 'load').ms, eventNames: [...new Set(events.map((e) => e.name))], dimensions: [d.x, d.y, d.z], center: [c.x, c.y, c.z], animations: mv.availableAnimations, duration: mv.duration, orbit: [o.theta, o.phi, o.radius].map(num), fov: num(mv.getFieldOfView()), loaded: mv.loaded, modelIsVisible: mv.modelIsVisible, materials: mv.model ? mv.model.materials.length : null, remote: fetchedModules() };
+      },
+      /** Pause, select a clip, then capture at each time in the given order. */
+      async seek(clip, times, { pin = true } = {}) {
+        mv.animationName = clip; await mv.updateComplete; mv.pause(); mv.jumpCameraToGoal(); await raf();
+        const out = [];
+        for (const t of times) {
+          mv.currentTime = t; await raf();
+          out.push({ t, currentTime: num(mv.currentTime), paused: mv.paused, ...(await grab(pin ? `t${t}` : null)) });
+        }
+        return out;
+      },
+      /** What toBlob shows right after the assignment, with no frame in between. */
+      async seekImmediate(t) { mv.pause(); mv.currentTime = t; return grab(); },
+      /** The planted control: leave it playing and capture the "same" time twice. */
+      async wallClock(clip) {
+        mv.animationName = clip; await mv.updateComplete; mv.currentTime = 0; mv.play(); await sleep(150);
+        const a = { currentTime: num(mv.currentTime), ...(await grab()) };
+        await sleep(350);
+        const b = { currentTime: num(mv.currentTime), ...(await grab()) };
+        mv.pause();
+        return [a, b];
+      },
+      diff(a, b) {
+        const p = shots[a], q = shots[b];
+        if (!p || !q || p.w !== q.w || p.h !== q.h) return null;
+        let n = 0, m = 0;
+        for (let i = 0; i < p.data.length; i++) { const d = Math.abs(p.data[i] - q.data[i]); if (d) n++; if (d > m) m = d; }
+        return { differingBytes: n, maxDelta: m };
+      },
+      /** Capture sizes of a big element while it keeps animating, with the default render scaling. */
+      async slowSizes(w, h, n) {
+        mv.style.width = `${w}px`; mv.style.height = `${h}px`;
+        mv.animationName = 'landing'; await mv.updateComplete; mv.play();
+        const out = [];
+        for (let i = 0; i < n; i++) { await sleep(300); const p = await decode(await mv.toBlob({ mimeType: 'image/png' })); out.push([p.w, p.h]); }
+        mv.pause();
+        return out;
+      },
+
+      // -- accessibility ---------------------------------------------------------------------------
+      async poster(attrs) {
+        await build({ ...attrs, reveal: 'manual' }, { wait: false });
+        await sleep(2500); await raf();
+        const root = mv.shadowRoot, slot = root.querySelector('.slot.poster'), dp = root.querySelector('#default-poster');
+        const cs = dp && getComputedStyle(dp);
+        return { slotShown: Boolean(slot && slot.classList.contains('show')), backgroundImageSet: Boolean(cs && /url\(/.test(cs.backgroundImage)), role: dp && dp.getAttribute('role'), ariaLabel: dp && dp.getAttribute('aria-label'), tag: dp && dp.tagName, tabIndex: dp && dp.tabIndex, ariaHidden: dp && dp.getAttribute('aria-hidden'), modelVisible: mv.modelIsVisible, loadedWhileManual: mv.loaded };
+      },
+      async dismissPoster() { mv.dismissPoster(); for (let i = 0; i < 100 && !mv.modelIsVisible; i++) await sleep(100); await sleep(900); await raf(); return { modelVisible: mv.modelIsVisible, events: events.map((e) => e.name) }; },
+      a11y() {
+        const root = mv.shadowRoot;
+        const input = root.querySelector('.userInput');
+        const live = [...root.querySelectorAll('[aria-live]')].map((e) => ({ id: e.id || e.className, live: e.getAttribute('aria-live') }));
+        return { alt: mv.alt, input: input && { role: input.getAttribute('role'), tabIndex: input.tabIndex, ariaLabel: input.getAttribute('aria-label') }, hostAriaLabel: mv.getAttribute('aria-label'), live, sizeOfTouchAction: mv.style.touchAction || null };
+      },
+      focusStart() { document.getElementById('before').focus(); return document.activeElement.id; },
+      focused() { const d = document.activeElement, s = d && d.shadowRoot && d.shadowRoot.activeElement; return { outer: d && d.tagName, inner: s && (s.id || s.className || s.tagName) }; },
+      async orbit() { await raf(); const o = mv.getCameraOrbit(); return { theta: num(o.theta), phi: num(o.phi), radius: num(o.radius), fov: num(mv.getFieldOfView()) }; },
+      status() { const i = mv.shadowRoot.querySelector('#status[role=status]'); return i && i.textContent; },
+
+      // -- motion preferences -----------------------------------------------------------------------
+      async motion(ms) {
+        const q = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const r0 = mv.turntableRotation, t0 = mv.currentTime;
+        await sleep(ms);
+        return { reduceMatches: q, turntableDelta: num(mv.turntableRotation - r0), timeDelta: num((((mv.currentTime - t0) % mv.duration) + mv.duration) % mv.duration), paused: mv.paused };
+      },
+      async prompt(ms) {
+        const el = mv.shadowRoot.querySelector('#prompt'), th = [];
+        const until = performance.now() + ms;
+        while (performance.now() < until) { th.push(mv.getCameraOrbit().theta); await sleep(60); }
+        const anim = mv.shadowRoot.querySelector('.animated-container');
+        return { promptVisible: Boolean(el && el.classList.contains('visible')), thetaRange: num(Math.max(...th) - Math.min(...th)), containerTransform: anim ? getComputedStyle(anim).transform : null };
+      },
+
+      // -- AR -----------------------------------------------------------------------------------------
+      async ar(attrs, modes) {
+        const how = await build({ ...attrs, ar: true, 'ar-modes': modes });
+        await sleep(400);
+        const slot = mv.shadowRoot.querySelector('.slot.ar-button, #ar-button, [name="ar-button"]');
+        const box = mv.shadowRoot.querySelector('.slot.ar-button');
+        const btn = mv.shadowRoot.querySelector('#default-ar-button');
+        const r = btn && btn.getBoundingClientRect();
+        let xr = null;
+        try { xr = navigator.xr ? await navigator.xr.isSessionSupported('immersive-ar') : 'no navigator.xr'; } catch (e) { xr = String(e.name); }
+        return { how, modes, canActivateAR: mv.canActivateAR, buttonShown: Boolean(box && box.classList.contains('enabled')), buttonBox: r && [Math.round(r.width), Math.round(r.height)], hasSlot: Boolean(slot), webxrImmersiveAR: xr, relListSupportsAR: document.createElement('a').relList.supports('ar'), isSecureContext };
+      },
+      sheet: (urls, opts) => contactSheet(urls, opts),
+      setAttr: async (k, v) => { mv.setAttribute(k, v); await mv.updateComplete; mv.jumpCameraToGoal(); await raf(); return true; },
+      events: () => events.map((e) => e.name),
+      async portrait() { mv.jumpCameraToGoal(); await raf(); return URL.createObjectURL ? (await new Promise(async (ok) => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(await mv.toBlob({ mimeType: 'image/png' })); })) : null; },
+    };
+  });
+</script>

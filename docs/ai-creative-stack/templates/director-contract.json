@@ -1,0 +1,554 @@
+{
+  "schema_version": "1.0",
+  "film_id": "the-stopped-clock-example",
+  "status": "planned",
+  "blocker": null,
+  "intent": {
+    "audience": "People who have not seen the playable world yet, on a phone, sound on",
+    "response": "The room was asleep and one small act woke the whole hill",
+    "story": {
+      "beginning": {"shot_ids": ["S01"], "change": "We notice that the clock in this room has stopped"},
+      "development": {"shot_ids": ["S02"], "change": "The keeper winds it, three turns, with effort"},
+      "payoff": {"shot_ids": ["S03"], "change": "It ticks, and the lamps on the hill outside answer"}
+    },
+    "original_identity": "An original felt lamp keeper and an original one-room house on a hill, made for this world",
+    "forbidden_motifs": ["existing characters or brands", "lens flare", "floating interface labels", "camera shake without an impact"],
+    "rights": "All geometry, sound and type are original or recorded as licensed in the asset ledger"
+  },
+  "style": {
+    "design_md": {"path": "DESIGN.md", "sha256": null},
+    "palette": {"dusk": "#2b3a55", "felt": "#8a4b2f", "brass": "#c79a3b", "lamp": "#ffd98a"},
+    "style_frame": {"path": "stills/style-frame.png", "sha256": null},
+    "storyboard": {"path": "stills/storyboard.png", "sha256": null}
+  },
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "rational_fps": {"num": 60, "den": 1},
+    "frames": 480,
+    "loop": "none",
+    "draft": {"width": 960, "height": 540, "rational_fps": {"num": 30, "den": 1}}
+  },
+  "controls": {
+    "still_region_gray_change": 0.5,
+    "still_run_frames": 30,
+    "contact_sheet_step_frames": 15,
+    "reading_seconds_per_word": 0.3,
+    "reading_base_seconds": 0.5,
+    "max_wide_share": 0.5,
+    "max_hold_share": 0.5,
+    "max_sound_offset_frames": 2,
+    "all_wide_approved_by": null
+  },
+  "timebase": {
+    "sample_rate": 48000,
+    "bpm": {"num": 120, "den": 1},
+    "beat_zero_frame": 0,
+    "rounding": "half_up_once",
+    "generated_timing": {"path": "timing.json", "sha256": null}
+  },
+  "events": [
+    {
+      "id": "e-footstep",
+      "shot_id": "S01",
+      "frame": 30,
+      "beat": {"num": 1, "den": 1},
+      "what": "The second step lands on the board",
+      "sound": {
+        "cue": "footstep",
+        "bus": "foley",
+        "sample": 24000,
+        "length_samples": 7200,
+        "offset_samples": 0,
+        "offset_reason": null,
+        "overlap_reason": null,
+        "file": {"path": "audio/footstep.wav", "sha256": null}
+      },
+      "silent_reason": null
+    },
+    {
+      "id": "e-look",
+      "shot_id": "S01",
+      "frame": 60,
+      "beat": {"num": 2, "den": 1},
+      "what": "The keeper stops and looks up at the clock",
+      "sound": null,
+      "silent_reason": "The silence is the point: the clock should be heard and is not"
+    },
+    {
+      "id": "e-wind-1",
+      "shot_id": "S02",
+      "frame": 180,
+      "beat": {"num": 6, "den": 1},
+      "what": "First turn of the key reaches its stop",
+      "sound": {
+        "cue": "wind-1",
+        "bus": "foley",
+        "sample": 144000,
+        "length_samples": 9600,
+        "offset_samples": 0,
+        "offset_reason": null,
+        "overlap_reason": null,
+        "file": {"path": "audio/wind-1.wav", "sha256": null}
+      },
+      "silent_reason": null
+    },
+    {
+      "id": "e-wind-2",
+      "shot_id": "S02",
+      "frame": 210,
+      "beat": {"num": 7, "den": 1},
+      "what": "Second turn reaches its stop, slower",
+      "sound": {
+        "cue": "wind-2",
+        "bus": "foley",
+        "sample": 168000,
+        "length_samples": 9600,
+        "offset_samples": 0,
+        "offset_reason": null,
+        "overlap_reason": null,
+        "file": {"path": "audio/wind-2.wav", "sha256": null}
+      },
+      "silent_reason": null
+    },
+    {
+      "id": "e-wind-3",
+      "shot_id": "S02",
+      "frame": 240,
+      "beat": {"num": 8, "den": 1},
+      "what": "Third turn reaches its stop, with both hands",
+      "sound": {
+        "cue": "wind-3",
+        "bus": "foley",
+        "sample": 192000,
+        "length_samples": 9600,
+        "offset_samples": 0,
+        "offset_reason": null,
+        "overlap_reason": null,
+        "file": {"path": "audio/wind-3.wav", "sha256": null}
+      },
+      "silent_reason": null
+    },
+    {
+      "id": "e-release",
+      "shot_id": "S02",
+      "frame": 270,
+      "beat": {"num": 9, "den": 1},
+      "what": "The keeper lets go of the key",
+      "sound": {
+        "cue": "key-release",
+        "bus": "foley",
+        "sample": 216000,
+        "length_samples": 4800,
+        "offset_samples": 0,
+        "offset_reason": null,
+        "overlap_reason": null,
+        "file": {"path": "audio/key-release.wav", "sha256": null}
+      },
+      "silent_reason": null
+    },
+    {
+      "id": "e-tick",
+      "shot_id": "S03",
+      "frame": 330,
+      "beat": {"num": 11, "den": 1},
+      "what": "The second hand moves once",
+      "sound": {
+        "cue": "tick",
+        "bus": "foley",
+        "sample": 264800,
+        "length_samples": 4800,
+        "offset_samples": 800,
+        "offset_reason": "One frame late on purpose: the eye sees the hand jump and the ear confirms it",
+        "overlap_reason": null,
+        "file": {"path": "audio/tick.wav", "sha256": null}
+      },
+      "silent_reason": null
+    },
+    {
+      "id": "e-eyes-lift",
+      "shot_id": "S03",
+      "frame": 345,
+      "beat": {"num": 23, "den": 2},
+      "what": "The eyes lift from the clock to the window",
+      "sound": null,
+      "silent_reason": "A look has no sound and the tick must stay alone"
+    },
+    {
+      "id": "e-lamps",
+      "shot_id": "S03",
+      "frame": 390,
+      "beat": {"num": 13, "den": 1},
+      "what": "The first lamp on the hill lights, then the rest",
+      "sound": {
+        "cue": "lamps-answer",
+        "bus": "music",
+        "sample": 312000,
+        "length_samples": 48000,
+        "offset_samples": 0,
+        "offset_reason": null,
+        "overlap_reason": null,
+        "file": {"path": "audio/lamps-answer.wav", "sha256": null}
+      },
+      "silent_reason": null
+    }
+  ],
+  "audio": {
+    "mode": "mixed",
+    "silent_reason": null,
+    "beds": [
+      {
+        "cue": "room-tone",
+        "bus": "bed",
+        "sample": 0,
+        "length_samples": 384000,
+        "offset_samples": 0,
+        "offset_reason": null,
+        "overlap_reason": null,
+        "file": {"path": "audio/room-tone.wav", "sha256": null}
+      }
+    ],
+    "targets": {
+      "integrated_lufs": -20,
+      "tolerance_lu": 1,
+      "true_peak_max_dbtp": -2,
+      "measured_on": "encoded_file",
+      "target_source": "A quiet film. The usual starting value of -14 would need about 11 dB of gain on a mix of this shape. Check the platform's published figure on the delivery date."
+    },
+    "rights": "Original recordings and a synthesized score, hashes in the asset ledger"
+  },
+  "world": {"kind": "room_first", "manifest": {"path": "world/world.json", "sha256": null}, "authority": "read_only"},
+  "shots": [
+    {
+      "id": "S01",
+      "start_frame": 0,
+      "end_frame": 120,
+      "story_change": {"before": "A lit room where everything seems fine", "after": "We know that the clock has stopped and the keeper knows too"},
+      "intent": "Stillness that feels wrong before we know why",
+      "subject": {"id": "keeper", "reads_as": "A hand-tall felt figure with a brass lamp"},
+      "action": "Walks in, stops under the clock and looks up",
+      "camera": {
+        "position_m": [0.2, 1.1, 4.2],
+        "target_m": [0.0, 1.0, 0.0],
+        "move": "locked",
+        "move_reason": "A locked frame makes the dead clock the only thing out of place"
+      },
+      "lens": {"focal_mm": 35, "sensor_width_mm": 36, "sensor_height_mm": 20.25, "horizontal_fov_deg": 54.43},
+      "focus": {"target": "wall clock", "distance_m": 4.2, "depth": "deep"},
+      "subject_size": null,
+      "wide_exception": {
+        "reason": "The room has to be read once as a place before the keeper fills the frame",
+        "approved_by": "director",
+        "landmark": "stopped wall clock",
+        "axis": "width",
+        "min_px": 120,
+        "at_frames": [0, 60, 119]
+      },
+      "palette": ["dusk", "felt", "brass"],
+      "materials": [{"name": "keeper felt", "parameters": {"roughness": 0.95, "metallic": 0}}],
+      "lighting": {"key": "Low dusk light from the window, camera left", "changes_at": []},
+      "motion": [
+        {
+          "region": "keeper",
+          "kind": "subject",
+          "moving": [[0, 60]],
+          "holds": [{"from": 60, "to": 120, "reason": "The keeper stops and looks, so we look at what the keeper sees"}]
+        },
+        {
+          "region": "camera",
+          "kind": "camera",
+          "moving": [],
+          "holds": [{"from": 0, "to": 120, "reason": "Locked camera for the whole establishing shot"}]
+        },
+        {"region": "dust", "kind": "background", "moving": [[0, 120]], "holds": []}
+      ],
+      "event_ids": ["e-footstep", "e-look"],
+      "no_event_reason": null,
+      "allowed_text": [],
+      "forbidden_motifs": ["moving clock hands"],
+      "transition_out": "cut on the look"
+    },
+    {
+      "id": "S02",
+      "start_frame": 120,
+      "end_frame": 300,
+      "story_change": {"before": "The clock is dead and the key is in it", "after": "The clock is wound and nothing has happened yet"},
+      "intent": "Small body, heavy spring: each turn costs more than the last",
+      "subject": {"id": "keeper", "reads_as": "Both arms on a brass key as wide as its head"},
+      "action": "Winds the key three times, then lets go",
+      "camera": {
+        "position_m": [0.5, 1.2, 2.6],
+        "target_m": [0.0, 1.2, 0.0],
+        "move": "push",
+        "move_reason": "A slow push with the effort, ending as the key is released"
+      },
+      "lens": {"focal_mm": 50, "sensor_width_mm": 36, "sensor_height_mm": 20.25, "horizontal_fov_deg": 39.6},
+      "focus": {"target": "keeper hands", "distance_m": 2.6, "depth": "shallow"},
+      "subject_size": {"axis": "width", "min_px": 170, "measure": "visible_mask", "at_frames": [135, 210, 285]},
+      "wide_exception": null,
+      "palette": ["felt", "brass"],
+      "materials": [{"name": "key brass", "parameters": {"roughness": 0.35, "metallic": 1}}],
+      "lighting": {"key": "Same dusk key, closer, with the lamp as fill", "changes_at": []},
+      "motion": [
+        {
+          "region": "keeper",
+          "kind": "subject",
+          "moving": [[120, 285]],
+          "holds": [{"from": 285, "to": 300, "reason": "Hands off the key, listening for the first tick"}]
+        },
+        {"region": "camera", "kind": "camera", "moving": [[120, 300]], "holds": []}
+      ],
+      "event_ids": ["e-wind-1", "e-wind-2", "e-wind-3", "e-release"],
+      "no_event_reason": null,
+      "allowed_text": [],
+      "forbidden_motifs": ["sparks from the key"],
+      "transition_out": "cut on silence"
+    },
+    {
+      "id": "S03",
+      "start_frame": 300,
+      "end_frame": 480,
+      "story_change": {"before": "Waiting, with no sign that it worked", "after": "The clock runs and the hill is awake"},
+      "intent": "Relief first on the face, then in the world",
+      "subject": {"id": "keeper", "reads_as": "Face and lamp against the window"},
+      "action": "Hears the tick, lifts its eyes, watches the lamps come on",
+      "camera": {
+        "position_m": [0.3, 1.25, 2.4],
+        "target_m": [0.0, 1.2, 0.0],
+        "move": "locked",
+        "move_reason": "The lamps are the only movement the eye should follow, so the camera does not move"
+      },
+      "lens": {"focal_mm": 85, "sensor_width_mm": 36, "sensor_height_mm": 20.25, "horizontal_fov_deg": 23.91},
+      "focus": {"target": "keeper face", "distance_m": 2.4, "depth": "shallow"},
+      "subject_size": {"axis": "width", "min_px": 170, "measure": "visible_mask", "at_frames": [315, 390, 465]},
+      "wide_exception": null,
+      "palette": ["dusk", "felt", "lamp"],
+      "materials": [],
+      "lighting": {"key": "Dusk key, then warm light from the window as the lamps answer", "changes_at": ["e-lamps"]},
+      "motion": [
+        {
+          "region": "keeper",
+          "kind": "subject",
+          "moving": [[300, 420]],
+          "holds": [{"from": 420, "to": 480, "reason": "Final look is held for one second so the payoff can be read"}]
+        },
+        {
+          "region": "camera",
+          "kind": "camera",
+          "moving": [],
+          "holds": [{"from": 300, "to": 480, "reason": "Locked camera so the lamps own the movement"}]
+        },
+        {
+          "region": "hill-lamps",
+          "kind": "effects",
+          "moving": [[390, 450]],
+          "holds": [
+            {"from": 300, "to": 390, "reason": "Dark hill before the answer, nothing may move there"},
+            {"from": 450, "to": 480, "reason": "All lamps lit and steady under the last look"}
+          ]
+        }
+      ],
+      "event_ids": ["e-tick", "e-eyes-lift", "e-lamps"],
+      "no_event_reason": null,
+      "allowed_text": [{"text": "Someone is home.", "from": 390, "to": 480, "short_reason": null}],
+      "forbidden_motifs": ["lamps before frame 390"],
+      "transition_out": "end of film"
+    }
+  ],
+  "roles": {
+    "director": {"owner": "the director", "kind": "person"},
+    "timing": {"owner": "agent one", "kind": "agent"},
+    "layout": {"owner": "agent one", "kind": "agent"},
+    "animation": {"owner": "agent one", "kind": "agent"},
+    "look": {"owner": "agent one", "kind": "agent"},
+    "reviewer": {"owner": "agent one", "kind": "agent", "mode": "same_agent_second_pass"}
+  },
+  "caps": {"approval_stills": 12, "parallel_renders": 2, "revisions_per_shot": 3, "wall_clock_hours": 6, "spend": "none, local tools only", "raises": []},
+  "revisions": [],
+  "deviations": [
+    {
+      "control": "sound offset",
+      "shot_id": "S03",
+      "starting_value": "0 frames",
+      "used_value": "1 frame late",
+      "reason": "The tick should confirm the hand, not announce it"
+    },
+    {
+      "control": "integrated loudness",
+      "shot_id": null,
+      "starting_value": "-14 LUFS",
+      "used_value": "-20 LUFS",
+      "reason": "Six small sounds in a quiet room, and silence is part of the story"
+    }
+  ],
+  "approvals": {
+    "style_frame": {"state": "pending", "by": null, "by_kind": null, "date": null, "artifact": null},
+    "storyboard": {"state": "pending", "by": null, "by_kind": null, "date": null, "artifact": null},
+    "first_shot": {"state": "pending", "by": null, "by_kind": null, "date": null, "artifact": null},
+    "draft": {"state": "pending", "by": null, "by_kind": null, "date": null, "artifact": null},
+    "final": {"state": "pending", "by": null, "by_kind": null, "date": null, "artifact": null}
+  },
+  "sources": null,
+  "deliverable": null,
+  "evidence": {
+    "stream": {
+      "result": "UNKNOWN",
+      "reason": "Not run. This is a planned contract.",
+      "tool": null,
+      "command": null,
+      "stage": null,
+      "of_sha256": null,
+      "file": null,
+      "measurements": []
+    },
+    "shot_durations": {
+      "result": "UNKNOWN",
+      "reason": "Not run. This is a planned contract.",
+      "tool": null,
+      "command": null,
+      "stage": null,
+      "of_sha256": null,
+      "file": null,
+      "measurements": []
+    },
+    "subject_size": {
+      "result": "UNKNOWN",
+      "reason": "Not run. This is a planned contract.",
+      "tool": null,
+      "command": null,
+      "stage": null,
+      "of_sha256": null,
+      "file": null,
+      "measurements": []
+    },
+    "freeze": {
+      "result": "UNKNOWN",
+      "reason": "Not run. This is a planned contract.",
+      "tool": null,
+      "command": null,
+      "stage": null,
+      "of_sha256": null,
+      "file": null,
+      "measurements": []
+    },
+    "region_motion": {
+      "result": "UNKNOWN",
+      "reason": "Not run. This is a planned contract.",
+      "tool": null,
+      "command": null,
+      "stage": null,
+      "of_sha256": null,
+      "file": null,
+      "measurements": []
+    },
+    "seek_order": {
+      "result": "UNKNOWN",
+      "reason": "Not run. This is a planned contract.",
+      "tool": null,
+      "command": null,
+      "stage": null,
+      "of_sha256": null,
+      "file": null,
+      "measurements": []
+    },
+    "loop_seam": {
+      "result": "N/A",
+      "reason": "format.loop is none: the film is not a loop",
+      "tool": null,
+      "command": null,
+      "stage": null,
+      "of_sha256": null,
+      "file": null,
+      "measurements": []
+    },
+    "final_frame": {
+      "result": "UNKNOWN",
+      "reason": "Not run. This is a planned contract.",
+      "tool": null,
+      "command": null,
+      "stage": null,
+      "of_sha256": null,
+      "file": null,
+      "measurements": []
+    },
+    "event_sync": {
+      "result": "UNKNOWN",
+      "reason": "Not run. This is a planned contract.",
+      "tool": null,
+      "command": null,
+      "stage": null,
+      "of_sha256": null,
+      "file": null,
+      "measurements": []
+    },
+    "loudness": {
+      "result": "UNKNOWN",
+      "reason": "Not run. This is a planned contract.",
+      "tool": null,
+      "command": null,
+      "stage": null,
+      "of_sha256": null,
+      "file": null,
+      "measurements": []
+    },
+    "true_peak": {
+      "result": "UNKNOWN",
+      "reason": "Not run. This is a planned contract.",
+      "tool": null,
+      "command": null,
+      "stage": null,
+      "of_sha256": null,
+      "file": null,
+      "measurements": []
+    },
+    "contacts": {
+      "result": "UNKNOWN",
+      "reason": "Not run. This is a planned contract.",
+      "tool": null,
+      "command": null,
+      "stage": null,
+      "of_sha256": null,
+      "file": null,
+      "measurements": []
+    },
+    "contact_sheet": {
+      "result": "UNKNOWN",
+      "reason": "Not viewed. This is a planned contract.",
+      "viewed_by": null,
+      "frames": [],
+      "stage": null,
+      "of_sha256": null,
+      "file": null
+    },
+    "focus_and_clipping": {
+      "result": "UNKNOWN",
+      "reason": "Not viewed. This is a planned contract.",
+      "viewed_by": null,
+      "frames": [],
+      "stage": null,
+      "of_sha256": null,
+      "file": null
+    },
+    "text_legibility": {
+      "result": "UNKNOWN",
+      "reason": "Not viewed. This is a planned contract.",
+      "viewed_by": null,
+      "frames": [],
+      "stage": null,
+      "of_sha256": null,
+      "file": null
+    }
+  },
+  "human_playback": {
+    "state": "pending",
+    "basis": null,
+    "person": null,
+    "date": null,
+    "device": null,
+    "full_speed": null,
+    "sound_heard": null,
+    "phone_size": null,
+    "film_sha256": null,
+    "notes": null
+  }
+}

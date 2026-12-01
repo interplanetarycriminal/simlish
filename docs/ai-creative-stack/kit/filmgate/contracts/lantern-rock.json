@@ -1,0 +1,119 @@
+{
+ "schema": "filmgate-contract/1",
+ "title": "Lantern Rock",
+ "intent": "A closed book opens by itself, an island stands up out of the sea, and its lamp is lit.",
+ "notes": [
+  "Times come from kit/popup/scenes/lantern-rock.json: the book starts to open at 0.4 s, stands open at 4.2 s, the lamp rises from 4.3 to 5.3 s, and from 4.05 s a hand pulls two tabs, so the boat sails home and the whale waves its tail until the film ends. Until the book is half open the scene's own camera rule keeps the whole book in frame, after that the list it names as its subject, so the shots are split there."
+ ],
+ "film": "../../popup/out/lantern-rock.mp4",
+ "sha256": "7e6135fc4ce84c7022ffa6a9df46934f65896cf624b2a729625794181c4a0213",
+ "page": {
+  "file": "../../popup/out/lantern-rock.html",
+  "size": [
+   1200,
+   800
+  ],
+  "inject": "hooks/lantern-rock.js",
+  "patch": [
+   {
+    "file": "lantern-rock.html",
+    "find": "return { K, film, duration: film.duration, setTime, setSize, pose,",
+    "replace": "return { __parts: { THREE, scene, camera, bookGroup, nodes, boards, table }, K, film, duration: film.duration, setTime, setSize, pose,"
+   }
+  ],
+  "maskEvery": 3,
+  "seekSamples": 8
+ },
+ "media": {
+  "fps": "24",
+  "frames": 156,
+  "size": [
+   1200,
+   800
+  ],
+  "duration": "6.5",
+  "codec": "h264",
+  "profile": "High",
+  "pixFmt": "yuv420p",
+  "color": {
+   "matrix": "bt709",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "range": "tv"
+  }
+ },
+ "subjects": {
+  "book": {
+   "kind": "character",
+   "mask": {
+    "hook": "book"
+   }
+  },
+  "island": {
+   "kind": "character",
+   "mask": {
+    "hook": "island"
+   }
+  }
+ },
+ "shots": [
+  {
+   "id": "opens",
+   "start": 0,
+   "end": 50,
+   "subject": "book",
+   "action": "the closed book rests, then opens to half",
+   "camera": "craning up",
+   "lens": "fov 36",
+   "holds": [
+    {
+     "from": 0,
+     "to": 10,
+     "who": "book",
+     "why": "the scene rests on the closed cover until 0.4 s"
+    }
+   ]
+  },
+  {
+   "id": "rises",
+   "start": 50,
+   "end": 101,
+   "enter": "continuous",
+   "subject": "island",
+   "action": "the island stands up out of the sea",
+   "camera": "craning down",
+   "lens": "fov 36"
+  },
+  {
+   "id": "lit",
+   "start": 101,
+   "end": 156,
+   "enter": "continuous",
+   "subject": "island",
+   "action": "the lamp is lit, the boat sails home and the whale waves",
+   "camera": "slow push-in",
+   "lens": "fov 36 to 34"
+  }
+ ],
+ "events": [
+  {
+   "id": "opens",
+   "frame": 10,
+   "picture": {
+    "kind": "start",
+    "subject": "book",
+    "tolerance": 2
+   }
+  },
+  {
+   "id": "lamp",
+   "frame": 103,
+   "picture": {
+    "kind": "state",
+    "expr": "JSON.parse(__scene.digest()).lamp > 0"
+   }
+  }
+ ],
+ "audio": null,
+ "loop": "none"
+}

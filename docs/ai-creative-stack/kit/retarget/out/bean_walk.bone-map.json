@@ -1,0 +1,236 @@
+{
+ "format": "bone-map/1",
+ "source": "walk.bvh",
+ "target": "bean.glb",
+ "frame": "canonical: meters, +Y up, facing +Z, left is +X. rest_offset_quat (x, y, z, w) turns the target's rest bone into the source's rest pose.",
+ "bones": [
+  {
+   "role": "hips",
+   "source": "Hips",
+   "target": "b_hips",
+   "align": "none",
+   "rest_offset_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rest_offset_deg": 0.0,
+   "tilt_gain": 1.0
+  },
+  {
+   "role": "chest",
+   "source": "Spine1",
+   "target": "b_chest",
+   "align": "none",
+   "rest_offset_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rest_offset_deg": 0.0,
+   "tilt_gain": 1.0
+  },
+  {
+   "role": "head",
+   "source": "Head",
+   "target": "b_head",
+   "align": "none",
+   "rest_offset_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rest_offset_deg": 0.0,
+   "tilt_gain": 1.0
+  },
+  {
+   "role": "upperarm.L",
+   "source": "LeftArm",
+   "target": "b_arm_l",
+   "align": "direction",
+   "rest_offset_quat": [
+    0.0,
+    0.0,
+    0.241922,
+    0.970296
+   ],
+   "rest_offset_deg": 28.0,
+   "tilt_gain": 1.0
+  },
+  {
+   "role": "forearm.L",
+   "source": "LeftForeArm",
+   "target": "b_elbow_l",
+   "align": "direction",
+   "rest_offset_quat": [
+    0.0,
+    0.0,
+    0.241922,
+    0.970296
+   ],
+   "rest_offset_deg": 28.0,
+   "tilt_gain": 1.0
+  },
+  {
+   "role": "hand.L",
+   "source": "LeftHand",
+   "target": "b_hand_l",
+   "align": "inherit",
+   "rest_offset_quat": [
+    0.0,
+    0.0,
+    0.241922,
+    0.970296
+   ],
+   "rest_offset_deg": 28.0,
+   "tilt_gain": 1.0
+  },
+  {
+   "role": "thigh.L",
+   "source": "LeftUpLeg",
+   "target": "b_leg_l",
+   "align": "direction",
+   "rest_offset_quat": [
+    0.024562,
+    0.0,
+    -0.012281,
+    0.999623
+   ],
+   "rest_offset_deg": 3.147,
+   "tilt_gain": 1.0
+  },
+  {
+   "role": "shin.L",
+   "source": "LeftLeg",
+   "target": "b_knee_l",
+   "align": "direction",
+   "rest_offset_quat": [
+    -0.059005,
+    0.0,
+    -0.008429,
+    0.998222
+   ],
+   "rest_offset_deg": 6.834,
+   "tilt_gain": 1.0
+  },
+  {
+   "role": "foot.L",
+   "source": "LeftFoot",
+   "target": "b_foot_l",
+   "align": "yaw",
+   "rest_offset_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rest_offset_deg": 0.0,
+   "tilt_gain": 0.3
+  },
+  {
+   "role": "toe.L",
+   "source": "LeftToeBase",
+   "target": null,
+   "align": null,
+   "rest_offset_quat": null,
+   "rest_offset_deg": null,
+   "tilt_gain": 1.0
+  },
+  {
+   "role": "upperarm.R",
+   "source": "RightArm",
+   "target": "b_arm_r",
+   "align": "direction",
+   "rest_offset_quat": [
+    0.0,
+    0.0,
+    -0.241922,
+    0.970296
+   ],
+   "rest_offset_deg": 28.0,
+   "tilt_gain": 1.0
+  },
+  {
+   "role": "forearm.R",
+   "source": "RightForeArm",
+   "target": "b_elbow_r",
+   "align": "direction",
+   "rest_offset_quat": [
+    0.0,
+    0.0,
+    -0.241922,
+    0.970296
+   ],
+   "rest_offset_deg": 28.0,
+   "tilt_gain": 1.0
+  },
+  {
+   "role": "hand.R",
+   "source": "RightHand",
+   "target": "b_hand_r",
+   "align": "inherit",
+   "rest_offset_quat": [
+    0.0,
+    0.0,
+    -0.241922,
+    0.970296
+   ],
+   "rest_offset_deg": 28.0,
+   "tilt_gain": 1.0
+  },
+  {
+   "role": "thigh.R",
+   "source": "RightUpLeg",
+   "target": "b_leg_r",
+   "align": "direction",
+   "rest_offset_quat": [
+    0.024562,
+    0.0,
+    0.012281,
+    0.999623
+   ],
+   "rest_offset_deg": 3.147,
+   "tilt_gain": 1.0
+  },
+  {
+   "role": "shin.R",
+   "source": "RightLeg",
+   "target": "b_knee_r",
+   "align": "direction",
+   "rest_offset_quat": [
+    -0.059005,
+    0.0,
+    0.008429,
+    0.998222
+   ],
+   "rest_offset_deg": 6.834,
+   "tilt_gain": 1.0
+  },
+  {
+   "role": "foot.R",
+   "source": "RightFoot",
+   "target": "b_foot_r",
+   "align": "yaw",
+   "rest_offset_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rest_offset_deg": 0.0,
+   "tilt_gain": 0.3
+  },
+  {
+   "role": "toe.R",
+   "source": "RightToeBase",
+   "target": null,
+   "align": null,
+   "rest_offset_quat": null,
+   "rest_offset_deg": null,
+   "tilt_gain": 1.0
+  }
+ ]
+}

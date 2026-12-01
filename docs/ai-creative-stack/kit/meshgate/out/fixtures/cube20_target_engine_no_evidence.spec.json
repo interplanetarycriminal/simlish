@@ -1,0 +1,13 @@
+{
+  "asset_id": "cube20-engine",
+  "profile": "closed",
+  "bounds_m": [
+    0.02,
+    0.02,
+    0.02
+  ],
+  "tolerance_abs_m": 1e-06,
+  "expected_components": 1,
+  "min_wall_m": 0.001,
+  "target_engine": "three.js r187"
+}

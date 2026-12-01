@@ -1,0 +1,195 @@
+{
+  "findings": [
+    {
+      "severity": "error",
+      "rule": "circular-ref",
+      "path": "colors.loop-a",
+      "message": "circular reference: colors.loop-a -> colors.loop-b -> colors.loop-a"
+    },
+    {
+      "severity": "error",
+      "rule": "circular-ref",
+      "path": "colors.loop-b",
+      "message": "circular reference: colors.loop-b -> colors.loop-a -> colors.loop-b"
+    },
+    {
+      "severity": "error",
+      "rule": "broken-ref",
+      "path": "components.button-secondary.backgroundColor",
+      "message": "{colors.brand-blue} does not resolve to any token"
+    },
+    {
+      "severity": "error",
+      "rule": "invalid-color",
+      "path": "colors.ink",
+      "message": "colors.ink: empty value (an unquoted #hex starts a YAML comment; quote it)"
+    },
+    {
+      "severity": "error",
+      "rule": "invalid-duration",
+      "path": "motion.quick.duration",
+      "message": "motion.quick.duration: not a duration (number + ms): fast"
+    },
+    {
+      "severity": "error",
+      "rule": "invalid-material",
+      "path": "materials.primary.roughness",
+      "message": "materials.primary.roughness: must be a number from 0 to 1, got 1.4"
+    },
+    {
+      "severity": "error",
+      "rule": "contrast-ratio",
+      "path": "components.button-caution",
+      "message": "textColor #FFFFFF on backgroundColor #777777 has contrast 4.48:1, below WCAG 2.2 AA 4.5:1",
+      "value": 4.48
+    },
+    {
+      "severity": "warning",
+      "rule": "near-duplicate-color",
+      "path": "colors.primary-alt",
+      "message": "colors.primary-alt (#1e6b85) is within CIEDE2000 0.36 of colors.primary (#1d6a84); merge them or make the difference deliberate",
+      "value": 0.356
+    },
+    {
+      "severity": "warning",
+      "rule": "off-scale-spacing",
+      "path": "spacing.odd",
+      "message": "spacing.odd is 13px, not on the 8px scale",
+      "value": 13
+    },
+    {
+      "severity": "warning",
+      "rule": "type-scale",
+      "path": "typography.h3",
+      "message": "typography.h3 (32px) is larger than typography.h2 (28px); heading sizes should fall with level",
+      "value": 32
+    },
+    {
+      "severity": "warning",
+      "rule": "motion-duration-range",
+      "path": "motion.slow.duration",
+      "message": "motion.slow.duration is 2500ms; interface motion reads best between 50 and 1000ms",
+      "value": 2500
+    },
+    {
+      "severity": "warning",
+      "rule": "reduced-motion",
+      "path": "motion",
+      "message": "motion tokens exist but no prose says what happens under prefers-reduced-motion"
+    },
+    {
+      "severity": "warning",
+      "rule": "section-order",
+      "path": "sections.Layout",
+      "message": "\"Layout\" comes after \"Components\"; the spec order is Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Motion & Micro-interaction, Voice & Content Strategy, Components, Do's and Don'ts"
+    },
+    {
+      "severity": "warning",
+      "rule": "missing-section",
+      "path": "sections.Typography",
+      "message": "typography tokens exist but there is no \"Typography\" section explaining them"
+    },
+    {
+      "severity": "warning",
+      "rule": "unknown-key",
+      "path": "colours",
+      "message": "top-level key \"colours\" is not read; did you mean \"colors\"?"
+    },
+    {
+      "severity": "info",
+      "rule": "missing-section",
+      "path": "sections.Elevation & Depth",
+      "message": "no \"Elevation & Depth\" section"
+    },
+    {
+      "severity": "info",
+      "rule": "missing-section",
+      "path": "sections.Voice & Content Strategy",
+      "message": "no \"Voice & Content Strategy\" section"
+    },
+    {
+      "severity": "info",
+      "rule": "missing-section",
+      "path": "sections.Do's and Don'ts",
+      "message": "no \"Do's and Don'ts\" section"
+    },
+    {
+      "severity": "info",
+      "rule": "orphaned-token",
+      "path": "colors.primary-alt",
+      "message": "colors.primary-alt is not referenced by any component or token"
+    },
+    {
+      "severity": "info",
+      "rule": "token-summary",
+      "path": "tokens",
+      "message": "colors: 8, typography: 4, rounded: 2, spacing: 6, motion: 2, components: 4, materials: 1"
+    }
+  ],
+  "summary": {
+    "errors": 7,
+    "warnings": 8,
+    "infos": 5
+  },
+  "metrics": {
+    "tokens": {
+      "colors": 8,
+      "typography": 4,
+      "rounded": 2,
+      "spacing": 6,
+      "motion": 2,
+      "components": 4,
+      "materials": 1
+    },
+    "spacingBase": 8,
+    "contrast": [
+      {
+        "path": "components.button-primary",
+        "ratio": 6.09,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor #FFFFFF on backgroundColor #1D6A84"
+      },
+      {
+        "path": "components.button-caution",
+        "ratio": 4.48,
+        "required": 4.5,
+        "pass": false,
+        "pair": "textColor #FFFFFF on backgroundColor #777777"
+      },
+      {
+        "path": "colors.on-primary",
+        "ratio": 6.09,
+        "required": 4.5,
+        "pass": true,
+        "pair": "colors.on-primary (#FFFFFF) on colors.primary (#1D6A84)"
+      }
+    ],
+    "typeScale": [
+      {
+        "path": "typography.h1",
+        "px": 36
+      },
+      {
+        "path": "typography.h3",
+        "px": 32
+      },
+      {
+        "path": "typography.h2",
+        "px": 28
+      },
+      {
+        "path": "typography.body-md",
+        "px": 16
+      }
+    ],
+    "sections": [
+      "Overview",
+      "Colors",
+      "Shapes",
+      "Motion & Micro-interaction",
+      "Components",
+      "Layout"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "tool": "oraclegate",
+  "version": "1.0.0",
+  "command": "run",
+  "date": "2026-11-29T11:14:10+00:00",
+  "verdict": "FAIL",
+  "provisional": false,
+  "reasons": [
+    "1 of 1 cases failed: spy"
+  ],
+  "cases_file": "out/fixtures/spy_cases.json",
+  "oracle_sha256": "8e91c3252c01050d7b67df9340af35967d271a9f807dcc8000f23353722404b5",
+  "lock": {
+    "status": "created",
+    "locked_sha256": "8e91c3252c01050d7b67df9340af35967d271a9f807dcc8000f23353722404b5",
+    "current_sha256": "8e91c3252c01050d7b67df9340af35967d271a9f807dcc8000f23353722404b5",
+    "relock_history_length": 0,
+    "path": "out/fixtures/spy_cases.oracle.lock"
+  },
+  "implementation": {
+    "cmd": "python out/fixtures/spy.py out/fixtures/spy.log",
+    "python_substituted": true,
+    "timeout_s": 10.0,
+    "receives": "one case input as JSON on stdin; never the expected values"
+  },
+  "compare_default": "exact",
+  "counts": {
+    "valid": 1,
+    "valid_passed": 0,
+    "invalid": 0,
+    "invalid_passed": 0,
+    "failed": 1,
+    "timeouts": 0
+  },
+  "failed_ids": [
+    "spy"
+  ],
+  "oracle": {
+    "source": "V12-plus software-analysis example: oracle_cases.json and the invalid inputs of test_frame_clock.py",
+    "establishes": "timestamp(frame, fps_num, fps_den) = frame * fps_den / fps_num seconds as a reduced fraction"
+  },
+  "limits": {
+    "domain": "non-negative integer frame; positive integer fps_num and fps_den",
+    "unresolved": [
+      "frames above 2^53",
+      "variable frame rate"
+    ],
+    "coverage_note": "A passing suite is limited evidence, not proof of equivalence. It covers only the listed cases inside the stated domain. Behavior outside them, and the items listed as unresolved, is untested."
+  },
+  "results": [
+    {
+      "id": "spy",
+      "kind": "valid",
+      "status": "fail",
+      "exit_code": 0,
+      "seconds": 0.07,
+      "compare": "exact",
+      "reason": "mismatch at $.keys: got [\"x\"], expected [\"marker\"]",
+      "output": {
+        "x": 1
+      },
+      "expected": {
+        "marker": "ORACLE_ONLY_VALUE_7731"
+      }
+    }
+  ]
+}

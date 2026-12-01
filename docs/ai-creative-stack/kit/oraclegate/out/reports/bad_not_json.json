@@ -1,0 +1,10 @@
+{
+  "tool": "oraclegate",
+  "version": "1.0.0",
+  "command": "run",
+  "date": "2026-11-29T11:14:20+00:00",
+  "verdict": "BAD_INPUT",
+  "errors": [
+    "cases file out\\fixtures\\bad_not_json.json is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)"
+  ]
+}

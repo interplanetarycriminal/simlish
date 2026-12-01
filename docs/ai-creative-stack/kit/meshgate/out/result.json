@@ -1,0 +1,240 @@
+{
+  "tool": "meshgate",
+  "pass": true,
+  "checks": {
+    "cube20_verdicts": true,
+    "cube20_exit_code": true,
+    "cube20_split_stl_verdicts": true,
+    "cube20_split_stl_exit_code": true,
+    "open_box_verdicts": true,
+    "open_box_exit_code": true,
+    "open_box_as_closed_verdicts": true,
+    "open_box_as_closed_exit_code": true,
+    "cube_reversed_face_verdicts": true,
+    "cube_reversed_face_exit_code": true,
+    "overlap_boxes_verdicts": true,
+    "overlap_boxes_exit_code": true,
+    "pushed_through_verdicts": true,
+    "pushed_through_exit_code": true,
+    "touching_one_mesh_verdicts": true,
+    "touching_one_mesh_exit_code": true,
+    "sphere_verdicts": true,
+    "sphere_exit_code": true,
+    "torus_verdicts": true,
+    "torus_exit_code": true,
+    "hollow_thin_wall_verdicts": true,
+    "hollow_thin_wall_exit_code": true,
+    "assembly_gap_verdicts": true,
+    "assembly_gap_exit_code": true,
+    "assembly_touch_allowed_verdicts": true,
+    "assembly_touch_allowed_exit_code": true,
+    "assembly_touch_not_allowed_verdicts": true,
+    "assembly_touch_not_allowed_exit_code": true,
+    "rotated_block_oriented_verdicts": true,
+    "rotated_block_oriented_exit_code": true,
+    "rotated_block_world_aabb_verdicts": true,
+    "rotated_block_world_aabb_exit_code": true,
+    "cube20_target_engine_no_evidence_verdicts": true,
+    "cube20_target_engine_no_evidence_exit_code": true,
+    "cube20_target_engine_with_evidence_verdicts": true,
+    "cube20_target_engine_with_evidence_exit_code": true,
+    "inputs_unchanged_and_nothing_written_beside_them": true,
+    "si_clean_cube_sphere_torus_zero": true,
+    "si_overlapping_boxes_caught": true,
+    "si_pushed_through_caught": true,
+    "si_face_to_face_touch_is_contact_not_crossing": true,
+    "split_stl_weld_reads_closed": true,
+    "split_stl_mm_units_scaled": true,
+    "thin_wall_measured_0.4mm": true,
+    "gap_clearance_measured_0.2mm": true,
+    "touch_reported_as_contact": true,
+    "file_round_trip_within_tolerance": true,
+    "adjacent_fold_through_caught": true,
+    "adjacent_flat_pair_not_flagged": true,
+    "shared_vertex_crossing_caught": true,
+    "shared_vertex_apart_not_flagged": true,
+    "hygiene_nan_out_of_range_empty_fail": true,
+    "nonmesh_refused_exit_3": true,
+    "stl_without_units_refused_exit_3": true,
+    "missing_input_exit_3": true,
+    "bad_arguments_exit_3": true,
+    "blender_present": true,
+    "skinned_fixture_built": true,
+    "skinned_ok_verdicts": true,
+    "skinned_ok_exit_code": true,
+    "skinned_bad_weights_verdicts": true,
+    "skinned_bad_weights_exit_code": true,
+    "bad_weights_found": true,
+    "probe_matches_installed_version": true,
+    "probe_engines_from_runtime": true,
+    "probe_mismatch_fails_exit_1": true,
+    "check_with_runtime_evidence_passes": true,
+    "runtime_required_without_evidence_needs_review": true,
+    "blender_check_passes": true,
+    "evaluated_differs_from_base": true,
+    "round_trip_within_tolerance": true,
+    "stages_named": true,
+    "export_settings_recorded": true,
+    "contact_sheet_png_six_nonblank_tiles": true,
+    "contact_sheet_rendered_on_cpu": true,
+    "visual_review_pending_with_sheet": true,
+    "every_report_validates_against_schema": true,
+    "runs_under_3_minutes": true
+  },
+  "measured": {
+    "self_intersection": {
+      "cube20": {
+        "crossing_pairs": 0,
+        "contact_pairs": 0,
+        "candidate_pairs": 54,
+        "faces": 12
+      },
+      "sphere": {
+        "crossing_pairs": 0,
+        "contact_pairs": 0,
+        "candidate_pairs": 7650,
+        "faces": 1280
+      },
+      "torus": {
+        "crossing_pairs": 0,
+        "contact_pairs": 0,
+        "candidate_pairs": 15192,
+        "faces": 2304
+      },
+      "overlap_boxes": {
+        "crossing_pairs": 12,
+        "contact_pairs": 6,
+        "candidate_pairs": 132,
+        "faces": 24
+      },
+      "pushed_through": {
+        "crossing_pairs": 32,
+        "contact_pairs": 24,
+        "candidate_pairs": 2174,
+        "faces": 192
+      },
+      "touching_one_mesh": {
+        "crossing_pairs": 0,
+        "contact_pairs": 20,
+        "candidate_pairs": 128,
+        "faces": 24
+      }
+    },
+    "split_vertex_stl": {
+      "raw_vertices": 36,
+      "welded_vertices": 8,
+      "raw_boundary_edges": 36,
+      "welded_boundary_edges": 0
+    },
+    "hollow_wall_mm": {
+      "min": 0.399999,
+      "p01": 0.399999,
+      "median": 0.399999,
+      "samples": 1500
+    },
+    "cube_wall_mm": {
+      "min": 20.0,
+      "p01": 20.0,
+      "median": 20.0
+    },
+    "assembly_gap_clearance_mm": 0.2,
+    "assembly_touch": {
+      "min_distance_mm": 0.0,
+      "contact_pairs": 20,
+      "crossing_pairs": 0,
+      "verdict": "contact allowed by spec"
+    },
+    "cube_round_trip": {
+      "max_residual_m": 0.0,
+      "tolerance_m": 1e-06
+    },
+    "rotated_block": {
+      "oriented_mm": [
+        10.0,
+        20.0,
+        29.999999
+      ],
+      "world_aabb_mm": [
+        30.980761,
+        20.0,
+        23.660254
+      ]
+    },
+    "skin": {
+      "ok_joints": 2,
+      "ok_max_sum_deviation": 2.980232239e-08,
+      "bad_vertices_bad_sum": 4,
+      "bad_vertices_zero_influence": 1
+    },
+    "blender_version": "5.2.2",
+    "probe": {
+      "engines": [
+        "BLENDER_EEVEE",
+        "BLENDER_WORKBENCH",
+        "CYCLES"
+      ],
+      "gpu_usable_in_background": null,
+      "build_hash": "d13f752e3b9c",
+      "python": "3.13.13",
+      "addons": 8,
+      "seconds": 2.39
+    },
+    "blender_check": {
+      "base_vertices": 8,
+      "evaluated_vertices": 96,
+      "evaluated_triangles": 188,
+      "bounds_residual_m": 0.0,
+      "volume_rel_diff": 0.0,
+      "area_rel_diff": 0.0,
+      "evaluated_volume_mm3": 7773.560015,
+      "stages": {
+        "evaluated": "PASS",
+        "exported": "PASS"
+      }
+    },
+    "contact_sheet": {
+      "tiles": [
+        {
+          "std": 14.31,
+          "object_fraction": 0.279,
+          "ok": true
+        },
+        {
+          "std": 14.31,
+          "object_fraction": 0.279,
+          "ok": true
+        },
+        {
+          "std": 14.31,
+          "object_fraction": 0.279,
+          "ok": true
+        },
+        {
+          "std": 14.31,
+          "object_fraction": 0.279,
+          "ok": true
+        },
+        {
+          "std": 14.31,
+          "object_fraction": 0.279,
+          "ok": true
+        },
+        {
+          "std": 20.54,
+          "object_fraction": 0.477,
+          "ok": true
+        }
+      ],
+      "size": [
+        1096,
+        818
+      ],
+      "seconds": 3.27,
+      "device": "CPU"
+    },
+    "test_seconds": 88.7
+  },
+  "mismatches": {},
+  "schema_errors": {},
+  "reports_validated": 30
+}

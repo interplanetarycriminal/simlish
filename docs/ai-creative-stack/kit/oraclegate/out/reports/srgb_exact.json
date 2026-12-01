@@ -1,0 +1,138 @@
+{
+  "tool": "oraclegate",
+  "version": "1.0.0",
+  "command": "run",
+  "date": "2026-11-29T11:14:12+00:00",
+  "verdict": "FAIL",
+  "provisional": false,
+  "reasons": [
+    "2 of 7 cases failed: mid_grey, knee"
+  ],
+  "cases_file": "out/fixtures/srgb_exact.json",
+  "oracle_sha256": "67bbbeaabf24a7782ec1c8e94a7c33588465150c6a79b6410b1752642a4a4f88",
+  "lock": {
+    "status": "created",
+    "locked_sha256": "67bbbeaabf24a7782ec1c8e94a7c33588465150c6a79b6410b1752642a4a4f88",
+    "current_sha256": "67bbbeaabf24a7782ec1c8e94a7c33588465150c6a79b6410b1752642a4a4f88",
+    "relock_history_length": 0,
+    "path": "out/fixtures/srgb_exact.oracle.lock"
+  },
+  "implementation": {
+    "cmd": "python out/fixtures/srgb.py",
+    "python_substituted": true,
+    "timeout_s": 10.0,
+    "receives": "one case input as JSON on stdin; never the expected values"
+  },
+  "compare_default": "exact",
+  "counts": {
+    "valid": 4,
+    "valid_passed": 2,
+    "invalid": 3,
+    "invalid_passed": 3,
+    "failed": 2,
+    "timeouts": 0
+  },
+  "failed_ids": [
+    "mid_grey",
+    "knee"
+  ],
+  "oracle": {
+    "source": "IEC 61966-2-1 sRGB transfer function, values rounded to 6 decimals by hand",
+    "establishes": "per-channel sRGB-encoded to linear conversion"
+  },
+  "limits": {
+    "domain": "three channels, each a number in [0, 1]",
+    "unresolved": [
+      "extended-range values outside [0, 1]"
+    ],
+    "coverage_note": "A passing suite is limited evidence, not proof of equivalence. It covers only the listed cases inside the stated domain. Behavior outside them, and the items listed as unresolved, is untested."
+  },
+  "results": [
+    {
+      "id": "black",
+      "kind": "valid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.128,
+      "compare": "exact",
+      "reason": "output matches expected"
+    },
+    {
+      "id": "white",
+      "kind": "valid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.118,
+      "compare": "exact",
+      "reason": "output matches expected"
+    },
+    {
+      "id": "mid_grey",
+      "kind": "valid",
+      "status": "fail",
+      "exit_code": 0,
+      "seconds": 0.109,
+      "compare": "exact",
+      "reason": "mismatch at $[0]: got 0.21404114048223255, expected 0.214041",
+      "output": [
+        0.21404114048223255,
+        0.21404114048223255,
+        0.21404114048223255
+      ],
+      "expected": [
+        0.214041,
+        0.214041,
+        0.214041
+      ]
+    },
+    {
+      "id": "knee",
+      "kind": "valid",
+      "status": "fail",
+      "exit_code": 0,
+      "seconds": 0.109,
+      "compare": "exact",
+      "reason": "mismatch at $[0]: got 0.0031308049535603713, expected 0.003131",
+      "output": [
+        0.0031308049535603713,
+        0.033104766570885055,
+        0.6038273388553378
+      ],
+      "expected": [
+        0.003131,
+        0.033105,
+        0.603827
+      ]
+    },
+    {
+      "id": "out_of_range",
+      "kind": "invalid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.109,
+      "reason": "rejected (error object)",
+      "rejected_by": "error object",
+      "message": "rgb must be three numbers in [0, 1]"
+    },
+    {
+      "id": "two_channels",
+      "kind": "invalid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.101,
+      "reason": "rejected (error object)",
+      "rejected_by": "error object",
+      "message": "rgb must be three numbers in [0, 1]"
+    },
+    {
+      "id": "string_channel",
+      "kind": "invalid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.121,
+      "reason": "rejected (error object)",
+      "rejected_by": "error object",
+      "message": "rgb must be three numbers in [0, 1]"
+    }
+  ]
+}

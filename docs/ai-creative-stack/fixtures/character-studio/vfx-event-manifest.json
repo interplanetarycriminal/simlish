@@ -1,0 +1,1908 @@
+{
+ "schema_version": "1.0",
+ "character_id": "skerry-vane",
+ "source_glb": {
+  "path": "out/skerry.glb",
+  "sha256": "7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d"
+ },
+ "time": {
+  "unit": "seconds",
+  "fps": {
+   "num": 24,
+   "den": 1
+  },
+  "origin": "action start (frame 0)",
+  "root_motion_default": {
+   "bone": "root",
+   "vertical": "clip",
+   "horizontal": "gameplay",
+   "heading": "gameplay",
+   "lean": "gameplay",
+   "note": "Per event: clip means the clip moves the root vertically during that action; gameplay means only the runtime moves the actor."
+  }
+ },
+ "input": {
+  "animator_blend_sha256": "379dee3b2a2441cc1b9818ca02e8292be55af406fc0c0e715c2d193aa9d3986c",
+  "rigger_blend_sha256": "88b32ab2796e27eb87f191cf99360e1dc804ce42873a2c801f0741c51cb1a715",
+  "glb_sha256": "7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d"
+ },
+ "sockets": [
+  {
+   "name": "socket_contact_L",
+   "parent_bone": "foot_L",
+   "local_transform": {
+    "translation_m": [
+     -0.0,
+     0.194387,
+     -0.139512
+    ],
+    "rotation_xyzw": [
+     2e-06,
+     -0.394804,
+     -0.918765,
+     0.0
+    ],
+    "scale": [
+     1.000006,
+     1.0,
+     1.000002
+    ]
+   },
+   "emit_axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "socket_contact_R",
+   "parent_bone": "foot_R",
+   "local_transform": {
+    "translation_m": [
+     -0.0,
+     0.194387,
+     -0.139512
+    ],
+    "rotation_xyzw": [
+     -2e-06,
+     -0.394804,
+     -0.918765,
+     0.0
+    ],
+    "scale": [
+     1.000006,
+     1.0,
+     1.000001
+    ]
+   },
+   "emit_axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "socket_embers",
+   "parent_bone": "chest",
+   "local_transform": {
+    "translation_m": [
+     0.0,
+     0.179366,
+     -0.33008
+    ],
+    "rotation_xyzw": [
+     0.01408,
+     -0.0,
+     0.0,
+     0.999901
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "emit_axis": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "name": "socket_ground",
+   "parent_bone": "root",
+   "local_transform": {
+    "translation_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.707107,
+     0.0,
+     0.0,
+     0.707107
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "emit_axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "socket_lens",
+   "parent_bone": "head",
+   "local_transform": {
+    "translation_m": [
+     -0.0,
+     0.241,
+     0.19
+    ],
+    "rotation_xyzw": [
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "emit_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_thruster_LL",
+   "parent_bone": "pod_LL",
+   "local_transform": {
+    "translation_m": [
+     -0.0,
+     0.18,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "emit_axis": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "socket_thruster_LR",
+   "parent_bone": "pod_LR",
+   "local_transform": {
+    "translation_m": [
+     -0.0,
+     0.18,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "emit_axis": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "socket_thruster_UL",
+   "parent_bone": "pod_UL",
+   "local_transform": {
+    "translation_m": [
+     -0.0,
+     0.18,
+     0.0
+    ],
+    "rotation_xyzw": [
+     -0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "emit_axis": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "socket_thruster_UR",
+   "parent_bone": "pod_UR",
+   "local_transform": {
+    "translation_m": [
+     0.0,
+     0.18,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "emit_axis": [
+    0,
+    -1,
+    0
+   ]
+  }
+ ],
+ "socket_convention": "emit_axis is a unit vector in the socket node's own glTF space. Thrusters emit along local -Y.",
+ "lifecycles": {
+  "start": "effect turns on and follows its curve",
+  "set": "running effect takes a new curve",
+  "loop": "curve repeats with the action loop",
+  "stop": "effect follows its curve to zero and ends",
+  "oneshot": "effect is born once and dies by itself"
+ },
+ "effects": [
+  {
+   "id": "plume",
+   "kind": "mesh",
+   "implementation": {
+    "runtime": "three-native",
+    "asset": "web/vfx.js",
+    "sha256": "1449233c75716cdcbf2ea0d543e32eb1724b6b0abf0e5360b11347d8e35bd374"
+   },
+   "budget": {
+    "max_particles": 0
+   }
+  },
+  {
+   "id": "ember_seam",
+   "kind": "emissive",
+   "implementation": {
+    "runtime": "three-native",
+    "asset": "web/vfx.js",
+    "sha256": "1449233c75716cdcbf2ea0d543e32eb1724b6b0abf0e5360b11347d8e35bd374"
+   },
+   "budget": {
+    "max_particles": 0
+   }
+  },
+  {
+   "id": "ground_wash",
+   "kind": "particles",
+   "implementation": {
+    "runtime": "three-native",
+    "asset": "web/vfx.js",
+    "sha256": "1449233c75716cdcbf2ea0d543e32eb1724b6b0abf0e5360b11347d8e35bd374"
+   },
+   "budget": {
+    "max_particles": 40
+   },
+   "rate_per_second": 46,
+   "seed": 903
+  },
+  {
+   "id": "dust_ring",
+   "kind": "particles",
+   "implementation": {
+    "runtime": "three-native",
+    "asset": "web/vfx.js",
+    "sha256": "1449233c75716cdcbf2ea0d543e32eb1724b6b0abf0e5360b11347d8e35bd374"
+   },
+   "budget": {
+    "max_particles": 112
+   },
+   "count_per_burst": 56,
+   "seed": 902
+  },
+  {
+   "id": "sparks",
+   "kind": "particles",
+   "implementation": {
+    "runtime": "three-native",
+    "asset": "web/vfx.js",
+    "sha256": "1449233c75716cdcbf2ea0d543e32eb1724b6b0abf0e5360b11347d8e35bd374"
+   },
+   "budget": {
+    "max_particles": 104
+   },
+   "count_per_burst": 26,
+   "seed": 901
+  },
+  {
+   "id": "embers",
+   "kind": "particles",
+   "implementation": {
+    "runtime": "three-native",
+    "asset": "web/vfx.js",
+    "sha256": "1449233c75716cdcbf2ea0d543e32eb1724b6b0abf0e5360b11347d8e35bd374"
+   },
+   "budget": {
+    "max_particles": 60
+   },
+   "rate_per_second_per_socket": 16,
+   "seed": 904
+  },
+  {
+   "id": "lens",
+   "kind": "emissive",
+   "implementation": {
+    "runtime": "three-native",
+    "asset": "web/vfx.js",
+    "sha256": "1449233c75716cdcbf2ea0d543e32eb1724b6b0abf0e5360b11347d8e35bd374"
+   },
+   "budget": {
+    "max_particles": 0
+   }
+  },
+  {
+   "id": "lens_blink",
+   "kind": "emissive",
+   "implementation": {
+    "runtime": "three-native",
+    "asset": "web/vfx.js",
+    "sha256": "1449233c75716cdcbf2ea0d543e32eb1724b6b0abf0e5360b11347d8e35bd374"
+   },
+   "budget": {
+    "max_particles": 0
+   }
+  }
+ ],
+ "particle_budget_max": 420,
+ "safe_readability": "Plumes stay below the hips, dust stays below the knees and no effect covers the lantern face. Nothing flashes the full screen.",
+ "events": [
+  {
+   "id": "liftoff.wake.lens",
+   "action": "liftoff",
+   "event": "wake",
+   "time": 0.166667,
+   "socket": "socket_lens",
+   "sockets": [
+    "socket_lens"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "lens",
+   "effect_id": "lens",
+   "lifecycle": "set",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.55
+     ],
+     [
+      0.25,
+      0.95
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "liftoff.ignite.plume",
+   "action": "liftoff",
+   "event": "ignite",
+   "time": 0.416667,
+   "socket": "socket_thruster_UL",
+   "sockets": [
+    "socket_thruster_UL",
+    "socket_thruster_UR",
+    "socket_thruster_LL",
+    "socket_thruster_LR"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "plume",
+   "effect_id": "plume",
+   "lifecycle": "start",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.0
+     ],
+     [
+      0.08,
+      0.34
+     ],
+     [
+      0.22,
+      0.16
+     ],
+     [
+      0.5,
+      0.24
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "liftoff.ignite.ember_seam",
+   "action": "liftoff",
+   "event": "ignite",
+   "time": 0.416667,
+   "socket": "socket_embers",
+   "sockets": [
+    "socket_embers"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "ember_seam",
+   "effect_id": "ember_seam",
+   "lifecycle": "start",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.1
+     ],
+     [
+      0.5,
+      0.45
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "liftoff.spool.plume",
+   "action": "liftoff",
+   "event": "spool",
+   "time": 0.916667,
+   "socket": "socket_thruster_UL",
+   "sockets": [
+    "socket_thruster_UL",
+    "socket_thruster_UR",
+    "socket_thruster_LL",
+    "socket_thruster_LR"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "plume",
+   "effect_id": "plume",
+   "lifecycle": "set",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.24
+     ],
+     [
+      0.25,
+      0.4
+     ],
+     [
+      0.4,
+      0.46
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "liftoff.spool.ember_seam",
+   "action": "liftoff",
+   "event": "spool",
+   "time": 0.916667,
+   "socket": "socket_embers",
+   "sockets": [
+    "socket_embers"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "ember_seam",
+   "effect_id": "ember_seam",
+   "lifecycle": "set",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.45
+     ],
+     [
+      0.4,
+      0.8
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "liftoff.spool.ground_wash",
+   "action": "liftoff",
+   "event": "spool",
+   "time": 0.916667,
+   "socket": "socket_ground",
+   "sockets": [
+    "socket_ground"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "ground_wash",
+   "effect_id": "ground_wash",
+   "lifecycle": "start",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.0
+     ],
+     [
+      0.4,
+      0.35
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "liftoff.launch.plume",
+   "action": "liftoff",
+   "event": "launch",
+   "time": 1.333333,
+   "socket": "socket_thruster_UL",
+   "sockets": [
+    "socket_thruster_UL",
+    "socket_thruster_UR",
+    "socket_thruster_LL",
+    "socket_thruster_LR"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "plume",
+   "effect_id": "plume",
+   "lifecycle": "set",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.46
+     ],
+     [
+      0.06,
+      1.0
+     ],
+     [
+      0.7,
+      0.92
+     ],
+     [
+      1.08,
+      0.66
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "liftoff.launch.ember_seam",
+   "action": "liftoff",
+   "event": "launch",
+   "time": 1.333333,
+   "socket": "socket_embers",
+   "sockets": [
+    "socket_embers"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "ember_seam",
+   "effect_id": "ember_seam",
+   "lifecycle": "set",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1.08,
+      0.7
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "liftoff.launch.ground_wash",
+   "action": "liftoff",
+   "event": "launch",
+   "time": 1.333333,
+   "socket": "socket_ground",
+   "sockets": [
+    "socket_ground"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "ground_wash",
+   "effect_id": "ground_wash",
+   "lifecycle": "stop",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.35
+     ],
+     [
+      0.5,
+      0.0
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "liftoff.launch.dust_ring",
+   "action": "liftoff",
+   "event": "launch",
+   "time": 1.333333,
+   "socket": "socket_contact_L",
+   "sockets": [
+    "socket_contact_L",
+    "socket_contact_R"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "dust_ring",
+   "effect_id": "dust_ring",
+   "lifecycle": "oneshot",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1.6,
+      0.0
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "liftoff.launch.sparks",
+   "action": "liftoff",
+   "event": "launch",
+   "time": 1.333333,
+   "socket": "socket_thruster_UL",
+   "sockets": [
+    "socket_thruster_UL",
+    "socket_thruster_UR",
+    "socket_thruster_LL",
+    "socket_thruster_LR"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "sparks",
+   "effect_id": "sparks",
+   "lifecycle": "oneshot",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      1.0
+     ],
+     [
+      0.9,
+      0.0
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "liftoff.cruise.plume",
+   "action": "liftoff",
+   "event": "cruise",
+   "time": 2.416667,
+   "socket": "socket_thruster_UL",
+   "sockets": [
+    "socket_thruster_UL",
+    "socket_thruster_UR",
+    "socket_thruster_LL",
+    "socket_thruster_LR"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "plume",
+   "effect_id": "plume",
+   "lifecycle": "set",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.66
+     ],
+     [
+      0.4,
+      0.5
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "liftoff.cruise.ember_seam",
+   "action": "liftoff",
+   "event": "cruise",
+   "time": 2.416667,
+   "socket": "socket_embers",
+   "sockets": [
+    "socket_embers"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "ember_seam",
+   "effect_id": "ember_seam",
+   "lifecycle": "set",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.7
+     ],
+     [
+      0.4,
+      0.55
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "hover.sustain.plume",
+   "action": "hover",
+   "event": "sustain",
+   "time": 0.0,
+   "socket": "socket_thruster_UL",
+   "sockets": [
+    "socket_thruster_UL",
+    "socket_thruster_UR",
+    "socket_thruster_LL",
+    "socket_thruster_LR"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "plume",
+   "effect_id": "plume",
+   "lifecycle": "loop",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.5
+     ],
+     [
+      1.0,
+      0.54
+     ],
+     [
+      2.0,
+      0.5
+     ],
+     [
+      3.0,
+      0.54
+     ],
+     [
+      4.0,
+      0.5
+     ]
+    ]
+   },
+   "fires": "every_cycle",
+   "root_motion_authority": "gameplay",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "hover.sustain.ember_seam",
+   "action": "hover",
+   "event": "sustain",
+   "time": 0.0,
+   "socket": "socket_embers",
+   "sockets": [
+    "socket_embers"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "ember_seam",
+   "effect_id": "ember_seam",
+   "lifecycle": "loop",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.55
+     ],
+     [
+      2.0,
+      0.65
+     ],
+     [
+      4.0,
+      0.55
+     ]
+    ]
+   },
+   "fires": "every_cycle",
+   "root_motion_authority": "gameplay",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "hover.sustain.lens",
+   "action": "hover",
+   "event": "sustain",
+   "time": 0.0,
+   "socket": "socket_lens",
+   "sockets": [
+    "socket_lens"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "lens",
+   "effect_id": "lens",
+   "lifecycle": "loop",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.95
+     ],
+     [
+      4.0,
+      0.95
+     ]
+    ]
+   },
+   "fires": "every_cycle",
+   "root_motion_authority": "gameplay",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "hover.blink.lens_blink",
+   "action": "hover",
+   "event": "blink",
+   "time": 2.458333,
+   "socket": "socket_lens",
+   "sockets": [
+    "socket_lens"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "lens_blink",
+   "effect_id": "lens_blink",
+   "lifecycle": "oneshot",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      1.0
+     ],
+     [
+      0.083,
+      0.45
+     ],
+     [
+      0.333,
+      1.0
+     ]
+    ]
+   },
+   "fires": "every_cycle",
+   "root_motion_authority": "gameplay",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "landing.flare.plume",
+   "action": "landing",
+   "event": "flare",
+   "time": 0.375,
+   "socket": "socket_thruster_UL",
+   "sockets": [
+    "socket_thruster_UL",
+    "socket_thruster_UR",
+    "socket_thruster_LL",
+    "socket_thruster_LR"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "plume",
+   "effect_id": "plume",
+   "lifecycle": "set",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.5
+     ],
+     [
+      0.2,
+      0.34
+     ],
+     [
+      0.6,
+      0.8
+     ],
+     [
+      0.98,
+      1.0
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "landing.flare.ground_wash",
+   "action": "landing",
+   "event": "flare",
+   "time": 0.375,
+   "socket": "socket_ground",
+   "sockets": [
+    "socket_ground"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "ground_wash",
+   "effect_id": "ground_wash",
+   "lifecycle": "start",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.0
+     ],
+     [
+      0.65,
+      0.0
+     ],
+     [
+      0.98,
+      0.55
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "landing.touchdown.dust_ring",
+   "action": "landing",
+   "event": "touchdown",
+   "time": 1.375,
+   "socket": "socket_contact_L",
+   "sockets": [
+    "socket_contact_L",
+    "socket_contact_R"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "dust_ring",
+   "effect_id": "dust_ring",
+   "lifecycle": "oneshot",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1.6,
+      0.0
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "landing.touchdown.plume",
+   "action": "landing",
+   "event": "touchdown",
+   "time": 1.375,
+   "socket": "socket_thruster_UL",
+   "sockets": [
+    "socket_thruster_UL",
+    "socket_thruster_UR",
+    "socket_thruster_LL",
+    "socket_thruster_LR"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "plume",
+   "effect_id": "plume",
+   "lifecycle": "set",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      1.0
+     ],
+     [
+      0.16,
+      0.3
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "landing.touchdown.sparks",
+   "action": "landing",
+   "event": "touchdown",
+   "time": 1.375,
+   "socket": "socket_contact_L",
+   "sockets": [
+    "socket_contact_L",
+    "socket_contact_R"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "sparks",
+   "effect_id": "sparks",
+   "lifecycle": "oneshot",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.6
+     ],
+     [
+      0.6,
+      0.0
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "landing.cutoff.plume",
+   "action": "landing",
+   "event": "cutoff",
+   "time": 1.541667,
+   "socket": "socket_thruster_UL",
+   "sockets": [
+    "socket_thruster_UL",
+    "socket_thruster_UR",
+    "socket_thruster_LL",
+    "socket_thruster_LR"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "plume",
+   "effect_id": "plume",
+   "lifecycle": "stop",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.3
+     ],
+     [
+      0.12,
+      0.1
+     ],
+     [
+      0.45,
+      0.0
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "landing.cutoff.ground_wash",
+   "action": "landing",
+   "event": "cutoff",
+   "time": 1.541667,
+   "socket": "socket_ground",
+   "sockets": [
+    "socket_ground"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "ground_wash",
+   "effect_id": "ground_wash",
+   "lifecycle": "stop",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.55
+     ],
+     [
+      0.3,
+      0.0
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "landing.cutoff.ember_seam",
+   "action": "landing",
+   "event": "cutoff",
+   "time": 1.541667,
+   "socket": "socket_embers",
+   "sockets": [
+    "socket_embers"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "ember_seam",
+   "effect_id": "ember_seam",
+   "lifecycle": "stop",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.55
+     ],
+     [
+      1.2,
+      0.0
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  },
+  {
+   "id": "landing.stow.lens",
+   "action": "landing",
+   "event": "stow",
+   "time": 1.916667,
+   "socket": "socket_lens",
+   "sockets": [
+    "socket_lens"
+   ],
+   "local_transform": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "effect": "lens",
+   "effect_id": "lens",
+   "lifecycle": "set",
+   "intensity_curve": {
+    "time_base": "seconds after the event",
+    "interpolation": "linear",
+    "keys": [
+     [
+      0,
+      0.95
+     ],
+     [
+      0.9,
+      0.55
+     ]
+    ]
+   },
+   "fires": "once_per_action",
+   "root_motion_authority": "clip",
+   "targets": [
+    "three",
+    "film"
+   ],
+   "target_runtime": [
+    "three",
+    "film"
+   ]
+  }
+ ]
+}

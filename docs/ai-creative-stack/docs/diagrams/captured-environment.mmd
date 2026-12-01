@@ -1,0 +1,28 @@
+%% render: auto
+%% title: Captured environment
+%% desc: Approved photos go to a mesh, a splat or a measured room; a separate collider and a viewer check come last.
+flowchart TD
+    A["Rights • consent, privacy"]:::rose
+    B["Capture • overlapping photos"]:::slate
+    C{"Mesh, splat or room?"}
+    D["Mesh • Meshroom, Blender"]:::amber
+    E["Splat • train, SuperSplat"]:::teal
+    F["Room • measured model"]:::purple
+    G["Proxy • separate collider"]:::blue
+    H["Check • scale, coverage, viewer"]:::green
+    A --> B
+    B --> C
+    C -->|walk it| D
+    C -->|look only| E
+    C -->|edit it| F
+    D --> G
+    E --> G
+    F --> G
+    G --> H
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

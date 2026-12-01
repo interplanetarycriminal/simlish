@@ -1,0 +1,149 @@
+{
+  "tool": "oraclegate",
+  "version": "1.0.0",
+  "command": "run",
+  "date": "2026-11-29T11:14:29+00:00",
+  "verdict": "PASS",
+  "provisional": false,
+  "reasons": [],
+  "cases_file": "kit/oraclegate/out/fixtures/example/cases.example.json",
+  "oracle_sha256": "8089c92c03dbee7e93119324a811437185fc3bbecf4ac9979b3422cb1fbc22d9",
+  "lock": {
+    "status": "match",
+    "locked_sha256": "8089c92c03dbee7e93119324a811437185fc3bbecf4ac9979b3422cb1fbc22d9",
+    "current_sha256": "8089c92c03dbee7e93119324a811437185fc3bbecf4ac9979b3422cb1fbc22d9",
+    "relock_history_length": 0,
+    "path": "kit/oraclegate/out/fixtures/example/cases.example.oracle.lock"
+  },
+  "implementation": {
+    "cmd": "python kit/oraclegate/example_impl.py",
+    "python_substituted": true,
+    "timeout_s": 10.0,
+    "receives": "one case input as JSON on stdin; never the expected values"
+  },
+  "compare_default": "exact",
+  "counts": {
+    "valid": 5,
+    "valid_passed": 5,
+    "invalid": 5,
+    "invalid_passed": 5,
+    "failed": 0,
+    "timeouts": 0
+  },
+  "failed_ids": [],
+  "oracle": {
+    "source": "Owner-authored frame-timing specification (synthetic example), section 2, and its fixture table",
+    "establishes": "timestamp(frame, fps_num, fps_den) is frame * fps_den / fps_num seconds, returned as a reduced fraction [num, den]"
+  },
+  "limits": {
+    "domain": "non-negative integer frame; positive integer fps_num and fps_den; JSON integers only (no booleans, no floats)",
+    "unresolved": [
+      "frames above 2^53, where JSON numbers lose precision in some languages",
+      "drop-frame timecode labels",
+      "variable frame rate"
+    ],
+    "coverage_note": "A passing suite is limited evidence, not proof of equivalence. It covers only the listed cases inside the stated domain. Behavior outside them, and the items listed as unresolved, is untested."
+  },
+  "results": [
+    {
+      "id": "frame0_30fps",
+      "kind": "valid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.124,
+      "compare": "exact",
+      "reason": "output matches expected"
+    },
+    {
+      "id": "frame30_30fps",
+      "kind": "valid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.114,
+      "compare": "exact",
+      "reason": "output matches expected"
+    },
+    {
+      "id": "frame1_24fps",
+      "kind": "valid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.103,
+      "compare": "exact",
+      "reason": "output matches expected"
+    },
+    {
+      "id": "frame30000_ntsc",
+      "kind": "valid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.104,
+      "compare": "exact",
+      "reason": "output matches expected"
+    },
+    {
+      "id": "frame60_ntsc",
+      "kind": "valid",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.112,
+      "compare": "exact",
+      "reason": "output matches expected"
+    },
+    {
+      "id": "negative_frame",
+      "kind": "invalid",
+      "status": "pass",
+      "exit_code": 1,
+      "seconds": 0.108,
+      "why_invalid": "frame must be non-negative",
+      "reason": "rejected (exit 1)",
+      "rejected_by": "exit 1",
+      "message": "frame must be non-negative"
+    },
+    {
+      "id": "zero_fps",
+      "kind": "invalid",
+      "status": "pass",
+      "exit_code": 1,
+      "seconds": 0.108,
+      "why_invalid": "fps_num must be positive",
+      "reason": "rejected (exit 1)",
+      "rejected_by": "exit 1",
+      "message": "fps_num and fps_den must be positive"
+    },
+    {
+      "id": "negative_den",
+      "kind": "invalid",
+      "status": "pass",
+      "exit_code": 1,
+      "seconds": 0.11,
+      "why_invalid": "fps_den must be positive",
+      "reason": "rejected (exit 1)",
+      "rejected_by": "exit 1",
+      "message": "fps_num and fps_den must be positive"
+    },
+    {
+      "id": "bool_frame",
+      "kind": "invalid",
+      "status": "pass",
+      "exit_code": 1,
+      "seconds": 0.109,
+      "why_invalid": "booleans are not integers",
+      "reason": "rejected (exit 1)",
+      "rejected_by": "exit 1",
+      "message": "frame must be an integer"
+    },
+    {
+      "id": "float_fps",
+      "kind": "invalid",
+      "status": "pass",
+      "exit_code": 1,
+      "seconds": 0.104,
+      "why_invalid": "use 30000/1001, not a float",
+      "reason": "rejected (exit 1)",
+      "rejected_by": "exit 1",
+      "message": "fps_num must be an integer"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>retarget viewer</title>
+<style>
+:root { --bg: #F2F4F1; --fg: #17201E; --muted: #55625f; --line: #cfd5d0; --accent: #1D6A84; --pin: #198047; --slide: #bf315c; --card: #ffffffd9; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 15px/1.4 system-ui, "Segoe UI", sans-serif; overflow: hidden; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+header { position: fixed; left: 20px; top: 16px; max-width: min(380px, calc(100vw - 40px)); pointer-events: none; }
+h1 { font-size: 22px; font-weight: 650; margin: 0 0 2px; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--muted); font-size: 14px; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+aside { position: fixed; right: 20px; top: 16px; width: 252px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+aside h2 { font-size: 13px; font-weight: 650; margin: 0 0 6px; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; margin: 0; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+dt { color: var(--muted); } dd { margin: 0; text-align: right; }
+dd.bad { color: var(--slide); font-weight: 650; } dd.good { color: var(--pin); font-weight: 650; }
+footer { position: fixed; left: 20px; right: 20px; bottom: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+button, select { font: inherit; font-size: 14px; color: var(--fg); background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 5px 11px; cursor: pointer; min-height: 34px; }
+button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type=range] { flex: 1 1 220px; accent-color: var(--accent); min-width: 120px; }
+#time { font-variant-numeric: tabular-nums; width: 104px; color: var(--muted); font-size: 14px; }
+.group { display: inline-flex; gap: 4px; }
+@media (max-width: 720px) {
+  aside { top: 146px; left: 20px; right: auto; width: 224px; padding: 8px 11px; }
+  aside dl > :nth-child(n+3):not(:nth-last-child(-n+2)) { display: none; }
+  footer { left: 10px; right: 10px; bottom: 10px; padding: 8px 10px; gap: 6px 8px; }
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="Retargeted motion"></canvas>
+<header>
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+  <div class="key"><span><i style="background:#16867c"></i>left</span><span><i style="background:#c46a1c"></i>right</span><span><i style="background:#198047"></i>where each foot was planted</span><span><i style="background:#bf315c"></i>path of a foot while planted</span></div>
+</header>
+<aside aria-live="off">
+  <h2>Measured on this take</h2>
+  <dl id="nums"></dl>
+</aside>
+<footer>
+  <button id="play" aria-pressed="false">Play</button>
+  <input id="scrub" type="range" min="0" max="1" step="0.0005" value="0" aria-label="Time">
+  <span id="time"></span>
+  <select id="take" aria-label="Clip"></select>
+  <span class="group" id="variants" role="group" aria-label="Contact lock"></span>
+  <select id="speed" aria-label="Speed"><option value="1">1x</option><option value="0.5">0.5x</option><option value="0.25">0.25x</option></select>
+  <select id="cam" aria-label="Camera"><option value="three">Three quarter</option><option value="side">Side</option><option value="front">Front</option><option value="feet">Feet</option></select>
+  <button id="src" aria-pressed="true">Source figure</button>
+</footer>
+<script type="application/json" id="data">__DATA__</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const data = JSON.parse(document.getElementById('data').textContent);
+const $ = (id) => document.getElementById(id);
+const renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.setClearColor(0xF2F4F1);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 200);
+const orbit = new OrbitControls(camera, renderer.domElement);
+orbit.enableDamping = false;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xbfc7c2, 1.7));
+const key = new THREE.DirectionalLight(0xfff4e6, 2.2);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.bias = -0.0005;
+scene.add(key, key.target);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.2 }));
+floor.receiveShadow = true;
+scene.add(floor);
+let grid;
+
+const COLOR = { L: 0x16867c, R: 0xc46a1c, '': 0x5d6f8a };
+const loader = new GLTFLoader();
+async function unpack(b64) {
+  const raw = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  return new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+}
+
+const takes = [];
+for (const d of data.takes) {
+  const gltf = await loader.parseAsync(await unpack(d.glb), '');
+  const wrap = new THREE.Group();  // file axes and units to the canonical frame: meters, +Y up, +Z forward
+  const m = d.basis;
+  wrap.matrix.set(m[0][0] * d.unit, m[0][1] * d.unit, m[0][2] * d.unit, 0, m[1][0] * d.unit, m[1][1] * d.unit, m[1][2] * d.unit, -d.ground, m[2][0] * d.unit, m[2][1] * d.unit, m[2][2] * d.unit, 0, 0, 0, 0, 1);
+  wrap.matrixAutoUpdate = false;
+  wrap.add(gltf.scene);
+  gltf.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
+  const mixer = new THREE.AnimationMixer(gltf.scene);
+  const clip = gltf.animations.find((a) => a.name === d.clip);
+  const action = mixer.clipAction(clip);
+  action.setLoop(THREE.LoopOnce).play();
+  action.clampWhenFinished = true;
+
+  const extra = new THREE.Group();
+  const src = new THREE.Group();  // source stick figure, scaled by the leg ratio so both take the same steps
+  const r = d.height * 0.012;
+  const bones = d.bones.map(([a, b, s]) => {
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 8), new THREE.MeshStandardMaterial({ color: COLOR[s], roughness: 0.6 }));
+    mesh.castShadow = true;
+    src.add(mesh);
+    return { a, b, mesh };
+  });
+  const head = new THREE.Mesh(new THREE.SphereGeometry(d.srcHead.r, 20, 14), new THREE.MeshStandardMaterial({ color: COLOR[''], roughness: 0.6 }));
+  head.castShadow = true;
+  src.add(head);
+  for (const [side, f] of Object.entries(d.feet)) {
+    const line = (pts, color, w) => {
+      const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(p[0], d.height * 0.004, p[1])), false, 'centripetal');
+      return new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(8, pts.length * 2), w, 6), new THREE.MeshBasicMaterial({ color }));
+    };
+    for (const [a, b] of f.spans) {
+      const pts = f.path.slice(a, b + 1);
+      const mid = pts.reduce((s, p) => [s[0] + p[0] / pts.length, s[1] + p[1] / pts.length], [0, 0]);
+      const disc = new THREE.Mesh(new THREE.RingGeometry(d.height * 0.016, d.height * 0.024, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x198047 }));
+      disc.position.set(mid[0], d.height * 0.003, mid[1]);
+      extra.add(disc);
+      const len = pts.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
+      if (pts.length > 2 && len > d.height * 0.0005) extra.add(line(pts, 0xbf315c, d.height * 0.004));
+    }
+  }
+  const group = new THREE.Group();
+  group.add(wrap, extra, src);
+  group.visible = false;
+  scene.add(group);
+  takes.push({ d, group, src, bones, head, mixer, clip, scene: gltf.scene, wrap });
+}
+
+let cur = takes[0], t = 0, playing = false, showSrc = true, last = 0;
+const groups = [...new Set(takes.map((k) => k.d.group))];
+for (const g of groups) $('take').add(new Option(g, g));
+
+function pick(take) {
+  for (const k of takes) k.group.visible = k === take;
+  cur = take;
+  const d = cur.d;
+  $('take').value = d.group;
+  $('title').textContent = d.group;
+  $('sub').textContent = `${d.fps} fps, ${d.duration.toFixed(2)} s, leg ratio ${d.k.toFixed(3)}. ${d.note}`;
+  $('nums').innerHTML = d.numbers.map(([k, v, s]) => `<dt>${k}</dt><dd class="${s}">${v}</dd>`).join('');
+  $('variants').replaceChildren(...takes.filter((k) => k.d.group === d.group).map((k) => {
+    const b = document.createElement('button');
+    b.textContent = k.d.variant;
+    b.setAttribute('aria-pressed', String(k === take));
+    b.onclick = () => { pick(k); draw(); };
+    return b;
+  }));
+  if (grid) scene.remove(grid);
+  const cell = d.height > 1.4 ? 0.5 : 0.25;
+  grid = new THREE.GridHelper(40 * cell, 40, 0xb9c1bb, 0xdde1dc);
+  grid.position.y = -0.0005;
+  scene.add(grid);
+  t = Math.min(t, d.duration);
+  view($('cam').value);
+}
+
+function hipsAt(time) {
+  const d = cur.d, x = Math.min(time * d.fps, d.hips.length - 1), i = Math.floor(x), j = Math.min(i + 1, d.hips.length - 1), u = x - i;
+  return new THREE.Vector3(...d.hips[i].map((v, k) => v + (d.hips[j][k] - v) * u));
+}
+
+let offset = new THREE.Vector3();
+function view(name) {
+  const h = cur.d.height;
+  const dir = { three: [0.75, 0.28, 1], side: [-1, 0.12, 0.02], front: [0.02, 0.15, 1], feet: [0.9, 0.35, 0.9] }[name];
+  const dist = name === 'feet' ? h * 1.25 : h * 3.1;
+  const aspect = innerWidth / innerHeight;
+  offset.set(...dir).normalize().multiplyScalar(dist * Math.max(1, 1.15 / aspect));
+  const c = focus(t, name);
+  orbit.target.copy(c);
+  camera.position.copy(c).add(offset);
+  orbit.update();
+}
+function focus(time, name = $('cam').value) {
+  const p = hipsAt(time), h = cur.d.height;
+  return new THREE.Vector3(p.x + (showSrc && name !== 'side' && name !== 'feet' ? -h * 0.28 : 0), name === 'feet' ? h * 0.12 : h * 0.5, p.z);
+}
+
+function pose(time) {
+  const d = cur.d;
+  cur.mixer.setTime(Math.min(time, d.duration - 1e-6));
+  const x = Math.min(time * d.fps, d.src.length - 1), i = Math.floor(x), j = Math.min(i + 1, d.src.length - 1), u = x - i;
+  const P = (n) => { const a = d.src[i], b = d.src[j]; return new THREE.Vector3(a[3 * n] + (b[3 * n] - a[3 * n]) * u, a[3 * n + 1] + (b[3 * n + 1] - a[3 * n + 1]) * u, a[3 * n + 2] + (b[3 * n + 2] - a[3 * n + 2]) * u); };
+  const up = new THREE.Vector3(0, 1, 0);
+  for (const { a, b, mesh } of cur.bones) {
+    const p = P(a), q = P(b), v = q.clone().sub(p);
+    mesh.position.copy(p).addScaledVector(v, 0.5);
+    mesh.scale.set(1, v.length(), 1);
+    mesh.quaternion.setFromUnitVectors(up, v.normalize());
+  }
+  cur.head.position.copy(P(d.srcHead.a)).lerp(P(d.srcHead.b), d.srcHead.u);
+  cur.src.visible = showSrc;
+  cur.src.position.x = -d.height * 0.62;
+}
+
+function draw() {
+  const c = focus(t);
+  const delta = c.clone().sub(orbit.target);
+  orbit.target.copy(c);
+  camera.position.add(delta);
+  pose(t);
+  const h = cur.d.height;
+  key.target.position.copy(c);
+  key.position.copy(c).add(new THREE.Vector3(h * 1.2, h * 2.4, h * 1.4));
+  Object.assign(key.shadow.camera, { left: -h * 1.6, right: h * 1.6, top: h * 1.6, bottom: -h * 1.6, near: 0.01, far: h * 8 });
+  key.shadow.camera.updateProjectionMatrix();
+  const w = innerWidth, hh = innerHeight;
+  if (renderer.domElement.width !== Math.floor(w * renderer.getPixelRatio()) || renderer.domElement.height !== Math.floor(hh * renderer.getPixelRatio())) {
+    renderer.setSize(w, hh, false);
+    camera.aspect = w / hh;
+    camera.updateProjectionMatrix();
+  }
+  renderer.render(scene, camera);
+  $('scrub').max = cur.d.duration;
+  $('scrub').value = t;
+  $('time').textContent = `${t.toFixed(2)} / ${cur.d.duration.toFixed(2)} s`;
+}
+
+function tick(now) {
+  if (playing) {
+    t += ((now - last) / 1000) * Number($('speed').value);
+    if (t > cur.d.duration) t %= cur.d.duration;
+    draw();
+  }
+  last = now;
+  requestAnimationFrame(tick);
+}
+function setPlaying(v) { playing = v; $('play').textContent = v ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(v)); }
+$('play').onclick = () => setPlaying(!playing);
+$('scrub').oninput = () => { setPlaying(false); t = Number($('scrub').value); draw(); };
+$('take').onchange = () => { pick(takes.find((k) => k.d.group === $('take').value)); draw(); };
+$('cam').onchange = () => { view($('cam').value); draw(); };
+$('src').onclick = () => { showSrc = !showSrc; $('src').setAttribute('aria-pressed', String(showSrc)); view($('cam').value); draw(); };
+orbit.addEventListener('change', () => { if (!playing) renderer.render(scene, camera); });
+addEventListener('resize', draw);
+addEventListener('keydown', (e) => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); setPlaying(!playing); } });
+
+pick(takes[0]);
+draw();
+window.__retarget = {
+  takes: takes.map((k) => ({ group: k.d.group, variant: k.d.variant, duration: k.clip.duration, tracks: k.clip.tracks.length })),
+  show(i, time, cam) { setPlaying(false); t = time; pick(takes[i]); if (cam) { $('cam').value = cam; view(cam); } draw(); },
+  world(names) {  // positions in the GLB's own frame, as Three.js computes them
+    cur.scene.updateWorldMatrix(true, true);
+    const inv = cur.wrap.matrixWorld.clone().invert();
+    return names.map((n) => cur.scene.getObjectByName(n).getWorldPosition(new THREE.Vector3()).applyMatrix4(inv).toArray());
+  },
+  skinned(n) { const out = []; cur.scene.traverse((o) => { if (o.isSkinnedMesh) { const inv = cur.wrap.matrixWorld.clone().invert(); for (const i of n) out.push(o.localToWorld(o.getVertexPosition(i, new THREE.Vector3())).applyMatrix4(inv).toArray()); } }); return out; },
+};
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !new URLSearchParams(location.search).has('still')) setPlaying(true);
+requestAnimationFrame((n) => { last = n; tick(n); });
+window.__ready = true;
+</script>
+</body>
+</html>

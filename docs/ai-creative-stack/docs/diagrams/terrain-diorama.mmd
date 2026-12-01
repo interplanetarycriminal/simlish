@@ -1,0 +1,30 @@
+%% render: auto
+%% title: Terrain diorama
+%% desc: Real DEM or seeded noise becomes one metric heightfield, tiled with shared edges, then dressed and gated.
+flowchart TD
+    A["Intent • real or fictional"]:::slate
+    B{"A real place?"}
+    C["DEM and vectors • licensed"]:::teal
+    D["Noise function • seeded"]:::teal
+    E["Heightfield • local metric frame"]:::amber
+    F["Tiles • shared edge samples"]:::amber
+    G["Fill • trees, paths, materials"]:::blue
+    H{"Seams, heights, terms OK?"}
+    I["Terrain scene • runtime tiles"]:::green
+    A --> B
+    B -->|real| C
+    B -->|invented| D
+    C --> E
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H -->|yes| I
+    H -->|no| E
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

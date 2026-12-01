@@ -1,0 +1,2307 @@
+{
+ "tool": "charbudget",
+ "version": "1.0.0",
+ "file": {
+  "name": "lamplighter.glb",
+  "bytes": 1012184,
+  "sha256": "4dd194abb22e2232b68d1a22d49c2880a15ed50e7904dd6c152d0810e0f3db0d",
+  "generator": "ai-creative-stack kit gltfio",
+  "extensions_used": [],
+  "extensions_required": []
+ },
+ "geometry": {
+  "meshes": 3,
+  "mesh_nodes": 3,
+  "primitives": 8,
+  "primitives_rendered": 8,
+  "primitives_not_indexed": 0,
+  "points_or_lines": 0,
+  "triangles": 7588,
+  "triangles_rendered": 7588,
+  "vertices_stored": 4417,
+  "vertices_rendered": 4417,
+  "unique_positions": 4295,
+  "degenerate_triangles": 0,
+  "unreferenced_vertices": 0,
+  "index_out_of_range": 0,
+  "non_finite_vertices": 0,
+  "morph_targets": 0,
+  "vertex_buffer_bytes": 220844,
+  "index_buffer_bytes": 45528
+ },
+ "dimensions_m": {
+  "min": [
+   -0.54311,
+   0.004555,
+   -0.339907
+  ],
+  "max": [
+   0.54311,
+   1.863506,
+   0.240494
+  ],
+  "size": [
+   1.086221,
+   1.858951,
+   0.5804
+  ],
+  "method": "axis-aligned bounds of the rest pose in world space, skins applied"
+ },
+ "draw_estimate": {
+  "kind": "estimate",
+  "basis": "one draw per rendered primitive per pass, no batching, instancing or culling; a blended double-sided primitive counts twice in the transparent pass",
+  "depth_prepass": 7,
+  "shadow_per_light_or_cascade": 7,
+  "main_opaque": 6,
+  "main_mask": 1,
+  "main_transparent": 1,
+  "main_total": 8,
+  "measured_draw_calls": null
+ },
+ "materials": {
+  "total": 7,
+  "used": 7,
+  "unused": [],
+  "slots_per_mesh": {
+   "body": 4,
+   "cloak": 1,
+   "lantern": 3
+  },
+  "identical_groups": [],
+  "alpha_modes": {
+   "OPAQUE": [
+    "bronze",
+    "ember",
+    "leather",
+    "mask",
+    "tunic"
+   ],
+   "MASK": [
+    "cloak"
+   ],
+   "BLEND": [
+    "glass"
+   ]
+  },
+  "double_sided": [
+   "cloak"
+  ],
+  "extensions": []
+ },
+ "textures": {
+  "textures_used": 20,
+  "images_used": 20,
+  "images_in_file": 20,
+  "max_dimension": 512,
+  "gpu_bytes_with_mips": {
+   "RGBA8": 8366736,
+   "BC1": 1046112,
+   "BC3": 2092224,
+   "BC4": 1046112,
+   "BC5": 2092224,
+   "BC7": 2092224,
+   "ETC2_RGB": 1046112,
+   "ETC2_RGBA": 2092224,
+   "ASTC_4x4": 2092224,
+   "ASTC_6x6": 956192,
+   "ASTC_8x8": 523776
+  },
+  "mixed_bc_bytes": 2002072,
+  "mixed_bc_formats": {
+   "base_color": "BC7",
+   "normal": "BC5",
+   "metallic_roughness": "BC7",
+   "occlusion": "BC4",
+   "emissive": "BC1"
+  },
+  "note": "estimate from dimensions: one full mip chain per image, floor sizing, block rounding; a real engine may stream or resize",
+  "images": [
+   {
+    "image": 0,
+    "name": "tunic_base_color",
+    "width": 256,
+    "height": 256,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 29050,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "base_color"
+    ],
+    "materials": [
+     "tunic"
+    ],
+    "color_space": "sRGB",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 349524,
+     "BC1": 43704,
+     "BC3": 87408,
+     "BC4": 43704,
+     "BC5": 87408,
+     "BC7": 87408,
+     "ETC2_RGB": 43704,
+     "ETC2_RGBA": 87408,
+     "ASTC_4x4": 87408,
+     "ASTC_6x6": 40096,
+     "ASTC_8x8": 21888
+    }
+   },
+   {
+    "image": 1,
+    "name": "tunic_normal",
+    "width": 256,
+    "height": 256,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 43186,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "normal"
+    ],
+    "materials": [
+     "tunic"
+    ],
+    "color_space": "linear",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 349524,
+     "BC1": 43704,
+     "BC3": 87408,
+     "BC4": 43704,
+     "BC5": 87408,
+     "BC7": 87408,
+     "ETC2_RGB": 43704,
+     "ETC2_RGBA": 87408,
+     "ASTC_4x4": 87408,
+     "ASTC_6x6": 40096,
+     "ASTC_8x8": 21888
+    }
+   },
+   {
+    "image": 2,
+    "name": "tunic_metallic_roughness",
+    "width": 256,
+    "height": 256,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 13903,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "metallic_roughness"
+    ],
+    "materials": [
+     "tunic"
+    ],
+    "color_space": "linear",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 349524,
+     "BC1": 43704,
+     "BC3": 87408,
+     "BC4": 43704,
+     "BC5": 87408,
+     "BC7": 87408,
+     "ETC2_RGB": 43704,
+     "ETC2_RGBA": 87408,
+     "ASTC_4x4": 87408,
+     "ASTC_6x6": 40096,
+     "ASTC_8x8": 21888
+    }
+   },
+   {
+    "image": 3,
+    "name": "leather_base_color",
+    "width": 256,
+    "height": 256,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 33523,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "base_color"
+    ],
+    "materials": [
+     "leather"
+    ],
+    "color_space": "sRGB",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 349524,
+     "BC1": 43704,
+     "BC3": 87408,
+     "BC4": 43704,
+     "BC5": 87408,
+     "BC7": 87408,
+     "ETC2_RGB": 43704,
+     "ETC2_RGBA": 87408,
+     "ASTC_4x4": 87408,
+     "ASTC_6x6": 40096,
+     "ASTC_8x8": 21888
+    }
+   },
+   {
+    "image": 4,
+    "name": "leather_normal",
+    "width": 256,
+    "height": 256,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 98790,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "normal"
+    ],
+    "materials": [
+     "leather"
+    ],
+    "color_space": "linear",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 349524,
+     "BC1": 43704,
+     "BC3": 87408,
+     "BC4": 43704,
+     "BC5": 87408,
+     "BC7": 87408,
+     "ETC2_RGB": 43704,
+     "ETC2_RGBA": 87408,
+     "ASTC_4x4": 87408,
+     "ASTC_6x6": 40096,
+     "ASTC_8x8": 21888
+    }
+   },
+   {
+    "image": 5,
+    "name": "leather_metallic_roughness",
+    "width": 256,
+    "height": 256,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 34954,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "metallic_roughness"
+    ],
+    "materials": [
+     "leather"
+    ],
+    "color_space": "linear",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 349524,
+     "BC1": 43704,
+     "BC3": 87408,
+     "BC4": 43704,
+     "BC5": 87408,
+     "BC7": 87408,
+     "ETC2_RGB": 43704,
+     "ETC2_RGBA": 87408,
+     "ASTC_4x4": 87408,
+     "ASTC_6x6": 40096,
+     "ASTC_8x8": 21888
+    }
+   },
+   {
+    "image": 6,
+    "name": "leather_occlusion",
+    "width": 256,
+    "height": 256,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 37409,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "occlusion"
+    ],
+    "materials": [
+     "leather"
+    ],
+    "color_space": "linear",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 349524,
+     "BC1": 43704,
+     "BC3": 87408,
+     "BC4": 43704,
+     "BC5": 87408,
+     "BC7": 87408,
+     "ETC2_RGB": 43704,
+     "ETC2_RGBA": 87408,
+     "ASTC_4x4": 87408,
+     "ASTC_6x6": 40096,
+     "ASTC_8x8": 21888
+    }
+   },
+   {
+    "image": 7,
+    "name": "bronze_base_color",
+    "width": 128,
+    "height": 128,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 13126,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "base_color"
+    ],
+    "materials": [
+     "bronze"
+    ],
+    "color_space": "sRGB",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 87380,
+     "BC1": 10936,
+     "BC3": 21872,
+     "BC4": 10936,
+     "BC5": 21872,
+     "BC7": 21872,
+     "ETC2_RGB": 10936,
+     "ETC2_RGBA": 21872,
+     "ASTC_4x4": 21872,
+     "ASTC_6x6": 10512,
+     "ASTC_8x8": 5504
+    }
+   },
+   {
+    "image": 8,
+    "name": "bronze_normal",
+    "width": 128,
+    "height": 128,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 20396,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "normal"
+    ],
+    "materials": [
+     "bronze"
+    ],
+    "color_space": "linear",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 87380,
+     "BC1": 10936,
+     "BC3": 21872,
+     "BC4": 10936,
+     "BC5": 21872,
+     "BC7": 21872,
+     "ETC2_RGB": 10936,
+     "ETC2_RGBA": 21872,
+     "ASTC_4x4": 21872,
+     "ASTC_6x6": 10512,
+     "ASTC_8x8": 5504
+    }
+   },
+   {
+    "image": 9,
+    "name": "bronze_metallic_roughness",
+    "width": 128,
+    "height": 128,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 15727,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "metallic_roughness"
+    ],
+    "materials": [
+     "bronze"
+    ],
+    "color_space": "linear",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 87380,
+     "BC1": 10936,
+     "BC3": 21872,
+     "BC4": 10936,
+     "BC5": 21872,
+     "BC7": 21872,
+     "ETC2_RGB": 10936,
+     "ETC2_RGBA": 21872,
+     "ASTC_4x4": 21872,
+     "ASTC_6x6": 10512,
+     "ASTC_8x8": 5504
+    }
+   },
+   {
+    "image": 10,
+    "name": "mask_base_color",
+    "width": 256,
+    "height": 256,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 21739,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "base_color"
+    ],
+    "materials": [
+     "mask"
+    ],
+    "color_space": "sRGB",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 349524,
+     "BC1": 43704,
+     "BC3": 87408,
+     "BC4": 43704,
+     "BC5": 87408,
+     "BC7": 87408,
+     "ETC2_RGB": 43704,
+     "ETC2_RGBA": 87408,
+     "ASTC_4x4": 87408,
+     "ASTC_6x6": 40096,
+     "ASTC_8x8": 21888
+    }
+   },
+   {
+    "image": 11,
+    "name": "mask_emissive",
+    "width": 256,
+    "height": 256,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 599,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "emissive"
+    ],
+    "materials": [
+     "mask"
+    ],
+    "color_space": "sRGB",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 349524,
+     "BC1": 43704,
+     "BC3": 87408,
+     "BC4": 43704,
+     "BC5": 87408,
+     "BC7": 87408,
+     "ETC2_RGB": 43704,
+     "ETC2_RGBA": 87408,
+     "ASTC_4x4": 87408,
+     "ASTC_6x6": 40096,
+     "ASTC_8x8": 21888
+    }
+   },
+   {
+    "image": 12,
+    "name": "mask_normal",
+    "width": 256,
+    "height": 256,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 32984,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "normal"
+    ],
+    "materials": [
+     "mask"
+    ],
+    "color_space": "linear",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 349524,
+     "BC1": 43704,
+     "BC3": 87408,
+     "BC4": 43704,
+     "BC5": 87408,
+     "BC7": 87408,
+     "ETC2_RGB": 43704,
+     "ETC2_RGBA": 87408,
+     "ASTC_4x4": 87408,
+     "ASTC_6x6": 40096,
+     "ASTC_8x8": 21888
+    }
+   },
+   {
+    "image": 13,
+    "name": "mask_metallic_roughness",
+    "width": 256,
+    "height": 256,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 13360,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "metallic_roughness"
+    ],
+    "materials": [
+     "mask"
+    ],
+    "color_space": "linear",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 349524,
+     "BC1": 43704,
+     "BC3": 87408,
+     "BC4": 43704,
+     "BC5": 87408,
+     "BC7": 87408,
+     "ETC2_RGB": 43704,
+     "ETC2_RGBA": 87408,
+     "ASTC_4x4": 87408,
+     "ASTC_6x6": 40096,
+     "ASTC_8x8": 21888
+    }
+   },
+   {
+    "image": 14,
+    "name": "cloak_base_color",
+    "width": 512,
+    "height": 512,
+    "channels": 4,
+    "bits": 8,
+    "file_bytes": 109563,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "base_color"
+    ],
+    "materials": [
+     "cloak"
+    ],
+    "color_space": "sRGB",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 1398100,
+     "BC1": 174776,
+     "BC3": 349552,
+     "BC4": 174776,
+     "BC5": 349552,
+     "BC7": 349552,
+     "ETC2_RGB": 174776,
+     "ETC2_RGBA": 349552,
+     "ASTC_4x4": 349552,
+     "ASTC_6x6": 158432,
+     "ASTC_8x8": 87424
+    }
+   },
+   {
+    "image": 15,
+    "name": "cloak_normal",
+    "width": 512,
+    "height": 512,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 105495,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "normal"
+    ],
+    "materials": [
+     "cloak"
+    ],
+    "color_space": "linear",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 1398100,
+     "BC1": 174776,
+     "BC3": 349552,
+     "BC4": 174776,
+     "BC5": 349552,
+     "BC7": 349552,
+     "ETC2_RGB": 174776,
+     "ETC2_RGBA": 349552,
+     "ASTC_4x4": 349552,
+     "ASTC_6x6": 158432,
+     "ASTC_8x8": 87424
+    }
+   },
+   {
+    "image": 16,
+    "name": "cloak_metallic_roughness",
+    "width": 512,
+    "height": 512,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 25206,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "metallic_roughness"
+    ],
+    "materials": [
+     "cloak"
+    ],
+    "color_space": "linear",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 1398100,
+     "BC1": 174776,
+     "BC3": 349552,
+     "BC4": 174776,
+     "BC5": 349552,
+     "BC7": 349552,
+     "ETC2_RGB": 174776,
+     "ETC2_RGBA": 349552,
+     "ASTC_4x4": 349552,
+     "ASTC_6x6": 158432,
+     "ASTC_8x8": 87424
+    }
+   },
+   {
+    "image": 17,
+    "name": "ember_base_color",
+    "width": 64,
+    "height": 64,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 3226,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "base_color"
+    ],
+    "materials": [
+     "ember"
+    ],
+    "color_space": "sRGB",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 21844,
+     "BC1": 2744,
+     "BC3": 5488,
+     "BC4": 2744,
+     "BC5": 5488,
+     "BC7": 5488,
+     "ETC2_RGB": 2744,
+     "ETC2_RGBA": 5488,
+     "ASTC_4x4": 5488,
+     "ASTC_6x6": 2768,
+     "ASTC_8x8": 1408
+    }
+   },
+   {
+    "image": 18,
+    "name": "ember_emissive",
+    "width": 64,
+    "height": 64,
+    "channels": 3,
+    "bits": 8,
+    "file_bytes": 1872,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "emissive"
+    ],
+    "materials": [
+     "ember"
+    ],
+    "color_space": "sRGB",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 21844,
+     "BC1": 2744,
+     "BC3": 5488,
+     "BC4": 2744,
+     "BC5": 5488,
+     "BC7": 5488,
+     "ETC2_RGB": 2744,
+     "ETC2_RGBA": 5488,
+     "ASTC_4x4": 5488,
+     "ASTC_6x6": 2768,
+     "ASTC_8x8": 1408
+    }
+   },
+   {
+    "image": 19,
+    "name": "glass_base_color",
+    "width": 64,
+    "height": 64,
+    "channels": 4,
+    "bits": 8,
+    "file_bytes": 2181,
+    "mime": "image/png",
+    "storage": "embedded",
+    "roles": [
+     "base_color"
+    ],
+    "materials": [
+     "glass"
+    ],
+    "color_space": "sRGB",
+    "power_of_two": true,
+    "gpu_bytes": {
+     "RGBA8": 21844,
+     "BC1": 2744,
+     "BC3": 5488,
+     "BC4": 2744,
+     "BC5": 5488,
+     "BC7": 5488,
+     "ETC2_RGB": 2744,
+     "ETC2_RGBA": 5488,
+     "ASTC_4x4": 5488,
+     "ASTC_6x6": 2768,
+     "ASTC_8x8": 1408
+    }
+   }
+  ]
+ },
+ "uv": {
+  "primitives": [
+   {
+    "mesh": "body",
+    "primitive": 0,
+    "material": "tunic",
+    "sets": [
+     "TEXCOORD_0"
+    ],
+    "needed": [
+     0
+    ],
+    "missing": [],
+    "u_range": [
+     0.0,
+     4.0
+    ],
+    "v_range": [
+     0.0,
+     4.0
+    ],
+    "triangles_outside_unit": 1088
+   },
+   {
+    "mesh": "body",
+    "primitive": 1,
+    "material": "leather",
+    "sets": [
+     "TEXCOORD_0"
+    ],
+    "needed": [
+     0
+    ],
+    "missing": [],
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.02,
+     0.98
+    ],
+    "triangles_outside_unit": 0
+   },
+   {
+    "mesh": "body",
+    "primitive": 2,
+    "material": "bronze",
+    "sets": [
+     "TEXCOORD_0"
+    ],
+    "needed": [
+     0
+    ],
+    "missing": [],
+    "u_range": [
+     0.02,
+     0.98
+    ],
+    "v_range": [
+     0.02,
+     0.98
+    ],
+    "triangles_outside_unit": 0
+   },
+   {
+    "mesh": "body",
+    "primitive": 3,
+    "material": "mask",
+    "sets": [
+     "TEXCOORD_0"
+    ],
+    "needed": [
+     0
+    ],
+    "missing": [],
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "triangles_outside_unit": 0
+   },
+   {
+    "mesh": "cloak",
+    "primitive": 0,
+    "material": "cloak",
+    "sets": [
+     "TEXCOORD_0"
+    ],
+    "needed": [
+     0
+    ],
+    "missing": [],
+    "u_range": [
+     0.02,
+     0.98
+    ],
+    "v_range": [
+     0.02,
+     0.98
+    ],
+    "triangles_outside_unit": 0
+   },
+   {
+    "mesh": "lantern",
+    "primitive": 0,
+    "material": "bronze",
+    "sets": [
+     "TEXCOORD_0"
+    ],
+    "needed": [
+     0
+    ],
+    "missing": [],
+    "u_range": [
+     0.52,
+     0.98
+    ],
+    "v_range": [
+     0.5,
+     0.72
+    ],
+    "triangles_outside_unit": 0
+   },
+   {
+    "mesh": "lantern",
+    "primitive": 1,
+    "material": "ember",
+    "sets": [
+     "TEXCOORD_0"
+    ],
+    "needed": [
+     0
+    ],
+    "missing": [],
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "triangles_outside_unit": 0
+   },
+   {
+    "mesh": "lantern",
+    "primitive": 2,
+    "material": "glass",
+    "sets": [
+     "TEXCOORD_0"
+    ],
+    "needed": [
+     0
+    ],
+    "missing": [],
+    "u_range": [
+     0.0,
+     1.0
+    ],
+    "v_range": [
+     0.0,
+     1.0
+    ],
+    "triangles_outside_unit": 0
+   }
+  ],
+  "overlap_by_material": [
+   {
+    "material": "tunic",
+    "out_of_range": true,
+    "overlap_fraction": null,
+    "note": "UVs leave the unit square, so overlap in one tile is not defined"
+   },
+   {
+    "material": "leather",
+    "out_of_range": false,
+    "covered_fraction": 0.81607,
+    "overlap_fraction": 0.0,
+    "mirrored_overlap_fraction": 0.0
+   },
+   {
+    "material": "bronze",
+    "out_of_range": false,
+    "covered_fraction": 0.80304,
+    "overlap_fraction": 0.126121,
+    "mirrored_overlap_fraction": 0.0
+   },
+   {
+    "material": "mask",
+    "out_of_range": false,
+    "covered_fraction": 1.0,
+    "overlap_fraction": 0.0,
+    "mirrored_overlap_fraction": 0.0
+   },
+   {
+    "material": "cloak",
+    "out_of_range": false,
+    "covered_fraction": 0.884926,
+    "overlap_fraction": 0.0,
+    "mirrored_overlap_fraction": 0.0
+   },
+   {
+    "material": "ember",
+    "out_of_range": false,
+    "covered_fraction": 1.0,
+    "overlap_fraction": 0.0,
+    "mirrored_overlap_fraction": 0.0
+   },
+   {
+    "material": "glass",
+    "out_of_range": false,
+    "covered_fraction": 1.0,
+    "overlap_fraction": 0.0,
+    "mirrored_overlap_fraction": 0.0
+   }
+  ],
+  "overlap_resolution": 1024
+ },
+ "texel_density": {
+  "unit": "texels per meter of rest-pose surface, from the base color texture size",
+  "p5": 163.292762,
+  "median": 367.818218,
+  "p95": 1308.04205,
+  "spread_p95_over_p5": 8.01041,
+  "by_material": {
+   "bronze": {
+    "median": 217.03117,
+    "p5": 192.83715,
+    "p95": 698.124725,
+    "area_m2": 0.220331
+   },
+   "cloak": {
+    "median": 350.377768,
+    "p5": 250.243761,
+    "p95": 593.534404,
+    "area_m2": 1.512853
+   },
+   "ember": {
+    "median": 585.690895,
+    "p5": 535.389552,
+    "p95": 1099.764355,
+    "area_m2": 0.008
+   },
+   "glass": {
+    "median": 356.583597,
+    "p5": 348.745625,
+    "p95": 365.016147,
+    "area_m2": 0.032211
+   },
+   "leather": {
+    "median": 183.667359,
+    "p5": 159.750285,
+    "p95": 425.358827,
+    "area_m2": 1.039825
+   },
+   "mask": {
+    "median": 580.556368,
+    "p5": 525.856011,
+    "p95": 1112.786731,
+    "area_m2": 0.138694
+   },
+   "tunic": {
+    "median": 1203.50744,
+    "p5": 977.201158,
+    "p95": 1349.542965,
+    "area_m2": 1.195249
+   }
+  },
+  "textured_area_m2": 4.147163
+ },
+ "skinning": {
+  "skins": [
+   {
+    "skin": 0,
+    "name": "lamplighter",
+    "joints_total": 63,
+    "joints_deform": 58,
+    "joints_not_deforming": [
+     "root",
+     "ik_hand_L",
+     "pole_elbow_L",
+     "ik_hand_R",
+     "pole_elbow_R"
+    ],
+    "duplicate_joint_names": [],
+    "roots": [
+     "root"
+    ],
+    "ibm": {
+     "count": 63,
+     "joints": 63,
+     "affine_rows_ok": true,
+     "singular": [],
+     "finite": true,
+     "skeleton_extent_m": 2.102276,
+     "rest_vs_bind_max_residual_m": 0.0,
+     "rest_vs_bind_relative": 0.0,
+     "worst_joints": [],
+     "bind_is_identity": true
+    },
+    "common_ancestor": true
+   }
+  ],
+  "primitives": [
+   {
+    "node": "body",
+    "skin": 0,
+    "primitive": 0,
+    "mesh": "body",
+    "has_weights": true,
+    "readable": true,
+    "vertices": 705,
+    "influence_sets": 1,
+    "influences_max": 4,
+    "influences_histogram": {
+     "1": 92,
+     "2": 317,
+     "3": 295,
+     "4": 1
+    },
+    "weight_sum_max_error": 0.0,
+    "unweighted_vertices": 0,
+    "negative_weights": 0,
+    "non_finite_weights": 0,
+    "joint_out_of_range": 0,
+    "duplicate_influences": 0,
+    "joints_used": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     9,
+     14,
+     15,
+     17
+    ],
+    "weight_component": 5126
+   },
+   {
+    "node": "body",
+    "skin": 0,
+    "primitive": 1,
+    "mesh": "body",
+    "has_weights": true,
+    "readable": true,
+    "vertices": 972,
+    "influence_sets": 1,
+    "influences_max": 3,
+    "influences_histogram": {
+     "1": 108,
+     "2": 809,
+     "3": 55
+    },
+    "weight_sum_max_error": 0.0,
+    "unweighted_vertices": 0,
+    "negative_weights": 0,
+    "non_finite_weights": 0,
+    "joint_out_of_range": 0,
+    "duplicate_influences": 0,
+    "joints_used": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "weight_component": 5126
+   },
+   {
+    "node": "body",
+    "skin": 0,
+    "primitive": 2,
+    "mesh": "body",
+    "has_weights": true,
+    "readable": true,
+    "vertices": 494,
+    "influence_sets": 1,
+    "influences_max": 2,
+    "influences_histogram": {
+     "1": 182,
+     "2": 312
+    },
+    "weight_sum_max_error": 0.0,
+    "unweighted_vertices": 0,
+    "negative_weights": 0,
+    "non_finite_weights": 0,
+    "joint_out_of_range": 0,
+    "duplicate_influences": 0,
+    "joints_used": [
+     1,
+     2,
+     3,
+     6,
+     14,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62
+    ],
+    "weight_component": 5126
+   },
+   {
+    "node": "body",
+    "skin": 0,
+    "primitive": 3,
+    "mesh": "body",
+    "has_weights": true,
+    "readable": true,
+    "vertices": 299,
+    "influence_sets": 1,
+    "influences_max": 1,
+    "influences_histogram": {
+     "1": 299
+    },
+    "weight_sum_max_error": 0.0,
+    "unweighted_vertices": 0,
+    "negative_weights": 0,
+    "non_finite_weights": 0,
+    "joint_out_of_range": 0,
+    "duplicate_influences": 0,
+    "joints_used": [
+     5
+    ],
+    "weight_component": 5126
+   },
+   {
+    "node": "cloak",
+    "skin": 0,
+    "primitive": 0,
+    "mesh": "cloak",
+    "has_weights": true,
+    "readable": true,
+    "vertices": 1505,
+    "influence_sets": 1,
+    "influences_max": 4,
+    "influences_histogram": {
+     "1": 329,
+     "2": 604,
+     "3": 44,
+     "4": 528
+    },
+    "weight_sum_max_error": 0.0,
+    "unweighted_vertices": 0,
+    "negative_weights": 0,
+    "non_finite_weights": 0,
+    "joint_out_of_range": 0,
+    "duplicate_influences": 0,
+    "joints_used": [
+     3,
+     4,
+     5,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56
+    ],
+    "weight_component": 5126
+   }
+  ],
+  "joint_matrix_bytes": 4032
+ },
+ "clips": [
+  {
+   "name": "idle",
+   "index": 0,
+   "channels": 5,
+   "problems": [],
+   "paths": {
+    "rotation": 5
+   },
+   "interpolation": {
+    "LINEAR": 5
+   },
+   "max_rotation_step_deg": 0.446546,
+   "start_s": 0.0,
+   "duration_s": 2.0,
+   "keyframes": 305,
+   "unique_times": 61,
+   "fps_estimate": 30.0,
+   "uniform_sampling": true,
+   "moving_channels": 5,
+   "constant_channels": [],
+   "constant_but_not_rest": [],
+   "joints_moved": [
+    "chest",
+    "head",
+    "spine",
+    "upperarm_L",
+    "upperarm_R"
+   ],
+   "moving_targets_without_effect": [],
+   "animates": true,
+   "visible_effect": true
+  },
+  {
+   "name": "walk",
+   "index": 1,
+   "channels": 14,
+   "problems": [],
+   "paths": {
+    "rotation": 13,
+    "translation": 1
+   },
+   "interpolation": {
+    "LINEAR": 14
+   },
+   "max_rotation_step_deg": 5.405704,
+   "start_s": 0.0,
+   "duration_s": 1.0,
+   "keyframes": 434,
+   "unique_times": 31,
+   "fps_estimate": 30.0,
+   "uniform_sampling": true,
+   "moving_channels": 14,
+   "constant_channels": [],
+   "constant_but_not_rest": [],
+   "joints_moved": [
+    "chest",
+    "foot_L",
+    "foot_R",
+    "forearm_L",
+    "forearm_R",
+    "head",
+    "hips",
+    "shin_L",
+    "shin_R",
+    "spine",
+    "thigh_L",
+    "thigh_R",
+    "upperarm_L",
+    "upperarm_R"
+   ],
+   "moving_targets_without_effect": [],
+   "animates": true,
+   "visible_effect": true
+  },
+  {
+   "name": "walk_rm",
+   "index": 2,
+   "channels": 15,
+   "problems": [],
+   "paths": {
+    "rotation": 13,
+    "translation": 2
+   },
+   "interpolation": {
+    "LINEAR": 15
+   },
+   "max_rotation_step_deg": 5.405704,
+   "start_s": 0.0,
+   "duration_s": 1.0,
+   "keyframes": 465,
+   "unique_times": 31,
+   "fps_estimate": 30.0,
+   "uniform_sampling": true,
+   "moving_channels": 15,
+   "constant_channels": [],
+   "constant_but_not_rest": [],
+   "joints_moved": [
+    "chest",
+    "foot_L",
+    "foot_R",
+    "forearm_L",
+    "forearm_R",
+    "head",
+    "hips",
+    "root",
+    "shin_L",
+    "shin_R",
+    "spine",
+    "thigh_L",
+    "thigh_R",
+    "upperarm_L",
+    "upperarm_R"
+   ],
+   "moving_targets_without_effect": [],
+   "animates": true,
+   "visible_effect": true
+  },
+  {
+   "name": "run_stop",
+   "index": 3,
+   "channels": 15,
+   "problems": [],
+   "paths": {
+    "rotation": 13,
+    "translation": 2
+   },
+   "interpolation": {
+    "LINEAR": 15
+   },
+   "max_rotation_step_deg": 23.470272,
+   "start_s": 0.0,
+   "duration_s": 3.6,
+   "keyframes": 1635,
+   "unique_times": 109,
+   "fps_estimate": 30.0,
+   "uniform_sampling": true,
+   "moving_channels": 15,
+   "constant_channels": [],
+   "constant_but_not_rest": [],
+   "joints_moved": [
+    "chest",
+    "foot_L",
+    "foot_R",
+    "forearm_L",
+    "forearm_R",
+    "head",
+    "hips",
+    "root",
+    "shin_L",
+    "shin_R",
+    "spine",
+    "thigh_L",
+    "thigh_R",
+    "upperarm_L",
+    "upperarm_R"
+   ],
+   "moving_targets_without_effect": [],
+   "animates": true,
+   "visible_effect": true
+  },
+  {
+   "name": "turn",
+   "index": 4,
+   "channels": 3,
+   "problems": [],
+   "paths": {
+    "rotation": 3
+   },
+   "interpolation": {
+    "LINEAR": 3
+   },
+   "max_rotation_step_deg": 13.979258,
+   "start_s": 0.0,
+   "duration_s": 2.4,
+   "keyframes": 219,
+   "unique_times": 73,
+   "fps_estimate": 30.0,
+   "uniform_sampling": true,
+   "moving_channels": 3,
+   "constant_channels": [],
+   "constant_but_not_rest": [],
+   "joints_moved": [
+    "head",
+    "root",
+    "spine"
+   ],
+   "moving_targets_without_effect": [],
+   "animates": true,
+   "visible_effect": true
+  },
+  {
+   "name": "lift_off",
+   "index": 5,
+   "channels": 5,
+   "problems": [],
+   "paths": {
+    "translation": 1,
+    "rotation": 4
+   },
+   "interpolation": {
+    "LINEAR": 5
+   },
+   "max_rotation_step_deg": 8.942536,
+   "start_s": 0.0,
+   "duration_s": 1.2,
+   "keyframes": 185,
+   "unique_times": 37,
+   "fps_estimate": 30.0,
+   "uniform_sampling": true,
+   "moving_channels": 5,
+   "constant_channels": [],
+   "constant_but_not_rest": [],
+   "joints_moved": [
+    "root",
+    "shin_L",
+    "shin_R",
+    "thigh_L",
+    "thigh_R"
+   ],
+   "moving_targets_without_effect": [],
+   "animates": true,
+   "visible_effect": true
+  }
+ ],
+ "unmeasured": {
+  "frame_time_ms": null,
+  "gpu_time_ms": null,
+  "draw_calls": null,
+  "skinning_ms": null,
+  "resident_texture_memory_bytes": null,
+  "note": "this tool reads a file; it does not run an engine, so these stay null unless --measurements supplies them"
+ },
+ "problems": [],
+ "unreadable": [],
+ "root_motion": {
+  "root": "root",
+  "first_deforming_joint": "hips",
+  "clips": {
+   "idle": {
+    "root": {
+     "net_horizontal_m": 0.0,
+     "net_vertical_m": 0.0,
+     "net_yaw_deg": 0.0,
+     "path_m": 0.0,
+     "max_vertical_m": 0.0
+    },
+    "first_deforming": {
+     "net_horizontal_m": 0.0,
+     "net_vertical_m": 0.0,
+     "net_yaw_deg": 0.0,
+     "path_m": 0.0,
+     "max_vertical_m": 0.0
+    }
+   },
+   "walk": {
+    "root": {
+     "net_horizontal_m": 0.0,
+     "net_vertical_m": 0.0,
+     "net_yaw_deg": 0.0,
+     "path_m": 0.0,
+     "max_vertical_m": 0.0
+    },
+    "first_deforming": {
+     "net_horizontal_m": 0.0,
+     "net_vertical_m": 0.0,
+     "net_yaw_deg": 0.0,
+     "path_m": 0.139069,
+     "max_vertical_m": 0.03165
+    }
+   },
+   "walk_rm": {
+    "root": {
+     "net_horizontal_m": 1.25,
+     "net_vertical_m": 0.0,
+     "net_yaw_deg": 0.0,
+     "path_m": 1.25,
+     "max_vertical_m": 0.0
+    },
+    "first_deforming": {
+     "net_horizontal_m": 1.25,
+     "net_vertical_m": 0.0,
+     "net_yaw_deg": 0.0,
+     "path_m": 1.259055,
+     "max_vertical_m": 0.03165
+    }
+   },
+   "run_stop": {
+    "root": {
+     "net_horizontal_m": 3.968,
+     "net_vertical_m": 0.0,
+     "net_yaw_deg": 0.0,
+     "path_m": 3.968,
+     "max_vertical_m": 0.0
+    },
+    "first_deforming": {
+     "net_horizontal_m": 3.968,
+     "net_vertical_m": -0.02,
+     "net_yaw_deg": 0.0,
+     "path_m": 3.983384,
+     "max_vertical_m": 0.039982
+    }
+   },
+   "turn": {
+    "root": {
+     "net_horizontal_m": 0.0,
+     "net_vertical_m": 0.0,
+     "net_yaw_deg": 139.999999,
+     "path_m": 0.0,
+     "max_vertical_m": 0.0
+    },
+    "first_deforming": {
+     "net_horizontal_m": 0.0,
+     "net_vertical_m": 0.0,
+     "net_yaw_deg": 139.999999,
+     "path_m": 0.0,
+     "max_vertical_m": 0.0
+    }
+   },
+   "lift_off": {
+    "root": {
+     "net_horizontal_m": 0.0,
+     "net_vertical_m": 0.9,
+     "net_yaw_deg": 0.0,
+     "path_m": 0.9,
+     "max_vertical_m": 0.9
+    },
+    "first_deforming": {
+     "net_horizontal_m": 0.0,
+     "net_vertical_m": 0.9,
+     "net_yaw_deg": 0.0,
+     "path_m": 0.9,
+     "max_vertical_m": 0.9
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "file_readable",
+   "verdict": "PASS",
+   "measured": 0,
+   "target": 0
+  },
+  {
+   "check": "file_size_mb",
+   "verdict": "PASS",
+   "measured": 1.012184,
+   "target": 2.0
+  },
+  {
+   "check": "triangles",
+   "verdict": "PASS",
+   "measured": 7588,
+   "target": 10000,
+   "note": "rendered, meshes drawn twice count twice"
+  },
+  {
+   "check": "vertices",
+   "verdict": "PASS",
+   "measured": 4417,
+   "target": 6000,
+   "note": "as split for the GPU"
+  },
+  {
+   "check": "source_vs_delivered",
+   "verdict": "PASS",
+   "measured": 0.894874,
+   "target": 0.6,
+   "note": "fraction of source triangles removed",
+   "detail": {
+    "source_triangles": 72180,
+    "delivered_triangles": 7588,
+    "reduction": 0.894874,
+    "ratio": 9.512388,
+    "source_vertices": 37935,
+    "delivered_vertices": 4417,
+    "source_file": "lamplighter_high.glb"
+   }
+  },
+  {
+   "check": "geometry_numeric",
+   "verdict": "PASS",
+   "measured": 0,
+   "target": 0,
+   "note": "non-finite vertices plus indices out of range"
+  },
+  {
+   "check": "degenerate_triangles",
+   "verdict": "PASS",
+   "measured": 0,
+   "target": 0
+  },
+  {
+   "check": "unreferenced_vertices",
+   "verdict": "PASS",
+   "measured": 0,
+   "target": 0
+  },
+  {
+   "check": "primitives",
+   "verdict": "PASS",
+   "measured": 8,
+   "target": 8
+  },
+  {
+   "check": "draw_calls_main_estimate",
+   "verdict": "PASS",
+   "measured": 8,
+   "target": 8,
+   "note": "estimate from primitives, not a measurement"
+  },
+  {
+   "check": "dimensions",
+   "verdict": "PASS",
+   "measured": [
+    1.086221,
+    1.858951,
+    0.5804
+   ],
+   "target": {
+    "size": [
+     1.09,
+     1.86,
+     0.58
+    ],
+    "tolerance": 0.02
+   }
+  },
+  {
+   "check": "material_slots",
+   "verdict": "PASS",
+   "measured": 7,
+   "target": 7
+  },
+  {
+   "check": "alpha_modes",
+   "verdict": "PASS",
+   "measured": [
+    "OPAQUE",
+    "MASK",
+    "BLEND"
+   ],
+   "target": [
+    "OPAQUE",
+    "MASK",
+    "BLEND"
+   ],
+   "detail": {
+    "OPAQUE": [
+     "bronze",
+     "ember",
+     "leather",
+     "mask",
+     "tunic"
+    ],
+    "MASK": [
+     "cloak"
+    ],
+    "BLEND": [
+     "glass"
+    ]
+   }
+  },
+  {
+   "check": "textures",
+   "verdict": "PASS",
+   "measured": 20,
+   "target": 24
+  },
+  {
+   "check": "texture_dimension",
+   "verdict": "PASS",
+   "measured": 512,
+   "target": 512
+  },
+  {
+   "check": "textures_decode",
+   "verdict": "PASS",
+   "measured": 0,
+   "target": 0
+  },
+  {
+   "check": "texture_memory",
+   "verdict": "PASS",
+   "measured": 7.979141,
+   "target": 12,
+   "note": "estimate in MiB as RGBA8 with mips"
+  },
+  {
+   "check": "texture_color_space",
+   "verdict": "PASS",
+   "measured": [],
+   "target": [],
+   "note": "one image used as both color (sRGB) and data (linear)"
+  },
+  {
+   "check": "uv_sets",
+   "verdict": "PASS",
+   "measured": [],
+   "target": [],
+   "note": "every UV set the textures reference exists"
+  },
+  {
+   "check": "uv_range",
+   "verdict": "PASS",
+   "measured": {
+    "tunic": 1088
+   },
+   "target": {
+    "allowed": [
+     "tunic"
+    ]
+   },
+   "note": "triangles with UVs outside the unit square, per material"
+  },
+  {
+   "check": "uv_overlap",
+   "verdict": "PASS",
+   "measured": {
+    "tunic": null,
+    "leather": 0.0,
+    "bronze": 0.126121,
+    "mask": 0.0,
+    "cloak": 0.0,
+    "ember": 0.0,
+    "glass": 0.0
+   },
+   "target": {
+    "max_fraction": 0.005,
+    "exempt": [
+     "bronze",
+     "tunic"
+    ]
+   },
+   "note": "covered texels hit by more than one triangle, at 1024 px"
+  },
+  {
+   "check": "texel_density",
+   "verdict": "PASS",
+   "measured": 367.818218,
+   "target": {
+    "min": 150,
+    "max": 1200
+   },
+   "note": "area-weighted median, texels per meter"
+  },
+  {
+   "check": "texel_density_spread",
+   "verdict": "PASS",
+   "measured": 8.01041,
+   "target": 10,
+   "note": "95th over 5th percentile"
+  },
+  {
+   "check": "skin_present",
+   "verdict": "PASS",
+   "measured": 1,
+   "target": null
+  },
+  {
+   "check": "joints_total",
+   "verdict": "PASS",
+   "measured": 63,
+   "target": 64
+  },
+  {
+   "check": "joints_deform",
+   "verdict": "PASS",
+   "measured": 58,
+   "target": 60,
+   "note": "joints with any weight",
+   "detail": {
+    "not_deforming": [
+     "root",
+     "ik_hand_L",
+     "pole_elbow_L",
+     "ik_hand_R",
+     "pole_elbow_R"
+    ]
+   }
+  },
+  {
+   "check": "joints_per_primitive",
+   "verdict": "PASS",
+   "measured": 38,
+   "target": 48
+  },
+  {
+   "check": "influences_per_vertex",
+   "verdict": "PASS",
+   "measured": 4,
+   "target": 4,
+   "detail": {
+    "body/0": {
+     "1": 92,
+     "2": 317,
+     "3": 295,
+     "4": 1
+    },
+    "body/1": {
+     "1": 108,
+     "2": 809,
+     "3": 55
+    },
+    "body/2": {
+     "1": 182,
+     "2": 312
+    },
+    "body/3": {
+     "1": 299
+    },
+    "cloak/0": {
+     "1": 329,
+     "2": 604,
+     "3": 44,
+     "4": 528
+    }
+   }
+  },
+  {
+   "check": "skinned_primitives_have_weights",
+   "verdict": "PASS",
+   "measured": [],
+   "target": []
+  },
+  {
+   "check": "unweighted_vertices",
+   "verdict": "PASS",
+   "measured": 0,
+   "target": 0
+  },
+  {
+   "check": "joint_indices",
+   "verdict": "PASS",
+   "measured": 0,
+   "target": 0,
+   "note": "weighted joint indices outside the skin"
+  },
+  {
+   "check": "weights_finite",
+   "verdict": "PASS",
+   "measured": 0,
+   "target": 0,
+   "note": "negative or non-finite weights"
+  },
+  {
+   "check": "weight_normalization",
+   "verdict": "PASS",
+   "measured": 0.0,
+   "target": 0.001,
+   "note": "largest |sum - 1| over weighted vertices"
+  },
+  {
+   "check": "duplicate_influences",
+   "verdict": "PASS",
+   "measured": 0,
+   "target": 0,
+   "note": "vertices listing one joint twice"
+  },
+  {
+   "check": "inverse_bind_matrices",
+   "verdict": "PASS",
+   "measured": 0.0,
+   "target": 0.001,
+   "note": "rest pose against bind pose, worst displacement over skeleton extent"
+  },
+  {
+   "check": "skeleton_tree",
+   "verdict": "PASS",
+   "measured": [
+    {
+     "skin": 0,
+     "roots": [
+      "root"
+     ],
+     "duplicate_names": []
+    }
+   ],
+   "target": null,
+   "note": "joints share an ancestor and names are unique"
+  },
+  {
+   "check": "clips_required",
+   "verdict": "PASS",
+   "measured": [
+    "idle",
+    "lift_off",
+    "run_stop",
+    "turn",
+    "walk",
+    "walk_rm"
+   ],
+   "target": [
+    "idle",
+    "walk",
+    "walk_rm",
+    "run_stop",
+    "turn",
+    "lift_off"
+   ]
+  },
+  {
+   "check": "clip_durations",
+   "verdict": "PASS",
+   "measured": {
+    "idle": 2.0,
+    "walk": 1.0
+   },
+   "target": null
+  },
+  {
+   "check": "clip_integrity",
+   "verdict": "PASS",
+   "measured": 0,
+   "target": 0,
+   "note": "targets, key counts, increasing times, unit rotations, no channel driven twice"
+  },
+  {
+   "check": "clips_animate",
+   "verdict": "PASS",
+   "measured": [],
+   "target": [],
+   "note": "clips that animate nothing visible"
+  },
+  {
+   "check": "clip_sampling",
+   "verdict": "PASS",
+   "measured": {
+    "idle": 30.0,
+    "walk": 30.0,
+    "walk_rm": 30.0,
+    "run_stop": 30.0,
+    "turn": 30.0,
+    "lift_off": 30.0
+   },
+   "target": 30,
+   "note": "every key sits on the target frame grid"
+  },
+  {
+   "check": "keyframes",
+   "verdict": "PASS",
+   "measured": 3243,
+   "target": 5000
+  },
+  {
+   "check": "clip_loops",
+   "verdict": "PASS",
+   "measured": {
+    "idle": {
+     "translation_m": 0.0,
+     "rotation_deg": 0.0
+    },
+    "walk": {
+     "translation_m": 0.0,
+     "rotation_deg": 0.0
+    },
+    "walk_rm": {
+     "translation_m": 0.0,
+     "rotation_deg": 0.0
+    }
+   },
+   "target": {
+    "deg": 0.5,
+    "m": 0.002
+   },
+   "note": "first pose against last, root travel excluded"
+  },
+  {
+   "check": "root_motion",
+   "verdict": "PASS",
+   "measured": {
+    "idle": {
+     "root": {
+      "net_horizontal_m": 0.0,
+      "net_vertical_m": 0.0,
+      "net_yaw_deg": 0.0,
+      "path_m": 0.0,
+      "max_vertical_m": 0.0
+     },
+     "first_deforming": {
+      "net_horizontal_m": 0.0,
+      "net_vertical_m": 0.0,
+      "net_yaw_deg": 0.0,
+      "path_m": 0.0,
+      "max_vertical_m": 0.0
+     }
+    },
+    "walk": {
+     "root": {
+      "net_horizontal_m": 0.0,
+      "net_vertical_m": 0.0,
+      "net_yaw_deg": 0.0,
+      "path_m": 0.0,
+      "max_vertical_m": 0.0
+     },
+     "first_deforming": {
+      "net_horizontal_m": 0.0,
+      "net_vertical_m": 0.0,
+      "net_yaw_deg": 0.0,
+      "path_m": 0.139069,
+      "max_vertical_m": 0.03165
+     }
+    },
+    "walk_rm": {
+     "root": {
+      "net_horizontal_m": 1.25,
+      "net_vertical_m": 0.0,
+      "net_yaw_deg": 0.0,
+      "path_m": 1.25,
+      "max_vertical_m": 0.0
+     },
+     "first_deforming": {
+      "net_horizontal_m": 1.25,
+      "net_vertical_m": 0.0,
+      "net_yaw_deg": 0.0,
+      "path_m": 1.259055,
+      "max_vertical_m": 0.03165
+     }
+    },
+    "run_stop": {
+     "root": {
+      "net_horizontal_m": 3.968,
+      "net_vertical_m": 0.0,
+      "net_yaw_deg": 0.0,
+      "path_m": 3.968,
+      "max_vertical_m": 0.0
+     },
+     "first_deforming": {
+      "net_horizontal_m": 3.968,
+      "net_vertical_m": -0.02,
+      "net_yaw_deg": 0.0,
+      "path_m": 3.983384,
+      "max_vertical_m": 0.039982
+     }
+    },
+    "turn": {
+     "root": {
+      "net_horizontal_m": 0.0,
+      "net_vertical_m": 0.0,
+      "net_yaw_deg": 139.999999,
+      "path_m": 0.0,
+      "max_vertical_m": 0.0
+     },
+     "first_deforming": {
+      "net_horizontal_m": 0.0,
+      "net_vertical_m": 0.0,
+      "net_yaw_deg": 139.999999,
+      "path_m": 0.0,
+      "max_vertical_m": 0.0
+     }
+    },
+    "lift_off": {
+     "root": {
+      "net_horizontal_m": 0.0,
+      "net_vertical_m": 0.9,
+      "net_yaw_deg": 0.0,
+      "path_m": 0.9,
+      "max_vertical_m": 0.9
+     },
+     "first_deforming": {
+      "net_horizontal_m": 0.0,
+      "net_vertical_m": 0.9,
+      "net_yaw_deg": 0.0,
+      "path_m": 0.9,
+      "max_vertical_m": 0.9
+     }
+    }
+   },
+   "target": {
+    "idle": "none",
+    "walk": "none",
+    "walk_rm": "present",
+    "run_stop": "present",
+    "turn": "present",
+    "lift_off": "present"
+   },
+   "note": "net travel above 0.01 m or 1.0 degrees counts"
+  },
+  {
+   "check": "sockets",
+   "verdict": "PASS",
+   "measured": 4,
+   "target": 4,
+   "detail": [
+    {
+     "socket": "socket_lantern",
+     "verdict": "PASS",
+     "reasons": [],
+     "parent": "hand_R",
+     "translation": [
+      -0.014,
+      -0.085,
+      0.045
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "translation_error_m": 0.0
+    },
+    {
+     "socket": "socket_back",
+     "verdict": "PASS",
+     "reasons": [],
+     "parent": "chest",
+     "translation": [
+      0.0,
+      0.02,
+      -0.16
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "translation_error_m": 0.0
+    },
+    {
+     "socket": "socket_thruster_L",
+     "verdict": "PASS",
+     "reasons": [],
+     "parent": "foot_L",
+     "translation": [
+      0.0,
+      -0.085,
+      -0.05
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "translation_error_m": 0.0
+    },
+    {
+     "socket": "socket_thruster_R",
+     "verdict": "PASS",
+     "reasons": [],
+     "parent": "foot_R",
+     "translation": [
+      0.0,
+      -0.085,
+      -0.05
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "translation_error_m": 0.0
+    }
+   ]
+  },
+  {
+   "check": "event_markers",
+   "verdict": "PASS",
+   "measured": 4,
+   "target": 4,
+   "detail": [
+    {
+     "event": "thruster_glow",
+     "action": "lift_off",
+     "time": 0.35,
+     "socket": "socket_thruster_L",
+     "verdict": "PASS",
+     "reasons": [],
+     "time_s": 0.35,
+     "clip_duration_s": 1.2
+    },
+    {
+     "event": "thruster_glow_end",
+     "action": "lift_off",
+     "time": 1.1,
+     "socket": "socket_thruster_L",
+     "verdict": "PASS",
+     "reasons": [],
+     "time_s": 1.1,
+     "clip_duration_s": 1.2
+    },
+    {
+     "event": "lantern_flare",
+     "action": "turn",
+     "time": 0.5,
+     "socket": "socket_lantern",
+     "verdict": "PASS",
+     "reasons": [],
+     "time_s": 0.5,
+     "clip_duration_s": 2.4
+    },
+    {
+     "event": "footstep",
+     "action": "walk",
+     "time": 0.25,
+     "socket": "socket_thruster_R",
+     "verdict": "PASS",
+     "reasons": [],
+     "time_s": 0.25,
+     "clip_duration_s": 1.0
+    }
+   ]
+  }
+ ],
+ "verdict": "PASS",
+ "counts": {
+  "PASS": 46,
+  "FAIL": 0,
+  "UNKNOWN": 0,
+  "N/A": 0
+ }
+}

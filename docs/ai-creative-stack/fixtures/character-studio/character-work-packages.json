@@ -1,0 +1,423 @@
+{
+ "schema_version": "1.0",
+ "character_id": "skerry-vane",
+ "packages": [
+  {
+   "id": "MODEL",
+   "parent_id": "skerry-vane",
+   "role": "modeler",
+   "owner": "modeler",
+   "goal": "Build helmet, body, rigid armor, PBR materials, pivots and attachment points",
+   "depends_on": [],
+   "dependencies": [],
+   "input_refs": [
+    "roles/modeler.py@sha256:cb67ddf71e3c45f17de6bad3643d3400572d12bbd9847bee6166be52154443aa",
+    "roles/lib/geo.py@sha256:7e7c7efd9c76512fd0561427a30f0697092dc6c649bedba583134223093e5b92",
+    "roles/lib/common.py@sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
+    "bible.json@sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
+   ],
+   "input_revisions": {
+    "roles/modeler.py": "sha256:cb67ddf71e3c45f17de6bad3643d3400572d12bbd9847bee6166be52154443aa",
+    "roles/lib/geo.py": "sha256:7e7c7efd9c76512fd0561427a30f0697092dc6c649bedba583134223093e5b92",
+    "roles/lib/common.py": "sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
+    "bible.json": "sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
+   },
+   "output_paths": [
+    "handoff/modeler/model.blend",
+    "handoff/modeler/handoff.json"
+   ],
+   "edit_scope": [
+    "handoff/modeler/*"
+   ],
+   "write_scope": [
+    "handoff/modeler/*"
+   ],
+   "budget": {
+    "seconds": 180,
+    "tool_calls": 1,
+    "cost": 0
+   },
+   "retry_limit": 0,
+   "character_budget": {
+    "triangles": 60000,
+    "texture_px": 512,
+    "bones": 48,
+    "influences": 4,
+    "clips": 3,
+    "sockets": 4
+   },
+   "command": "python roles/blender.py roles/modeler.py",
+   "acceptance_checks": [
+    "python roles/gate.py model"
+   ],
+   "acceptance_criteria": [
+    "Every part is a closed mesh",
+    "Height 2.08 m within 3 cm, soles on the ground",
+    "Triangles, materials and textures inside the budget",
+    "Four named thruster attachment points"
+   ],
+   "status": "done",
+   "evidence_refs": [
+    "handoff/modeler/handoff.json"
+   ],
+   "evidence": [
+    "out/execution-ledger.jsonl"
+   ]
+  },
+  {
+   "id": "RIG",
+   "parent_id": "skerry-vane",
+   "role": "rigger",
+   "owner": "rigger",
+   "goal": "Skeleton, rigid parenting, one skinned pennant, bakeable constraints, bind pose and bone map",
+   "depends_on": [
+    "MODEL"
+   ],
+   "dependencies": [
+    "MODEL"
+   ],
+   "input_refs": [
+    "roles/rigger.py@sha256:7f192bcaa7e131539446cc35795906908d75d3247fbadfd04ee246982fa39391",
+    "handoff/modeler/model.blend@sha256:686e2543f695fe05d4e2bd8c84e211b69940ef908690f647c3e89c3008ebd7da",
+    "handoff/modeler/handoff.json@sha256:40a6c969b7348382ec63c94ba9f6ea92c4e9d9e175f8f1d76777ee5ddcd18d08",
+    "roles/lib/common.py@sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
+    "bible.json@sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
+   ],
+   "input_revisions": {
+    "roles/rigger.py": "sha256:7f192bcaa7e131539446cc35795906908d75d3247fbadfd04ee246982fa39391",
+    "handoff/modeler/model.blend": "sha256:686e2543f695fe05d4e2bd8c84e211b69940ef908690f647c3e89c3008ebd7da",
+    "handoff/modeler/handoff.json": "sha256:40a6c969b7348382ec63c94ba9f6ea92c4e9d9e175f8f1d76777ee5ddcd18d08",
+    "roles/lib/common.py": "sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
+    "bible.json": "sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
+   },
+   "output_paths": [
+    "handoff/rigger/rig.blend",
+    "handoff/rigger/handoff.json"
+   ],
+   "edit_scope": [
+    "handoff/rigger/*"
+   ],
+   "write_scope": [
+    "handoff/rigger/*"
+   ],
+   "budget": {
+    "seconds": 120,
+    "tool_calls": 1,
+    "cost": 0
+   },
+   "retry_limit": 0,
+   "character_budget": {
+    "triangles": 60000,
+    "texture_px": 512,
+    "bones": 48,
+    "influences": 4,
+    "clips": 3,
+    "sockets": 4
+   },
+   "command": "python roles/blender.py roles/rigger.py",
+   "acceptance_checks": [
+    "python roles/gate.py rig"
+   ],
+   "acceptance_criteria": [
+    "Parts keep their bind-pose transform",
+    "Weights normalized, at most four influences",
+    "IK test poses reach their targets within 1 mm",
+    "One root bone"
+   ],
+   "status": "done",
+   "evidence_refs": [
+    "handoff/rigger/handoff.json"
+   ],
+   "evidence": [
+    "out/execution-ledger.jsonl"
+   ]
+  },
+  {
+   "id": "ANIM",
+   "parent_id": "skerry-vane",
+   "role": "animator",
+   "owner": "animator",
+   "goal": "Lift-off, hover loop and landing, baked, with event markers and a root-motion contract",
+   "depends_on": [
+    "RIG"
+   ],
+   "dependencies": [
+    "RIG"
+   ],
+   "input_refs": [
+    "roles/animator.py@sha256:8bbc398b7d0039192d3570dfb6ec032ca1fd7a992d64ceb3e71466fe4b8e0c23",
+    "handoff/rigger/rig.blend@sha256:88b32ab2796e27eb87f191cf99360e1dc804ce42873a2c801f0741c51cb1a715",
+    "handoff/rigger/handoff.json@sha256:c6aee23e9d7cdd61de9d7de5e675e3c88a9e37ac1fa360f2127f62d38f5ac25c",
+    "roles/lib/common.py@sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
+    "bible.json@sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
+   ],
+   "input_revisions": {
+    "roles/animator.py": "sha256:8bbc398b7d0039192d3570dfb6ec032ca1fd7a992d64ceb3e71466fe4b8e0c23",
+    "handoff/rigger/rig.blend": "sha256:88b32ab2796e27eb87f191cf99360e1dc804ce42873a2c801f0741c51cb1a715",
+    "handoff/rigger/handoff.json": "sha256:c6aee23e9d7cdd61de9d7de5e675e3c88a9e37ac1fa360f2127f62d38f5ac25c",
+    "roles/lib/common.py": "sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
+    "bible.json": "sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
+   },
+   "output_paths": [
+    "handoff/animator/anim.blend",
+    "handoff/animator/handoff.json"
+   ],
+   "edit_scope": [
+    "handoff/animator/*"
+   ],
+   "write_scope": [
+    "handoff/animator/*"
+   ],
+   "budget": {
+    "seconds": 240,
+    "tool_calls": 1,
+    "cost": 0
+   },
+   "retry_limit": 0,
+   "character_budget": {
+    "triangles": 60000,
+    "texture_px": 512,
+    "bones": 48,
+    "influences": 4,
+    "clips": 3,
+    "sockets": 4
+   },
+   "command": "python roles/blender.py roles/animator.py",
+   "acceptance_checks": [
+    "python roles/gate.py anim"
+   ],
+   "acceptance_criteria": [
+    "Exactly three actions",
+    "Baked pose equals the constrained pose within 0.1 mm",
+    "Root heights match at every transition",
+    "Every marker lies inside its action"
+   ],
+   "status": "done",
+   "evidence_refs": [
+    "handoff/animator/handoff.json"
+   ],
+   "evidence": [
+    "out/execution-ledger.jsonl"
+   ]
+  },
+  {
+   "id": "EXPORT",
+   "parent_id": "skerry-vane",
+   "role": "integrator",
+   "owner": "integrator",
+   "goal": "Delivery GLB with export bones only, and Blender-evaluated reference poses",
+   "depends_on": [
+    "ANIM"
+   ],
+   "dependencies": [
+    "ANIM"
+   ],
+   "input_refs": [
+    "roles/export_glb.py@sha256:fb295368570990082e0817a88716c37235eb24648a0a00d30287c259fad27964",
+    "handoff/animator/anim.blend@sha256:379dee3b2a2441cc1b9818ca02e8292be55af406fc0c0e715c2d193aa9d3986c",
+    "handoff/animator/handoff.json@sha256:33043d714215300eec17182badd25166b9da81182a8692bc5ec0267df16793d2",
+    "roles/lib/common.py@sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
+    "bible.json@sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
+   ],
+   "input_revisions": {
+    "roles/export_glb.py": "sha256:fb295368570990082e0817a88716c37235eb24648a0a00d30287c259fad27964",
+    "handoff/animator/anim.blend": "sha256:379dee3b2a2441cc1b9818ca02e8292be55af406fc0c0e715c2d193aa9d3986c",
+    "handoff/animator/handoff.json": "sha256:33043d714215300eec17182badd25166b9da81182a8692bc5ec0267df16793d2",
+    "roles/lib/common.py": "sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
+    "bible.json": "sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
+   },
+   "output_paths": [
+    "out/skerry.glb",
+    "handoff/export/reference.json",
+    "handoff/export/handoff.json"
+   ],
+   "edit_scope": [
+    "out/skerry.glb",
+    "handoff/export/*"
+   ],
+   "write_scope": [
+    "out/skerry.glb",
+    "handoff/export/*"
+   ],
+   "budget": {
+    "seconds": 180,
+    "tool_calls": 1,
+    "cost": 0
+   },
+   "retry_limit": 0,
+   "character_budget": {
+    "triangles": 60000,
+    "texture_px": 512,
+    "bones": 48,
+    "influences": 4,
+    "clips": 3,
+    "sockets": 4
+   },
+   "command": "python roles/blender.py roles/export_glb.py",
+   "acceptance_checks": [
+    "python roles/gate.py export"
+   ],
+   "acceptance_criteria": [
+    "Three clips with the animator's durations",
+    "No control bones",
+    "GLB, triangle, draw and texture budgets"
+   ],
+   "status": "done",
+   "evidence_refs": [
+    "handoff/export/reference.json",
+    "handoff/export/handoff.json"
+   ],
+   "evidence": [
+    "out/execution-ledger.jsonl"
+   ]
+  },
+  {
+   "id": "VFX",
+   "parent_id": "skerry-vane",
+   "role": "vfx",
+   "owner": "vfx",
+   "goal": "Event manifest: which effect starts, loops and stops at which socket and time",
+   "depends_on": [
+    "RIG",
+    "ANIM",
+    "EXPORT"
+   ],
+   "dependencies": [
+    "RIG",
+    "ANIM",
+    "EXPORT"
+   ],
+   "input_refs": [
+    "roles/vfx.py@sha256:6656c5f4dd7f74f5d69fbad0591b5be4b7424dc0348b71a8fa0f49a5b6618e9d",
+    "web/vfx.js@sha256:1449233c75716cdcbf2ea0d543e32eb1724b6b0abf0e5360b11347d8e35bd374",
+    "handoff/rigger/handoff.json@sha256:c6aee23e9d7cdd61de9d7de5e675e3c88a9e37ac1fa360f2127f62d38f5ac25c",
+    "handoff/animator/handoff.json@sha256:33043d714215300eec17182badd25166b9da81182a8692bc5ec0267df16793d2",
+    "handoff/export/handoff.json@sha256:babf5536442d23cc818f3d59fd41cf89bcf443fab2c4a34c81445164567ca288",
+    "roles/lib/common.py@sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
+    "bible.json@sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
+   ],
+   "input_revisions": {
+    "roles/vfx.py": "sha256:6656c5f4dd7f74f5d69fbad0591b5be4b7424dc0348b71a8fa0f49a5b6618e9d",
+    "web/vfx.js": "sha256:1449233c75716cdcbf2ea0d543e32eb1724b6b0abf0e5360b11347d8e35bd374",
+    "handoff/rigger/handoff.json": "sha256:c6aee23e9d7cdd61de9d7de5e675e3c88a9e37ac1fa360f2127f62d38f5ac25c",
+    "handoff/animator/handoff.json": "sha256:33043d714215300eec17182badd25166b9da81182a8692bc5ec0267df16793d2",
+    "handoff/export/handoff.json": "sha256:babf5536442d23cc818f3d59fd41cf89bcf443fab2c4a34c81445164567ca288",
+    "roles/lib/common.py": "sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
+    "bible.json": "sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
+   },
+   "output_paths": [
+    "vfx-event-manifest.json",
+    "handoff/vfx/handoff.json"
+   ],
+   "edit_scope": [
+    "handoff/vfx/*",
+    "vfx-event-manifest.json"
+   ],
+   "write_scope": [
+    "handoff/vfx/*",
+    "vfx-event-manifest.json"
+   ],
+   "budget": {
+    "seconds": 30,
+    "tool_calls": 1,
+    "cost": 0
+   },
+   "retry_limit": 0,
+   "character_budget": {
+    "triangles": 60000,
+    "texture_px": 512,
+    "bones": 48,
+    "influences": 4,
+    "clips": 3,
+    "sockets": 4
+   },
+   "command": "python roles/vfx.py",
+   "acceptance_checks": [
+    "python roles/gate.py vfx"
+   ],
+   "acceptance_criteria": [
+    "Times come from the animator's markers",
+    "Sockets come from the rigger's bone map",
+    "Particle budget at most 420"
+   ],
+   "status": "done",
+   "evidence_refs": [
+    "vfx-event-manifest.json",
+    "handoff/vfx/handoff.json"
+   ],
+   "evidence": [
+    "out/execution-ledger.jsonl"
+   ]
+  },
+  {
+   "id": "BIND",
+   "parent_id": "skerry-vane",
+   "role": "integrator",
+   "owner": "integrator",
+   "goal": "Bind GLB, manifest and runtime; list the bundle by hash",
+   "depends_on": [
+    "EXPORT",
+    "VFX"
+   ],
+   "dependencies": [
+    "EXPORT",
+    "VFX"
+   ],
+   "input_refs": [
+    "roles/integrate.py@sha256:bfe42f3af26bf058e927739bd149b4f961b84d821f1adce2e58f14b9d3cf56bd",
+    "out/skerry.glb@sha256:7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d",
+    "vfx-event-manifest.json@sha256:2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
+    "handoff/rigger/handoff.json@sha256:c6aee23e9d7cdd61de9d7de5e675e3c88a9e37ac1fa360f2127f62d38f5ac25c",
+    "roles/lib/common.py@sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
+    "bible.json@sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
+   ],
+   "input_revisions": {
+    "roles/integrate.py": "sha256:bfe42f3af26bf058e927739bd149b4f961b84d821f1adce2e58f14b9d3cf56bd",
+    "out/skerry.glb": "sha256:7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d",
+    "vfx-event-manifest.json": "sha256:2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
+    "handoff/rigger/handoff.json": "sha256:c6aee23e9d7cdd61de9d7de5e675e3c88a9e37ac1fa360f2127f62d38f5ac25c",
+    "roles/lib/common.py": "sha256:8a136fe4c2987623be4ef8351597468f1f8b693b762818329696b2b2d4921bc8",
+    "bible.json": "sha256:57951539322ad401803446e2ae3f80eaa2c7370bccfec1200b9d1ce464a3e664"
+   },
+   "output_paths": [
+    "handoff/integrator/handoff.json"
+   ],
+   "edit_scope": [
+    "handoff/integrator/*"
+   ],
+   "write_scope": [
+    "handoff/integrator/*"
+   ],
+   "budget": {
+    "seconds": 30,
+    "tool_calls": 1,
+    "cost": 0
+   },
+   "retry_limit": 0,
+   "character_budget": {
+    "triangles": 60000,
+    "texture_px": 512,
+    "bones": 48,
+    "influences": 4,
+    "clips": 3,
+    "sockets": 4
+   },
+   "command": "python roles/integrate.py",
+   "acceptance_checks": [
+    "python roles/gate.py integrate"
+   ],
+   "acceptance_criteria": [
+    "Every socket, action and effect id resolves in the GLB",
+    "No stop before its start",
+    "Bundle hashes are current"
+   ],
+   "status": "done",
+   "evidence_refs": [
+    "handoff/integrator/handoff.json"
+   ],
+   "evidence": [
+    "out/execution-ledger.jsonl"
+   ]
+  }
+ ]
+}

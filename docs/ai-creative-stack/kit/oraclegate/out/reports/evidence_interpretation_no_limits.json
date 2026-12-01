@@ -1,0 +1,26 @@
+{
+  "tool": "oraclegate",
+  "version": "1.0.0",
+  "command": "evidence-check",
+  "date": "2026-11-29T11:14:27+00:00",
+  "verdict": "NEEDS_REVIEW",
+  "evidence_file": "out/fixtures/evidence_interpretation_no_limits.json",
+  "scope_file": "out/fixtures/ev_scope.json",
+  "scope_target": "synthetic-frame-clock",
+  "scope_verdict": "PASS",
+  "publication_mentions_public": false,
+  "records": 4,
+  "types": {
+    "observed": 1,
+    "interpretation": 1,
+    "unresolved": 1,
+    "specification": 1
+  },
+  "findings": [
+    {
+      "level": "REVIEW",
+      "record": "[2] ev-003",
+      "message": "an interpretation record needs its limitations stated"
+    }
+  ]
+}

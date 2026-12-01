@@ -1,0 +1,23 @@
+{
+  "format": "kit.tunepanel/1",
+  "meta": {
+    "name": "A"
+  },
+  "sha256": "2169bad92c23526fdb880c04b8a95d7bcc7fe0b57a872b7cbce08380803c7a9d",
+  "spec_hash": "a7a8bf6f353d2ec7d32b9ef632fb05ae4ebfa2e2c354d3694078c0f79e9b52b7",
+  "values": {
+    "angle": 42.5,
+    "background": "#1d1b26",
+    "caption": "frozen A",
+    "color": "#2a9d8f",
+    "count": 9,
+    "offset": {
+      "x": 12,
+      "y": -8
+    },
+    "outline": "yes",
+    "shape": "triangle",
+    "size": 30,
+    "spread": 1.6
+  }
+}

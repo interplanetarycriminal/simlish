@@ -1,0 +1,893 @@
+{
+ "tool": "atlaspack",
+ "pass": true,
+ "checks": [
+  {
+   "name": "refuse_passes_every_check",
+   "pass": true,
+   "detail": "{'base_color': 0.4922048475383971, 'normal': 0.31775544206983286}"
+  },
+  {
+   "name": "refuse_says_why",
+   "pass": true,
+   "detail": "{'tunic': 'tiling UVs (4.00 x 4.00 tiles), policy is refuse', 'cloak': 'alone in its group (MASK 0.5, double-sided), nothing to combine', 'glass': 'alone in its group (BLEND), nothing to combine'}"
+  },
+  {
+   "name": "materials_and_primitives_fall",
+   "pass": true,
+   "detail": "7 to 4 materials, 8 to 5 primitives, 20 to 11 images"
+  },
+  {
+   "name": "draw_calls_not_invented",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "bytes_copied_exactly",
+   "pass": true,
+   "detail": "{'bronze.base_color': 0.9533038501560874, 'bronze.normal': 0.9442637877211238, 'mask.base_color': 1.0, 'mask.normal': 1.0, 'ember.base_color': 1.0, 'ember.emissive': 1.0}"
+  },
+  {
+   "name": "cells_apart_aligned_and_padded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "texture_memory_independent_sum",
+   "pass": true,
+   "detail": "7.98 to 9.33 MiB RGBA8, 2.00 to 2.33 BC7"
+  },
+  {
+   "name": "density_unchanged",
+   "pass": true,
+   "detail": "{'tunic': 1239.1, 'leather': 234.7, 'bronze': 263.3, 'mask': 663.5, 'cloak': 379.9, 'ember': 701.3, 'glass': 356.6}"
+  },
+  {
+   "name": "padding_protects_the_promised_levels",
+   "pass": true,
+   "detail": "first bleeding mip 6, worst up to mip 4: 0.21 steps, at mip 6: 164"
+  },
+  {
+   "name": "charbudget_sees_nothing_lost",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "bake_passes_every_check",
+   "pass": true,
+   "detail": "{'materials': 3, 'primitives': 4}"
+  },
+  {
+   "name": "bake_repeats_the_texture",
+   "pass": true,
+   "detail": "baked 4.00 x 4.00 tiles"
+  },
+  {
+   "name": "baked_normals_stay_linear",
+   "pass": true,
+   "detail": "largest angle 0.329 degrees from the linear source with its 0.8 scale"
+  },
+  {
+   "name": "bake_costs_memory",
+   "pass": true,
+   "detail": "8.0 to 32.9 MiB RGBA8 with mips"
+  },
+  {
+   "name": "bake_respects_max_repeats",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "shrinking_to_fit_is_reported",
+   "pass": true,
+   "detail": "{'before': 663.4795899026116, 'after': 331.7398233753219, 'ratio': 0.5000000428408298}"
+  },
+  {
+   "name": "stall_refuse_sorts_every_material",
+   "pass": true,
+   "detail": "12 packed, 7 left alone"
+  },
+  {
+   "name": "stall_refuse_passes_every_check",
+   "pass": true,
+   "detail": "{'base_color': 0.445, 'alpha': 0.5, 'roughness': 0.5, 'metallic': 0.5, 'occlusion': 0.381, 'emissive': 0.428, 'normal': 0.318}"
+  },
+  {
+   "name": "stall_bake_sorts_every_material",
+   "pass": true,
+   "detail": "15 packed, 4 left alone"
+  },
+  {
+   "name": "stall_bake_passes_every_check",
+   "pass": true,
+   "detail": "{'base_color': 0.445, 'alpha': 0.5, 'roughness': 0.5, 'metallic': 0.5, 'occlusion': 0.38, 'emissive': 0.428, 'normal': 0.318}"
+  },
+  {
+   "name": "shared_accessors_split_and_merged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "second_uv_set_kept",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "whole_tile_offsets_are_free",
+   "pass": true,
+   "detail": "in range after shifting 12 island axes by whole tiles"
+  },
+  {
+   "name": "alpha_groups_apart",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "defect_padding_0",
+   "pass": true,
+   "detail": "{'worst_per_level': {'0': 0.0, '1': 3.2500247955322235, '2': 5.662913240467618, '3': 18.73014945469137, '4': 127.7638652393892, '5': 161.22486734848795, '6': 166.64820677674226, '7': 114.02551509800836}, 'first_level_over_tolerance': 3}"
+  },
+  {
+   "name": "defect_padding_2",
+   "pass": true,
+   "detail": "{'worst_per_level': {'0': 0.0, '1': 0.0, '2': 0.0, '3': 117.64596053943984, '4': 157.5980639073911, '5': 172.49998211860657, '6': 155.60413413115276, '7': 165.03908424356976}, 'first_level_over_tolerance': 3}"
+  },
+  {
+   "name": "defect_tiling_wrapped_without_baking",
+   "pass": true,
+   "detail": "32 steps"
+  },
+  {
+   "name": "defect_uv_half_a_texel_off",
+   "pass": true,
+   "detail": "['mip_bleed', 'sampling_base_color', 'sampling_metallic', 'sampling_normal', 'sampling_occlusion', 'sampling_roughness']"
+  },
+  {
+   "name": "defect_uv_flipped",
+   "pass": true,
+   "detail": "['cells_disjoint', 'images', 'mip_bleed', 'sampling_base_color', 'sampling_emissive', 'sampling_metallic', 'sampling_normal', 'sampling_occlusion', 'sampling_roughness']"
+  },
+  {
+   "name": "defect_normals_treated_as_srgb",
+   "pass": true,
+   "detail": "['images', 'sampling_normal']"
+  },
+  {
+   "name": "defect_orm_channels_swapped",
+   "pass": true,
+   "detail": "['sampling_metallic', 'sampling_occlusion']"
+  },
+  {
+   "name": "defect_factor_not_baked",
+   "pass": true,
+   "detail": "['sampling_base_color']"
+  },
+  {
+   "name": "defect_gutters_left_black",
+   "pass": true,
+   "detail": "['mip_bleed', 'sampling_base_color']"
+  },
+  {
+   "name": "defect_atlas_at_half_size",
+   "pass": true,
+   "detail": "['sampling_base_color', 'sampling_metallic', 'sampling_normal', 'sampling_occlusion', 'sampling_roughness', 'texel_density']"
+  },
+  {
+   "name": "defect_wrong_cell",
+   "pass": true,
+   "detail": "['atlas_uvs_in_range', 'mip_bleed', 'sampling_base_color', 'sampling_emissive', 'sampling_metallic', 'sampling_normal', 'sampling_occlusion', 'sampling_roughness']"
+  },
+  {
+   "name": "defect_emissive_lost",
+   "pass": true,
+   "detail": "['images', 'sampling_emissive']"
+  },
+  {
+   "name": "defect_occlusion_lost",
+   "pass": true,
+   "detail": "['sampling_occlusion']"
+  },
+  {
+   "name": "defect_normal_map_lost",
+   "pass": true,
+   "detail": "['sampling_normal']"
+  },
+  {
+   "name": "defect_mask_merged_into_opaque",
+   "pass": true,
+   "detail": "['alpha_groups']"
+  },
+  {
+   "name": "defect_triangles_lost",
+   "pass": true,
+   "detail": "['triangles_kept']"
+  },
+  {
+   "name": "defect_weights_changed",
+   "pass": true,
+   "detail": "['skin_and_clips_kept']"
+  },
+  {
+   "name": "defect_uvs_outside_the_sheet",
+   "pass": true,
+   "detail": "['atlas_uvs_in_range', 'mip_bleed', 'sampling_base_color', 'sampling_metallic', 'sampling_normal', 'sampling_occlusion', 'sampling_roughness']"
+  },
+  {
+   "name": "identity_is_not_called_an_atlas",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "exit_codes",
+   "pass": true,
+   "detail": "{'pack': 0, 'verify_pass': 0, 'verify_fail': 1, 'verify_not_rendered': 2, 'nothing_to_pack': 2, 'truncated': 3, 'overwrite': 3, 'no_file': 3}"
+  },
+  {
+   "name": "three_js_agrees",
+   "pass": true,
+   "detail": "[('front', 0.099, 10.0), ('back', 0.033, 7.0), ('close', 0.17, 16.0), ('far', 0.005, 2.0)]"
+  },
+  {
+   "name": "three_js_sees_a_planted_defect",
+   "pass": true,
+   "detail": "normal map through the sRGB curve: 99.9th percentile 177, against 16 for the good files"
+  },
+  {
+   "name": "three_js_counts_fewer_draws",
+   "pass": true,
+   "detail": "{'source': {'calls': 8, 'triangles': 7588, 'textures': 22}, 'refused': {'calls': 5, 'triangles': 7588, 'textures': 13}, 'baked': {'calls': 4, 'triangles': 7588, 'textures': 10}, 'broken': {'calls': 5, 'triangles': 7588, 'textures': 13}}"
+  }
+ ],
+ "numbers": {
+  "refuse": {
+   "before": {
+    "materials": 7,
+    "primitives": 8,
+    "draws_main_estimate": 8,
+    "measured_draw_calls": null,
+    "images": 20,
+    "texture_bytes_RGBA8_mips": 8366736,
+    "texture_bytes_BC7_mips": 2092224,
+    "file_bytes": 1012184,
+    "triangles": 7588,
+    "vertices": 4417
+   },
+   "after": {
+    "materials": 4,
+    "primitives": 5,
+    "draws_main_estimate": 5,
+    "measured_draw_calls": null,
+    "images": 11,
+    "texture_bytes_RGBA8_mips": 9786508,
+    "texture_bytes_BC7_mips": 2447888,
+    "file_bytes": 997868,
+    "triangles": 7588,
+    "vertices": 4417
+   },
+   "size": [
+    288,
+    736
+   ],
+   "occupancy": 0.698143,
+   "images": [
+    {
+     "view": "yaw 20",
+     "mean_abs": 0.016393,
+     "subject_mean_abs": 0.124668,
+     "p99.9": 3.0,
+     "max": 40,
+     "ssim": 0.999936
+    },
+    {
+     "view": "yaw 80",
+     "mean_abs": 0.007491,
+     "subject_mean_abs": 0.085443,
+     "p99.9": 2.0,
+     "max": 27,
+     "ssim": 0.99997
+    },
+    {
+     "view": "yaw 140",
+     "mean_abs": 0.006131,
+     "subject_mean_abs": 0.048665,
+     "p99.9": 1.0,
+     "max": 34,
+     "ssim": 0.99998
+    },
+    {
+     "view": "yaw 200",
+     "mean_abs": 0.006143,
+     "subject_mean_abs": 0.046268,
+     "p99.9": 1.0,
+     "max": 45,
+     "ssim": 0.999978
+    },
+    {
+     "view": "yaw 260",
+     "mean_abs": 0.007884,
+     "subject_mean_abs": 0.086312,
+     "p99.9": 2.0,
+     "max": 22,
+     "ssim": 0.999972
+    },
+    {
+     "view": "yaw 320",
+     "mean_abs": 0.015911,
+     "subject_mean_abs": 0.12542,
+     "p99.9": 3.0,
+     "max": 17,
+     "ssim": 0.999947
+    },
+    {
+     "view": "far",
+     "mean_abs": 0.003268,
+     "subject_mean_abs": 0.310325,
+     "p99.9": 1.0,
+     "max": 19,
+     "ssim": 0.999995
+    },
+    {
+     "view": "very far",
+     "mean_abs": 0.000545,
+     "subject_mean_abs": 0.390625,
+     "p99.9": 0.0,
+     "max": 6,
+     "ssim": 0.999999
+    }
+   ],
+   "mip_bleed": {
+    "worst_per_level": {
+     "0": 0.0,
+     "1": 0.0,
+     "2": 0.166231,
+     "3": 0.213781,
+     "4": 0.083455,
+     "5": 0.054942,
+     "6": 163.863175,
+     "7": 161.464414
+    },
+    "first_level_over_tolerance": 6
+   },
+   "sampling": {
+    "base_color": {
+     "mean": 0.067315,
+     "p99.9": 0.492205,
+     "max": 0.49569,
+     "worst_material": "leather"
+    },
+    "alpha": {
+     "mean": 0.0,
+     "p99.9": 0.0,
+     "max": 0.0,
+     "worst_material": null
+    },
+    "roughness": {
+     "mean": 1e-05,
+     "p99.9": 0.000234,
+     "max": 0.000384,
+     "worst_material": "bronze"
+    },
+    "metallic": {
+     "mean": 6e-06,
+     "p99.9": 0.000465,
+     "max": 0.000791,
+     "worst_material": "bronze"
+    },
+    "occlusion": {
+     "mean": 0.034685,
+     "p99.9": 0.481948,
+     "max": 0.5,
+     "worst_material": "leather"
+    },
+    "emissive": {
+     "mean": 0.000164,
+     "p99.9": 0.000307,
+     "max": 0.490159,
+     "worst_material": "mask"
+    },
+    "normal": {
+     "mean": 0.008049,
+     "p99.9": 0.317755,
+     "max": 0.317755,
+     "worst_material": "ember"
+    }
+   },
+   "texel_density": {
+    "tunic": {
+     "before": 1239.080291,
+     "after": 1239.080291,
+     "ratio": 1.0
+    },
+    "leather": {
+     "before": 234.661612,
+     "after": 234.661744,
+     "ratio": 1.000001
+    },
+    "bronze": {
+     "before": 263.250627,
+     "after": 263.250682,
+     "ratio": 1.0
+    },
+    "mask": {
+     "before": 663.47959,
+     "after": 663.479355,
+     "ratio": 1.0
+    },
+    "cloak": {
+     "before": 379.894706,
+     "after": 379.894706,
+     "ratio": 1.0
+    },
+    "ember": {
+     "before": 701.264924,
+     "after": 701.265341,
+     "ratio": 1.000001
+    },
+    "glass": {
+     "before": 356.59897,
+     "after": 356.59897,
+     "ratio": 1.0
+    }
+   }
+  },
+  "bake": {
+   "after": {
+    "materials": 3,
+    "primitives": 4,
+    "draws_main_estimate": 4,
+    "measured_draw_calls": null,
+    "images": 8,
+    "texture_bytes_RGBA8_mips": 34493440,
+    "texture_bytes_BC7_mips": 8625344,
+    "file_bytes": 1421172,
+    "triangles": 7588,
+    "vertices": 4417
+   },
+   "size": [
+    1056,
+    1344
+   ],
+   "occupancy": 0.843085,
+   "images": [
+    {
+     "view": "yaw 20",
+     "mean_abs": 0.020545,
+     "subject_mean_abs": 0.170343,
+     "p99.9": 3.0,
+     "max": 65,
+     "ssim": 0.999904
+    },
+    {
+     "view": "yaw 200",
+     "mean_abs": 0.008048,
+     "subject_mean_abs": 0.06491,
+     "p99.9": 1.0,
+     "max": 22,
+     "ssim": 0.999974
+    },
+    {
+     "view": "far",
+     "mean_abs": 0.003458,
+     "subject_mean_abs": 0.351291,
+     "p99.9": 1.0,
+     "max": 19,
+     "ssim": 0.999995
+    },
+    {
+     "view": "very far",
+     "mean_abs": 0.00094,
+     "subject_mean_abs": 0.671875,
+     "p99.9": 0.0,
+     "max": 9,
+     "ssim": 0.999999
+    }
+   ]
+  },
+  "stall_refuse": {
+   "before": {
+    "materials": 19,
+    "primitives": 21,
+    "draws_main_estimate": 21,
+    "measured_draw_calls": null,
+    "images": 24,
+    "texture_bytes_RGBA8_mips": 573424,
+    "texture_bytes_BC7_mips": 144064,
+    "file_bytes": 257972,
+    "triangles": 240,
+    "vertices": 504
+   },
+   "after": {
+    "materials": 10,
+    "primitives": 20,
+    "draws_main_estimate": 20,
+    "measured_draw_calls": null,
+    "images": 15,
+    "texture_bytes_RGBA8_mips": 1862184,
+    "texture_bytes_BC7_mips": 466624,
+    "file_bytes": 252356,
+    "triangles": 240,
+    "vertices": 480
+   },
+   "groups": [
+    {
+     "atlas": "atlas_0_blend",
+     "alpha_mode": "BLEND",
+     "alpha_cutoff": null,
+     "size_px": [
+      64,
+      128
+     ],
+     "occupancy": 0.25
+    },
+    {
+     "atlas": "atlas_1_mask",
+     "alpha_mode": "MASK",
+     "alpha_cutoff": 0.5,
+     "size_px": [
+      96,
+      192
+     ],
+     "occupancy": 0.444444
+    },
+    {
+     "atlas": "atlas_2_opaque",
+     "alpha_mode": "OPAQUE",
+     "alpha_cutoff": null,
+     "size_px": [
+      480,
+      160
+     ],
+     "occupancy": 0.432812
+    }
+   ],
+   "sampling": {
+    "base_color": {
+     "mean": 0.056067,
+     "p99.9": 0.445053,
+     "max": 0.458114,
+     "worst_material": "factors"
+    },
+    "alpha": {
+     "mean": 0.013037,
+     "p99.9": 0.5,
+     "max": 0.5,
+     "worst_material": "blend_b"
+    },
+    "roughness": {
+     "mean": 0.062501,
+     "p99.9": 0.5,
+     "max": 0.5,
+     "worst_material": "factors"
+    },
+    "metallic": {
+     "mean": 0.062501,
+     "p99.9": 0.5,
+     "max": 0.5,
+     "worst_material": "solid_with_uv"
+    },
+    "occlusion": {
+     "mean": 0.011634,
+     "p99.9": 0.38052,
+     "max": 0.399853,
+     "worst_material": "occluded"
+    },
+    "emissive": {
+     "mean": 0.012959,
+     "p99.9": 0.428477,
+     "max": 0.449126,
+     "worst_material": "not_square"
+    },
+    "normal": {
+     "mean": 0.108594,
+     "p99.9": 0.317755,
+     "max": 0.317755,
+     "worst_material": "occluded"
+    }
+   }
+  },
+  "stall_bake": {
+   "before": {
+    "materials": 19,
+    "primitives": 21,
+    "draws_main_estimate": 21,
+    "measured_draw_calls": null,
+    "images": 24,
+    "texture_bytes_RGBA8_mips": 573424,
+    "texture_bytes_BC7_mips": 144064,
+    "file_bytes": 257972,
+    "triangles": 240,
+    "vertices": 504
+   },
+   "after": {
+    "materials": 7,
+    "primitives": 20,
+    "draws_main_estimate": 20,
+    "measured_draw_calls": null,
+    "images": 11,
+    "texture_bytes_RGBA8_mips": 2719608,
+    "texture_bytes_BC7_mips": 680768,
+    "file_bytes": 268704,
+    "triangles": 240,
+    "vertices": 480
+   },
+   "groups": [
+    {
+     "atlas": "atlas_0_blend",
+     "alpha_mode": "BLEND",
+     "alpha_cutoff": null,
+     "size_px": [
+      64,
+      128
+     ],
+     "occupancy": 0.25
+    },
+    {
+     "atlas": "atlas_1_mask",
+     "alpha_mode": "MASK",
+     "alpha_cutoff": 0.5,
+     "size_px": [
+      96,
+      192
+     ],
+     "occupancy": 0.444444
+    },
+    {
+     "atlas": "atlas_2_opaque",
+     "alpha_mode": "OPAQUE",
+     "alpha_cutoff": null,
+     "size_px": [
+      464,
+      256
+     ],
+     "occupancy": 0.414669
+    }
+   ],
+   "sampling": {
+    "base_color": {
+     "mean": 0.056065,
+     "p99.9": 0.445053,
+     "max": 0.458087,
+     "worst_material": "factors"
+    },
+    "alpha": {
+     "mean": 0.013037,
+     "p99.9": 0.5,
+     "max": 0.5,
+     "worst_material": "blend_b"
+    },
+    "roughness": {
+     "mean": 0.0625,
+     "p99.9": 0.5,
+     "max": 0.5,
+     "worst_material": "factors"
+    },
+    "metallic": {
+     "mean": 0.0625,
+     "p99.9": 0.5,
+     "max": 0.5,
+     "worst_material": "solid_with_uv"
+    },
+    "occlusion": {
+     "mean": 0.011634,
+     "p99.9": 0.380499,
+     "max": 0.400089,
+     "worst_material": "occluded"
+    },
+    "emissive": {
+     "mean": 0.012961,
+     "p99.9": 0.42847,
+     "max": 0.449128,
+     "worst_material": "not_square"
+    },
+    "normal": {
+     "mean": 0.14037,
+     "p99.9": 0.317755,
+     "max": 0.317755,
+     "worst_material": "occluded"
+    }
+   }
+  },
+  "three_js": {
+   "three_render_info": {
+    "source": {
+     "calls": 8,
+     "triangles": 7588,
+     "textures": 22
+    },
+    "refused": {
+     "calls": 5,
+     "triangles": 7588,
+     "textures": 13
+    },
+    "baked": {
+     "calls": 4,
+     "triangles": 7588,
+     "textures": 10
+    },
+    "broken": {
+     "calls": 5,
+     "triangles": 7588,
+     "textures": 13
+    }
+   },
+   "chrome": "Chrome/158.0.8127.37",
+   "refused": [
+    {
+     "view": "front",
+     "mean_abs": 0.099058,
+     "p99.9": 10.0,
+     "max": 35
+    },
+    {
+     "view": "back",
+     "mean_abs": 0.033338,
+     "p99.9": 7.0,
+     "max": 33
+    },
+    {
+     "view": "close",
+     "mean_abs": 0.170199,
+     "p99.9": 16.0,
+     "max": 57
+    },
+    {
+     "view": "far",
+     "mean_abs": 0.004522,
+     "p99.9": 2.0,
+     "max": 33
+    }
+   ],
+   "baked": [
+    {
+     "view": "front",
+     "mean_abs": 0.08142,
+     "p99.9": 7.0,
+     "max": 25
+    },
+    {
+     "view": "back",
+     "mean_abs": 0.026816,
+     "p99.9": 4.0,
+     "max": 27
+    },
+    {
+     "view": "close",
+     "mean_abs": 0.23875,
+     "p99.9": 5.0,
+     "max": 39
+    },
+    {
+     "view": "far",
+     "mean_abs": 0.005684,
+     "p99.9": 2.0,
+     "max": 31
+    }
+   ],
+   "broken": [
+    {
+     "view": "front",
+     "mean_abs": 1.099562,
+     "p99.9": 132.0,
+     "max": 231
+    },
+    {
+     "view": "back",
+     "mean_abs": 0.366887,
+     "p99.9": 74.0,
+     "max": 193
+    },
+    {
+     "view": "close",
+     "mean_abs": 1.92666,
+     "p99.9": 177.0,
+     "max": 245
+    },
+    {
+     "view": "far",
+     "mean_abs": 0.026958,
+     "p99.9": 11.0,
+     "max": 51
+    }
+   ]
+  }
+ },
+ "defects": {
+  "padding_0": [
+   "cells_disjoint",
+   "mip_bleed",
+   "sampling_base_color",
+   "sampling_emissive",
+   "sampling_normal",
+   "sampling_occlusion",
+   "sampling_roughness"
+  ],
+  "padding_2": [
+   "mip_bleed"
+  ],
+  "tiling_wrapped_without_baking": [
+   "sampling_base_color",
+   "sampling_normal",
+   "sampling_roughness"
+  ],
+  "uv_half_a_texel_off": [
+   "mip_bleed",
+   "sampling_base_color",
+   "sampling_metallic",
+   "sampling_normal",
+   "sampling_occlusion",
+   "sampling_roughness"
+  ],
+  "uv_flipped": [
+   "cells_disjoint",
+   "images",
+   "mip_bleed",
+   "sampling_base_color",
+   "sampling_emissive",
+   "sampling_metallic",
+   "sampling_normal",
+   "sampling_occlusion",
+   "sampling_roughness"
+  ],
+  "normals_treated_as_srgb": [
+   "images",
+   "sampling_normal"
+  ],
+  "orm_channels_swapped": [
+   "sampling_metallic",
+   "sampling_occlusion"
+  ],
+  "factor_not_baked": [
+   "sampling_base_color"
+  ],
+  "gutters_left_black": [
+   "mip_bleed",
+   "sampling_base_color"
+  ],
+  "atlas_at_half_size": [
+   "sampling_base_color",
+   "sampling_metallic",
+   "sampling_normal",
+   "sampling_occlusion",
+   "sampling_roughness",
+   "texel_density"
+  ],
+  "wrong_cell": [
+   "atlas_uvs_in_range",
+   "mip_bleed",
+   "sampling_base_color",
+   "sampling_emissive",
+   "sampling_metallic",
+   "sampling_normal",
+   "sampling_occlusion",
+   "sampling_roughness"
+  ],
+  "emissive_lost": [
+   "images",
+   "sampling_emissive"
+  ],
+  "occlusion_lost": [
+   "sampling_occlusion"
+  ],
+  "normal_map_lost": [
+   "sampling_normal"
+  ],
+  "mask_merged_into_opaque": [
+   "alpha_groups"
+  ],
+  "triangles_lost": [
+   "triangles_kept"
+  ],
+  "weights_changed": [
+   "skin_and_clips_kept"
+  ],
+  "uvs_outside_the_sheet": [
+   "atlas_uvs_in_range",
+   "mip_bleed",
+   "sampling_base_color",
+   "sampling_metallic",
+   "sampling_normal",
+   "sampling_occlusion",
+   "sampling_roughness"
+  ]
+ }
+}

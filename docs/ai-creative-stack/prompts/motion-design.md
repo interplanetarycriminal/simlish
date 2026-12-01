@@ -1,0 +1,3 @@
+# motion design
+
+Storyboard beats on one event list and verify timing against a rendered preview. For each interval name the parts that should move and the parts that should hold: a whole-frame freeze check misses a frozen subject under a moving camera and flags a small moving one. Use the [director contract](../templates/director-contract.json) when the piece is a film or a story loop; ordinary interface motion does not need it. Provide a static or reduced-motion fallback. Follow the [activation prompt](activate-creative-agent.md), select only the required tools and record the acceptance evidence.

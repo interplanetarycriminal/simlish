@@ -1,0 +1,503 @@
+{
+ "pass": true,
+ "status": "PASS",
+ "date": "2026-11-30T04:34:55.648Z",
+ "failed": [],
+ "not_run": [],
+ "parts": {
+  "browser": {
+   "status": "RECORDED",
+   "date": "2026-11-30T04:22:19.066Z",
+   "engine": {
+    "name": "three.js",
+    "version": "0.187.0"
+   },
+   "toolchain": "node v24.14.0 --check",
+   "build_id": "rg-ce805df79855982622045eb8",
+   "attempts": 1,
+   "timing": {
+    "run_seconds": [
+     29.23,
+     32.37,
+     31.16
+    ],
+    "build_seconds": 5.12
+   },
+   "implementations": [
+    "threejs",
+    "threejs-center-pivot",
+    "threejs-double-event",
+    "threejs-open85",
+    "threejs-reset-velocity"
+   ]
+  },
+  "unreal": {
+   "status": "RECORDED",
+   "date": "2026-11-30T04:28:27.879Z",
+   "engine": {
+    "name": "Unreal Engine",
+    "version": "5.7.3"
+   },
+   "toolchain": "Visual Studio 2022 14.44.35223 toolchain, Windows SDK 10.0.22621.0",
+   "build_id": "rg-3097ca846d3bd75be35438c0",
+   "attempts": 1,
+   "timing": {
+    "build_seconds": 253.08,
+    "create_assets_seconds": 14.66,
+    "runs": [
+     {
+      "run": "run-1",
+      "editor_start_seconds": 84.17,
+      "test_seconds": 85.31,
+      "process_seconds": 170.69
+     },
+     {
+      "run": "run-2",
+      "editor_start_seconds": 12.55,
+      "test_seconds": 76.07,
+      "process_seconds": 89.17
+     },
+     {
+      "run": "run-3",
+      "editor_start_seconds": 11.84,
+      "test_seconds": 73.35,
+      "process_seconds": 85.47
+     }
+    ],
+    "probe_seconds": 8.96,
+    "probe-plugins_seconds": 10.71,
+    "user_files_restored": [
+     "EditorSettings.ini",
+     "ProjectEditorRecords.json"
+    ]
+   },
+   "implementations": [
+    "unreal-blueprint",
+    "unreal-blueprint-no-reverse",
+    "unreal-cpp",
+    "unreal-cpp-double-event",
+    "unreal-cpp-open85",
+    "unreal-cpp-reset-velocity"
+   ]
+  }
+ },
+ "derivation": {
+  "expected_json_matches_derivation": true,
+  "largest_difference_to_simulation_deg": 4.691429467129637e-10,
+  "event_orders_match_simulation": true
+ },
+ "lock": {
+  "schema": "runtimegate.lock/1",
+  "locked_at": "2026-11-30T03:44:28.190Z",
+  "hash_mode": "lf",
+  "contract_sha256": "775346f9fc43e06c6258a98064da555181ce939fc3baacb347fadef17b55afbe",
+  "expected_sha256": "cbf21a4bac4b872806f5a0d383b3b0d3241cd1933f45694d9c94e77629295bcb"
+ },
+ "live": {
+  "threejs": {
+   "overall": "PASS",
+   "counts": {
+    "PASS": 219,
+    "FAIL": 0,
+    "UNKNOWN": 1
+   },
+   "flaky": [],
+   "largest_spread_over_runs": 0
+  },
+  "threejs-center-pivot": {
+   "overall": "FAIL",
+   "counts": {
+    "PASS": 206,
+    "FAIL": 13,
+    "UNKNOWN": 1
+   },
+   "flaky": [],
+   "largest_spread_over_runs": 0
+  },
+  "threejs-double-event": {
+   "overall": "FAIL",
+   "counts": {
+    "PASS": 211,
+    "FAIL": 8,
+    "UNKNOWN": 1
+   },
+   "flaky": [],
+   "largest_spread_over_runs": 0
+  },
+  "threejs-open85": {
+   "overall": "FAIL",
+   "counts": {
+    "PASS": 188,
+    "FAIL": 31,
+    "UNKNOWN": 1
+   },
+   "flaky": [],
+   "largest_spread_over_runs": 0
+  },
+  "threejs-reset-velocity": {
+   "overall": "FAIL",
+   "counts": {
+    "PASS": 215,
+    "FAIL": 4,
+    "UNKNOWN": 1
+   },
+   "flaky": [],
+   "largest_spread_over_runs": 0
+  },
+  "unreal-cpp": {
+   "overall": "PASS",
+   "counts": {
+    "PASS": 219,
+    "FAIL": 0,
+    "UNKNOWN": 1
+   },
+   "flaky": [],
+   "largest_spread_over_runs": 0
+  },
+  "unreal-blueprint": {
+   "overall": "PASS",
+   "counts": {
+    "PASS": 219,
+    "FAIL": 0,
+    "UNKNOWN": 1
+   },
+   "flaky": [],
+   "largest_spread_over_runs": 0
+  },
+  "unreal-cpp-open85": {
+   "overall": "FAIL",
+   "counts": {
+    "PASS": 188,
+    "FAIL": 31,
+    "UNKNOWN": 1
+   },
+   "flaky": [],
+   "largest_spread_over_runs": 0
+  },
+  "unreal-cpp-double-event": {
+   "overall": "FAIL",
+   "counts": {
+    "PASS": 211,
+    "FAIL": 8,
+    "UNKNOWN": 1
+   },
+   "flaky": [],
+   "largest_spread_over_runs": 0
+  },
+  "unreal-cpp-reset-velocity": {
+   "overall": "FAIL",
+   "counts": {
+    "PASS": 215,
+    "FAIL": 4,
+    "UNKNOWN": 1
+   },
+   "flaky": [],
+   "largest_spread_over_runs": 0
+  },
+  "unreal-blueprint-no-reverse": {
+   "overall": "FAIL",
+   "counts": {
+    "PASS": 201,
+    "FAIL": 18,
+    "UNKNOWN": 1
+   },
+   "flaky": [],
+   "largest_spread_over_runs": 0
+  }
+ },
+ "defects": [
+  {
+   "implementation": "threejs-center-pivot",
+   "defect": "the panel turns about its own center",
+   "overall": "FAIL",
+   "predicted": 13,
+   "failed": 13,
+   "not_predicted": [],
+   "predicted_but_passed": [],
+   "integrity_failures": [],
+   "rejected_for_the_right_reason": true
+  },
+  {
+   "implementation": "threejs-double-event",
+   "defect": "the opened event repeats after a second opening",
+   "overall": "FAIL",
+   "predicted": 8,
+   "failed": 8,
+   "not_predicted": [],
+   "predicted_but_passed": [],
+   "integrity_failures": [],
+   "rejected_for_the_right_reason": true
+  },
+  {
+   "implementation": "threejs-open85",
+   "defect": "opens to 85 degrees",
+   "overall": "FAIL",
+   "predicted": 31,
+   "failed": 31,
+   "not_predicted": [],
+   "predicted_but_passed": [],
+   "integrity_failures": [],
+   "rejected_for_the_right_reason": true
+  },
+  {
+   "implementation": "threejs-reset-velocity",
+   "defect": "reset leaves the panel moving",
+   "overall": "FAIL",
+   "predicted": 4,
+   "failed": 4,
+   "not_predicted": [],
+   "predicted_but_passed": [],
+   "integrity_failures": [],
+   "rejected_for_the_right_reason": true
+  },
+  {
+   "implementation": "unreal-cpp-open85",
+   "defect": "opens to 85 degrees",
+   "overall": "FAIL",
+   "predicted": 31,
+   "failed": 31,
+   "not_predicted": [],
+   "predicted_but_passed": [],
+   "integrity_failures": [],
+   "rejected_for_the_right_reason": true
+  },
+  {
+   "implementation": "unreal-cpp-double-event",
+   "defect": "the opened event repeats after a second opening",
+   "overall": "FAIL",
+   "predicted": 8,
+   "failed": 8,
+   "not_predicted": [],
+   "predicted_but_passed": [],
+   "integrity_failures": [],
+   "rejected_for_the_right_reason": true
+  },
+  {
+   "implementation": "unreal-cpp-reset-velocity",
+   "defect": "reset leaves the panel moving",
+   "overall": "FAIL",
+   "predicted": 4,
+   "failed": 4,
+   "not_predicted": [],
+   "predicted_but_passed": [],
+   "integrity_failures": [],
+   "rejected_for_the_right_reason": true
+  },
+  {
+   "implementation": "unreal-blueprint-no-reverse",
+   "defect": "a blocked door does not reverse",
+   "overall": "FAIL",
+   "predicted": 18,
+   "failed": 18,
+   "not_predicted": [],
+   "predicted_but_passed": [],
+   "integrity_failures": [],
+   "rejected_for_the_right_reason": true
+  }
+ ],
+ "comparisons": [
+  {
+   "a": "threejs",
+   "b": "unreal-cpp",
+   "recorded_now": true,
+   "overall": "PASS",
+   "same_locked_contract": true,
+   "disagreements": [],
+   "largest_trace_difference": {
+    "angle": 1.0000000003174137e-05,
+    "lever": 60,
+    "tip_along": 0.0,
+    "tip_angle": 0.0,
+    "tip_radius": 0.0,
+    "tip_swing": 0
+   },
+   "event_orders_equal": true
+  },
+  {
+   "a": "unreal-cpp",
+   "b": "unreal-blueprint",
+   "recorded_now": true,
+   "overall": "PASS",
+   "same_locked_contract": true,
+   "disagreements": [],
+   "largest_trace_difference": {
+    "angle": 1.0000000003174137e-05,
+    "lever": 0,
+    "tip_along": 0.0,
+    "tip_angle": 0.0,
+    "tip_radius": 0.0,
+    "tip_swing": 0
+   },
+   "event_orders_equal": true
+  },
+  {
+   "a": "threejs",
+   "b": "unreal-blueprint",
+   "recorded_now": true,
+   "overall": "PASS",
+   "same_locked_contract": true,
+   "disagreements": [],
+   "largest_trace_difference": {
+    "angle": 1.0000000003174137e-05,
+    "lever": 60,
+    "tip_along": 0.0,
+    "tip_angle": 0.0,
+    "tip_radius": 0.0,
+    "tip_swing": 0
+   },
+   "event_orders_equal": true
+  }
+ ],
+ "recheck": {
+  "threejs": {
+   "recorded": "PASS",
+   "recorded_at": "2026-11-30T04:34:37.032Z",
+   "engine": {
+    "name": "three.js",
+    "version": "0.187.0"
+   },
+   "now": "PASS",
+   "assertions_reproduce": true,
+   "integrity_failures": [],
+   "unknown": []
+  },
+  "threejs-center-pivot": {
+   "recorded": "FAIL",
+   "recorded_at": "2026-11-30T04:34:37.224Z",
+   "engine": {
+    "name": "three.js",
+    "version": "0.187.0"
+   },
+   "now": "FAIL",
+   "assertions_reproduce": true,
+   "integrity_failures": [],
+   "unknown": []
+  },
+  "threejs-double-event": {
+   "recorded": "FAIL",
+   "recorded_at": "2026-11-30T04:34:37.393Z",
+   "engine": {
+    "name": "three.js",
+    "version": "0.187.0"
+   },
+   "now": "FAIL",
+   "assertions_reproduce": true,
+   "integrity_failures": [],
+   "unknown": []
+  },
+  "threejs-open85": {
+   "recorded": "FAIL",
+   "recorded_at": "2026-11-30T04:34:37.574Z",
+   "engine": {
+    "name": "three.js",
+    "version": "0.187.0"
+   },
+   "now": "FAIL",
+   "assertions_reproduce": true,
+   "integrity_failures": [],
+   "unknown": []
+  },
+  "threejs-reset-velocity": {
+   "recorded": "FAIL",
+   "recorded_at": "2026-11-30T04:34:37.748Z",
+   "engine": {
+    "name": "three.js",
+    "version": "0.187.0"
+   },
+   "now": "FAIL",
+   "assertions_reproduce": true,
+   "integrity_failures": [],
+   "unknown": []
+  },
+  "unreal-blueprint": {
+   "recorded": "PASS",
+   "recorded_at": "2026-11-30T04:34:38.373Z",
+   "engine": {
+    "name": "Unreal Engine",
+    "version": "5.7.3"
+   },
+   "now": "NEEDS_REVIEW",
+   "assertions_reproduce": true,
+   "integrity_failures": [],
+   "unknown": [
+    "artifacts_rehashed",
+    "log_is_complete"
+   ]
+  },
+  "unreal-blueprint-no-reverse": {
+   "recorded": "FAIL",
+   "recorded_at": "2026-11-30T04:34:40.272Z",
+   "engine": {
+    "name": "Unreal Engine",
+    "version": "5.7.3"
+   },
+   "now": "FAIL",
+   "assertions_reproduce": true,
+   "integrity_failures": [],
+   "unknown": [
+    "artifacts_rehashed",
+    "log_is_complete"
+   ]
+  },
+  "unreal-cpp": {
+   "recorded": "PASS",
+   "recorded_at": "2026-11-30T04:34:37.910Z",
+   "engine": {
+    "name": "Unreal Engine",
+    "version": "5.7.3"
+   },
+   "now": "NEEDS_REVIEW",
+   "assertions_reproduce": true,
+   "integrity_failures": [],
+   "unknown": [
+    "artifacts_rehashed",
+    "log_is_complete"
+   ]
+  },
+  "unreal-cpp-double-event": {
+   "recorded": "FAIL",
+   "recorded_at": "2026-11-30T04:34:39.314Z",
+   "engine": {
+    "name": "Unreal Engine",
+    "version": "5.7.3"
+   },
+   "now": "FAIL",
+   "assertions_reproduce": true,
+   "integrity_failures": [],
+   "unknown": [
+    "artifacts_rehashed",
+    "log_is_complete"
+   ]
+  },
+  "unreal-cpp-open85": {
+   "recorded": "FAIL",
+   "recorded_at": "2026-11-30T04:34:38.854Z",
+   "engine": {
+    "name": "Unreal Engine",
+    "version": "5.7.3"
+   },
+   "now": "FAIL",
+   "assertions_reproduce": true,
+   "integrity_failures": [],
+   "unknown": [
+    "artifacts_rehashed",
+    "log_is_complete"
+   ]
+  },
+  "unreal-cpp-reset-velocity": {
+   "recorded": "FAIL",
+   "recorded_at": "2026-11-30T04:34:39.819Z",
+   "engine": {
+    "name": "Unreal Engine",
+    "version": "5.7.3"
+   },
+   "now": "FAIL",
+   "assertions_reproduce": true,
+   "integrity_failures": [],
+   "unknown": [
+    "artifacts_rehashed",
+    "log_is_complete"
+   ]
+  }
+ }
+}

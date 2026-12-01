@@ -1,0 +1,70 @@
+{
+  "tool": "oraclegate",
+  "version": "1.0.0",
+  "command": "run",
+  "date": "2026-11-29T11:14:09+00:00",
+  "verdict": "FAIL",
+  "provisional": false,
+  "reasons": [
+    "2 of 2 cases failed: frame0_30fps, negative_frame"
+  ],
+  "cases_file": "out/fixtures/hang_cases.json",
+  "oracle_sha256": "b2be6e6b4d7303a78bbfe09137b43ee311284170c802271cba36414d4813d7af",
+  "lock": {
+    "status": "created",
+    "locked_sha256": "b2be6e6b4d7303a78bbfe09137b43ee311284170c802271cba36414d4813d7af",
+    "current_sha256": "b2be6e6b4d7303a78bbfe09137b43ee311284170c802271cba36414d4813d7af",
+    "relock_history_length": 0,
+    "path": "out/fixtures/hang_cases.oracle.lock"
+  },
+  "implementation": {
+    "cmd": "python out/fixtures/hang.py",
+    "python_substituted": true,
+    "timeout_s": 1.0,
+    "receives": "one case input as JSON on stdin; never the expected values"
+  },
+  "compare_default": "exact",
+  "counts": {
+    "valid": 1,
+    "valid_passed": 0,
+    "invalid": 1,
+    "invalid_passed": 0,
+    "failed": 2,
+    "timeouts": 2
+  },
+  "failed_ids": [
+    "frame0_30fps",
+    "negative_frame"
+  ],
+  "oracle": {
+    "source": "V12-plus software-analysis example: oracle_cases.json and the invalid inputs of test_frame_clock.py",
+    "establishes": "timestamp(frame, fps_num, fps_den) = frame * fps_den / fps_num seconds as a reduced fraction"
+  },
+  "limits": {
+    "domain": "non-negative integer frame; positive integer fps_num and fps_den",
+    "unresolved": [
+      "frames above 2^53",
+      "variable frame rate"
+    ],
+    "coverage_note": "A passing suite is limited evidence, not proof of equivalence. It covers only the listed cases inside the stated domain. Behavior outside them, and the items listed as unresolved, is untested."
+  },
+  "results": [
+    {
+      "id": "frame0_30fps",
+      "kind": "valid",
+      "status": "fail",
+      "exit_code": null,
+      "seconds": 1.667,
+      "compare": "exact",
+      "reason": "timed out after 1.0 s; the process was killed"
+    },
+    {
+      "id": "negative_frame",
+      "kind": "invalid",
+      "status": "fail",
+      "exit_code": null,
+      "seconds": 1.584,
+      "reason": "timed out after 1.0 s; the process was killed"
+    }
+  ]
+}

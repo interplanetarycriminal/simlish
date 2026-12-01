@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "lessonkit lesson",
+  "description": "A superset of the V14 package's interactive-lesson schema: its required fields keep their names and meaning.",
+  "type": "object",
+  "required": ["schema_version", "id", "title", "question", "learning_objective", "model_kind", "assumptions", "omissions", "inputs", "expected_cases", "properties", "source_notes", "inks", "figure", "readouts", "words", "drawn", "story", "verification"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "question": { "type": "string", "minLength": 8, "pattern": "\\?$" },
+    "learning_objective": { "type": "string", "minLength": 12 },
+    "model_kind": { "type": "string", "minLength": 4 },
+    "assumptions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 4 } },
+    "omissions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 4 } },
+    "source_notes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 4 } },
+    "allow_numbers": { "type": "array", "items": { "type": "string" }, "description": "Exact phrases with digits that may appear in captions, for example names." },
+    "inputs": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["name", "label", "unit", "min", "max", "step", "default"], "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }, "label": { "type": "string", "minLength": 1 }, "unit": { "type": "string", "minLength": 1 }, "unit_name": { "type": "string" },
+          "min": { "type": "number" }, "max": { "type": "number" }, "step": { "type": "number", "exclusiveMinimum": 0 }, "default": { "type": "number" }
+        }
+      }
+    },
+    "expected_cases": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["note", "inputs", "seconds", "expect"], "additionalProperties": false,
+        "properties": { "note": { "type": "string", "minLength": 4 }, "inputs": { "type": "object" }, "seconds": { "type": "number", "minimum": 0 }, "expect": { "type": "object", "minProperties": 1 }, "tolerance": { "type": "number", "exclusiveMinimum": 0 } }
+      }
+    },
+    "properties": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["name", "kind"], "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" }, "kind": { "enum": ["monotonic", "equal", "symmetry", "conserved", "limit", "bounds"] },
+          "input": { "type": "string" }, "expr": { "type": "string" }, "direction": { "enum": ["increasing", "decreasing"] },
+          "left": { "type": "string" }, "right": { "type": "string" }, "map": { "type": "object" }, "time": { "type": "string" }, "when": { "type": "string" },
+          "inputs": { "type": "object" }, "value": { "type": "number" }, "min": { "type": ["number", "string"] }, "max": { "type": ["number", "string"] }, "tolerance": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "inks": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["ink", "label"], "properties": { "ink": { "enum": ["cause", "effect", "shared", "plain"] }, "label": { "type": "string" } } } },
+    "figure": {
+      "type": "object", "required": ["name", "frame", "grid", "scale_note"], "additionalProperties": false,
+      "properties": { "name": { "type": "string", "minLength": 8 }, "frame": { "type": "object", "required": ["cx", "cy", "w", "h"] }, "grid": { "type": "number", "exclusiveMinimum": 0 }, "scale_note": { "type": "string" }, "compact_aspect": { "type": "number" } }
+    },
+    "readouts": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "object", "required": ["label", "value", "digits"], "additionalProperties": false, "properties": { "label": { "type": "string" }, "value": { "type": "string" }, "unit": { "type": "string" }, "digits": { "type": "integer", "minimum": 0 }, "ink": { "enum": ["cause", "effect", "shared", "plain"] } } }
+    },
+    "words": { "type": "string", "minLength": 40 },
+    "drawn": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["name", "selector", "measure", "expect", "tolerance"], "additionalProperties": false,
+        "properties": { "name": { "type": "string" }, "selector": { "type": "string" }, "measure": { "enum": ["rotation", "scale", "origin", "center", "centers", "vertices", "length", "area"] }, "expect": { "type": ["string", "array"] }, "tolerance": { "type": "number", "exclusiveMinimum": 0 }, "pixels": { "type": "boolean" }, "jumps": { "type": "string", "minLength": 8 } }
+      }
+    },
+    "story": {
+      "type": "object", "required": ["stages"],
+      "properties": {
+        "layers": { "type": "array", "items": { "type": "string" } },
+        "stages": {
+          "type": "array", "minItems": 2,
+          "items": {
+            "type": "object", "required": ["id", "title", "seconds", "rate", "caption"], "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }, "title": { "type": "string", "minLength": 2 }, "seconds": { "type": "number", "minimum": 2 }, "rate": { "type": "number", "minimum": 0 },
+              "caption": { "type": "string", "minLength": 10 }, "film_caption": { "type": "string", "minLength": 10, "description": "What the film shows instead of the caption, short enough to read in the time it is up." }, "show": { "type": "array", "items": { "type": "string" } }, "set": { "type": "object" }, "camera": { "type": "object" }, "open": { "type": "boolean" },
+              "predict": {
+                "type": "object", "required": ["after", "question", "answer", "hide", "options", "reveal"], "additionalProperties": false,
+                "properties": { "after": { "type": "number", "exclusiveMinimum": 0 }, "rate_before": { "type": "number" }, "question": { "type": "string", "pattern": "\\?$" }, "answer": { "type": "string" }, "tolerance": { "type": "number" }, "hide": { "type": "array", "minItems": 1, "items": { "type": "string" } }, "show": { "type": "array" }, "options": { "type": "array", "minItems": 2 }, "reveal": { "type": "string" }, "film_reveal": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "verification": { "type": "object", "required": ["model", "browser", "video"], "additionalProperties": { "type": "string" } }
+  }
+}

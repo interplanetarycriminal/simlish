@@ -1,0 +1,346 @@
+{
+ "schema": "filmgate-contract/1",
+ "title": "Why does the bigger wheel turn slower?",
+ "intent": "Show that the same number of teeth and the same length of rim pass on both wheels, ask for a prediction, then answer it.",
+ "notes": [
+  "The lesson lasts 36 s and the film is rendered at 24 fps and 960x540 by the page itself, so it has 864 frames and nothing is scaled or decimated. Stage times are the page's own enter times, where the caption changes.",
+  "The film was redefined on 2026-11-30: it shows the lesson's film captions, which are filled from the same state as the live ones. The words of a caption count its title too, because both are read in the same time. The question's words count title and caption as well; the 4.4 s before its answer is checked by kit/lessonkit, since this tool times words until they leave."
+ ],
+ "film": "../../lessonkit/out/films/gears.mp4",
+ "sha256": "4a3f3af3c6c074953ee20d7816b53336ae948b2a05454c9a6bb90c5d8f1de042",
+ "page": {
+  "file": "../../lessonkit/lessons/gears/index.html",
+  "root": "../../lessonkit",
+  "query": "?film",
+  "size": [
+   960,
+   540
+  ],
+  "inject": "hooks/gears.js",
+  "maskEvery": 3,
+  "seekSamples": 16
+ },
+ "media": {
+  "fps": "24",
+  "frames": 864,
+  "size": [
+   960,
+   540
+  ],
+  "duration": "36",
+  "codec": "h264",
+  "profile": "High",
+  "pixFmt": "yuv420p",
+  "color": {
+   "matrix": "bt709",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "range": "tv"
+  }
+ },
+ "subjects": {
+  "wheels": {
+   "kind": "character",
+   "mask": {
+    "hook": "wheels"
+   }
+  }
+ },
+ "shots": [
+  {
+   "id": "meet",
+   "start": 0,
+   "end": 92,
+   "enter": "start",
+   "subject": "wheels",
+   "action": "red turns, blue follows",
+   "camera": "locked"
+  },
+  {
+   "id": "count",
+   "start": 92,
+   "end": 236,
+   "enter": "continuous",
+   "subject": "wheels",
+   "action": "every red tooth pushes one blue tooth",
+   "camera": "locked"
+  },
+  {
+   "id": "rim",
+   "start": 236,
+   "end": 380,
+   "enter": "continuous",
+   "subject": "wheels",
+   "action": "the same length of rim goes by",
+   "camera": "locked"
+  },
+  {
+   "id": "predict",
+   "start": 380,
+   "end": 572,
+   "enter": "continuous",
+   "subject": "wheels",
+   "action": "the wheels swap and the learner is asked",
+   "camera": "locked",
+   "holds": [
+    {
+     "from": 406,
+     "to": 486,
+     "who": "frame",
+     "why": "The lesson stops the wheels while the question is asked, until its gate at 20.2 s"
+    }
+   ]
+  },
+  {
+   "id": "touch",
+   "start": 572,
+   "end": 740,
+   "enter": "continuous",
+   "subject": "wheels",
+   "action": "close up on the contact",
+   "camera": "zoom to three times"
+  },
+  {
+   "id": "try",
+   "start": 740,
+   "end": 864,
+   "enter": "continuous",
+   "subject": "wheels",
+   "action": "the learner's turn",
+   "camera": "locked"
+  }
+ ],
+ "events": [],
+ "audio": null,
+ "text": [
+  {
+   "id": "title meet",
+   "words": "Red turns, blue follows",
+   "from": 0,
+   "to": 92,
+   "box": [
+    648.9,
+    110.5,
+    156.6,
+    60.9
+   ]
+  },
+  {
+   "id": "caption meet",
+   "words": "Red turns, blue follows. Red has 20 teeth, blue has 40.",
+   "from": 0,
+   "to": 92,
+   "box": [
+    648.9,
+    184,
+    239,
+    55.4
+   ]
+  },
+  {
+   "id": "title count",
+   "words": "Tooth for tooth",
+   "from": 92,
+   "to": 236,
+   "box": [
+    648.9,
+    110.5,
+    186.9,
+    30
+   ]
+  },
+  {
+   "id": "caption count",
+   "words": "Tooth for tooth. Every red tooth pushes one blue tooth. Both wheels have passed the same number: 12.",
+   "from": 92,
+   "to": 236,
+   "box": [
+    648.9,
+    153.1,
+    252.4,
+    116.2
+   ]
+  },
+  {
+   "id": "title rim",
+   "words": "The same length of rim",
+   "from": 236,
+   "to": 380,
+   "box": [
+    648.9,
+    110.5,
+    165.2,
+    60.9
+   ]
+  },
+  {
+   "id": "caption rim",
+   "words": "The same length of rim. Both rims pass the same length: one red turn, 0.50 blue turns.",
+   "from": 236,
+   "to": 380,
+   "box": [
+    648.9,
+    184,
+    231.5,
+    85.8
+   ]
+  },
+  {
+   "id": "title predict",
+   "words": "Swap the wheels",
+   "from": 380,
+   "to": 572,
+   "box": [
+    648.9,
+    110.5,
+    218.3,
+    30
+   ]
+  },
+  {
+   "id": "caption predict",
+   "words": "Swap the wheels. Red 36 teeth, blue 18.",
+   "from": 380,
+   "to": 572,
+   "box": [
+    648.9,
+    153.1,
+    232.3,
+    25
+   ]
+  },
+  {
+   "id": "title touch",
+   "words": "Where they touch",
+   "from": 572,
+   "to": 740,
+   "box": [
+    648.9,
+    110.5,
+    222.7,
+    30
+   ]
+  },
+  {
+   "id": "caption touch",
+   "words": "Where they touch. The push stays on one line through the middle point, so the speed ratio never changes.",
+   "from": 572,
+   "to": 740,
+   "box": [
+    648.9,
+    153.1,
+    261,
+    116.2
+   ]
+  },
+  {
+   "id": "title try",
+   "words": "Your turn",
+   "from": 740,
+   "to": 864,
+   "box": [
+    648.9,
+    110.5,
+    119.4,
+    30
+   ]
+  },
+  {
+   "id": "caption try",
+   "words": "Your turn. Make blue turn one third as fast as red. What do you expect?",
+   "from": 740,
+   "to": 864,
+   "box": [
+    648.9,
+    153.1,
+    224.3,
+    85.8
+   ]
+  },
+  {
+   "id": "question",
+   "words": "Swap the wheels. Red 36 teeth, blue 18. How fast will blue turn?",
+   "from": 410,
+   "to": 572,
+   "box": [
+    648.9,
+    206.6,
+    192,
+    20
+   ]
+  },
+  {
+   "id": "reveal",
+   "words": "Blue turns at 12.0 rpm.",
+   "from": 486,
+   "to": 572,
+   "box": [
+    648.9,
+    373.4,
+    248.4,
+    25
+   ]
+  },
+  {
+   "id": "readout label 1",
+   "words": "Red speed",
+   "from": 0,
+   "to": 864,
+   "box": [
+    58.5,
+    401.7,
+    74.3,
+    17
+   ]
+  },
+  {
+   "id": "readout label 2",
+   "words": "Blue speed",
+   "from": 0,
+   "to": 864,
+   "box": [
+    174.7,
+    401.7,
+    79.1,
+    17
+   ]
+  },
+  {
+   "id": "readout label 3",
+   "words": "Blue turns per red turn",
+   "from": 0,
+   "to": 864,
+   "box": [
+    290.8,
+    401.7,
+    85.7,
+    34.5
+   ]
+  },
+  {
+   "id": "readout label 4",
+   "words": "Teeth meeting each minute, both wheels",
+   "from": 0,
+   "to": 864,
+   "box": [
+    407,
+    401.7,
+    98.6,
+    52.1
+   ]
+  },
+  {
+   "id": "readout label 5",
+   "words": "Tooth pairs touching now",
+   "from": 0,
+   "to": 864,
+   "box": [
+    523.2,
+    401.7,
+    93.9,
+    34.5
+   ]
+  }
+ ],
+ "loop": "none"
+}

@@ -1,0 +1,27 @@
+%% render: auto
+%% title: Retarget contract
+%% desc: Source and target skeletons are described before any bake; contact and limit tests gate the saved action.
+flowchart TD
+    A["Source take • raw file kept, rate named"]:::slate
+    C["Target rig • validated, rest pose saved"]:::amber
+    B["Normalize source • units, axes, fps"]:::blue
+    D["Bone map • names, offsets, twist"]:::amber
+    E["Retarget and bake • root rule chosen"]:::teal
+    F{"Contacts and limits pass?"}
+    H["Baked action • performance manifest"]:::green
+    G["Fix root, IK or map"]:::rose
+    A -->|source| B
+    B -->|normalized| D
+    C -->|target| D
+    D -->|mapped joints| E
+    E -->|draft action| F
+    F -->|yes| H
+    F -.->|no| G
+    G -->|new map or IK| E
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

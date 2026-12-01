@@ -1,0 +1,171 @@
+{
+  "findings": [
+    {
+      "severity": "info",
+      "rule": "duplicate-color",
+      "path": "colors.on-secondary",
+      "message": "colors.on-secondary has the same value as colors.on-primary (#ffffff); a reference would keep them in step"
+    },
+    {
+      "severity": "info",
+      "rule": "duplicate-color",
+      "path": "colors.on-tertiary",
+      "message": "colors.on-tertiary has the same value as colors.on-primary (#ffffff); a reference would keep them in step"
+    },
+    {
+      "severity": "info",
+      "rule": "duplicate-color",
+      "path": "colors.surface.raised",
+      "message": "colors.surface.raised has the same value as colors.on-primary (#ffffff); a reference would keep them in step"
+    },
+    {
+      "severity": "info",
+      "rule": "orphaned-token",
+      "path": "colors.secondary",
+      "message": "colors.secondary is not referenced by any component or token"
+    },
+    {
+      "severity": "info",
+      "rule": "orphaned-token",
+      "path": "colors.surface.sunken",
+      "message": "colors.surface.sunken is not referenced by any component or token"
+    },
+    {
+      "severity": "info",
+      "rule": "token-summary",
+      "path": "tokens",
+      "message": "colors: 11, typography: 8, rounded: 4, spacing: 7, motion: 5, components: 6, materials: 4, lighting: 3"
+    }
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 6
+  },
+  "metrics": {
+    "tokens": {
+      "colors": 11,
+      "typography": 8,
+      "rounded": 4,
+      "spacing": 7,
+      "motion": 5,
+      "components": 6,
+      "materials": 4,
+      "lighting": 3
+    },
+    "spacingBase": 4,
+    "contrast": [
+      {
+        "path": "components.button-primary",
+        "ratio": 6.09,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor #FFFFFF on backgroundColor #1D6A84"
+      },
+      {
+        "path": "components.button-primary-hover",
+        "ratio": 8.14,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor #FFFFFF on backgroundColor #17566B"
+      },
+      {
+        "path": "components.button-tertiary",
+        "ratio": 5.23,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor white on backgroundColor hsl(18 65% 42%)"
+      },
+      {
+        "path": "components.card",
+        "ratio": 16.64,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor #17201E on backgroundColor #FFFFFF"
+      },
+      {
+        "path": "components.chip",
+        "ratio": 6.57,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor #17201E on backgroundColor oklch(70% 0.12 160)"
+      },
+      {
+        "path": "components.page",
+        "ratio": 15.05,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor #17201E on backgroundColor #F2F4F1"
+      },
+      {
+        "path": "colors.on-primary",
+        "ratio": 6.09,
+        "required": 4.5,
+        "pass": true,
+        "pair": "colors.on-primary (#FFFFFF) on colors.primary (#1D6A84)"
+      },
+      {
+        "path": "colors.on-secondary",
+        "ratio": 9.28,
+        "required": 4.5,
+        "pass": true,
+        "pair": "colors.on-secondary (#FFFFFF) on colors.secondary (rgb(60 74 71))"
+      },
+      {
+        "path": "colors.on-tertiary",
+        "ratio": 5.23,
+        "required": 4.5,
+        "pass": true,
+        "pair": "colors.on-tertiary (white) on colors.tertiary (hsl(18 65% 42%))"
+      }
+    ],
+    "typeScale": [
+      {
+        "path": "typography.display",
+        "px": 48
+      },
+      {
+        "path": "typography.h1",
+        "px": 36
+      },
+      {
+        "path": "typography.h2",
+        "px": 28
+      },
+      {
+        "path": "typography.h3",
+        "px": 22
+      },
+      {
+        "path": "typography.body-lg",
+        "px": 18
+      },
+      {
+        "path": "typography.body-md",
+        "px": 16
+      },
+      {
+        "path": "typography.body-sm",
+        "px": 14
+      },
+      {
+        "path": "typography.label-md",
+        "px": 14
+      }
+    ],
+    "sections": [
+      "Overview",
+      "Colors",
+      "Typography",
+      "Layout",
+      "Elevation & Depth",
+      "Shapes",
+      "Motion & Micro-interaction",
+      "Voice & Content Strategy",
+      "Components",
+      "Do's and Don'ts",
+      "Materials (3D)",
+      "Lighting (3D)"
+    ]
+  }
+}

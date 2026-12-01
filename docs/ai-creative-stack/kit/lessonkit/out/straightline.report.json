@@ -1,0 +1,341 @@
+{
+  "lesson": "straightline",
+  "counts": {
+    "PASS": 55,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "N/A": 0
+  },
+  "results": [
+    {
+      "group": "contract",
+      "name": "lesson.json matches the schema",
+      "status": "PASS",
+      "detail": "all required fields, known fields only"
+    },
+    {
+      "group": "contract",
+      "name": "ranges, steps, stages and layers are consistent",
+      "status": "PASS",
+      "detail": "3 inputs, 6 stages"
+    },
+    {
+      "group": "contract",
+      "name": "every state path exists",
+      "status": "PASS",
+      "detail": "readouts, drawn parts, captions, answers, properties"
+    },
+    {
+      "group": "contract",
+      "name": "no typed numbers in captions",
+      "status": "PASS",
+      "detail": "every number comes from state"
+    },
+    {
+      "group": "contract",
+      "name": "each question has exactly one option the model agrees with",
+      "status": "PASS",
+      "detail": "predict: model says up, 1 option match"
+    },
+    {
+      "group": "contract",
+      "name": "no clocks, chance or requests in the model or view",
+      "status": "PASS",
+      "detail": "source scan"
+    },
+    {
+      "group": "model",
+      "name": "independent expected cases",
+      "status": "PASS",
+      "detail": "14 values in 4 cases"
+    },
+    {
+      "group": "model",
+      "name": "pure: equal inputs and time give equal state, in any order",
+      "status": "PASS",
+      "detail": "40 states resampled in shuffled order, 0 differ; no shared mutable state"
+    },
+    {
+      "group": "model",
+      "name": "every state is finite over the whole range",
+      "status": "PASS",
+      "detail": "73032 numbers"
+    },
+    {
+      "group": "model",
+      "name": "invalid inputs are refused",
+      "status": "PASS",
+      "detail": "25 invalid calls all threw RangeError"
+    },
+    {
+      "group": "model",
+      "name": "motion is continuous between transitions",
+      "status": "PASS",
+      "detail": "1080 frames at 30 fps, no part jumps without a stated reason"
+    },
+    {
+      "group": "model",
+      "name": "OP times OQ never changes during a swing",
+      "status": "PASS",
+      "detail": "384 samples, worst error 9.1e-13 (tolerance 1e-8)"
+    },
+    {
+      "group": "model",
+      "name": "OP times OQ is long squared minus short squared",
+      "status": "PASS",
+      "detail": "200 samples, worst error 9.1e-13 (tolerance 1e-8)"
+    },
+    {
+      "group": "model",
+      "name": "equal crank and base give a straight line",
+      "status": "PASS",
+      "detail": "200 samples, worst error 2.8e-14 (tolerance 1e-9)"
+    },
+    {
+      "group": "model",
+      "name": "the pen's path is straight exactly when the red circle passes through O",
+      "status": "PASS",
+      "detail": "200 samples, worst error 0.0e+0 (tolerance 0)"
+    },
+    {
+      "group": "model",
+      "name": "a longer base always lifts the ends more",
+      "status": "PASS",
+      "detail": "144 samples, strictly increasing"
+    },
+    {
+      "group": "model",
+      "name": "left and right swings mirror each other",
+      "status": "PASS",
+      "detail": "200 samples, worst error 2.0e-13 (tolerance 1e-8)"
+    },
+    {
+      "group": "model",
+      "name": "the pen is level at mirrored times",
+      "status": "PASS",
+      "detail": "200 samples, worst error 9.9e-14 (tolerance 1e-8)"
+    },
+    {
+      "group": "model",
+      "name": "red stays inside the rods' reach",
+      "status": "PASS",
+      "detail": "200 samples"
+    },
+    {
+      "group": "model",
+      "name": "the diamond never folds flat",
+      "status": "PASS",
+      "detail": "200 samples"
+    },
+    {
+      "group": "model",
+      "name": "the crank angle is where P is",
+      "status": "PASS",
+      "detail": "200 samples, worst error 0.0e+0 (tolerance 1e-9)"
+    },
+    {
+      "group": "model",
+      "name": "every rod keeps its length",
+      "status": "PASS",
+      "detail": "200 samples, worst error 7.5e-14 (tolerance 1e-9)"
+    },
+    {
+      "group": "model",
+      "name": "closed form against a numeric solve of the rod lengths",
+      "status": "PASS",
+      "detail": "594 poses, worst joint 7.7e-14 mm apart"
+    },
+    {
+      "group": "model",
+      "name": "numeric pen path against the predicted line or circle",
+      "status": "PASS",
+      "detail": "18 line cases and 21 arcs, worst relative error 1.5e-13"
+    },
+    {
+      "group": "model",
+      "name": "the reported path is where the pen goes",
+      "status": "PASS",
+      "detail": "pen leaves the drawn path by at most 0.0081 mm (chords of 72 segments)"
+    },
+    {
+      "group": "page",
+      "name": "page opens and becomes ready",
+      "status": "PASS",
+      "detail": "Chrome/158.0.8127.37"
+    },
+    {
+      "group": "page",
+      "name": "no script errors, nothing fetched from elsewhere",
+      "status": "PASS",
+      "detail": "offline and clean"
+    },
+    {
+      "group": "clock",
+      "name": "model time follows the declared rates",
+      "status": "PASS",
+      "detail": "23 story times against stepped integration, worst 2.6e-8 s"
+    },
+    {
+      "group": "readouts",
+      "name": "every state can be reached through the page controls",
+      "status": "PASS",
+      "detail": "22 random seeks with random inputs, set on the controls"
+    },
+    {
+      "group": "readouts",
+      "name": "every readout equals the model",
+      "status": "PASS",
+      "detail": "132 readings, within displayed rounding"
+    },
+    {
+      "group": "readouts",
+      "name": "no number in the figure is typed or worked out by the view",
+      "status": "PASS",
+      "detail": "every figure label with digits names its state path"
+    },
+    {
+      "group": "readouts",
+      "name": "the text description says what the model says",
+      "status": "PASS",
+      "detail": "22 descriptions, every number checked"
+    },
+    {
+      "group": "geometry",
+      "name": "the drawing agrees with the model",
+      "status": "PASS",
+      "detail": "264 transforms and outlines read back, worst 0% of tolerance"
+    },
+    {
+      "group": "geometry",
+      "name": "the frame of the drawing is true: uniform scale, right way up",
+      "status": "PASS",
+      "detail": "screen matrix 2.911 0.000 0.000 -2.911"
+    },
+    {
+      "group": "geometry",
+      "name": "pixels: marks are painted where the model says",
+      "status": "PASS",
+      "detail": "12 marks found in pixels, worst 0.36 px"
+    },
+    {
+      "group": "geometry",
+      "name": "every input changes the picture and a readout",
+      "status": "PASS",
+      "detail": "3 inputs swept end to end"
+    },
+    {
+      "group": "state",
+      "name": "one state store: change the model, and readouts, words and picture all follow",
+      "status": "PASS",
+      "detail": "21 state values bent one at a time, 45 followers checked"
+    },
+    {
+      "group": "seek",
+      "name": "seek order does not matter",
+      "status": "PASS",
+      "detail": "21 times, twice shuffled and on a fresh page; 3 compared as pixels (at most 0 antialiasing pixels differ)"
+    },
+    {
+      "group": "seek",
+      "name": "stopping live play shows the same as seeking there",
+      "status": "PASS",
+      "detail": "paused at 1.839 s of live play"
+    },
+    {
+      "group": "seek",
+      "name": "bad times are refused",
+      "status": "PASS",
+      "detail": "NaN, Infinity, negative and text all throw and change nothing"
+    },
+    {
+      "group": "seek",
+      "name": "follows the time contract",
+      "status": "PASS",
+      "detail": "6 beats, 42 s"
+    },
+    {
+      "group": "transport",
+      "name": "play moves, pause holds, restart returns to the start",
+      "status": "PASS",
+      "detail": "clicked on the page"
+    },
+    {
+      "group": "predict",
+      "name": "question in \"Stretch the base\" comes before its answer",
+      "status": "PASS",
+      "detail": "hidden at 3 times, stops play, slider, stage list and Next; right, wrong and Show me all reveal \"up\""
+    },
+    {
+      "group": "inputs",
+      "name": "invalid entries are rejected or visibly clamped",
+      "status": "PASS",
+      "detail": "3 fields typed into with too big, too small, not a number, empty and good values"
+    },
+    {
+      "group": "keyboard",
+      "name": "every stage is reachable with the keyboard alone",
+      "status": "PASS",
+      "detail": "6 stages with Tab, Enter and Space only, 1 question answered; stage list and slider keys work"
+    },
+    {
+      "group": "keyboard",
+      "name": "every control can be focused, and the focus can be seen",
+      "status": "PASS",
+      "detail": "14 stops, each compared as pixels with and without focus"
+    },
+    {
+      "group": "names",
+      "name": "every control and the figure have a name a screen reader can say",
+      "status": "PASS",
+      "detail": "39 controls in the accessibility tree"
+    },
+    {
+      "group": "names",
+      "name": "the figure description changes with the state",
+      "status": "PASS",
+      "detail": "follows inputs and time"
+    },
+    {
+      "group": "names",
+      "name": "live regions stay quiet while the story plays",
+      "status": "PASS",
+      "detail": "nothing announced in 1.6 s of play in 3 stages"
+    },
+    {
+      "group": "motion",
+      "name": "reduced motion is honored",
+      "status": "PASS",
+      "detail": "101 pictures in 2.6 s of play normally, 2 stills in 2.6 s with reduced motion"
+    },
+    {
+      "group": "layout",
+      "name": "readable at 390 px: nothing overflows, overlaps or shrinks",
+      "status": "PASS",
+      "detail": "1723 text boxes in 20 states"
+    },
+    {
+      "group": "layout",
+      "name": "readable at 1280 px: nothing overflows, overlaps or shrinks",
+      "status": "PASS",
+      "detail": "1861 text boxes in 20 states"
+    },
+    {
+      "group": "layout",
+      "name": "text contrast, measured in pixels, is at least 4.5 to 1",
+      "status": "PASS",
+      "detail": "427 pieces of text, the closest is 1.16 times what it needs"
+    },
+    {
+      "group": "geometry",
+      "name": "drawn rods keep their lengths on the page",
+      "status": "PASS",
+      "detail": "105 rods measured, worst 0.0000 mm"
+    },
+    {
+      "group": "page",
+      "name": "still no script errors after all of it",
+      "status": "PASS",
+      "detail": "clean"
+    }
+  ]
+}

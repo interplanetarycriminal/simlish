@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "character_id": "example-lantern-keeper",
+ "version": 1,
+ "approved_references": [
+  {
+   "path": "refs/front.png",
+   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "prompt": null,
+   "seed": null,
+   "model": null,
+   "license_note": "drawn for this example"
+  }
+ ],
+ "mesh_source": {
+  "kind": "hand",
+  "tool": "Blender",
+  "version": "5.2.2",
+  "input_reference": "refs/front.png",
+  "seed": null
+ },
+ "topology": {
+  "source_triangles": null,
+  "delivered_triangles": 11800,
+  "delivered_vertices": null,
+  "uv_sets": 1,
+  "deformation_loops_checked": true
+ },
+ "body_rig": {
+  "skeleton_id": "lantern-keeper-v1",
+  "root": "root",
+  "deform_bones": 34,
+  "control_bones": 0,
+  "max_influences": 4,
+  "rest_pose": "A",
+  "report": "reports/rig.json"
+ },
+ "facial_rig": {
+  "kind": "none",
+  "channels": [],
+  "report": null
+ },
+ "secondary_chains": [
+  {
+   "id": "cloak",
+   "authority": "baked",
+   "bake_range": [
+    0,
+    48
+   ],
+   "rate": {
+    "num": 24,
+    "den": 1
+   }
+  }
+ ],
+ "material_maps": [
+  {
+   "slot": "armor",
+   "file": "armor_basecolor.png",
+   "color_space": "sRGB"
+  },
+  {
+   "slot": "armor",
+   "file": "armor_normal.png",
+   "color_space": "Non-Color"
+  }
+ ],
+ "target": {
+  "engine": "three.js r187",
+  "device": null,
+  "budget": {
+   "triangles": 15000
+  },
+  "measured": {
+   "draw_calls": null,
+   "frame_ms_p95": null,
+   "texture_mb": null
+  }
+ },
+ "rights": {
+  "source_images": "original",
+  "generator_licenses": [],
+  "distribution_scope": "example only"
+ }
+}

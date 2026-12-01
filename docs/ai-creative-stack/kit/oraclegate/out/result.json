@@ -1,0 +1,257 @@
+{
+  "tool": "oraclegate",
+  "pass": true,
+  "checks": {
+    "correct_impl_passes_exit_0": true,
+    "correct_impl_10_of_10": true,
+    "lock_created_next_to_cases": true,
+    "limits_echo_domain_and_unresolved": true,
+    "coverage_note_present": true,
+    "second_run_lock_matches": true,
+    "off_by_one_fails_exit_1": true,
+    "off_by_one_names_failing_ids": true,
+    "mismatch_reports_path_and_values": true,
+    "accepts_invalid_fails": true,
+    "accepts_invalid_names_ids": true,
+    "hang_fails_with_timeout_reason": true,
+    "hang_run_finishes_quickly": true,
+    "unparseable_output_fails": true,
+    "impl_never_sees_expected": true,
+    "srgb_abs_tol_passes": true,
+    "srgb_exact_fails": true,
+    "srgb_per_case_tolerance_passes": true,
+    "wrong_oracle_fails_and_locks": true,
+    "edited_expected_needs_review_exit_2": true,
+    "relock_without_reason_exit_3": true,
+    "relock_with_reason_passes": true,
+    "relock_history_recorded": true,
+    "run_after_relock_matches": true,
+    "malformed_not_json_exit_3": true,
+    "malformed_not_json_writes_no_lock": true,
+    "malformed_missing_expected_exit_3": true,
+    "malformed_missing_expected_writes_no_lock": true,
+    "malformed_duplicate_ids_exit_3": true,
+    "malformed_duplicate_ids_writes_no_lock": true,
+    "malformed_zero_valid_exit_3": true,
+    "malformed_zero_valid_writes_no_lock": true,
+    "malformed_missing_oracle_field_exit_3": true,
+    "malformed_missing_oracle_field_writes_no_lock": true,
+    "malformed_bad_compare_exit_3": true,
+    "malformed_bad_compare_writes_no_lock": true,
+    "missing_program_exit_3": true,
+    "scope_good_synthetic_passes": true,
+    "scope_overlap_fails": true,
+    "scope_missing_sha_needs_review": true,
+    "scope_zero_retry_budget_fails": true,
+    "scope_missing_and_empty_fail": true,
+    "evidence_good_passes": true,
+    "evidence_planted_secret_fails": true,
+    "evidence_all_six_secret_patterns_found": true,
+    "evidence_report_does_not_echo_secrets": true,
+    "planted_secret_fixture_removed": true,
+    "evidence_wrong_target_fails": true,
+    "evidence_unredacted_public_needs_review": true,
+    "evidence_redacted_public_passes": true,
+    "evidence_interpretation_without_limits_needs_review": true,
+    "evidence_duplicate_unknown_type_missing_field_fail": true,
+    "example_run_from_root_passes_with_shipped_lock": true,
+    "example_scope_and_evidence_pass_from_root": true,
+    "runs_under_2_minutes": true
+  },
+  "measured": {
+    "frame_ok": {
+      "exit": 0,
+      "verdict": "PASS",
+      "failed_ids": [],
+      "lock": "created"
+    },
+    "frame_ok_again": {
+      "exit": 0,
+      "verdict": "PASS",
+      "failed_ids": [],
+      "lock": "match"
+    },
+    "frame_off_by_one": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "failed_ids": [
+        "frame30_30fps",
+        "frame1_24fps",
+        "frame30000_ntsc",
+        "frame60_ntsc"
+      ],
+      "lock": "created"
+    },
+    "frame_lax": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "failed_ids": [
+        "negative_frame",
+        "negative_den",
+        "bool_frame",
+        "float_fps"
+      ],
+      "lock": "created"
+    },
+    "hang": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "failed_ids": [
+        "frame0_30fps",
+        "negative_frame"
+      ],
+      "lock": "created",
+      "seconds": 3.6
+    },
+    "garbage": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "failed_ids": [
+        "frame0_30fps",
+        "negative_frame"
+      ],
+      "lock": "created"
+    },
+    "spy": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "failed_ids": [
+        "spy"
+      ],
+      "lock": "created"
+    },
+    "srgb_tol": {
+      "exit": 0,
+      "verdict": "PASS",
+      "failed_ids": [],
+      "lock": "created"
+    },
+    "srgb_exact": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "failed_ids": [
+        "mid_grey",
+        "knee"
+      ],
+      "lock": "created"
+    },
+    "srgb_per_case": {
+      "exit": 0,
+      "verdict": "PASS",
+      "failed_ids": [],
+      "lock": "created"
+    },
+    "relock_1_wrong_oracle": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "failed_ids": [
+        "frame60_ntsc"
+      ],
+      "lock": "created"
+    },
+    "relock_2_edited": {
+      "exit": 2,
+      "verdict": "NEEDS_REVIEW",
+      "failed_ids": [],
+      "lock": "changed"
+    },
+    "relock_3_relocked": {
+      "exit": 0,
+      "verdict": "PASS",
+      "failed_ids": [],
+      "lock": "relocked"
+    },
+    "relock_4_after": {
+      "exit": 0,
+      "verdict": "PASS",
+      "failed_ids": [],
+      "lock": "match"
+    },
+    "malformed_exits": {
+      "not_json": 3,
+      "missing_expected": 3,
+      "duplicate_ids": 3,
+      "zero_valid": 3,
+      "missing_oracle_field": 3,
+      "bad_compare": 3
+    },
+    "scope_good": {
+      "exit": 0,
+      "verdict": "PASS",
+      "fields": []
+    },
+    "scope_overlap": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "fields": [
+        "allowed/disallowed"
+      ]
+    },
+    "scope_no_sha": {
+      "exit": 2,
+      "verdict": "NEEDS_REVIEW",
+      "fields": [
+        "target.sha256"
+      ]
+    },
+    "scope_zero_budget": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "fields": [
+        "retry_budget"
+      ]
+    },
+    "scope_missing": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "fields": [
+        "retention",
+        "question"
+      ]
+    },
+    "evidence_good": {
+      "exit": 0,
+      "verdict": "PASS",
+      "findings": 0
+    },
+    "evidence_secret": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "findings": 6
+    },
+    "secret_patterns_found": [
+      "aws_access_key_id",
+      "credential_assignment",
+      "github_token",
+      "jwt",
+      "private_key_block",
+      "slack_token"
+    ],
+    "evidence_wrong_target": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "findings": 1
+    },
+    "evidence_unredacted_public": {
+      "exit": 2,
+      "verdict": "NEEDS_REVIEW",
+      "findings": 4
+    },
+    "evidence_redacted_public": {
+      "exit": 0,
+      "verdict": "PASS",
+      "findings": 0
+    },
+    "evidence_interpretation_no_limits": {
+      "exit": 2,
+      "verdict": "NEEDS_REVIEW",
+      "findings": 1
+    },
+    "evidence_broken": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "findings": 3
+    },
+    "test_seconds": 30.6
+  }
+}

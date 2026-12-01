@@ -1,0 +1,45 @@
+{
+ "schema_version": "1.0",
+ "shot_id": "S04",
+ "route": "code",
+ "frame_start": 96,
+ "frame_end": 168,
+ "rational_fps": {
+  "num": 24,
+  "den": 1
+ },
+ "width": 1920,
+ "height": 1080,
+ "renderer": {
+  "name": "framecap",
+  "version": "chrome-158",
+  "build": null,
+  "clock": "seek(t)"
+ },
+ "scene_revision": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+ "assets": [],
+ "seed": 1337,
+ "cache_policy": "none",
+ "color_transform": "sRGB to Rec.709 tag",
+ "alpha_mode": "none",
+ "outputs": [
+  {
+   "kind": "video",
+   "path": "renders/S04.mp4",
+   "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+   "frame_count": 72
+  }
+ ],
+ "audio_cue_ids": [
+  "hit-04"
+ ],
+ "tolerance": {
+  "kind": "byte",
+  "scope": "same host",
+  "value": null
+ },
+ "render_evidence": {
+  "same_frame_twice": "PASS",
+  "after_later_frame": "PASS"
+ }
+}

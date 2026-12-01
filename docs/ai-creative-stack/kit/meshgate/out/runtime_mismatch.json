@@ -1,0 +1,102 @@
+{
+  "kind": "runtime",
+  "tool": "meshgate",
+  "tool_version": "1.0.0",
+  "versions": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.17.1",
+    "trimesh": "4.12.2"
+  },
+  "expected_version": "0.0.1",
+  "runtime": {
+    "executable": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+    "version": [
+      5,
+      2,
+      2
+    ],
+    "version_string": "5.2.2 LTS",
+    "version_cycle": "release",
+    "build_hash": "d13f752e3b9c",
+    "build_branch": "blender-v5.2-release",
+    "build_date": "2026-09-15",
+    "build_time": "01:37:04",
+    "build_commit_date": "2026-09-14",
+    "build_platform": "Windows",
+    "build_type": "Release",
+    "python_version": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+    "background": true,
+    "factory_startup": true,
+    "render_engines": [
+      "BLENDER_EEVEE",
+      "BLENDER_WORKBENCH",
+      "CYCLES"
+    ],
+    "render_engine_probe": {
+      "static_enum_items": [
+        "BLENDER_EEVEE"
+      ],
+      "from_rna_error": [
+        "BLENDER_EEVEE",
+        "BLENDER_WORKBENCH",
+        "CYCLES"
+      ]
+    },
+    "default_engine": "BLENDER_EEVEE",
+    "addons_enabled": [
+      {
+        "module": "bl_pkg",
+        "version": "0.0.1"
+      },
+      {
+        "module": "cycles",
+        "version": null
+      },
+      {
+        "module": "io_anim_bvh",
+        "version": "1.0.1"
+      },
+      {
+        "module": "io_curve_svg",
+        "version": null
+      },
+      {
+        "module": "io_mesh_uv_layout",
+        "version": "1.2.0"
+      },
+      {
+        "module": "io_scene_fbx",
+        "version": "5.15.0"
+      },
+      {
+        "module": "io_scene_gltf2",
+        "version": "5.2.40"
+      },
+      {
+        "module": "pose_library",
+        "version": "2.0"
+      }
+    ],
+    "gpu": {
+      "usable": null,
+      "skipped": true
+    }
+  },
+  "seconds": 2.47,
+  "gate": {
+    "status": "FAIL",
+    "method": "bpy.app.version from a background Blender run (--factory-startup --python-exit-code 1)",
+    "threshold": {
+      "expected_version": "0.0.1"
+    },
+    "evidence": {
+      "version": "5.2.2",
+      "executable": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+      "build_hash": "d13f752e3b9c",
+      "exit_code": 0
+    }
+  },
+  "overall_status": "FAIL",
+  "exit_code": 1
+}

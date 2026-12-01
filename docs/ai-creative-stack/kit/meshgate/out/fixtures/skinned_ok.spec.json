@@ -1,0 +1,14 @@
+{
+  "asset_id": "skinned_ok",
+  "profile": "character",
+  "tolerance_abs_m": 1e-05,
+  "bounds_m": [
+    0.02,
+    0.08,
+    0.02
+  ],
+  "expected_components": 1,
+  "character": {
+    "expected_joints": 2
+  }
+}

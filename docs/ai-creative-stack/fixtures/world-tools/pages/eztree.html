@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>EZ-Tree probe</title>
+<style>
+  body { margin: 0; background: #c9d6d4; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }
+</script>
+<script type="module">
+  // ?build=npm loads the published @dgreenheck/ez-tree 1.1.0; ?build=sha loads the registry's pinned commit through esm.sh.
+  import { PINS, boot, cdn, contactSheet, fetchedModules, geometryHash, glbBounds, measureMesh, readGLB, sha256hex } from './shared.js';
+  const build = new URLSearchParams(location.search).get('build') || 'npm';
+  const pin = PINS[`eztree_${build}`];
+  const W = 640, H = 480;
+
+  boot(async () => {
+    const file = await cdn(pin);
+    const THREE = await import('three');
+    const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+    const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js');
+    const EZ = await import(pin.url);
+    const { Tree, TreePreset } = EZ;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.setSize(W, H);
+    renderer.info.autoReset = true;
+    document.body.append(renderer.domElement);
+    const glc = renderer.getContext();
+    const pixels = new Uint8Array(W * H * 4);
+    const read = () => { glc.readPixels(0, 0, W, H, glc.RGBA, glc.UNSIGNED_BYTE, pixels); return pixels; };
+    const BG = 0x9fb4b0;
+    const scene0 = () => {
+      const s = new THREE.Scene();
+      s.background = new THREE.Color(BG);
+      s.add(new THREE.HemisphereLight(0xffffff, 0x6b6350, 1.6));
+      const d = new THREE.DirectionalLight(0xfff2dd, 2.4);
+      d.position.set(60, 90, 50);
+      s.add(d);
+      return s;
+    };
+    const frame = (size, center) => {
+      const c = new THREE.PerspectiveCamera(35, W / H, 0.1, 5000);
+      const r = Math.hypot(...size) / 2;
+      c.position.set(center[0] + r * 1.1, center[1] + r * 0.25, center[2] + r * 3.1);
+      c.lookAt(center[0], center[1], center[2]);
+      return c;
+    };
+    const make = (preset, seed) => {
+      const t = new Tree();
+      if (preset) t.options.copy(structuredClone(TreePreset[preset]));
+      if (seed !== undefined) t.options.seed = seed;
+      t.generate();
+      return t;
+    };
+    const geos = (t) => [t.branchesMesh.geometry, t.leavesMesh.geometry];
+    const hash = (t) => geometryHash(geos(t));
+    const part = (g) => measureMesh(g.attributes.position.array, g.attributes.normal && g.attributes.normal.array, g.index && g.index.array);
+    const bounds = (parts) => {
+      const min = [0, 1, 2].map((k) => Math.min(...parts.map((p) => p.min[k])));
+      const max = [0, 1, 2].map((k) => Math.max(...parts.map((p) => p.max[k])));
+      return { min, max, size: max.map((v, k) => v - min[k]) };
+    };
+    const png = () => renderer.domElement.toDataURL('image/png');
+    const shader = (t) => t.leavesMesh.material.userData.shader;
+    const waitFrames = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    const loadedTextures = async (t) => {
+      const out = [];
+      for (const m of [t.branchesMesh.material, t.leavesMesh.material]) {
+        for (const slot of ['map', 'aoMap', 'normalMap', 'roughnessMap']) {
+          if (!m[slot]) continue;
+          const img = m[slot].image;
+          if (img && img.decode) await img.decode().catch(() => {});
+          out.push({ material: m.name, slot, width: img ? img.naturalWidth || img.width : 0, height: img ? img.naturalHeight || img.height : 0, source: img && img.src ? img.src.slice(0, 22) : null, colorSpace: m[slot].colorSpace });
+        }
+      }
+      return out;
+    };
+
+    window.__ez = {
+      info: () => ({ build, file, three: THREE.REVISION, exports: Object.keys(EZ), presets: Object.keys(TreePreset), modules: fetchedModules() }),
+      options: (preset) => JSON.parse(JSON.stringify(TreePreset[preset])),
+
+      // -- determinism -------------------------------------------------------------------------
+      async hashes(preset, seeds) { const o = []; for (const s of seeds) o.push(await hash(make(preset, s))); return o; },
+      async regenerate(preset, seed) { const t = make(preset, seed), a = await hash(t); t.generate(); return [a, await hash(t)]; },
+      /** Two trees made side by side, so a shared generator state would show up. */
+      async interleaved(preset, seed) { const a = make(preset, seed); make('Oak Large', 99); const b = make(preset, seed); return [await hash(a), await hash(b)]; },
+      /** Does loading preset B after preset A give the same tree as loading B alone? */
+      async presetLeak(a, b) {
+        const t = new Tree(); t.loadPreset(a); t.loadPreset(b);
+        const f = new Tree(); f.loadPreset(b);
+        return [await hash(t), await hash(f)];
+      },
+      /** The smallest possible perturbation: one float moved by one unit in the last place. */
+      async ulpControl(preset, seed) {
+        const t = make(preset, seed), a = await hash(t);
+        const p = t.branchesMesh.geometry.attributes.position.array;
+        const bits = new Int32Array(p.buffer, p.byteOffset, p.length);
+        bits[3 * 100 + 1] += 1;
+        return [a, await hash(t)];
+      },
+
+      // -- geometry ----------------------------------------------------------------------------
+      preset(name) {
+        const t = make(name);
+        const b = part(t.branchesMesh.geometry), l = part(t.leavesMesh.geometry);
+        const o = t.options;
+        return { name, seed: o.seed, branches: b, leaves: l, triangles: b.triangles + l.triangles, vertices: b.vertices + l.vertices, bounds: bounds([b, l]), indexType: t.branchesMesh.geometry.index.array.constructor.name, materials: [t.branchesMesh.material.type, t.leavesMesh.material.type], trunkRadius: o.branch.radius[0], trellis: Boolean(t.trellisMesh) };
+      },
+      /** A legal but dense setting. With 16-bit indices the vertex count can pass 65,535. */
+      dense() {
+        const t = make('Oak Large');
+        t.options.leaves.count = 120;
+        t.options.branch.children[0] = 12;
+        t.options.branch.children[1] = 8;
+        t.generate();
+        const l = t.leavesMesh.geometry, b = t.branchesMesh.geometry;
+        return { leafVertices: l.attributes.position.count, branchVertices: b.attributes.position.count, indexType: l.index.array.constructor.name, leafMaxIndex: part(l).maxIndex, branchMaxIndex: part(b).maxIndex, presetLeafCount: TreePreset['Oak Large'].leaves.count };
+      },
+      lod(name) {
+        if (!Tree.prototype.generateLODs) return null;
+        const t = make(name);
+        const full = t.triangleCount;
+        t.generateLODs();
+        return { full, levels: t.lod.levels.map((v) => ({ distance: v.distance, triangles: v.object.children.reduce((n, m) => n + m.geometry.index.count / 3, 0), height: Math.max(...v.object.children.map((m) => part(m.geometry).max[1])) })) };
+      },
+      async textures(name) { const t = make(name); await waitFrames(300); return { list: await loadedTextures(t), remoteImages: fetchedModules().filter((u) => /\.(jpe?g|png|webp)(\?|$)/i.test(u)) }; },
+      /** Are bark textures shared objects, so that one tree's texture scale changes another tree's? */
+      sharedTexture() {
+        const a = make('Oak Medium');
+        const before = a.branchesMesh.material.map ? a.branchesMesh.material.map.repeat.toArray() : null;
+        const b = new Tree(); b.options.copy(structuredClone(TreePreset['Oak Medium'])); b.options.bark.textureScale = { x: 3, y: 2 }; b.generate();
+        const after = a.branchesMesh.material.map ? a.branchesMesh.material.map.repeat.toArray() : null;
+        return { before, after, sameObject: Boolean(a.branchesMesh.material.map) && a.branchesMesh.material.map === b.branchesMesh.material.map };
+      },
+      async lfsProbe(path) {
+        if (!pin.raw) return null;
+        const r = await fetch(pin.raw + path);
+        const text = (await r.text()).slice(0, 60);
+        return { status: r.status, type: r.headers.get('content-type'), startsWith: text.split('\n')[0] };
+      },
+
+      // -- export ------------------------------------------------------------------------------
+      async exportRoundTrip(name, renderFirst) {
+        const t = make(name);
+        await loadedTextures(t);
+        const raw = bounds([part(t.branchesMesh.geometry), part(t.leavesMesh.geometry)]);
+        const rawTris = part(t.branchesMesh.geometry).triangles + part(t.leavesMesh.geometry).triangles;
+        if (renderFirst) { const s = scene0(); s.add(t); renderer.render(s, frame(raw.size, [0, raw.size[1] / 2, 0])); s.remove(t); }
+        const warnings = [];
+        const w = console.warn, e = console.error;
+        console.warn = (...a) => warnings.push(a.map(String).join(' ').slice(0, 160));
+        console.error = (...a) => warnings.push('error: ' + a.map(String).join(' ').slice(0, 160));
+        let glb;
+        try { glb = await new GLTFExporter().parseAsync(t, { binary: true }); } catch (err) { return { error: String(err).slice(0, 300), warnings }; } finally { console.warn = w; console.error = e; }
+        const parsed = readGLB(glb);
+        const own = glbBounds(parsed);
+        const json = parsed.json;
+        const gltf = await new GLTFLoader().parseAsync(glb.slice(0), '');
+        const meshes = [];
+        gltf.scene.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(gltf.scene, true);
+        let tris = 0, uv = 0, normalsOk = 0;
+        gltf.scene.traverse((m) => {
+          if (!m.isMesh) return;
+          tris += m.geometry.index.count / 3;
+          if (m.geometry.attributes.uv) uv++;
+          if (m.geometry.attributes.normal) normalsOk++;
+          meshes.push({ name: m.name, material: m.material.type, map: Boolean(m.material.map), alphaTest: m.material.alphaTest, doubleSided: m.material.side === THREE.DoubleSide, roughness: m.material.roughness, metalness: m.material.metalness });
+        });
+        const before = geos(t), loaded = [];
+        gltf.scene.traverse((m) => { if (m.isMesh) loaded.push(m.geometry); });
+        let maxPosDiff = 0;
+        before.forEach((g, i) => { const a = g.attributes.position.array, b = loaded[i].attributes.position.array; for (let k = 0; k < a.length; k++) maxPosDiff = Math.max(maxPosDiff, Math.abs(a[k] - b[k])); });
+        const extras = JSON.stringify([json.materials, json.meshes, json.nodes].map((l) => (l || []).map((x) => x.extras || null))).length;
+        return {
+          bytes: glb.byteLength, rawTris, ownTris: own.triangles, loaderTris: tris, raw: raw.size, own: own.size, loader: box.getSize(new THREE.Vector3()).toArray(), maxPosDiff, meshes, uv, normalsOk,
+          images: (json.images || []).map((i) => i.mimeType), extrasBytes: extras, shaderInExtras: /gl_Position|uWindStrength/.test(JSON.stringify(json)), animations: (json.animations || []).length, extensionsUsed: json.extensionsUsed || [], warnings, geometryIdentical: maxPosDiff === 0,
+        };
+      },
+
+      // -- wind --------------------------------------------------------------------------------
+      /** Wind uniforms as the library sets them, and whether anything moves them on its own. */
+      async windIdle(name) {
+        const t = make(name), s = scene0(), b = bounds(geos(t).map(part));
+        s.add(t);
+        const cam = frame(b.size, [0, b.size[1] / 2, 0]);
+        const first = shader(t) === undefined;
+        renderer.render(s, cam);
+        const u = shader(t).uniforms;
+        const t0 = u.uTime.value;
+        let n = 0;
+        const until = performance.now() + 500;
+        while (performance.now() < until) { renderer.render(s, cam); n++; await new Promise((ok) => requestAnimationFrame(ok)); }
+        return { shaderMissingBeforeFirstRender: first, uTimeAtStart: t0, uTimeAfterIdle: shader(t).uniforms.uTime.value, framesRendered: n, strength: u.uWindStrength.value.toArray(), frequency: u.uWindFrequency.value, scale: u.uWindScale.value };
+      },
+      /** update(t) before the first render: is the first frame really at t? */
+      async windFirstFrame(name) {
+        const t = make(name), s = scene0(), b = bounds(geos(t).map(part));
+        s.add(t);
+        const cam = frame(b.size, [0, b.size[1] / 2, 0]);
+        t.update(5);
+        renderer.render(s, cam);
+        const firstUniform = shader(t).uniforms.uTime.value, first = await sha256hex(read());
+        t.update(5);
+        renderer.render(s, cam);
+        const second = await sha256hex(read());
+        // After generate() the leaf material is new, so the uniform starts again.
+        t.generate();
+        t.update(5);
+        renderer.render(s, cam);
+        return { firstUniform, firstFrameIsAtT: first === second, uTimeAfterRegenerate: shader(t).uniforms.uTime.value };
+      },
+      /** Pixel hashes at each time. mode 'seek' uses update(t); mode 'wallclock' is the planted control. */
+      async wind(name, times, mode) {
+        const t = make(name), s = scene0(), b = bounds(geos(t).map(part));
+        s.add(t);
+        await loadedTextures(t);
+        const cam = frame(b.size, [0, b.size[1] / 2, 0]);
+        renderer.render(s, cam);
+        const out = [];
+        for (const v of times) {
+          if (mode === 'wallclock') { await waitFrames(37); t.update(performance.now() / 1000); } else t.update(v);
+          renderer.render(s, cam);
+          out.push({ t: v, uTime: shader(t).uniforms.uTime.value, hash: await sha256hex(read()) });
+        }
+        return out;
+      },
+      /** Move the tree, not the camera: do two trees at different places sway in step? Reads leaf pixels per tree. */
+      async windPhase(name) {
+        const s = scene0(), a = make(name), b = make(name), bb = bounds(geos(a).map(part)), gap = bb.size[0] * 1.5;
+        for (const t of [a, b]) { t.branchesMesh.visible = false; s.add(t); t.leavesMesh.material.dispose(); t.leavesMesh.material.map = null; t.leavesMesh.material.needsUpdate = true; }
+        a.position.x = -gap / 2; b.position.x = gap / 2;
+        const cam = new THREE.OrthographicCamera(-gap, gap, (gap * H) / W, (-gap * H) / W, 0.1, 2000);
+        cam.position.set(0, bb.size[1] / 2, 500); cam.lookAt(0, bb.size[1] / 2, 0);
+        renderer.render(s, cam);
+        const half = () => { read(); const L = new Uint8Array((W / 2) * H), R = new Uint8Array((W / 2) * H); for (let y = 0; y < H; y++) for (let x = 0; x < W / 2; x++) { const bg = (i) => Math.abs(pixels[i] - pixels[0]) + Math.abs(pixels[i + 1] - pixels[1]) + Math.abs(pixels[i + 2] - pixels[2]) < 12; L[y * (W / 2) + x] = bg((y * W + x) * 4) ? 0 : 1; R[y * (W / 2) + x] = bg((y * W + x + W / 2) * 4) ? 0 : 1; } return [L, R]; };
+        const out = [];
+        for (const v of [0, 2.5, 5]) { a.update(v); b.update(v); renderer.render(s, cam); const [L, R] = half(); let diff = 0, cover = 0; for (let i = 0; i < L.length; i++) { diff += L[i] !== R[i]; cover += L[i]; } out.push({ t: v, cover, silhouetteDiff: diff, hash: await sha256hex(L) }); }
+        return out;
+      },
+
+      // -- instancing --------------------------------------------------------------------------
+      cloneReport(name) {
+        const t = make(name), c = t.clone();
+        return { originalChildren: t.children.length, cloneChildren: c.children.length, emptyMeshesInClone: c.children.filter((m) => m.isMesh && !m.geometry.attributes.position).length, cloneLeavesMeshIsEmpty: !c.leavesMesh.geometry.attributes.position, cloneLeavesMeshIsChildWithGeometry: c.children.some((m) => m === c.leavesMesh && m.geometry.attributes.position) };
+      },
+      /** How far the drawn leaves reach when leaves are an InstancedMesh, against the same trees as clones. */
+      async instancedLeaves(name, patched) {
+        const t = make(name), b = bounds(geos(t).map(part)), gap = b.size[0] * 1.4;
+        const xs = [-1, 0, 1].map((k) => k * gap);
+        const cam = new THREE.OrthographicCamera(-gap * 2, gap * 2, (gap * 2 * H) / W, (-gap * 2 * H) / W, 0.1, 3000);
+        cam.position.set(0, b.size[1] / 2, 800); cam.lookAt(0, b.size[1] / 2, 0);
+        const leaf = t.leavesMesh.material;
+        leaf.map = null; leaf.alphaTest = 0;
+        const columns = () => { read(); const c = [0, 0, 0]; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; if (Math.abs(pixels[i] - pixels[0]) + Math.abs(pixels[i + 1] - pixels[1]) + Math.abs(pixels[i + 2] - pixels[2]) < 12) continue; const wx = ((x + 0.5) / W) * 4 * gap - 2 * gap; const k = Math.round(wx / gap) + 1; if (k >= 0 && k < 3) c[k]++; } return c; };
+        // Clones share the geometry and the leaf material; each is an ordinary mesh.
+        const s1 = scene0();
+        for (const x of xs) { const m = new THREE.Mesh(t.leavesMesh.geometry, leaf); m.position.x = x; s1.add(m); }
+        renderer.render(s1, cam);
+        const clones = columns(), cloneCopy = pixels.slice();
+        const inst = leaf.clone();
+        inst.onBeforeCompile = (sh, r) => {
+          leaf.onBeforeCompile(sh, r);
+          if (patched) sh.vertexShader = sh.vertexShader.replace('mvPosition = modelViewMatrix * mvPosition;', '#ifdef USE_INSTANCING\n mvPosition = instanceMatrix * mvPosition;\n#endif\n mvPosition = modelViewMatrix * mvPosition;');
+        };
+        inst.customProgramCacheKey = () => `inst-${patched}`;
+        const im = new THREE.InstancedMesh(t.leavesMesh.geometry, inst, 3);
+        xs.forEach((x, i) => im.setMatrixAt(i, new THREE.Matrix4().makeTranslation(x, 0, 0)));
+        const s2 = scene0(); s2.add(im);
+        renderer.render(s2, cam);
+        const instanced = columns();
+        let pixelDiff = 0;
+        for (let i = 0; i < pixels.length; i += 4) if (Math.abs(pixels[i] - cloneCopy[i]) + Math.abs(pixels[i + 1] - cloneCopy[i + 1]) + Math.abs(pixels[i + 2] - cloneCopy[i + 2]) > 12) pixelDiff++;
+        return { clones, instanced, pixelDiff, png: png() };
+      },
+      /** 200 trees three ways. renderer.info is per frame. */
+      forest(name, count, mode) {
+        const t = make(name), s = scene0(), b = bounds(geos(t).map(part));
+        const side = Math.ceil(Math.sqrt(count)), step = b.size[0] * 0.8, m4 = [];
+        for (let i = 0; i < count; i++) m4.push(new THREE.Matrix4().makeTranslation(((i % side) - side / 2) * step, 0, -Math.floor(i / side) * step));
+        if (mode === 'instances') {
+          for (const m of [t.branchesMesh, t.leavesMesh]) { const im = new THREE.InstancedMesh(m.geometry, m.material, count); m4.forEach((x, i) => im.setMatrixAt(i, x)); im.frustumCulled = false; s.add(im); }
+        } else if (mode === 'clones') {
+          for (const x of m4) { const c = t.clone(); c.position.setFromMatrixPosition(x); c.traverse((o) => { o.frustumCulled = false; }); s.add(c); }
+        } else {
+          for (const [i, x] of m4.entries()) { const c = make(name, 1000 + i); c.position.setFromMatrixPosition(x); c.traverse((o) => { o.frustumCulled = false; }); s.add(c); }
+        }
+        const cam = new THREE.PerspectiveCamera(40, W / H, 1, 20000);
+        cam.position.set(0, b.size[1] * 3, side * step * 0.6); cam.lookAt(0, 0, -side * step * 0.5);
+        const before = { ...renderer.info.memory };
+        renderer.render(s, cam);
+        const t0 = performance.now();
+        renderer.render(s, cam); read();
+        const ms = performance.now() - t0;
+        const i = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometriesAdded: renderer.info.memory.geometries - before.geometries, texturesAdded: renderer.info.memory.textures - before.textures, softwareFrameMs: Math.round(ms) };
+        s.traverse((o) => { if (o.isInstancedMesh) o.dispose(); });
+        return i;
+      },
+
+      // -- a look --------------------------------------------------------------------------------
+      async portrait(name, time) {
+        const t = make(name), s = scene0(), b = bounds(geos(t).map(part));
+        s.add(t); await loadedTextures(t);
+        const cam = frame(b.size, [(b.min[0] + b.max[0]) / 2, b.size[1] * 0.47, (b.min[2] + b.max[2]) / 2]);
+        const cx = (b.min[0] + b.max[0]) / 2, cz = (b.min[2] + b.max[2]) / 2, r = Math.max(b.size[1] * 0.54, (b.size[0] * 0.56 * H) / W);
+        cam.fov = 24; cam.updateProjectionMatrix();
+        const dist = (r + b.size[2] * 0.2) / Math.tan((12 * Math.PI) / 180);
+        cam.position.set(cx + dist * 0.28, b.size[1] * 0.55, cz + dist * 0.96);
+        cam.lookAt(cx, b.size[1] * 0.49, cz);
+        const ground = new THREE.Mesh(new THREE.CircleGeometry(b.size[1] * 4, 64), new THREE.MeshStandardMaterial({ color: 0x8fa58a, roughness: 1 }));
+        ground.rotation.x = -Math.PI / 2; s.add(ground);
+        s.fog = new THREE.Fog(BG, dist * 1.1, dist * 2.6);
+        renderer.render(s, cam);
+        t.update(time || 0);
+        renderer.render(s, cam);
+        return png();
+      },
+      sheet: (urls, opts) => contactSheet(urls, opts),
+    };
+  });
+</script>

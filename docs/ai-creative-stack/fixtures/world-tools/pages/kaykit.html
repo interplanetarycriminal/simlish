@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>KayKit probe</title>
+<style>
+  body { margin: 0; background: #e9dfcf; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }
+</script>
+<script type="module">
+  import { PINS, CdnError, boot, cdn, fetchedModules, glbBounds, measureMesh, packUrl } from './shared.js';
+  import { boundsOf, meshTriangles, profileAlong, upFacing, vertexTouch } from './solid.js';
+  const W = innerWidth, H = innerHeight;
+
+  boot(async () => {
+    await cdn(PINS.three);
+    const THREE = await import('three');
+    const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+    const loader = new GLTFLoader();
+    const packs = { city: PINS.kaykit_city, furniture: PINS.kaykit_furniture };
+    const cache = new Map();
+    const getJson = async (url) => { let r; try { r = await fetch(url); } catch (e) { throw new CdnError(url, e.message); } if (!r.ok) throw new CdnError(url, `HTTP ${r.status}`); return r; };
+
+    /** One model, read twice: by our own glTF reader and by three's GLTFLoader. */
+    async function load(pack, name) {
+      const id = `${pack}/${name}`;
+      if (cache.has(id)) return cache.get(id);
+      const base = `${packUrl(packs[pack])}gltf/`;
+      const json = await (await getJson(`${base}${name}.gltf`)).json();
+      const bin = new Uint8Array(await (await getJson(base + json.buffers[0].uri)).arrayBuffer());
+      const raw = { json, bin };
+      const gltf = await loader.parseAsync(JSON.stringify(json), base);
+      gltf.scene.updateMatrixWorld(true);
+      const entry = { pack, name, raw, gltf, tris: meshTriangles(raw) };
+      cache.set(id, entry);
+      return entry;
+    }
+    // One texture and one material per pack, shared by everything we build.
+    const atlas = {};
+    async function atlasFor(pack) {
+      if (atlas[pack]) return atlas[pack];
+      const p = packs[pack], url = `${packUrl(p)}gltf/${p.texture}`;
+      const blob = await (await getJson(url)).blob();
+      const bmp = await createImageBitmap(blob);
+      const c = new OffscreenCanvas(bmp.width, bmp.height), g = c.getContext('2d');
+      g.drawImage(bmp, 0, 0);
+      const data = g.getImageData(0, 0, bmp.width, bmp.height).data;
+      const tex = new THREE.Texture(await createImageBitmap(blob, { imageOrientation: 'none' }));
+      tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace; tex.needsUpdate = true;
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 4;
+      const colors = new Set();
+      for (let i = 0; i < data.length; i += 4) colors.add((data[i] << 16) | (data[i + 1] << 8) | data[i + 2]);
+      const material = new THREE.MeshStandardMaterial({ map: tex, metalness: 0, roughness: 0.6 });
+      atlas[pack] = { w: bmp.width, h: bmp.height, data, tex, material, distinctColors: colors.size, bytes: blob.size };
+      return atlas[pack];
+    }
+    const sample = (a, u, v) => { const x = Math.min(a.w - 1, Math.floor((((u % 1) + 1) % 1) * a.w)), y = Math.min(a.h - 1, Math.floor((((v % 1) + 1) % 1) * a.h)), i = (y * a.w + x) * 4; return [a.data[i], a.data[i + 1], a.data[i + 2]]; };
+
+    window.__kk = {
+      modules: fetchedModules,
+      async survey(pack, names) {
+        const out = [];
+        // Eight at a time: a CDN is happy with that and a full pack is 120 requests.
+        for (let i = 0; i < names.length; i += 8) await Promise.all(names.slice(i, i + 8).map((n) => load(pack, n)));
+        for (const n of names) {
+          const e = await load(pack, n), own = glbBounds(e.raw), box = new THREE.Box3().setFromObject(e.gltf.scene, true);
+          let tris = 0, meshes = 0;
+          const mats = new Set(), maps = new Set();
+          e.gltf.scene.traverse((o) => { if (o.isMesh) { meshes++; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; mats.add(o.material); if (o.material.map) maps.add(o.material.map); } });
+          const j = e.raw.json;
+          const parts = j.meshes.flatMap((m) => m.primitives);
+          let bad = 0, degenerate = 0, against = 0, open = 0;
+          e.gltf.scene.traverse((o) => { if (o.isMesh) { const m = measureMesh(o.geometry.attributes.position.array, o.geometry.attributes.normal.array, o.geometry.index && o.geometry.index.array); bad += m.badNormals; degenerate += m.degenerateTriangles; against += m.normalsAgainstWinding; open += m.boundaryEdges; } });
+          out.push({
+            name: n, meshes, triangles: own.triangles, loaderTriangles: tris, min: own.min, max: own.max, size: own.size,
+            loaderSize: box.getSize(new THREE.Vector3()).toArray(), primitives: parts.length, materials: j.materials.map((m) => m.name), images: (j.images || []).map((i) => i.uri),
+            loaderTextures: maps.size, textureUuids: [...maps].map((m) => m.uuid), attributes: [...new Set(parts.flatMap((p) => Object.keys(p.attributes)))],
+            rootTransforms: j.scenes[0].nodes.map((i) => j.nodes[i]).some((x) => x.translation || x.rotation || x.scale || x.matrix), scaledNodes: j.nodes.some((x) => x.scale || x.matrix),
+            nodes: j.nodes.map((x) => x.name), badNormals: bad, degenerate, normalsAgainstWinding: against, openEdges: open, generator: j.asset.generator, uv0Range: null,
+            emptyNames: j.nodes.some((x) => !x.name), negativeDeterminant: j.nodes.some((x) => x.scale && x.scale[0] * x.scale[1] * x.scale[2] < 0),
+          });
+        }
+        return out;
+      },
+      async atlas(pack) { const a = await atlasFor(pack); return { w: a.w, h: a.h, distinctColors: a.distinctColors, bytes: a.bytes }; },
+      /** How much atlas texel range the sample really touches, and whether a 128 px downsample keeps its colors. */
+      async downsample(pack, names, to) {
+        const a = await atlasFor(pack);
+        const c = new OffscreenCanvas(to, to), g = c.getContext('2d');
+        g.imageSmoothingQuality = 'high';
+        const src = new OffscreenCanvas(a.w, a.h); src.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(a.data), a.w, a.h), 0, 0);
+        g.drawImage(src, 0, 0, to, to);
+        const small = { w: to, h: to, data: g.getImageData(0, 0, to, to).data };
+        let max = 0, sum = 0, n = 0;
+        for (const name of names) { const e = await load(pack, name); for (const t of e.tris) { const u = (t.uv[0] + t.uv[2] + t.uv[4]) / 3, v = (t.uv[1] + t.uv[3] + t.uv[5]) / 3, p = sample(a, u, v), q = sample(small, u, v); const d = Math.max(...p.map((x, k) => Math.abs(x - q[k]))); if (d > max) max = d; sum += d; n++; } }
+        return { to, triangles: n, meanChannelError: sum / n, maxChannelError: max };
+      },
+      /** Upward-facing flat area by height: seats, table tops and mattresses show up as the biggest shelf. */
+      async levels(pack, name, opts) { const e = await load(pack, name); return { name, ...boundsOf(e.tris), levels: upFacing(e.tris, opts || {}) }; },
+      /** A vertical ray through (x, z): the first surface a sitter would meet. */
+      async ray(pack, name, x, z) { const e = await load(pack, name); const hit = profileAlong(e.tris, [[x, z]])[0]; return hit && hit.y; },
+      /** Mesh islands (by welded position) with their boxes and atlas color: how doors are found. */
+      async islands(pack, name) {
+        const e = await load(pack, name), a = await atlasFor(pack);
+        const key = (p) => p.map((v) => Math.round(v * 1e4)).join(',');
+        const parent = new Map(), find = (k) => { while (parent.get(k) !== k) { parent.set(k, parent.get(parent.get(k))); k = parent.get(k); } return k; };
+        for (const t of e.tris) { const ks = t.p.map(key); for (const k of ks) if (!parent.has(k)) parent.set(k, k); for (let i = 1; i < 3; i++) parent.set(find(ks[i]), find(ks[0])); }
+        const groups = new Map();
+        for (const t of e.tris) { const r = find(key(t.p[0])); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(t); }
+        return [...groups.values()].map((ts) => { const b = boundsOf(ts); const colors = new Map(); for (const t of ts) { const c = sample(a, (t.uv[0] + t.uv[2] + t.uv[4]) / 3, (t.uv[1] + t.uv[3] + t.uv[5]) / 3).join(','); colors.set(c, (colors.get(c) || 0) + t.area); } return { tris: ts.length, min: b.min.map((v) => +v.toFixed(4)), size: b.size.map((v) => +v.toFixed(4)), color: [...colors].sort((x, y) => y[1] - x[1])[0][0] }; }).sort((x, y) => y.tris - x.tris);
+      },
+      /** The surface just inside one side of a tile: height and atlas color at evenly spaced points. */
+      async edges(name, { half = 1, inset = 0.002, n = 401, dx = 0, dz = 0, dy = 0 } = {}) {
+        const e = await load('city', name), a = await atlasFor('city');
+        const line = { E: (s) => [half - inset, s], W: (s) => [-half + inset, s], S: (s) => [s, half - inset], N: (s) => [s, -half + inset] };
+        const out = {};
+        for (const [side, f] of Object.entries(line)) {
+          const pts = [];
+          for (let i = 0; i < n; i++) { const s = -half + inset * 2 + ((2 * half - inset * 4) * i) / (n - 1); pts.push(f(s)); }
+          const hits = profileAlong(e.tris, pts.map(([x, z]) => [x - dx, z - dz]));
+          out[side] = { y: hits.map((h) => (h ? h.y + dy : null)), color: hits.map((h) => (h ? sample(a, h.uv[0], h.uv[1]).join(',') : null)) };
+        }
+        return { name, sides: out, touch: vertexTouch(e.tris.map((t) => ({ p: t.p.map((p) => [p[0] + dx, p[1] + dy, p[2] + dz]) })), half), bounds: boundsOf(e.tris) };
+      },
+
+      /** Build the block. plan = {tiles:[{n,x,z,r}], props:[{n,x,y,z,r,s}]}; module = grid size in units. */
+      async city(plan, { mode = 'instanced', shadows = true, onlyTiles = false, clear = null, shift = null, sort = true } = {}) {
+        const renderer = this.renderer || (this.renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }));
+        renderer.setPixelRatio(1); renderer.setSize(W, H);
+        if (!renderer.domElement.isConnected) document.body.append(renderer.domElement);
+        renderer.toneMapping = clear ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+        renderer.sortObjects = sort;
+        renderer.shadowMap.enabled = shadows; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        const a = await atlasFor('city');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(clear || 0xf0e2cb);
+        if (!clear) {
+          scene.fog = new THREE.Fog(0xf0e2cb, 30, 80);
+          // Our own plinth and table, so the block reads as a diorama. Not part of any measurement.
+          const ext = Math.max(...plan.tiles.map((t) => Math.max(Math.abs(t.x), Math.abs(t.z)))) + 1;
+          const plinth = new THREE.Mesh(new THREE.BoxGeometry(ext * 2 + 0.5, 0.5, ext * 2 + 0.5), new THREE.MeshStandardMaterial({ color: 0x8c5a3c, roughness: 0.75 }));
+          plinth.position.y = -0.255; plinth.castShadow = plinth.receiveShadow = true; scene.add(plinth);
+          const table = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshStandardMaterial({ color: 0xe9d8ba, roughness: 1 }));
+          table.rotation.x = -Math.PI / 2; table.position.y = -0.505; table.receiveShadow = true; scene.add(table);
+        }
+        scene.add(new THREE.HemisphereLight(0xe6f0ff, 0xb09878, 1.15));
+        const sun = new THREE.DirectionalLight(0xffe2b8, 3.1);
+        sun.position.set(11, 15, 7); sun.castShadow = shadows; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
+        Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 50 });
+        scene.add(sun);
+        const items = onlyTiles ? plan.tiles : [...plan.tiles, ...plan.props];
+        const groups = new Map();
+        for (const it of items) { if (!groups.has(it.n)) groups.set(it.n, []); groups.get(it.n).push(it); }
+        const matrix = (it, i, all) => {
+          const m = new THREE.Matrix4().compose(new THREE.Vector3(it.x, it.y || 0, it.z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ((it.r || 0) * Math.PI) / 180), new THREE.Vector3(1, 1, 1).multiplyScalar(it.s || 1));
+          if (shift && all === plan.tiles && i === shift.index) m.premultiply(new THREE.Matrix4().makeTranslation(shift.dx || 0, shift.dy || 0, shift.dz || 0));
+          return m;
+        };
+        let objects = 0;
+        for (const [n, list] of groups) {
+          const e = await load('city', n), meshes = [];
+          e.gltf.scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
+          for (const mesh of meshes) {
+            const ms = list.map((it) => { const inTiles = plan.tiles.indexOf(it); return matrix(it, inTiles, inTiles >= 0 ? plan.tiles : plan.props).multiply(mesh.matrixWorld); });
+            if (mode === 'instanced') {
+              const im = new THREE.InstancedMesh(mesh.geometry, a.material, ms.length);
+              ms.forEach((m, i) => im.setMatrixAt(i, m));
+              im.castShadow = im.receiveShadow = shadows; im.computeBoundingSphere(); scene.add(im); objects++;
+            } else {
+              for (const m of ms) { const c = new THREE.Mesh(mesh.geometry, mode === 'asLoaded' ? mesh.material : a.material); c.applyMatrix4(m); c.castShadow = c.receiveShadow = shadows; scene.add(c); objects++; }
+            }
+          }
+        }
+        this.scene = scene; this.plan = plan; this.matrix = matrix;
+        return { objects, placements: items.length, models: groups.size };
+      },
+      async warm() { const list = []; this.scene.traverse((o) => { if (o.isMesh && o.material.map && o.material.map.image && o.material.map.image.decode) list.push(o.material.map.image.decode().catch(() => {})); }); await Promise.all(list); },
+      shot(view) {
+        let cam;
+        if (view.ortho) { const h = view.ortho, w = (h * W) / H; cam = new THREE.OrthographicCamera(-w, w, h, -h, 0.1, 200); } else cam = new THREE.PerspectiveCamera(view.fov || 30, W / H, 0.1, 200);
+        if (view.up) cam.up.set(...view.up);
+        cam.position.set(...view.from); cam.lookAt(...view.at); cam.updateMatrixWorld(true);
+        this.cam = cam;
+        this.renderer.render(this.scene, cam);
+        const i = this.renderer.info;
+        return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures };
+      },
+      pixels(key) { const gl = this.renderer.getContext(), px = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px); (this.kept ||= {})[key] = px; let ink = 0; for (let i = 0; i < px.length; i += 4) if (Math.abs(px[i] - px[0]) + Math.abs(px[i + 1] - px[1]) + Math.abs(px[i + 2] - px[2]) > 24) ink++; return { ink }; },
+      compare(a, b) { const p = this.kept[a], q = this.kept[b]; let n = 0, m = 0; for (let i = 0; i < p.length; i += 4) { const d = Math.max(Math.abs(p[i] - q[i]), Math.abs(p[i + 1] - q[i + 1]), Math.abs(p[i + 2] - q[i + 2])); if (d > 2) n++; if (d > m) m = d; } return { differingPixels: n, maxDelta: m, total: p.length / 4 }; },
+      png() { return this.renderer.domElement.toDataURL('image/png'); },
+      /** Magenta pixels inside the projected block: the background showing through a seam. */
+      leaks(half, y) {
+        const gl = this.renderer.getContext(), px = new Uint8Array(W * H * 4);
+        gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        const quad = [[-half, -half], [half, -half], [half, half], [-half, half]].map(([x, z]) => { const v = new THREE.Vector3(x, y, z).project(this.cam); return [((v.x + 1) / 2) * W, ((v.y + 1) / 2) * H]; });
+        const sign = quad.reduce((s, p, i) => { const q = quad[(i + 1) % 4]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) > 0 ? 1 : -1;
+        let inside = 0, leak = 0;
+        for (let yy = 0; yy < H; yy++) for (let x = 0; x < W; x++) {
+          if (!quad.every((p, i) => { const q = quad[(i + 1) % 4]; return sign * ((q[0] - p[0]) * (yy + 0.5 - p[1]) - (q[1] - p[1]) * (x + 0.5 - p[0])) > 0; })) continue;
+          inside++;
+          const i = (yy * W + x) * 4;
+          // Magenta cannot come from the atlas: red and blue high together, green low.
+          if (px[i] > 120 && px[i + 2] > 120 && px[i + 1] < 70 && Math.abs(px[i] - px[i + 2]) < 60) leak++;
+        }
+        return { inside, leak };
+      },
+      /** World-space seam check from the instance matrices and the tile geometry, not from pixels. */
+      async seams(module, { n = 81, inset = 0.002 } = {}) {
+        const tiles = this.plan.tiles, half = module / 2, at = new Map(tiles.map((t, i) => [`${Math.round(t.x / module)},${Math.round(t.z / module)}`, i]));
+        const world = [];
+        for (const [i, t] of tiles.entries()) {
+          const e = await load('city', t.n), m = this.matrix(t, i, tiles), v = new THREE.Vector3(), ground = e.tris.filter((tri) => Math.max(...tri.p.map((p) => p[1])) < 0.1001);
+          world.push(ground.map((tri) => ({ p: tri.p.map((p) => { v.set(...p).applyMatrix4(m); return [v.x, v.y, v.z]; }), uv: tri.uv })));
+        }
+        const a = await atlasFor('city');
+        let pairs = 0, maxGap = 0, maxStep = 0, colorMismatch = 0, samples = 0;
+        const worst = [];
+        for (const [i, t] of tiles.entries()) {
+          const gx = Math.round(t.x / module), gz = Math.round(t.z / module);
+          for (const [dx, dz] of [[1, 0], [0, 1]]) {
+            const j = at.get(`${gx + dx},${gz + dz}`);
+            if (j === undefined) continue;
+            pairs++;
+            const A = boundsOf(world[i]), B = boundsOf(world[j]);
+            const k = dx ? 0 : 2, gap = B.min[k] - A.max[k];
+            if (Math.abs(gap) > Math.abs(maxGap)) maxGap = gap;
+            const line = (dx ? t.x : t.z) + half, c = dx ? t.z : t.x, pa = [], pb = [];
+            for (let s = 0; s < n; s++) { const o = c - half + 2 * inset + ((module - 4 * inset) * s) / (n - 1); pa.push(dx ? [line - inset, o] : [o, line - inset]); pb.push(dx ? [line + inset, o] : [o, line + inset]); }
+            const ha = profileAlong(world[i], pa), hb = profileAlong(world[j], pb);
+            let step = 0, col = 0;
+            for (let s = 0; s < n; s++) { samples++; if (!ha[s] || !hb[s]) { step = Infinity; continue; } step = Math.max(step, Math.abs(ha[s].y - hb[s].y)); const ca = sample(a, ...ha[s].uv), cb = sample(a, ...hb[s].uv); if (Math.max(...ca.map((x, q) => Math.abs(x - cb[q]))) > 24) col++; }
+            colorMismatch += col;
+            if (step > maxStep) maxStep = step;
+            if (step > 1e-4 || col || Math.abs(gap) > 1e-5) worst.push({ a: t.n, ra: t.r || 0, b: tiles[j].n, rb: tiles[j].r || 0, at: [t.x, t.z], dir: dx ? 'E' : 'S', gap, step: Number.isFinite(step) ? step : null, colorMismatch: col });
+          }
+        }
+        return { pairs, samples, maxGap, maxStep: Number.isFinite(maxStep) ? maxStep : null, colorMismatch, worst: worst.slice(0, 12), worstCount: worst.length };
+      },
+      /** Everything in a row, on a 1 m reference grid, for looking at. */
+      async sheet(pack, names, { cols = 8, gap = 0.5, human = null, scale = 1 } = {}) {
+        const renderer = this.renderer || (this.renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }));
+        renderer.setPixelRatio(1); renderer.setSize(W, H);
+        if (!renderer.domElement.isConnected) document.body.append(renderer.domElement);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true;
+        const a = await atlasFor(pack), scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xf0e2cb);
+        scene.add(new THREE.HemisphereLight(0xe6f0ff, 0xb09878, 1.3));
+        const sun = new THREE.DirectionalLight(0xffe2b8, 2.8); sun.position.set(6, 9, 8); scene.add(sun);
+        let x = 0, z = 0, row = 0, i = 0, width = 0;
+        for (const n of names) {
+          const e = await load(pack, n), b = boundsOf(e.tris);
+          const g = new THREE.Group();
+          e.gltf.scene.traverse((o) => { if (o.isMesh) { const m = new THREE.Mesh(o.geometry, a.material); m.applyMatrix4(o.matrixWorld); g.add(m); } });
+          g.scale.setScalar(scale);
+          g.position.set(x - b.min[0] * scale, 0, z); scene.add(g);
+          x += b.size[0] * scale + gap; width = Math.max(width, x); row = Math.max(row, b.size[2] * scale);
+          if (++i % cols === 0) { x = 0; z += row + gap; row = 0; }
+        }
+        if (human) { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, human - 0.44, 8, 20), new THREE.MeshStandardMaterial({ color: 0xc8553d, roughness: 0.7 })); m.position.set(width + 0.1, human / 2, 0); scene.add(m); width += 0.6; }
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(width * 3, width * 3), new THREE.MeshStandardMaterial({ color: 0xe2d1b5, roughness: 1 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.002; scene.add(floor);
+        const grid = new THREE.GridHelper(Math.ceil(width * 2), Math.ceil(width * 2), 0x9a8766, 0xc9b48f); grid.position.set(width / 2, 0.001, 0); scene.add(grid);
+        this.scene = scene;
+        return { width };
+      },
+    };
+  });
+</script>

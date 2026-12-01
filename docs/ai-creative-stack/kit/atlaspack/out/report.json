@@ -1,0 +1,405 @@
+{
+ "tool": "atlaspack verify",
+ "version": "1.0.0",
+ "before": "lamplighter.glb",
+ "after": "refused.glb",
+ "checks": [
+  {
+   "check": "triangles_kept",
+   "verdict": "PASS",
+   "measured": {
+    "before": 7588,
+    "after": 7588,
+    "unmatched": 0
+   },
+   "target": 0,
+   "note": "matched by node and local positions, not by the packer's records"
+  },
+  {
+   "check": "triangles_unambiguous",
+   "verdict": "PASS",
+   "measured": 0,
+   "target": 379,
+   "note": "coincident triangles cannot be paired and are not sampled"
+  },
+  {
+   "check": "alpha_groups",
+   "verdict": "PASS",
+   "measured": {},
+   "target": {},
+   "note": "alpha mode, cutoff, sidedness and unlit kept per triangle"
+  },
+  {
+   "check": "skin_and_clips_kept",
+   "verdict": "PASS",
+   "measured": {
+    "vertices_changed": 0,
+    "clips": [
+     "idle",
+     "walk",
+     "walk_rm",
+     "run_stop",
+     "turn",
+     "lift_off"
+    ]
+   },
+   "target": 0
+  },
+  {
+   "check": "sampling_base_color",
+   "verdict": "PASS",
+   "measured": 0.492205,
+   "target": 3.0,
+   "note": "99.9th percentile over 106232 points, 8-bit steps; worst: leather 0.50"
+  },
+  {
+   "check": "sampling_alpha",
+   "verdict": "PASS",
+   "measured": 0.0,
+   "target": 3.0,
+   "note": "99.9th percentile over 106232 points, 8-bit steps; worst: tunic 0.00"
+  },
+  {
+   "check": "sampling_roughness",
+   "verdict": "PASS",
+   "measured": 0.000234,
+   "target": 3.0,
+   "note": "99.9th percentile over 106232 points, 8-bit steps; worst: bronze 0.00"
+  },
+  {
+   "check": "sampling_metallic",
+   "verdict": "PASS",
+   "measured": 0.000465,
+   "target": 3.0,
+   "note": "99.9th percentile over 106232 points, 8-bit steps; worst: bronze 0.00"
+  },
+  {
+   "check": "sampling_occlusion",
+   "verdict": "PASS",
+   "measured": 0.481948,
+   "target": 3.0,
+   "note": "99.9th percentile over 106232 points, 8-bit steps; worst: leather 0.50"
+  },
+  {
+   "check": "sampling_emissive",
+   "verdict": "PASS",
+   "measured": 0.000307,
+   "target": 3.0,
+   "note": "99.9th percentile over 106232 points, 8-bit steps; worst: mask 0.38"
+  },
+  {
+   "check": "sampling_normal",
+   "verdict": "PASS",
+   "measured": 0.317755,
+   "target": 2.0,
+   "note": "99.9th percentile over 106232 points, degrees; worst: ember 0.32"
+  },
+  {
+   "check": "texel_density",
+   "verdict": "PASS",
+   "measured": 1.0,
+   "target": 0.98,
+   "note": "smallest after/before ratio of median texels per unit length, per source material"
+  },
+  {
+   "check": "cells_disjoint",
+   "verdict": "PASS",
+   "measured": 0,
+   "target": 0,
+   "note": "texels used by two source materials"
+  },
+  {
+   "check": "mip_bleed",
+   "verdict": "PASS",
+   "measured": 0.213781,
+   "target": 8.0,
+   "note": "mips 0 to 4 against each material alone, 8-bit steps at the 99.9th percentile; first level over tolerance: 6"
+  },
+  {
+   "check": "atlas_uvs_in_range",
+   "verdict": "PASS",
+   "measured": null,
+   "target": null
+  },
+  {
+   "check": "fewer_materials",
+   "verdict": "PASS",
+   "measured": [
+    7,
+    4
+   ],
+   "target": null,
+   "note": "before, after"
+  },
+  {
+   "check": "images",
+   "verdict": "PASS",
+   "measured": {
+    "mean_abs_max": 0.016393,
+    "p99.9_max": 3.0,
+    "ssim_min": 0.999936
+   },
+   "target": {
+    "mean_abs": 0.6,
+    "p99.9": 16.0,
+    "ssim": 0.99
+   },
+   "note": "8 views rendered from both files"
+  }
+ ],
+ "measured": {
+  "sampling": {
+   "base_color": {
+    "mean": 0.067315,
+    "p99.9": 0.492205,
+    "max": 0.49569,
+    "worst_material": "leather"
+   },
+   "alpha": {
+    "mean": 0.0,
+    "p99.9": 0.0,
+    "max": 0.0,
+    "worst_material": null
+   },
+   "roughness": {
+    "mean": 1e-05,
+    "p99.9": 0.000234,
+    "max": 0.000384,
+    "worst_material": "bronze"
+   },
+   "metallic": {
+    "mean": 6e-06,
+    "p99.9": 0.000465,
+    "max": 0.000791,
+    "worst_material": "bronze"
+   },
+   "occlusion": {
+    "mean": 0.034685,
+    "p99.9": 0.481948,
+    "max": 0.5,
+    "worst_material": "leather"
+   },
+   "emissive": {
+    "mean": 0.000164,
+    "p99.9": 0.000307,
+    "max": 0.490159,
+    "worst_material": "mask"
+   },
+   "normal": {
+    "mean": 0.008049,
+    "p99.9": 0.317755,
+    "max": 0.317755,
+    "worst_material": "ember"
+   }
+  },
+  "texel_density": {
+   "tunic": {
+    "before": 1239.080291,
+    "after": 1239.080291,
+    "ratio": 1.0
+   },
+   "leather": {
+    "before": 234.661612,
+    "after": 234.661744,
+    "ratio": 1.000001
+   },
+   "bronze": {
+    "before": 263.250627,
+    "after": 263.250682,
+    "ratio": 1.0
+   },
+   "mask": {
+    "before": 663.47959,
+    "after": 663.479355,
+    "ratio": 1.0
+   },
+   "cloak": {
+    "before": 379.894706,
+    "after": 379.894706,
+    "ratio": 1.0
+   },
+   "ember": {
+    "before": 701.264924,
+    "after": 701.265341,
+    "ratio": 1.000001
+   },
+   "glass": {
+    "before": 356.59897,
+    "after": 356.59897,
+    "ratio": 1.0
+   }
+  },
+  "atlases": [
+   {
+    "material": "atlas_0_opaque",
+    "size": [
+     288,
+     736
+    ],
+    "sources": [
+     "bronze",
+     "ember",
+     "leather",
+     "mask"
+    ],
+    "bleed_8bit_steps": {
+     "base_color": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.105597,
+      "3": 0.213781,
+      "4": 0.083455,
+      "5": 0.054942,
+      "6": 92.360718,
+      "7": 90.241944
+     },
+     "metallic_roughness": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.002841,
+      "3": 0.025873,
+      "4": 0.039828,
+      "5": 0.04168,
+      "6": 163.863175,
+      "7": 161.464414
+     },
+     "normal": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.003707,
+      "3": 0.038098,
+      "4": 0.07487,
+      "5": 0.049538,
+      "6": 9.568179,
+      "7": 4.823719
+     },
+     "occlusion": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.002841,
+      "3": 0.025873,
+      "4": 0.039828,
+      "5": 0.04168,
+      "6": 163.863175,
+      "7": 161.464414
+     },
+     "emissive": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.166231,
+      "3": 0.121885,
+      "4": 0.070228,
+      "5": 0.036307,
+      "6": 138.231949,
+      "7": 144.506992
+     }
+    },
+    "texels_claimed_by_two_materials": 0
+   }
+  ],
+  "mip_bleed": {
+   "worst_per_level": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.166231,
+    "3": 0.213781,
+    "4": 0.083455,
+    "5": 0.054942,
+    "6": 163.863175,
+    "7": 161.464414
+   },
+   "first_level_over_tolerance": 6
+  },
+  "before": {
+   "materials": 7,
+   "primitives": 8,
+   "draws_main_estimate": 8,
+   "measured_draw_calls": null,
+   "images": 20,
+   "texture_bytes_RGBA8_mips": 8366736,
+   "texture_bytes_BC7_mips": 2092224,
+   "file_bytes": 1012184,
+   "triangles": 7588,
+   "vertices": 4417
+  },
+  "after": {
+   "materials": 4,
+   "primitives": 5,
+   "draws_main_estimate": 5,
+   "measured_draw_calls": null,
+   "images": 11,
+   "texture_bytes_RGBA8_mips": 9786508,
+   "texture_bytes_BC7_mips": 2447888,
+   "file_bytes": 997868,
+   "triangles": 7588,
+   "vertices": 4417
+  },
+  "images": [
+   {
+    "view": "yaw 20",
+    "mean_abs": 0.016393,
+    "subject_mean_abs": 0.124668,
+    "p99.9": 3.0,
+    "max": 40,
+    "ssim": 0.999936
+   },
+   {
+    "view": "yaw 80",
+    "mean_abs": 0.007491,
+    "subject_mean_abs": 0.085443,
+    "p99.9": 2.0,
+    "max": 27,
+    "ssim": 0.99997
+   },
+   {
+    "view": "yaw 140",
+    "mean_abs": 0.006131,
+    "subject_mean_abs": 0.048665,
+    "p99.9": 1.0,
+    "max": 34,
+    "ssim": 0.99998
+   },
+   {
+    "view": "yaw 200",
+    "mean_abs": 0.006143,
+    "subject_mean_abs": 0.046268,
+    "p99.9": 1.0,
+    "max": 45,
+    "ssim": 0.999978
+   },
+   {
+    "view": "yaw 260",
+    "mean_abs": 0.007884,
+    "subject_mean_abs": 0.086312,
+    "p99.9": 2.0,
+    "max": 22,
+    "ssim": 0.999972
+   },
+   {
+    "view": "yaw 320",
+    "mean_abs": 0.015911,
+    "subject_mean_abs": 0.12542,
+    "p99.9": 3.0,
+    "max": 17,
+    "ssim": 0.999947
+   },
+   {
+    "view": "far",
+    "mean_abs": 0.003268,
+    "subject_mean_abs": 0.310325,
+    "p99.9": 1.0,
+    "max": 19,
+    "ssim": 0.999995
+   },
+   {
+    "view": "very far",
+    "mean_abs": 0.000545,
+    "subject_mean_abs": 0.390625,
+    "p99.9": 0.0,
+    "max": 6,
+    "ssim": 0.999999
+   }
+  ]
+ },
+ "verdict": "PASS"
+}

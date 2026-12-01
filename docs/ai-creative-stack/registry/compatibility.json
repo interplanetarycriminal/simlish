@@ -1,0 +1,1853 @@
+{
+ "classifications": {
+  "complementary": "Different jobs that combine well in one workflow.",
+  "recommended alternative": "Pick one; the choice depends on the brief.",
+  "optional": "Adds value only for specific briefs.",
+  "redundant": "Same job; using both adds cost without benefit.",
+  "potentially conflicting": "Both try to own the same asset, timeline, hook or rule set.",
+  "unverified": "No evidence either way yet."
+ },
+ "evidence_levels": {
+  "tested": "Run by a fixture in this catalogue; see the named fixture.",
+  "documented": "Stated in the pinned upstream documentation; not run here.",
+  "proposed": "A file handoff this catalogue suggests; not documented upstream and not run here."
+ },
+ "roles": {
+  "guidance": "Skills and lists that shape decisions.",
+  "execution": "Libraries, models and apps that produce artifacts.",
+  "orchestration": "Systems that run other tools in order.",
+  "storage": "Memory, graphs and logs that keep project knowledge."
+ },
+ "non_registry_tools": [
+  "blender-retopology",
+  "blender-rigging",
+  "kit-atlaspack",
+  "kit-charbudget",
+  "kit-filmgate",
+  "kit-framecap",
+  "kit-lessonkit",
+  "kit-loopgate",
+  "kit-meshgate",
+  "kit-popup",
+  "kit-retarget",
+  "kit-roomkit",
+  "kit-runtimegate",
+  "kit-shaderkit",
+  "kit-splatview",
+  "kit-springbake",
+  "kit-terrainkit",
+  "kit-treeforge",
+  "kit-worldkit",
+  "native-procedural-materials",
+  "polygon-mesh-pipeline",
+  "standalone-execution"
+ ],
+ "pairs": [
+  {
+   "tools": [
+    "taste-skill",
+    "anthropic-frontend",
+    "mengto-skills"
+   ],
+   "classification": "recommended alternative",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "Choose one design authority. Meng To skills are scoped recipes; load one for a specific effect rather than as the authority."
+  },
+  {
+   "tools": [
+    "impeccable",
+    "hallmark"
+   ],
+   "classification": "recommended alternative",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "One critic per pass. Impeccable's detector can still run in CI while Hallmark owns a review."
+  },
+  {
+   "tools": [
+    "magic-ui",
+    "react-bits"
+   ],
+   "classification": "redundant",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Both supply animated React components. React Bits is MIT plus Commons Clause: the components may ship inside a product but may not be resold."
+  },
+  {
+   "tools": [
+    "stitch-skills",
+    "penpot",
+    "open-design"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "One prototype owner. Stitch is hosted; Penpot can be self-hosted; Open Design is a local-first agent workspace."
+  },
+  {
+   "tools": [
+    "designlang",
+    "awesome-design-md"
+   ],
+   "classification": "complementary",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "Designlang extracts tokens from a site; Awesome DESIGN.md is a set of example files. Both describe real brands: use them for principles on your own or permitted sites, never to copy a brand."
+  },
+  {
+   "tools": [
+    "graphify",
+    "claude-mem"
+   ],
+   "classification": "potentially conflicting",
+   "role": "storage",
+   "evidence": "documented",
+   "note": "Both install PreToolUse hooks that can block Read. Run at most one, or prefer a plain decision log. Claude Mem sends analytics by default."
+  },
+  {
+   "tools": [
+    "sam-3d-objects",
+    "stable-fast-3d",
+    "trellis-2"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "One generator per asset. SF3D needs about 6 GB VRAM; TRELLIS.2 at least 24 GB; SAM 3D Objects at least 32 GB plus a mask."
+  },
+  {
+   "tools": [
+    "meshanything-v2",
+    "blender-retopology"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "MeshAnything V2 caps output at 1,600 faces and its code license is non-commercial. Deformation topology for characters still needs Blender retopology."
+  },
+  {
+   "tools": [
+    "unirig",
+    "blender-rigging"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "UniRig predicts skeleton and skin; Blender corrects them. Blender rigging and weight validation were tested in fixtures/blender-glb; UniRig was not run."
+  },
+  {
+   "tools": [
+    "dream-textures",
+    "native-procedural-materials"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Dream Textures generates or projects color images; Blender nodes assemble the full PBR set and color spaces."
+  },
+  {
+   "tools": [
+    "blender-mcp",
+    "blender-skills"
+   ],
+   "classification": "complementary",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "Blender Skills can drive Blender headless or through an optional Blender MCP server."
+  },
+  {
+   "tools": [
+    "blender-mcp",
+    "dream-loop"
+   ],
+   "classification": "potentially conflicting",
+   "role": "orchestration",
+   "evidence": "documented",
+   "note": "Dream Loop routes image-to-3D through fal.ai and its Plus workflow says not to model in Blender. Choose one loop owner."
+  },
+  {
+   "tools": [
+    "comfyui-3d-pack",
+    "standalone-execution"
+   ],
+   "classification": "optional",
+   "role": "orchestration",
+   "evidence": "documented",
+   "note": "ComfyUI-3D-Pack runs SF3D, TRELLIS v1, Hunyuan3D, TripoSG and 3DGS nodes natively. SAM 3D Objects, TRELLIS.2, UniRig and MeshAnything V2 run standalone with file handoffs."
+  },
+  {
+   "tools": [
+    "gaussian-splatting",
+    "polygon-mesh-pipeline"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Different representations for different deliverables. A Gaussian PLY is not a polygon mesh; conversion is lossy and unverified here."
+  },
+  {
+   "tools": [
+    "hyperframes",
+    "remotion",
+    "motion-canvas"
+   ],
+   "classification": "redundant",
+   "role": "orchestration",
+   "evidence": "documented",
+   "note": "One timeline authority. HyperFrames documents a Remotion port skill."
+  },
+  {
+   "tools": [
+    "scarlet",
+    "video-use"
+   ],
+   "classification": "potentially conflicting",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Both edit the cut. Interchange of editable timelines is unverified."
+  },
+  {
+   "tools": [
+    "blender",
+    "three-js"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "tested",
+   "note": "fixtures/blender-glb: Blender 5.2.2 GLB with skin and clip loaded by three r187; scale, up axis, skin, clip and seek checks passed."
+  },
+  {
+   "tools": [
+    "three-js",
+    "ffmpeg"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "tested",
+   "note": "fixtures/seekable-scene: DevTools frame capture of a seekable Three.js scene encoded by FFmpeg 7.1; seekable, repeatable, pause-to-play and stream checks passed."
+  },
+  {
+   "tools": [
+    "open-design",
+    "hyperframes"
+   ],
+   "classification": "complementary",
+   "role": "orchestration",
+   "evidence": "documented",
+   "note": "Open Design documents a native HyperFrames workspace."
+  },
+  {
+   "tools": [
+    "video-use",
+    "hyperframes",
+    "remotion"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Video Use generates animation overlays with HyperFrames or Remotion."
+  },
+  {
+   "tools": [
+    "comfyui-3d-pack",
+    "stable-fast-3d"
+   ],
+   "classification": "complementary",
+   "role": "orchestration",
+   "evidence": "documented",
+   "note": "ComfyUI-3D-Pack documents a native Stable Fast 3D node."
+  },
+  {
+   "tools": [
+    "unirig",
+    "blender"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "UniRig writes its merged results through Blender's Python module (bpy 4.2)."
+  },
+  {
+   "tools": [
+    "spec-kit",
+    "graphify"
+   ],
+   "classification": "unverified",
+   "role": "storage",
+   "evidence": "proposed",
+   "note": "A spec from Spec Kit could be indexed by Graphify. Spec Kit init was tested; the combination was not."
+  },
+  {
+   "tools": [
+    "anything2explainer",
+    "onetake",
+    "huashu-motion",
+    "lemo-opuscar"
+   ],
+   "classification": "recommended alternative",
+   "role": "orchestration",
+   "evidence": "documented",
+   "note": "Each turns a topic or product into a finished film with its own timeline. Pick one per film."
+  },
+  {
+   "tools": [
+    "gsap",
+    "kit-framecap"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "tested",
+   "note": "kit/framecap pauses gsap.globalTimeline and seeks it per frame: within 0.054 px in its test."
+  },
+  {
+   "tools": [
+    "gsap",
+    "hyperframes"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "HyperFrames lists GSAP among its animation runtimes."
+  },
+  {
+   "tools": [
+    "comfyui",
+    "comfyui-3d-pack"
+   ],
+   "classification": "complementary",
+   "role": "orchestration",
+   "evidence": "documented",
+   "note": "ComfyUI hosts the 3D node pack. Give the pack its own install."
+  },
+  {
+   "tools": [
+    "remotion-skills",
+    "remotion"
+   ],
+   "classification": "complementary",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "Agent skills for Remotion projects."
+  },
+  {
+   "tools": [
+    "effectcraft",
+    "hyperframes",
+    "remotion"
+   ],
+   "classification": "recommended alternative",
+   "role": "orchestration",
+   "evidence": "documented",
+   "note": "EffectCraft is an app-style compositor; HyperFrames and Remotion are code-first. One timeline authority."
+  },
+  {
+   "tools": [
+    "godot",
+    "phaser",
+    "bevy",
+    "babylonjs"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "One runtime per game. Godot for editor-driven 2D/3D games and native exports, Phaser for small web-first 2D, Bevy for Rust/ECS teams, Babylon.js for full 3D games in the browser."
+  },
+  {
+   "tools": [
+    "babylonjs",
+    "three-js"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Both render glTF in the browser. Three.js (with React Three Fiber) for bespoke scenes, Babylon.js when the brief needs a game engine's physics, audio, input and inspector."
+  },
+  {
+   "tools": [
+    "godot",
+    "jolt-physics"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Godot 4.4 added Jolt as a 3D engine option and projects created from 4.6 default to it. Use the built-in module; a standalone Jolt build is only for custom C++ engines."
+  },
+  {
+   "tools": [
+    "rapier",
+    "jolt-physics",
+    "matter-js"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "tested",
+   "note": "One physics solver per world. Rapier for Rust/Bevy or WASM, Jolt for C++ and Godot 3D, Matter.js for 2D browser games. fixtures/game-dev steps Matter.js and Rapier at a fixed 1/60 s and checks repeat runs match."
+  },
+  {
+   "tools": [
+    "phaser",
+    "matter-js"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Phaser bundles a modified Matter.js 0.20. Use the bundled copy; adding a second Matter.js package gives two engines that disagree."
+  },
+  {
+   "tools": [
+    "bevy",
+    "rapier"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "bevy_rapier lives in the Rapier repository and must match the Bevy version (0.37 targets Bevy 0.20 at the pinned commits)."
+  },
+  {
+   "tools": [
+    "godot",
+    "godot-mcp"
+   ],
+   "classification": "complementary",
+   "role": "orchestration",
+   "evidence": "documented",
+   "note": "Godot MCP launches the editor, runs projects with full script execution and reads console output. It cannot see the running scene tree; check gameplay yourself."
+  },
+  {
+   "tools": [
+    "colyseus",
+    "nakama"
+   ],
+   "classification": "recommended alternative",
+   "role": "orchestration",
+   "evidence": "tested",
+   "note": "Colyseus for room-based authoritative state in Node.js; Nakama for a full backend (accounts, storage, matchmaking, leaderboards, chat). fixtures/game-dev runs a Colyseus room on loopback; Nakama was not run."
+  },
+  {
+   "tools": [
+    "pixelorama",
+    "blockbench",
+    "blender"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Pixelorama for sprites and tiles, Blockbench for blocky low-poly models, Blender for everything else. Export PNG sheets or glTF and validate them in the engine."
+  },
+  {
+   "tools": [
+    "ldtk",
+    "godot",
+    "phaser"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "LDtk exports JSON levels; each engine needs a loader or adapter. Validate layers, collisions and entities after import."
+  },
+  {
+   "tools": [
+    "howler",
+    "jsfxr"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "jsfxr generates short retro effects as WAV; Howler.js plays them in the browser behind a user gesture. jsfxr's WAV output is tested in fixtures/game-dev; Howler.js playback was not run."
+  },
+  {
+   "tools": [
+    "ink",
+    "phaser"
+   ],
+   "classification": "optional",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "Ink compiles branching stories to JSON; inkjs runs them in a web game. The pinned ink README lists no Godot integration. fixtures/game-dev tests inkjs compile, branches and save/load on their own, not inside Phaser."
+  },
+  {
+   "tools": [
+    "theatre",
+    "react-three-fiber"
+   ],
+   "classification": "potentially conflicting",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "@theatre/r3f requires @react-three/fiber ^8 (React 18), but R3F at the pinned commit is v9 (React 19). Drive R3F from Theatre's core sequence yourself, or pin R3F 8."
+  },
+  {
+   "tools": [
+    "gsap",
+    "motion"
+   ],
+   "classification": "potentially conflicting",
+   "role": "execution",
+   "evidence": "tested",
+   "note": "Both write the same CSS properties. Give each property one owner; fixtures/expressive-motion shows a deliberate conflict where the last writer wins."
+  },
+  {
+   "tools": [
+    "gsap",
+    "motion",
+    "theatre"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "tested",
+   "note": "One clock per scene. GSAP for timelines, Motion for React UI and gestures, Theatre.js for keyframes edited in a studio panel. All three seek in fixtures/expressive-motion."
+  },
+  {
+   "tools": [
+    "react-three-fiber",
+    "three-js"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "tested",
+   "note": "React Three Fiber is a React renderer for Three.js, not a second engine. Match React, Three.js and R3F versions; use frameloop=\"demand\" or \"never\" for seekable renders."
+  },
+  {
+   "tools": [
+    "motionmaxxing",
+    "gsap"
+   ],
+   "classification": "complementary",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "motionmaxxing's runtime builds on GSAP and vendors Three.js. Keep whichever compositor already owns the timeline."
+  },
+  {
+   "tools": [
+    "reanimate",
+    "impeccable"
+   ],
+   "classification": "complementary",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "reanimate compares a recapture against an authorized motion reference; a design critic reviews the result. Do not promise exact replication."
+  },
+  {
+   "tools": [
+    "pixelfx",
+    "sakuga-vfx"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Both add punchy effects. pixelfx for pixel-art games and sprite sheets, Sakuga VFX for anime-style web interaction bursts."
+  },
+  {
+   "tools": [
+    "cinetic",
+    "huashu-motion"
+   ],
+   "classification": "recommended alternative",
+   "role": "guidance",
+   "evidence": "proposed",
+   "note": "Both direct a launch film end to end. Pick one director per film; the same holds for Video Shotcraft and OneTake."
+  },
+  {
+   "tools": [
+    "cinetic",
+    "remotion"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "cinetic's skill names Remotion and HyperFrames as its composition engines. One compositor owns the final timeline."
+  },
+  {
+   "tools": [
+    "vork",
+    "three-js"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Both render 3D shots from code. vork is a headless research-preview GPU renderer (Vulkan or Metal); Three.js runs in any browser. No shared scene or shader format is assumed."
+  },
+  {
+   "tools": [
+    "3d-model-anything",
+    "gaussian-splatting"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Different deliverables from a real place: 3D Model Anything gives editable, measured Three.js geometry; Gaussian Splatting reproduces captured appearance as splats."
+  },
+  {
+   "tools": [
+    "3d-model-anything",
+    "three-js"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Its viewer and the scan-to-threejs skill produce Three.js scenes; validate them with matched camera views."
+  },
+  {
+   "tools": [
+    "tweakpane",
+    "gsap"
+   ],
+   "classification": "potentially conflicting",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "If a pane and a timeline both write one property, the last writer wins silently (measured here with GSAP and Motion). Give the pane only parameters no timeline animates, or freeze the preset before animating."
+  },
+  {
+   "tools": [
+    "tweakpane",
+    "three-js"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Bind scene parameters to the pane while tuning; production reads a frozen preset, not the pane."
+  },
+  {
+   "tools": [
+    "design-md",
+    "designlang"
+   ],
+   "classification": "complementary",
+   "role": "guidance",
+   "evidence": "proposed",
+   "note": "Designlang extracts a draft from permitted pages; DESIGN.md is the approved contract. Extraction is not the specification."
+  },
+  {
+   "tools": [
+    "design-md",
+    "impeccable"
+   ],
+   "classification": "complementary",
+   "role": "guidance",
+   "evidence": "proposed",
+   "note": "Review rendered output against the approved DESIGN.md; its lint checks structure and contrast, not visual quality."
+  },
+  {
+   "tools": [
+    "anatomy",
+    "rough-js"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Rough.js strokes can dress an explainer; keep the measured parts separate from decorative strokes."
+  },
+  {
+   "tools": [
+    "tldraw",
+    "video-shotcraft"
+   ],
+   "classification": "complementary",
+   "role": "guidance",
+   "evidence": "proposed",
+   "note": "Plan shots on a canvas, then export stable shot IDs to the film tool. A board is not the edit timeline."
+  },
+  {
+   "tools": [
+    "blender-mcp",
+    "trimesh"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Blender builds and exports; trimesh measures the exported file outside Blender. An independent check catches what a render and the authoring process miss."
+  },
+  {
+   "tools": [
+    "trellis-2",
+    "trimesh"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "TRELLIS.2's texturing example loads an existing mesh through trimesh. Generated meshes can be open or non-manifold, so measure them before rigging, printing or shipping."
+  },
+  {
+   "tools": [
+    "three-js",
+    "trimesh"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Check a GLB's bounds, winding and units with trimesh before Three.js loads it. This is a file handoff; glTF is metres and +Y up."
+  },
+  {
+   "tools": [
+    "triposg",
+    "hunyuan3d-2-1"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Both make a base mesh from one image. TripoSG makes shape only (about 8 GB VRAM, MIT with Tencent-licensed parts inside); Hunyuan3D 2.1 adds a separate PBR paint stage (10 to 29 GB, territory-limited license) that remeshes and re-unwraps by default. Pick by license, VRAM and whether you need texture (both READMEs)."
+  },
+  {
+   "tools": [
+    "flux",
+    "triposg",
+    "hunyuan3d-2-1"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "An approved FLUX reference view is the input image for either mesh generator. Record the FLUX variant, prompt and seed in the character manifest; a non-commercial FLUX variant carries into the film's rights."
+  },
+  {
+   "tools": [
+    "momask",
+    "4d-humans",
+    "freemocap",
+    "rokoko-studio-live"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Four body-motion sources: generated from text, reconstructed from footage, markerless capture, suit streaming. Choose one per action, or retarget each and blend after, and keep every raw take."
+  },
+  {
+   "tools": [
+    "4d-humans",
+    "smplx"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "4D-Humans cannot run without the SMPL neutral model, registered separately (4D-Humans README). SMPL-X is a different model with hands and face; convert with its transfer_model tools, not by index (SMPL-X README). SMPL-X license is non-commercial."
+  },
+  {
+   "tools": [
+    "momask",
+    "blender"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "MoMask writes joints .npy and BVH; its README retargets in Blender with the third-party Keemap add-on and a mapping file for Mixamo characters. The bundled foot IK 'sometimes will fail', so test contacts after the bake."
+  },
+  {
+   "tools": [
+    "freemocap",
+    "blender"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "FreeMoCap's documented Blender export builds a keypoint skeleton mesh, hand and face meshes and a center-of-mass track from .npy files, for MediaPipe output only. Fitting joint rotations to a rig is not documented."
+  },
+  {
+   "tools": [
+    "rokoko-studio-live",
+    "blender"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "The plugin streams Rokoko Studio data into Blender, with a T-pose character and Studio 2.4.8 or later. Hardware and Studio service terms are separate from the plugin license."
+  },
+  {
+   "tools": [
+    "audio2face-3d",
+    "blender"
+   ],
+   "classification": "unverified",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "The hub lists the SDK, Maya ACE (Maya keyframes or FBX), an Unreal plugin and a NIM, and no Blender add-on. A Blender path is an FBX import or a script from SDK blend shape weights to shape keys; neither is documented."
+  },
+  {
+   "tools": [
+    "unirig",
+    "audio2face-3d"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "UniRig predicts a body skeleton and skin. It does not build a facial rig, so shape keys, blendshapes or facial joints must exist before Audio2Face-3D output can be mapped."
+  },
+  {
+   "tools": [
+    "mmaudio",
+    "ffmpeg"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "MMAudio writes a .flac and an .mp4 per 8 second clip. Mux, mix, loudness-check and probe with FFmpeg. MMAudio checkpoints are CC BY-NC 4.0, so this is for non-commercial work or draft sound."
+  },
+  {
+   "tools": [
+    "rife",
+    "real-esrgan"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Both are optional shot-local passes that invent pixels. Apply only where an A/B at delivery size wins, never across a cut, and record the order per shot. Retime changes duration, so remap audio and captions."
+  },
+  {
+   "tools": [
+    "colour",
+    "blender"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Colour computes expected values for a transform chain; Blender applies it. Compare decoded patches from the render and the master with Colour's numbers to catch a double transform. Colour does no grading."
+  },
+  {
+   "tools": [
+    "auto-editor",
+    "video-use",
+    "scarlet"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Three ways to a first-pass cut: loudness and motion rules with timeline export, transcript-driven editing, or a desktop timeline. Pick one owner per cut and keep the decisions in the edit manifest."
+  },
+  {
+   "tools": [
+    "auto-editor",
+    "audio2face-3d"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Trim a recorded voice take with Auto-Editor before facial inference, then freeze it. Cutting after the face track is generated breaks lip sync."
+  },
+  {
+   "tools": [
+    "blender-mcp-bridge",
+    "blender-mcp"
+   ],
+   "classification": "recommended alternative",
+   "role": "orchestration",
+   "evidence": "documented",
+   "note": "Pick one write authority per scene. The Bridge README names ahujasid's blender-mcp as its inspiration, and both drive a Blender add-on socket. Run one, never both in the same scene."
+  },
+  {
+   "tools": [
+    "blender-mcp-bridge",
+    "blender-mcp-assembly-skill"
+   ],
+   "classification": "optional",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "The skill's SKILL.md names a code-execution tool (mcp__blender__execute_blender_code) that the Bridge's tool reference does not list. Use the method with reviewed Blender Python, not as an automatic skill for this bridge."
+  },
+  {
+   "tools": [
+    "blender-mcp",
+    "blender-mcp-assembly-skill"
+   ],
+   "classification": "complementary",
+   "role": "guidance",
+   "evidence": "proposed",
+   "note": "The skill's method (connection map, size=2 cubes, bounds and overlap checks) targets a run-Python bridge. Proposed pairing with Blender MCP; the tool name match was not checked against a running server. Leave out finalize() on rigged assets."
+  },
+  {
+   "tools": [
+    "blender-mcp-bridge",
+    "gltf-blender-io"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "The Bridge's export_model calls Blender's glTF exporter for GLB at the pinned commit (blender_mcp_addon/tools/printing.py), although its tool reference lists STL and 3MF only. Check the exported file."
+  },
+  {
+   "tools": [
+    "sverchok",
+    "tissue"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Both make surface pattern geometry. Sverchok's README lists Adaptive Polygons as a vectorized Tissue. Pick one per object, or use native Geometry Nodes, and freeze the result."
+  },
+  {
+   "tools": [
+    "ucupaint",
+    "material-combiner"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Bake Ucupaint channels to images first, then combine compatible materials. Test every channel after: Material Combiner's README and code disagree about PBR atlases."
+  },
+  {
+   "tools": [
+    "uvgami",
+    "ucupaint"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Unwrap on frozen topology, then author layers. A later UV change forces a Ucupaint layer transfer, which re-bakes and resamples."
+  },
+  {
+   "tools": [
+    "uvgami",
+    "material-combiner"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Unwrap first with padding and texel density set, then atlas. Material Combiner remaps UVs, so a UVgami re-unwrap after atlasing starts the atlas over."
+  },
+  {
+   "tools": [
+    "springbones",
+    "actionposer"
+   ],
+   "classification": "potentially conflicting",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Both can drive the same pose bones: action constraints and a frame-change spring handler. Give each bone one driver, and bake before export."
+  },
+  {
+   "tools": [
+    "springbones",
+    "unirig"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Rig and skin first, then run springs on named cloak chains and bake. UniRig makes the skeleton; Spring Bones is alpha code that only animates existing child bones."
+  },
+  {
+   "tools": [
+    "actionposer",
+    "animaide"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "ActionPoser authors pose actions; AnimAide edits f-curves of the resulting actions. AnimAide's author says new Blender animation code will likely break it, so prefer the native Graph Editor when unverified."
+  },
+  {
+   "tools": [
+    "lightstudio",
+    "camera-shakify"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Light the shot with a saved profile and add shake to a separate hero camera. Keep a steady, neutrally lit inspection render that uses neither."
+  },
+  {
+   "tools": [
+    "psk-psa",
+    "gltf-blender-io"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Both move a rigged character from Blender to an engine. Choose by target: PSK and PSA only for pipelines that read them; glTF or FBX otherwise. PSK has no PBR material data and ignores custom split normals."
+  },
+  {
+   "tools": [
+    "psk-psa",
+    "unreal-engine"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "The PSK/PSA README says the formats are used in many versions of Unreal Engine. It does not say which versions import them today; verify on the project's engine version."
+  },
+  {
+   "tools": [
+    "every-frame-is-code",
+    "kit-framecap"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "framecap looks for window.__scene.seek(t) while Every Frame is Code pages expose window.__draw(t). A one-line shim would let framecap render them; not run here."
+  },
+  {
+   "tools": [
+    "cinecode",
+    "every-frame-is-code"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Both draw a film as code-drawn HTML and render frame by frame in headless Chrome. Pick one per film; CineCode adds a gated question flow and sound design, Every Frame is Code is the bare page contract."
+  },
+  {
+   "tools": [
+    "cinecode",
+    "cinetic"
+   ],
+   "classification": "recommended alternative",
+   "role": "orchestration",
+   "evidence": "documented",
+   "note": "Both are single film directors that own timing, music and checks. Under Claude Code CineCode also registers hooks on every prompt and tool call. One director per film."
+  },
+  {
+   "tools": [
+    "marketing-videos",
+    "video-shotcraft"
+   ],
+   "classification": "recommended alternative",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "Both turn real product UI into an editable Remotion film. Shotcraft brings 124 recipe cards; Marketing Videos brings a scaffold, a 3D device stage and an AI-footage pipeline with an approved-still gate."
+  },
+  {
+   "tools": [
+    "video-motion-craft",
+    "video-shotcraft"
+   ],
+   "classification": "potentially conflicting",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "THIRD-PARTY-NOTICES.md states that Video Motion Craft's rules, beat-sync method, sound notes and 157 technique names come from Video Shotcraft under Apache-2.0. Two copies of the same motion rules give an agent conflicting instructions; load one."
+  },
+  {
+   "tools": [
+    "marketing-videos",
+    "remotion"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Marketing Videos is a Remotion 4.0.454 project with five skills. Its README calls the Remotion side free, which is not a license statement; verify Remotion's terms separately."
+  },
+  {
+   "tools": [
+    "cinematic-video-skill",
+    "remotion"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "The template builds the film in Remotion from video/src/timeline.json and a numpy score; render and mux run through tools/build.sh."
+  },
+  {
+   "tools": [
+    "cinematic-video-skill",
+    "anything2explainer"
+   ],
+   "classification": "recommended alternative",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "Both make researched explainers from sourced facts. anything2explainer's toolkit is PolyForm Noncommercial, so a commercial film needs the author's authorization or the MIT-licensed Cinematic Video Skill."
+  },
+  {
+   "tools": [
+    "video-motion-craft",
+    "ffmpeg"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Its edit scripts (trim, jump cut, captions, overlay text) call FFmpeg, and beat-sync.md measures timing from the render back."
+  },
+  {
+   "tools": [
+    "video-motion-craft",
+    "video-use"
+   ],
+   "classification": "potentially conflicting",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Both edit real footage from a transcript with FFmpeg. Two editors on one cut list is the pattern the cinematic pipeline rejects."
+  },
+  {
+   "tools": [
+    "motion-lab",
+    "gsap"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "GSAP runs in Remotion as a paused timeline built in one useLayoutEffect and sought with tl.seek(frame / fps) in a second. The same seek idea as kit/framecap's GSAP route."
+  },
+  {
+   "tools": [
+    "motion-lab",
+    "motion-canvas"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Motion Canvas is a separate pipeline with its own tsconfig because its JSX runtime differs from React's. Do not import React components into its scenes; render it as separate footage."
+  },
+  {
+   "tools": [
+    "escapement",
+    "blender"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Every scene, light and camera move is Python run in Blender 5.2's bundled interpreter; edit, grade and mix are numpy plus ffmpeg."
+  },
+  {
+   "tools": [
+    "escapement",
+    "blender-mcp"
+   ],
+   "classification": "potentially conflicting",
+   "role": "orchestration",
+   "evidence": "proposed",
+   "note": "ESCAPEMENT writes scenes with headless scripts; Blender MCP writes them through a live bridge. Keep one scene-writing authority per scene."
+  },
+  {
+   "tools": [
+    "cinecode",
+    "ffmpeg"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Hand CineCode's finished MP4 to FFmpeg for platform encodes and ffprobe verification instead of a second compositor."
+  },
+  {
+   "tools": [
+    "trellis",
+    "trellis-2"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Separate repositories and models. TRELLIS: 1.2B image model, at least 16 GB, Gaussians, radiance field and mesh with a baked-color GLB. TRELLIS.2: 4B, at least 24 GB, PBR GLB, Linux only. Pick one per asset; do not assume shared code or checkpoints."
+  },
+  {
+   "tools": [
+    "trellis",
+    "triposr",
+    "hunyuan3d-2"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Modeler candidates for a draft mesh: TRELLIS needs 16 GB and Linux, TripoSR about 6 GB, Hunyuan3D-2 6 GB for shape and 16 GB with texture under a territory-limited Tencent license. One generator per asset. None gives deformation topology."
+  },
+  {
+   "tools": [
+    "triposr",
+    "triposg"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Both are Tripo-lineage image-to-3D repositories, but TripoSR is a fast triplane reconstruction with vertex colors or a baked atlas, and TripoSG is a 1.5B rectified-flow shape model whose README shows no texture step. Do not mix checkpoints or outputs."
+  },
+  {
+   "tools": [
+    "hunyuan3d-2",
+    "hunyuan3d-2-1"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Separate repositories with separate license texts, model sizes and VRAM figures (2.0: 6 GB shape, 16 GB total; 2.1: 10 GB shape, 21 GB texture, 29 GB total) and a PBR Paint model only in 2.1. Choose one variant per asset; the 2.0 tree ships a Blender add-on and the 2.1 tree does not."
+  },
+  {
+   "tools": [
+    "trellis",
+    "comfyui-3d-pack"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Per the existing trellis-2 record, ComfyUI-3D-Pack supports TRELLIS v1, not TRELLIS.2. Give the pack its own ComfyUI install; its installer can replace PyTorch."
+  },
+  {
+   "tools": [
+    "gamerig",
+    "blenrig"
+   ],
+   "classification": "potentially conflicting",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Both generate a full Blender rig with their own bone structure and deformation method. GameRig builds on Rigify for a clean game deform hierarchy (Blender 4.5.4 and 5.0 stated); BlenRig 6 is a Blender 5.0+ biped film rig with a mesh deform cage and lattices. Never stack two rig systems on one armature."
+  },
+  {
+   "tools": [
+    "gamerig",
+    "unirig"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Hand-fitted Rigify metarig with controls versus a predicted skeleton and skin that is only a draft. Pick one skeleton source per character; run test poses on either."
+  },
+  {
+   "tools": [
+    "gamerig",
+    "gltf-blender-io"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "GameRig's README targets a single deformation hierarchy for engine export; the glTF exporter's Export Deformation Bones Only option is off by default and should be turned on. Check for one root after export."
+  },
+  {
+   "tools": [
+    "blenrig",
+    "gltf-blender-io"
+   ],
+   "classification": "unverified",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "BlenRig deforms with a Mesh Deform cage, lattices and corrective actions, and glTF carries skin, morph targets and node animation but not deformer modifiers. Neither README addresses the export path; bake to a plain armature or keep BlenRig for film only, and verify in the target."
+  },
+  {
+   "tools": [
+    "effekseer",
+    "godot"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "The README lists GodotEngine as a supported runtime and links a repository named EffekseerForGodot3. Confirm a maintained runtime for your Godot version before authoring effects."
+  },
+  {
+   "tools": [
+    "effekseer",
+    "three-js"
+   ],
+   "classification": "unverified",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "The README lists WebGL but names no Three.js adapter. Use native Three.js particles unless a maintained Effekseer WebGL path is confirmed for your Three.js version."
+  },
+  {
+   "tools": [
+    "effekseer",
+    "gltf-blender-io"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Different files. Blender's exporter writes no effects; Effekseer's editor has its own glTF exporter that adds an Effekseer extension. Ship the effect beside the delivery GLB and bind it by socket name in the event manifest."
+  },
+  {
+   "tools": [
+    "taichi",
+    "blender"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "No Blender integration appears in Taichi's pinned tree. Use it only when Blender's own simulation cannot do the job, and write a fixed-step cache (PLY, arrays or images) that Blender reads and bakes."
+  },
+  {
+   "tools": [
+    "excalidraw",
+    "tldraw"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "One editable board per project. Excalidraw saves open .excalidraw JSON with PNG and SVG export; tldraw is an SDK that needs a license key in production. Neither documents a timeline export."
+  },
+  {
+   "tools": [
+    "excalidraw",
+    "anidoodle",
+    "papercraft"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Plan shots and part names on the board, then read approved frame labels into a shot manifest. No native board to scene conversion is documented; the manifest is written by you or an agent."
+  },
+  {
+   "tools": [
+    "anidoodle",
+    "rough-js",
+    "line-art-animation"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Three ways to make a hand-drawn mark. Pick one stroke system per figure: anidoodle for a whole style and its loops, Rough.js for sketch primitives, Line Art Animation for a walking figure."
+  },
+  {
+   "tools": [
+    "anidoodle",
+    "papercraft"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Different jobs. anidoodle has a flat paper-craft style plate; papercraft builds hinged spatial structure. Share one palette and one frame table if both appear in a film, and give each part one motion owner."
+  },
+  {
+   "tools": [
+    "anidoodle",
+    "hyperframes",
+    "remotion"
+   ],
+   "classification": "complementary",
+   "role": "orchestration",
+   "evidence": "documented",
+   "note": "anidoodle's README lists playwright, html-player, remotion and hyperframes as the four backends that share one art core. Final assembly in either engine stays a proposed handoff."
+  },
+  {
+   "tools": [
+    "anidoodle",
+    "ffmpeg"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "anidoodle's README says stills need only the browser and anything that moves also uses ffmpeg. Probe the delivered file with ffprobe."
+  },
+  {
+   "tools": [
+    "papercraft",
+    "three-js"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Papercraft's popup-3d template loads three.js 0.187.0 through an import map from a CDN. Vendor and pin it for offline work."
+  },
+  {
+   "tools": [
+    "mg-styles-15",
+    "cinetic",
+    "lemo-opuscar",
+    "motionmaxxing"
+   ],
+   "classification": "recommended alternative",
+   "role": "guidance",
+   "evidence": "proposed",
+   "note": "Choose one primary motion language per project. mg-styles-15 is a reference collection of 15 films, not a timeline director; the others are film methods."
+  },
+  {
+   "tools": [
+    "mg-styles-15",
+    "hyperframes",
+    "remotion"
+   ],
+   "classification": "optional",
+   "role": "orchestration",
+   "evidence": "proposed",
+   "note": "A style card written from a mg-styles-15 film can guide an original scene built in either engine. The reference's own renderer, harness/render.mjs, is a separate route; use one timeline owner."
+  },
+  {
+   "tools": [
+    "rembg",
+    "ffmpeg"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "rembg b reads raw RGB24 frames piped from ffmpeg and writes numbered PNGs. It has no temporal model, so check consecutive frames for flicker."
+  },
+  {
+   "tools": [
+    "rembg",
+    "real-esrgan"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Cut first, then enhance only if an A/B test at delivery size justifies it. Upscale color and alpha apart and check for halos. Keep the native master."
+  },
+  {
+   "tools": [
+    "lottie-web",
+    "motion",
+    "gsap"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Lottie plays authored After Effects animation as JSON. Choose Motion or GSAP when the motion needs interactive state or arbitrary properties."
+  },
+  {
+   "tools": [
+    "unslop",
+    "impeccable",
+    "hallmark",
+    "taste-skill"
+   ],
+   "classification": "recommended alternative",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "One editing reviewer per pass. Each pinned record describes a design skill that proposes or makes changes; running two over the same files rewrites the same lines."
+  },
+  {
+   "tools": [
+    "unslop",
+    "design-md"
+   ],
+   "classification": "complementary",
+   "role": "guidance",
+   "evidence": "proposed",
+   "note": "Give unslop the approved DESIGN.md tokens as brand constraints so its direction does not drift from the contract. Lint the contract separately."
+  },
+  {
+   "tools": [
+    "unslop",
+    "lottie-web"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Add Lottie motion only for an approved vector animation, after the redesign direction is set. Provide a poster frame and a reduced-motion path, which Lottie Web does not document."
+  },
+  {
+   "tools": [
+    "unreal-engine",
+    "godot",
+    "bevy",
+    "babylonjs"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "One primary runtime per game. Unreal when the brief already needs it (real-time worlds, existing Unreal team or project); Godot for an open-source editor, Bevy for Rust, Babylon.js for the browser. Do not move a project for tooling."
+  },
+  {
+   "tools": [
+    "unreal-engine",
+    "craftbench-ue"
+   ],
+   "classification": "complementary",
+   "role": "orchestration",
+   "evidence": "documented",
+   "note": "CraftBench-UE grades submissions in its own two Unreal 5.8 template projects (README.md, docs/RUNNING.md). It is not a test framework for your project and does not run on 5.7."
+  },
+  {
+   "tools": [
+    "unreal-engine",
+    "blender"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Author in Blender, import FBX or glTF, then read the skeleton, clips, sockets and collision back from a reopened project. Epic's 5.7 FBX pages document collision and socket naming; the Blender round trip was not run here."
+  },
+  {
+   "tools": [
+    "unreal-engine",
+    "gltf-blender-io"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Epic's 5.7 Interchange page documents glTF import; its runtime import node does not support skeletal meshes or animation, so keep characters on the editor importer."
+  },
+  {
+   "tools": [
+    "unreal-engine",
+    "effekseer"
+   ],
+   "classification": "potentially conflicting",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Effekseer's README lists UnrealEngine as a runtime, which makes it a second effect system next to Niagara. Pick one per project; effect graphs do not convert between them."
+  },
+  {
+   "tools": [
+    "unreal-engine",
+    "three-js"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "For one exhibit, Three.js opens in a browser and reads the lesson model directly. Use Unreal only when the exhibit lives inside an Unreal world."
+  },
+  {
+   "tools": [
+    "anatomy",
+    "three-js",
+    "react-three-fiber"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Per figure: Anatomy for an isometric machine with a fixed camera (its 3D mode is beta), Three.js or React Three Fiber when the viewpoint moves. Both read the same lesson model."
+  },
+  {
+   "tools": [
+    "anatomy",
+    "tldraw",
+    "excalidraw"
+   ],
+   "classification": "complementary",
+   "role": "guidance",
+   "evidence": "proposed",
+   "note": "One board for the causal sketch before the figure. The board is never the model's state."
+  },
+  {
+   "tools": [
+    "anatomy",
+    "tweakpane"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Author-side tuning of declared inputs only. The learner's controls stay native, and the pane is not a second store."
+  },
+  {
+   "tools": [
+    "anatomy",
+    "remotion",
+    "hyperframes"
+   ],
+   "classification": "unverified",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Anatomy's motion guide steps from requestAnimationFrame with a clamped dt, a wall clock. A film needs a seek added and proven order independent first; Remotion or HyperFrames then owns time."
+  },
+  {
+   "tools": [
+    "anatomy",
+    "impeccable",
+    "hallmark"
+   ],
+   "classification": "complementary",
+   "role": "guidance",
+   "evidence": "proposed",
+   "note": "One design review after the model and agreement tests pass. It may change type, spacing and color, never a number."
+  },
+  {
+   "tools": [
+    "anatomy",
+    "blender"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Measured GLB parts can inform a figure's proportions. Anatomy draws its own solids, so nothing imports directly; keep the lesson model as the only source of numbers."
+  },
+  {
+   "tools": [
+    "arcada",
+    "pascal-editor"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Same job: author a plan before any 3D work. Arcada (README.md) is a 2D floor planner that saves JSON in pixels and needs its backend; Pascal Editor (README.md) holds a 3D node graph in meters with an MCP server. Pick one per room; neither documents a bridge to the other."
+  },
+  {
+   "tools": [
+    "pascal-editor",
+    "react-three-fiber"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Pascal's README says it is built with React Three Fiber and publishes @pascal-app/viewer and @pascal-app/editor for embedding in a React app. The viewer needs WebGPU; embedding is documented upstream, not run here."
+  },
+  {
+   "tools": [
+    "pascal-editor",
+    "blender"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Pascal's add_object tool accepts a bpy module that a local MCP can build with a Blender binary (skills/pascal-3d/SKILL.md). Treat it as untrusted code to review; the headless MCP cannot export GLB, so a mesh comes from the browser export manager."
+  },
+  {
+   "tools": [
+    "kaykit-furniture-bits",
+    "three-js"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "tested",
+   "note": "The pack ships glTF with external .bin and PNG files (checked in couch.gltf). Load the whole gltf folder with a glTF loader, scale from one measured reference and keep the single atlas. Not run here; see fixtures/world-tools for the catalogue's own browser check. Run in fixtures/world-tools: all 53 glTF files load in three 0.187 on one atlas."
+  },
+  {
+   "tools": [
+    "kaykit-city-builder-bits",
+    "kit-atlaspack"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "The city pack and the furniture pack each use their own 1024 by 1024 atlas (citybits_texture, furniturebits_texture). A scene that mixes them has two materials unless atlaspack merges them with UVs remapped and checked."
+  },
+  {
+   "tools": [
+    "blosm",
+    "blendergis"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Both import OSM buildings and real terrain into Blender (Blosm README; BlenderGIS README). Pick one for a scene. Blosm needs Blender 4.5 or newer and adds Google 3D Tiles; BlenderGIS keeps a scene CRS and origin and refuses Blender above major version 5."
+  },
+  {
+   "tools": [
+    "blendergis",
+    "touchterrain"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "TouchTerrain's ReadMe.md says use_geo_coords 'centered' sets the UTM origin to the center of the tile so the mesh works together with BlenderGIS. Use it for a printable solid that must also appear in a georeferenced scene."
+  },
+  {
+   "tools": [
+    "touchterrain",
+    "openscad"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "TouchTerrain writes STL or OBJ tiles in millimeters. OpenSCAD can import STL and add a base, label or joint in code. Export 3MF or state the unit, since STL carries none."
+  },
+  {
+   "tools": [
+    "ez-tree",
+    "three-js"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "tested",
+   "note": "EZ-Tree is a library for Three.js (peer dependency three 0.167 or newer; package.json) that returns meshes and a THREE.LOD (README.md). Seeds are deterministic; GLB export exists only in its demo app. Run in fixtures/world-tools with three 0.187: seeds, counts, GLB round trip and wind pass; instanced leaves need a one-line shader fix."
+  },
+  {
+   "tools": [
+    "meshroom",
+    "gaussian-splatting"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Different outputs from the same photos: a textured mesh (Meshroom with AliceVision) or a splat (Gaussian Splatting). Meshroom also lists a splat plugin, MrGSplat, in its README; that plugin was not read. Pick by deliverable, not by tool."
+  },
+  {
+   "tools": [
+    "gaussian-splatting",
+    "supersplat"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "SuperSplat opens .ply files and crops and exports them (src/import-formats.ts, src/export-options.ts). That a trained 3DGS PLY loads without changes was not tested here. Keep a separate collision mesh; SuperSplat does not convert splats to meshes."
+  },
+  {
+   "tools": [
+    "meshroom",
+    "blender"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Meshroom's mesh and textures go to Blender for cleanup, scale fix from a known measurement and decimation, then to kit/meshgate. No direct integration is documented in either repository."
+  },
+  {
+   "tools": [
+    "material-maker",
+    "blender"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "documented",
+   "note": "Material Maker's export doc says the Blender target writes PNG or EXR images only and the material is built by hand, suggesting Node Wrangler's Principled Texture Setup (material_maker/doc/export.rst)."
+  },
+  {
+   "tools": [
+    "material-maker",
+    "three-js"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "No Three.js export target is listed in the pinned material.mmg. Export PNG maps and assign them to a MeshStandardMaterial yourself: base color as sRGB, normal, roughness, metallic and ORM as data."
+  },
+  {
+   "tools": [
+    "goxel",
+    "blockbench"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Both make blocky stylized models. Goxel is a voxel editor that meshes to glTF; Blockbench is a cube-based low-poly editor with pixel textures. Pick by whether the grid is the point (Goxel) or UV-textured cubes are (Blockbench)."
+  },
+  {
+   "tools": [
+    "model-viewer",
+    "gltf-blender-io"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "tested",
+   "note": "Export one optimized GLB from Blender's glTF exporter and show it with model-viewer. model-viewer loads glTF only, declares a peer dependency of three ^0.183.0, and tries AR modes in the order given; test on real devices. Run in fixtures/world-tools: model-viewer 4.4.0 loads two Blender-exported catalogue GLBs with their clips and sizes intact."
+  },
+  {
+   "tools": [
+    "remotion",
+    "ffmpeg"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Render, then measure the encoded file: decoded frame count, event sync, loudness and true peak. The Studio preview and the WAV are not the delivered sound; probes in docs/examples/film-evidence show AAC raising true peak."
+  },
+  {
+   "tools": [
+    "hyperframes",
+    "ffmpeg"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "Same rule as for Remotion: one event list drives the composition's frames and the mix's samples, and both are read back from the encoded file."
+  },
+  {
+   "tools": [
+    "kit-framecap",
+    "ffmpeg"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "framecap encodes H.264 at CRF 18 with AAC 192k and faststart, cuts any sound that runs past the picture without a warning, sets no color tags and measures no loudness. Check the sound's end, tags, loudness and true peak after it."
+  },
+  {
+   "tools": [
+    "kit-framecap",
+    "kit-loopgate"
+   ],
+   "classification": "complementary",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "framecap makes the file, loopgate checks its seam, repeats and container. Neither looks at a subject region, so a frozen actor under a moving camera needs a mask-based check as well."
+  },
+  {
+   "tools": [
+    "blender",
+    "kit-framecap"
+   ],
+   "classification": "recommended alternative",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "One owner of frames per shot: a scripted Blender scene or a seekable web page, both reading the same world manifest. Two renderers for one shot need a written reason."
+  },
+  {
+   "tools": [
+    "motionmaxxing",
+    "cinematic-video-skill"
+   ],
+   "classification": "potentially conflicting",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "motionmaxxing's G3 fails an end hold over 1.4 s; Cinematic Video Skill's pacing formula ends scenes with a 3 to 5 s hold (both in their guides' craft notes). Load one motion authority and write each hold, with its reason, in the director contract."
+  },
+  {
+   "tools": [
+    "motionmaxxing",
+    "onetake"
+   ],
+   "classification": "potentially conflicting",
+   "role": "guidance",
+   "evidence": "documented",
+   "note": "motionmaxxing's G2 fails more than 3 consecutive flat frames; OneTake's oracle fails a film with no stillness. Declared holds in the director contract decide which stillness is meant."
+  },
+  {
+   "tools": [
+    "rife",
+    "ffmpeg"
+   ],
+   "classification": "optional",
+   "role": "execution",
+   "evidence": "proposed",
+   "note": "A retime changes frame numbers. Regenerate timing.json from the event list, remap every sample and rerun event sync on the encoded file before accepting it."
+  },
+  {
+   "tools": [
+    "excalidraw",
+    "remotion",
+    "hyperframes"
+   ],
+   "classification": "complementary",
+   "role": "guidance",
+   "evidence": "proposed",
+   "note": "Board to shot IDs to director contract to composition. The board is approved as a set of stills and never becomes the timeline."
+  },
+  {
+   "tools": [
+    "design-md",
+    "blender",
+    "three-js"
+   ],
+   "classification": "complementary",
+   "role": "guidance",
+   "evidence": "proposed",
+   "note": "DESIGN.md owns palette and type for the film; shots name palette entries only. kit/designmd exports the same tokens to Blender and Three.js."
+  },
+  {
+   "tools": [
+    "glsl-studies",
+    "three-js"
+   ],
+   "classification": "complementary",
+   "role": "shader as a material or a full-screen pass",
+   "evidence": "proposed",
+   "note": "A GLSL ES 3.00 study runs as a RawShaderMaterial with GLSL3 on a full-screen triangle, or into a render target as a texture. kit/shaderkit writes the wrapper."
+  },
+  {
+   "tools": [
+    "glsl-studies",
+    "kit-framecap"
+   ],
+   "classification": "complementary",
+   "role": "frame-exact film of a study",
+   "evidence": "proposed",
+   "note": "Studies with uTime are pictures as a function of time, which is what framecap needs. Drive uTime from the frame index."
+  },
+  {
+   "tools": [
+    "glsl-studies",
+    "material-maker"
+   ],
+   "classification": "recommended alternative",
+   "role": "procedural surface source",
+   "evidence": "documented",
+   "note": "Both make surfaces from code. Material Maker is a node editor that exports texture maps for engines. A study is a lit picture or a function with its own camera; bake it to a plate, or use its function in your own shader."
+  },
+  {
+   "tools": [
+    "glsl-studies",
+    "blender"
+   ],
+   "classification": "optional",
+   "role": "plates and height maps",
+   "evidence": "proposed",
+   "note": "Baked color, height and normal images go to Blender as files. The GLSL itself does not run in Blender's shader nodes."
+  },
+  {
+   "tools": [
+    "glsl-studies",
+    "remotion"
+   ],
+   "classification": "optional",
+   "role": "shader plate in a composition",
+   "evidence": "proposed",
+   "note": "Render frames first, then use them as an image sequence or clip. Running a heavy study live inside a composition makes render time depend on the machine."
+  },
+  {
+   "tools": [
+    "kaykit-city-builder-bits",
+    "three-js"
+   ],
+   "classification": "complementary",
+   "role": "grid city in a browser",
+   "evidence": "tested",
+   "note": "Run in fixtures/world-tools: 41 glTF files load, the 2 by 2 module is exact to 2.4e-7, a 49-tile city has no seam, and InstancedMesh takes 47 draw calls against 161. Assign one shared material: the loader makes one texture per file."
+  }
+ ]
+}

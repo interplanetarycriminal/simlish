@@ -1,0 +1,58 @@
+{
+ "schema_version": "1.0",
+ "role": "integrator",
+ "step": "bind",
+ "problems": [],
+ "clips": {
+  "hover": 4,
+  "landing": 3,
+  "liftoff": 3
+ },
+ "bundle": [
+  {
+   "path": "index.html",
+   "sha256": "14a53d7d376a3f49cbc96693c56f15ad0845e2a8a50a1a15aa82a2d13ce2556e"
+  },
+  {
+   "path": "film.html",
+   "sha256": "ce5227a7c670d1aecb8bee4af9584dd3c36e0b8810ed8abb3d337aa54a5f95d4"
+  },
+  {
+   "path": "vfx-event-manifest.json",
+   "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995"
+  },
+  {
+   "path": "out/skerry.glb",
+   "sha256": "7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d"
+  },
+  {
+   "path": "web/character.js",
+   "sha256": "416bc7cfb7a7037f8a3534d8a3547cdb0de591c907c65e4c3d18f8202abc9dfd"
+  },
+  {
+   "path": "web/film.js",
+   "sha256": "954be2633f0f3f41b2ff1d70958cda73e83e7cd4377b9d2d058ce5bb2f40ba50"
+  },
+  {
+   "path": "web/machine.js",
+   "sha256": "7d7f9eb14feaa0959b661b8032f019077e388f88bdf024d554a12f6346b8efbf"
+  },
+  {
+   "path": "web/main.js",
+   "sha256": "3ceb092936a24c582860d9fe0a65d22b7ded74d64f4910bfb82aa2314f3e24bf"
+  },
+  {
+   "path": "web/post.js",
+   "sha256": "1ec06d14f8b6252997dc6918ba82931bca61914faf956ee6f996682f7255b1b2"
+  },
+  {
+   "path": "web/vfx.js",
+   "sha256": "1449233c75716cdcbf2ea0d543e32eb1724b6b0abf0e5360b11347d8e35bd374"
+  },
+  {
+   "path": "web/world.js",
+   "sha256": "ec36b5fb8b5c154aa30cf22c99902d92ed7b771e667ebb09cf23e8356f0adb87"
+  }
+ ],
+ "runtime": "three@0.187.0 from jsDelivr, ES modules, no build step"
+}

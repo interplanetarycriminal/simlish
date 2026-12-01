@@ -1,0 +1,31 @@
+%% render: auto
+%% title: Exhibit to film
+%% desc: The film is the lesson sampled at frame times. Order, jumps, sound and stream are checked.
+flowchart TD
+    A["Approved lesson • model hash, beats"]:::purple
+    B["Timeline • frames, fps, event marks"]:::purple
+    S["Sound • placed on event marks"]:::blue
+    C["Sampler • seek(frame / fps)"]:::amber
+    D{"Same frame in any order?"}:::slate
+    E["Frames • one viewport, one renderer"]:::amber
+    F["Master • one compositor, FFmpeg"]:::teal
+    G{"Jumps, sync, stream pass?"}:::slate
+    H["Film • chapters link to live beats"]:::green
+    A --> B
+    B --> C
+    B --> S
+    C --> D
+    D -->|yes| E
+    D -->|no| C
+    E --> F
+    S --> F
+    F --> G
+    G -->|yes| H
+    G -->|no| B
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

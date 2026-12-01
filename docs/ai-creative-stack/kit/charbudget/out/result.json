@@ -1,0 +1,895 @@
+{
+ "tool": "charbudget",
+ "pass": true,
+ "checks": [
+  {
+   "name": "parser_interleaved",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "parser_signed_normalized",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "parser_all_component_types",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "parser_matrix_padding",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "parser_sparse",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "parser_strip_and_fan",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "parser_rejects_overruns",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "parser_refuses_paths_outside_the_folder_and_remote",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "texel_density_closed_form",
+   "pass": true,
+   "detail": "181.0193 vs 181.0193 px/m"
+  },
+  {
+   "name": "uv_overlap_closed_form",
+   "pass": true,
+   "detail": "0.1437 vs 0.1429"
+  },
+  {
+   "name": "uv_mirrored_overlap",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "uv_shared_edge_is_not_overlap",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "two_rasterizers_agree",
+   "pass": true,
+   "detail": "168100 texels covered once, 0 twice"
+  },
+  {
+   "name": "mips_rgba8_square",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "mips_bc1_square",
+   "pass": true,
+   "detail": "128..1 blocks, then 2 and 1 px mips"
+  },
+  {
+   "name": "mips_npot",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "clean_character_passes_every_check",
+   "pass": true,
+   "detail": "{'PASS': 46, 'FAIL': 0, 'UNKNOWN': 0, 'N/A': 0}"
+  },
+  {
+   "name": "planted_defects_start_from_a_clean_sheet",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "cloak_grid_formula",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "counts_match_the_generator",
+   "pass": true,
+   "detail": "{'triangles': 7588, 'vertices': 4417, 'by_material': {'tunic': (1232, 705), 'leather': (1580, 972), 'bronze': (1128, 734), 'mask': (528, 299), 'cloak': (2800, 1505), 'ember': (192, 117), 'glass': (128, 85)}, 'primitives': 8}"
+  },
+  {
+   "name": "counts_match_trimesh",
+   "pass": true,
+   "detail": "7588 triangles, 4417 vertices"
+  },
+  {
+   "name": "bounds_match_trimesh",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "source_reduction",
+   "pass": true,
+   "detail": "72,180 to 7,588, 9.51x"
+  },
+  {
+   "name": "joint_census",
+   "pass": true,
+   "detail": "63 total, 58 deform, not deforming ['root', 'ik_hand_L', 'pole_elbow_L', 'ik_hand_R', 'pole_elbow_R']"
+  },
+  {
+   "name": "cloak_share_of_bones",
+   "pass": true,
+   "detail": "35 of 58 deforming joints serve the cloak"
+  },
+  {
+   "name": "texture_memory_independent_sum",
+   "pass": true,
+   "detail": "7.979 MiB"
+  },
+  {
+   "name": "root_motion_closed_form",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "draws_are_an_estimate",
+   "pass": true,
+   "detail": "8"
+  },
+  {
+   "name": "unmeasured_is_null",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "clip_table",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "defect_weights_unnormalized",
+   "pass": true,
+   "detail": "FAIL on ['weight_normalization']"
+  },
+  {
+   "name": "defect_vertex_without_weights",
+   "pass": true,
+   "detail": "FAIL on ['unweighted_vertices']"
+  },
+  {
+   "name": "defect_negative_weight",
+   "pass": true,
+   "detail": "FAIL on ['weight_normalization', 'weights_finite']"
+  },
+  {
+   "name": "defect_joint_out_of_range",
+   "pass": true,
+   "detail": "FAIL on ['joint_indices']"
+  },
+  {
+   "name": "defect_joint_listed_twice",
+   "pass": true,
+   "detail": "FAIL on ['duplicate_influences']"
+  },
+  {
+   "name": "defect_inverse_bind_moved_5cm",
+   "pass": true,
+   "detail": "FAIL on ['inverse_bind_matrices']"
+  },
+  {
+   "name": "defect_inverse_bind_rotated",
+   "pass": true,
+   "detail": "FAIL on ['inverse_bind_matrices']"
+  },
+  {
+   "name": "defect_inverse_bind_singular",
+   "pass": true,
+   "detail": "FAIL on ['inverse_bind_matrices', 'texel_density_spread']"
+  },
+  {
+   "name": "defect_six_influences",
+   "pass": true,
+   "detail": "FAIL on ['influences_per_vertex']"
+  },
+  {
+   "name": "defect_too_many_joints_per_primitive",
+   "pass": true,
+   "detail": "FAIL on ['joints_per_primitive']"
+  },
+  {
+   "name": "defect_duplicate_joint_name",
+   "pass": true,
+   "detail": "FAIL on ['skeleton_tree']"
+  },
+  {
+   "name": "defect_nan_position",
+   "pass": true,
+   "detail": "FAIL on ['dimensions', 'geometry_numeric']"
+  },
+  {
+   "name": "defect_index_out_of_range",
+   "pass": true,
+   "detail": "FAIL on ['geometry_numeric']"
+  },
+  {
+   "name": "defect_degenerate_triangles",
+   "pass": true,
+   "detail": "FAIL on ['degenerate_triangles']"
+  },
+  {
+   "name": "defect_wrong_scale",
+   "pass": true,
+   "detail": "FAIL on ['dimensions']"
+  },
+  {
+   "name": "defect_extra_material_slot",
+   "pass": true,
+   "detail": "FAIL on ['draw_calls_main_estimate', 'material_slots', 'primitives']"
+  },
+  {
+   "name": "defect_huge_texture",
+   "pass": true,
+   "detail": "FAIL on ['texel_density_spread', 'texture_dimension', 'texture_memory']"
+  },
+  {
+   "name": "defect_normal_shares_color_image",
+   "pass": true,
+   "detail": "FAIL on ['texture_color_space']"
+  },
+  {
+   "name": "defect_corrupt_image",
+   "pass": true,
+   "detail": "FAIL on ['textures_decode']"
+  },
+  {
+   "name": "defect_alpha_mode_not_allowed",
+   "pass": true,
+   "detail": "FAIL on ['alpha_modes']"
+  },
+  {
+   "name": "defect_uv_islands_overlap",
+   "pass": true,
+   "detail": "FAIL on ['uv_overlap']"
+  },
+  {
+   "name": "defect_uv_out_of_range",
+   "pass": true,
+   "detail": "FAIL on ['uv_range']"
+  },
+  {
+   "name": "defect_uv_set_missing",
+   "pass": true,
+   "detail": "FAIL on ['uv_sets']"
+  },
+  {
+   "name": "defect_texel_density_stretched",
+   "pass": true,
+   "detail": "FAIL on ['texel_density_spread']"
+  },
+  {
+   "name": "defect_clip_missing",
+   "pass": true,
+   "detail": "FAIL on ['clips_required', 'event_markers']"
+  },
+  {
+   "name": "defect_clip_too_short",
+   "pass": true,
+   "detail": "FAIL on ['clip_durations']"
+  },
+  {
+   "name": "defect_clip_static",
+   "pass": true,
+   "detail": "FAIL on ['clips_animate', 'root_motion']"
+  },
+  {
+   "name": "defect_clip_moves_only_a_control",
+   "pass": true,
+   "detail": "FAIL on ['clips_animate']"
+  },
+  {
+   "name": "defect_clip_quaternions_not_unit",
+   "pass": true,
+   "detail": "FAIL on ['clip_integrity']"
+  },
+  {
+   "name": "defect_clip_times_go_back",
+   "pass": true,
+   "detail": "FAIL on ['clip_integrity']"
+  },
+  {
+   "name": "defect_channel_driven_twice",
+   "pass": true,
+   "detail": "FAIL on ['clip_integrity']"
+  },
+  {
+   "name": "defect_key_count_mismatch",
+   "pass": true,
+   "detail": "FAIL on ['clip_integrity']"
+  },
+  {
+   "name": "defect_wrong_frame_rate",
+   "pass": true,
+   "detail": "FAIL on ['clip_sampling']"
+  },
+  {
+   "name": "defect_loop_does_not_close",
+   "pass": true,
+   "detail": "FAIL on ['clip_loops']"
+  },
+  {
+   "name": "defect_drift_in_an_in_place_clip",
+   "pass": true,
+   "detail": "FAIL on ['clip_loops', 'root_motion']"
+  },
+  {
+   "name": "defect_root_motion_on_the_hips",
+   "pass": true,
+   "detail": "FAIL on ['clip_loops', 'root_motion']"
+  },
+  {
+   "name": "defect_socket_missing",
+   "pass": true,
+   "detail": "FAIL on ['event_markers', 'sockets']"
+  },
+  {
+   "name": "defect_socket_wrong_parent",
+   "pass": true,
+   "detail": "FAIL on ['sockets']"
+  },
+  {
+   "name": "defect_socket_moved_2cm",
+   "pass": true,
+   "detail": "FAIL on ['sockets']"
+  },
+  {
+   "name": "defect_socket_scaled",
+   "pass": true,
+   "detail": "FAIL on ['sockets']"
+  },
+  {
+   "name": "defect_socket_duplicated",
+   "pass": true,
+   "detail": "FAIL on ['sockets']"
+  },
+  {
+   "name": "defect_event_after_the_clip",
+   "pass": true,
+   "detail": "FAIL on ['event_markers']"
+  },
+  {
+   "name": "defect_event_unknown_socket",
+   "pass": true,
+   "detail": "FAIL on ['event_markers']"
+  },
+  {
+   "name": "defect_event_unknown_clip",
+   "pass": true,
+   "detail": "FAIL on ['event_markers']"
+  },
+  {
+   "name": "defect_event_never_stopped",
+   "pass": true,
+   "detail": "FAIL on ['event_markers']"
+  },
+  {
+   "name": "defect_event_required_missing",
+   "pass": true,
+   "detail": "FAIL on ['event_markers']"
+  },
+  {
+   "name": "defect_event_id_repeated",
+   "pass": true,
+   "detail": "FAIL on ['event_markers']"
+  },
+  {
+   "name": "inverse_bind_residual_size",
+   "pass": true,
+   "detail": "[['forearm_L', 0.05]]"
+  },
+  {
+   "name": "clean_weights_u8_normalized",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "clean_interleaved_vertices",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "clean_sparse_positions",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "clean_cubic_spline_clip",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "clean_external_gltf",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "defect_external_image_missing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "draco_is_unknown_not_pass",
+   "pass": true,
+   "detail": "NEEDS_REVIEW"
+  },
+  {
+   "name": "event_units_missing_is_unknown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "frame_time_is_null_and_unknown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "supplied_measurements_are_labeled",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "anonymous_measurements_are_unknown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "damaged_files_never_crash_the_gate",
+   "pass": true,
+   "detail": "{'1': 20, '3': 11, '2': 9}"
+  },
+  {
+   "name": "compare_lod",
+   "pass": true,
+   "detail": "7588 to 2616 triangles, verdict PASS"
+  },
+  {
+   "name": "compare_reports_losses",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "compare_identical_passes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "exit_codes",
+   "pass": true,
+   "detail": "[0, 1, 2, 3, 3, 3]"
+  },
+  {
+   "name": "sheet_written",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "blender_agrees",
+   "pass": true,
+   "detail": "{'bones': 63, 'triangles': 7588, 'materials': 7}"
+  },
+  {
+   "name": "blender_clip_lengths",
+   "pass": true,
+   "detail": "{'idle': 2.0, 'lift_off': 1.2, 'run_stop': 3.6, 'turn': 2.4, 'walk': 1.0, 'walk_rm': 1.0}"
+  }
+ ],
+ "defects": {
+  "weights_unnormalized": {
+   "caught": [
+    "weight_normalization"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "vertex_without_weights": {
+   "caught": [
+    "unweighted_vertices"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "negative_weight": {
+   "caught": [
+    "weights_finite"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "joint_out_of_range": {
+   "caught": [
+    "joint_indices"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "joint_listed_twice": {
+   "caught": [
+    "duplicate_influences"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "inverse_bind_moved_5cm": {
+   "caught": [
+    "inverse_bind_matrices"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "inverse_bind_rotated": {
+   "caught": [
+    "inverse_bind_matrices"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "inverse_bind_singular": {
+   "caught": [
+    "inverse_bind_matrices"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "six_influences": {
+   "caught": [
+    "influences_per_vertex"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "too_many_joints_per_primitive": {
+   "caught": [
+    "joints_per_primitive"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "duplicate_joint_name": {
+   "caught": [
+    "skeleton_tree"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "nan_position": {
+   "caught": [
+    "geometry_numeric"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "index_out_of_range": {
+   "caught": [
+    "geometry_numeric"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "degenerate_triangles": {
+   "caught": [
+    "degenerate_triangles"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "wrong_scale": {
+   "caught": [
+    "dimensions"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "extra_material_slot": {
+   "caught": [
+    "draw_calls_main_estimate",
+    "material_slots",
+    "primitives"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "huge_texture": {
+   "caught": [
+    "texture_dimension",
+    "texture_memory"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "normal_shares_color_image": {
+   "caught": [
+    "texture_color_space"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "corrupt_image": {
+   "caught": [
+    "textures_decode"
+   ],
+   "also": [],
+   "unknown": [
+    "texture_memory"
+   ],
+   "verdict": "FAIL"
+  },
+  "alpha_mode_not_allowed": {
+   "caught": [
+    "alpha_modes"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "uv_islands_overlap": {
+   "caught": [
+    "uv_overlap"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "uv_out_of_range": {
+   "caught": [
+    "uv_range"
+   ],
+   "also": [],
+   "unknown": [
+    "uv_overlap"
+   ],
+   "verdict": "FAIL"
+  },
+  "uv_set_missing": {
+   "caught": [
+    "uv_sets"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "texel_density_stretched": {
+   "caught": [
+    "texel_density_spread"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "clip_missing": {
+   "caught": [
+    "clips_required"
+   ],
+   "also": [],
+   "unknown": [
+    "root_motion"
+   ],
+   "verdict": "FAIL"
+  },
+  "clip_too_short": {
+   "caught": [
+    "clip_durations"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "clip_static": {
+   "caught": [
+    "clips_animate"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "clip_moves_only_a_control": {
+   "caught": [
+    "clips_animate"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "clip_quaternions_not_unit": {
+   "caught": [
+    "clip_integrity"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "clip_times_go_back": {
+   "caught": [
+    "clip_integrity"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "channel_driven_twice": {
+   "caught": [
+    "clip_integrity"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "key_count_mismatch": {
+   "caught": [
+    "clip_integrity"
+   ],
+   "also": [],
+   "unknown": [
+    "clip_loops",
+    "root_motion"
+   ],
+   "verdict": "FAIL"
+  },
+  "wrong_frame_rate": {
+   "caught": [
+    "clip_sampling"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "loop_does_not_close": {
+   "caught": [
+    "clip_loops"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "drift_in_an_in_place_clip": {
+   "caught": [
+    "root_motion"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "root_motion_on_the_hips": {
+   "caught": [
+    "root_motion"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "socket_missing": {
+   "caught": [
+    "sockets"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "socket_wrong_parent": {
+   "caught": [
+    "sockets"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "socket_moved_2cm": {
+   "caught": [
+    "sockets"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "socket_scaled": {
+   "caught": [
+    "sockets"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "socket_duplicated": {
+   "caught": [
+    "sockets"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "event_after_the_clip": {
+   "caught": [
+    "event_markers"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "event_unknown_socket": {
+   "caught": [
+    "event_markers"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "event_unknown_clip": {
+   "caught": [
+    "event_markers"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "event_never_stopped": {
+   "caught": [
+    "event_markers"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "event_required_missing": {
+   "caught": [
+    "event_markers"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  },
+  "event_id_repeated": {
+   "caught": [
+    "event_markers"
+   ],
+   "also": [],
+   "unknown": [],
+   "verdict": "FAIL"
+  }
+ },
+ "character": {
+  "triangles": 7588,
+  "vertices": 4417,
+  "source_triangles": 72180,
+  "joints": 63,
+  "joints_deform": 58,
+  "texture_mib": {
+   "RGBA8": 7.979,
+   "BC7": 1.995,
+   "ASTC_6x6": 0.912
+  },
+  "frame_time_ms": null,
+  "measured_draw_calls": null
+ }
+}

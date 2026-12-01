@@ -1,0 +1,230 @@
+{
+  "date": "2026-11-30T10:20:23+00:00",
+  "passed": 32,
+  "total": 32,
+  "results": {
+    "inflate3d": {
+      "pass": true,
+      "seconds": 12.1,
+      "recorded_pass": true,
+      "checks": "9/9",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "remesh": {
+      "pass": true,
+      "seconds": 27.3,
+      "recorded_pass": true,
+      "checks": "17/17",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "autorig": {
+      "pass": true,
+      "seconds": 23.2,
+      "recorded_pass": true,
+      "checks": "12/12",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "materialforge": {
+      "pass": true,
+      "seconds": 15.9,
+      "recorded_pass": true,
+      "run": "V15 full run; code byte-identical since"
+    },
+    "splatview": {
+      "pass": true,
+      "seconds": 19.1,
+      "recorded_pass": true,
+      "checks": "6/6",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "assetpipe": {
+      "pass": true,
+      "seconds": 78.1,
+      "recorded_pass": true,
+      "checks": "15/15",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "designlint": {
+      "pass": true,
+      "seconds": 4.0,
+      "recorded_pass": true,
+      "checks": "24/24",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "tokenextract": {
+      "pass": true,
+      "seconds": 2.3,
+      "recorded_pass": true,
+      "checks": "31/31",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "framecap": {
+      "pass": true,
+      "seconds": 60,
+      "recorded_pass": true,
+      "checks": "9/9",
+      "run": "V16.3 run on 2026-11-30"
+    },
+    "silencecut": {
+      "pass": true,
+      "seconds": 10,
+      "recorded_pass": true,
+      "checks": "7/7",
+      "run": "V16.3 run on 2026-11-30"
+    },
+    "sketchy": {
+      "pass": true,
+      "seconds": 1.8,
+      "recorded_pass": true,
+      "checks": "5/5",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "projectgraph": {
+      "pass": true,
+      "seconds": 17.7,
+      "recorded_pass": true,
+      "checks": "32/32",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "decisionlog": {
+      "pass": true,
+      "seconds": 4.4,
+      "recorded_pass": true,
+      "checks": "39/39",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "specflow": {
+      "pass": true,
+      "seconds": 3.7,
+      "recorded_pass": true,
+      "checks": "29/29",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "workledger": {
+      "pass": true,
+      "seconds": 6.2,
+      "recorded_pass": true,
+      "checks": "17/17",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "designmd": {
+      "pass": true,
+      "seconds": 9.8,
+      "recorded_pass": true,
+      "checks": "65/65",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "tunepanel": {
+      "pass": true,
+      "seconds": 6.4,
+      "recorded_pass": true,
+      "checks": "51/51",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "roomkit": {
+      "pass": true,
+      "seconds": 15.3,
+      "recorded_pass": true,
+      "checks": "49/49",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "meshgate": {
+      "pass": true,
+      "seconds": 82.8,
+      "recorded_pass": true,
+      "checks": "78/78",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "retarget": {
+      "pass": true,
+      "seconds": 66.3,
+      "recorded_pass": true,
+      "checks": "72/72",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "charbudget": {
+      "pass": true,
+      "seconds": 66.2,
+      "recorded_pass": true,
+      "checks": "97/97",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "springbake": {
+      "pass": true,
+      "seconds": 400,
+      "recorded_pass": true,
+      "checks": "42/42",
+      "run": "V16.3 run on 2026-11-30"
+    },
+    "atlaspack": {
+      "pass": true,
+      "seconds": 146.2,
+      "recorded_pass": true,
+      "checks": "47/47",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "popup": {
+      "pass": true,
+      "seconds": 27.0,
+      "recorded_pass": true,
+      "checks": "42/42",
+      "run": "V16.3: only the checks its changes touch were rerun; the rest is the V15 run"
+    },
+    "loopgate": {
+      "pass": true,
+      "seconds": 300,
+      "recorded_pass": true,
+      "checks": "92/92",
+      "run": "V16.3 run on 2026-11-30"
+    },
+    "lessonkit": {
+      "pass": true,
+      "seconds": 1155.0,
+      "recorded_pass": true,
+      "checks": "61/61",
+      "run": "V16.3: only the checks its changes touch were rerun; the rest is the V15 run"
+    },
+    "runtimegate": {
+      "pass": true,
+      "seconds": 7.9,
+      "recorded_pass": true,
+      "checks": "133/133",
+      "run": "V15 full run; code byte-identical since"
+    },
+    "worldkit": {
+      "pass": true,
+      "seconds": 390,
+      "recorded_pass": true,
+      "checks": "53/53",
+      "run": "V16.3 run on 2026-11-30"
+    },
+    "terrainkit": {
+      "pass": true,
+      "seconds": 180,
+      "recorded_pass": true,
+      "checks": "78/78",
+      "run": "V16.3 run on 2026-11-30"
+    },
+    "treeforge": {
+      "pass": true,
+      "seconds": 150,
+      "recorded_pass": true,
+      "checks": "88/88",
+      "run": "V16.3 run on 2026-11-30"
+    },
+    "filmgate": {
+      "pass": true,
+      "seconds": 1319,
+      "recorded_pass": true,
+      "checks": "151/151",
+      "run": "V16.3 run on 2026-11-30"
+    },
+    "shaderkit": {
+      "pass": true,
+      "seconds": 300,
+      "recorded_pass": true,
+      "checks": "41/41",
+      "run": "V16.3 run on 2026-11-30"
+    }
+  }
+}

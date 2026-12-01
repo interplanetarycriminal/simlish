@@ -1,0 +1,372 @@
+{
+ "made_by": "probes.py",
+ "ffmpeg": "7.1-essentials_build-www.gyan.dev",
+ "opencv": "5.0.0",
+ "numpy": "2.5.1",
+ "freeze": {
+  "hero 170 px turns, plain still background": {
+   "freezedetect_0.5s": [
+    [
+     0.0,
+     null
+    ]
+   ],
+   "mean_gray_change": 0.028,
+   "longest_run_below_0.5": 239,
+   "hero box": {
+    "first_half": 1.782,
+    "second_half": 1.781,
+    "longest_run_below_0.5": 0
+   }
+  },
+  "hero 170 px slides 2 px per frame": {
+   "freezedetect_0.5s": [],
+   "mean_gray_change": 0.049,
+   "longest_run_below_0.5": 239
+  },
+  "hero 600 px turns, plain still background": {
+   "freezedetect_0.5s": [
+    [
+     0.0,
+     null
+    ]
+   ],
+   "mean_gray_change": 0.091,
+   "longest_run_below_0.5": 239
+  },
+  "slow push-in, 0.02 percent per frame": {
+   "freezedetect_0.5s": [],
+   "mean_gray_change": 0.079,
+   "longest_run_below_0.5": 239
+  },
+  "camera follows, actor freezes at half": {
+   "freezedetect_0.5s": [],
+   "mean_gray_change": 1.855,
+   "longest_run_below_0.5": 0,
+   "loose box 170 px": {
+    "first_half": 2.781,
+    "second_half": 0.783,
+    "longest_run_below_0.5": 0
+   },
+   "box inside the silhouette 120 px": {
+    "first_half": 0.848,
+    "second_half": 0.154,
+    "longest_run_below_0.5": 119
+   },
+   "loopgate": {
+    "repeats": "PASS",
+    "colorTags": "UNKNOWN"
+   }
+  },
+  "camera pans past, actor freezes at half": {
+   "freezedetect_0.5s": [],
+   "mean_gray_change": 1.919,
+   "longest_run_below_0.5": 0,
+   "fixed screen region": {
+    "first_half": 2.787,
+    "second_half": 2.619,
+    "longest_run_below_0.5": 0
+   },
+   "box that follows the actor": {
+    "first_half": 0.711,
+    "second_half": 0.02,
+    "longest_run_below_0.5": 119
+   }
+  },
+  "everything stops for 1 s": {
+   "freezedetect_0.5s": [
+    [
+     1.5,
+     2.516667
+    ]
+   ],
+   "mean_gray_change": 1.402,
+   "longest_run_below_0.5": 60
+  },
+  "everything stops for 1 s, under grain": {
+   "freezedetect_0.5s": [],
+   "mean_gray_change": 1.779,
+   "longest_run_below_0.5": 30,
+   "loopgate": {
+    "repeats": "PASS",
+    "colorTags": "UNKNOWN"
+   }
+  },
+  "12-frame stall, motion resumes on schedule": {
+   "freezedetect_0.5s": [],
+   "mean_gray_change": 1.827,
+   "longest_run_below_0.5": 11,
+   "freezedetect_0.1s": [
+    [
+     1.516667,
+     1.716667
+    ]
+   ],
+   "loopgate": {
+    "repeats": "UNKNOWN",
+    "colorTags": "UNKNOWN"
+   }
+  },
+  "contact sheet every 0.25 s": {
+   "frames_shown": 16,
+   "frames_not_shown": 224,
+   "largest_pixel_difference_between_the_stalled_and_the_smooth_sheet": 0.0
+  }
+ },
+ "sound": {
+  "before and after AAC": {
+   "beat, limited gently": {
+    "wav": {
+     "lufs": -16.5,
+     "dbtp": -2.0
+    },
+    "aac 128k": {
+     "lufs": -16.8,
+     "dbtp": -2.9
+    },
+    "aac 192k": {
+     "lufs": -16.7,
+     "dbtp": -2.4
+    },
+    "aac 320k": {
+     "lufs": -16.5,
+     "dbtp": -1.6
+    }
+   },
+   "beat, limited hard": {
+    "wav": {
+     "lufs": -11.8,
+     "dbtp": -1.8
+    },
+    "aac 128k": {
+     "lufs": -12.1,
+     "dbtp": 0.3
+    },
+    "aac 192k": {
+     "lufs": -12.0,
+     "dbtp": -0.1
+    },
+    "aac 320k": {
+     "lufs": -11.8,
+     "dbtp": -0.4
+    }
+   },
+   "noise bursts, clipped": {
+    "wav": {
+     "lufs": -5.8,
+     "dbtp": -1.7
+    },
+    "aac 128k": {
+     "lufs": -7.5,
+     "dbtp": 1.6
+    },
+    "aac 192k": {
+     "lufs": -6.9,
+     "dbtp": 1.2
+    },
+    "aac 320k": {
+     "lufs": -6.0,
+     "dbtp": 2.2
+    }
+   }
+  },
+  "one mix, then reversed, then with its halves swapped": [
+   {
+    "lufs": -14.7,
+    "dbtp": -1.8
+   },
+   {
+    "lufs": -14.7,
+    "dbtp": -1.8
+   },
+   {
+    "lufs": -14.7,
+    "dbtp": -1.8
+   }
+  ],
+  "quiet film: room tone, six small hits, one chord": {
+   "lufs": -24.9,
+   "dbtp": -6.2,
+   "gain_to_-14_lufs": 10.9,
+   "true_peak_after_that_gain": 4.7
+  },
+  "click on frame 60, samples late after encoding": {
+   "mp4": 1,
+   "mp4, player ignores the edit list": 1025,
+   "raw aac copied out": 1025,
+   "stream copied to mkv": 1025,
+   "samples_per_frame_at_60": 800
+  },
+  "flash decoded on frame": 60
+ },
+ "clock": {
+  "beats": {
+   "120 BPM at 60 fps": {
+    "frames_per_beat": "30",
+    "drift_at_beat_64_if_the_step_is_rounded": 0.0,
+    "worst_error_if_rounded_once": 0.0
+   },
+   "128 BPM at 60 fps": {
+    "frames_per_beat": "225/8",
+    "drift_at_beat_64_if_the_step_is_rounded": -8.0,
+    "worst_error_if_rounded_once": 0.5
+   },
+   "128 BPM at 24 fps": {
+    "frames_per_beat": "45/4",
+    "drift_at_beat_64_if_the_step_is_rounded": -16.0,
+    "worst_error_if_rounded_once": 0.5
+   },
+   "140 BPM at 30 fps": {
+    "frames_per_beat": "90/7",
+    "drift_at_beat_64_if_the_step_is_rounded": 9.14,
+    "worst_error_if_rounded_once": 0.429
+   },
+   "120 BPM at 25 fps": {
+    "frames_per_beat": "25/2",
+    "drift_at_beat_64_if_the_step_is_rounded": 32.0,
+    "worst_error_if_rounded_once": 0.5
+   },
+   "120 BPM at 30000/1001 fps": {
+    "frames_per_beat": "15000/1001",
+    "drift_at_beat_64_if_the_step_is_rounded": 0.96,
+    "worst_error_if_rounded_once": 0.495
+   }
+  },
+  "samples per frame": {
+   "48000 at 24": "2000",
+   "48000 at 30": "1600",
+   "48000 at 60": "800",
+   "48000 at 30000/1001": "8008/5",
+   "48000 at 24000/1001": "2002",
+   "44100 at 24": "3675/2",
+   "44100 at 30": "1470",
+   "44100 at 60": "735",
+   "44100 at 30000/1001": "147147/100",
+   "44100 at 24000/1001": "147147/80"
+  },
+  "128 BPM at 60 fps, beats on a half frame": {
+   "count": 8,
+   "python_round_differs_from_half_up": 4
+  },
+  "floor((k / fps) * fps) is not k, of 3600": {
+   "24": 0,
+   "25": 208,
+   "30": 47,
+   "60": 47
+  },
+  "floor((t - start) * 60) wrong in a 360-frame shot": {
+   "start 2 s": 66,
+   "start 1.6 s": 138
+  },
+  "floor((k / fps) * fps + 1e-6) wrong, 24 25 30 60": 0,
+  "floor((t - start) * 60 + 1e-6) wrong, same shots": 0
+ },
+ "size": {
+  "figure in the open": {
+   "projected_box_px": 165,
+   "silhouette_on_screen_px": 160,
+   "visible_span_px": 160,
+   "widest_visible_piece_px": 160,
+   "visible_share": 1.0
+  },
+  "figure behind a fence": {
+   "projected_box_px": 165,
+   "silhouette_on_screen_px": 160,
+   "visible_span_px": 112,
+   "widest_visible_piece_px": 30,
+   "visible_share": 0.39
+  },
+  "figure half behind a wall": {
+   "projected_box_px": 165,
+   "silhouette_on_screen_px": 160,
+   "visible_span_px": 90,
+   "widest_visible_piece_px": 90,
+   "visible_share": 0.57
+  },
+  "figure leaving the frame": {
+   "projected_box_px": 219,
+   "silhouette_on_screen_px": 66,
+   "visible_span_px": 66,
+   "widest_visible_piece_px": 66,
+   "visible_share": 1.0
+  },
+  "thin rod seen end on": {
+   "projected_box_px": 747,
+   "silhouette_on_screen_px": 40,
+   "visible_span_px": 40,
+   "widest_visible_piece_px": 40,
+   "visible_share": 1.0
+  },
+  "horizontal field of view": {
+   "35 mm": {
+    "36 mm wide sensor": 54.4,
+    "24.89 mm wide sensor": 39.1
+   },
+   "50 mm": {
+    "36 mm wide sensor": 39.6,
+    "24.89 mm wide sensor": 28.0
+   },
+   "85 mm": {
+    "36 mm wide sensor": 23.9,
+    "24.89 mm wide sensor": 16.7
+   }
+  }
+ },
+ "seam": {
+  "48 frames, right": {
+   "ordinary_step": 3.45,
+   "seam_step": 3.47,
+   "frame_0_comes_back_at": null,
+   "period_rule": "N/A, frame 0 does not come back",
+   "loopgate": {
+    "seam": "PASS",
+    "seamVelocity": "PASS",
+    "terminalDuplicate": "PASS"
+   }
+  },
+  "49 frames, frame 0 shown twice": {
+   "ordinary_step": 3.45,
+   "seam_step": 0.01,
+   "frame_0_comes_back_at": 48,
+   "period_rule": "FAIL, frame count is not a whole number of periods",
+   "loopgate": {
+    "seam": "PASS",
+    "seamVelocity": "PASS",
+    "terminalDuplicate": "FAIL"
+   }
+  },
+  "50 frames, ticks back one step": {
+   "ordinary_step": 3.45,
+   "seam_step": 3.45,
+   "frame_0_comes_back_at": 48,
+   "period_rule": "FAIL, frame count is not a whole number of periods",
+   "loopgate": {
+    "seam": "PASS",
+    "seamVelocity": "PASS",
+    "terminalDuplicate": "PASS"
+   }
+  },
+  "46 frames, skips two steps": {
+   "ordinary_step": 3.45,
+   "seam_step": 10.4,
+   "frame_0_comes_back_at": null,
+   "period_rule": "N/A, frame 0 does not come back",
+   "loopgate": {
+    "seam": "FAIL",
+    "seamVelocity": "PASS",
+    "terminalDuplicate": "PASS"
+   }
+  },
+  "96 frames, two turns, right": {
+   "ordinary_step": 3.45,
+   "seam_step": 3.47,
+   "frame_0_comes_back_at": 48,
+   "period_rule": "PASS",
+   "loopgate": {
+    "seam": "PASS",
+    "seamVelocity": "PASS",
+    "terminalDuplicate": "PASS"
+   }
+  }
+ }
+}

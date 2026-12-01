@@ -1,0 +1,817 @@
+{
+ "tool": "model-viewer",
+ "date": "2026-11-30",
+ "chrome": "Chrome/158.0.8127.37",
+ "evidence": {
+  "pin": {
+   "version": "4.4.0",
+   "sha": "adc877c66f97e1498d8b19a8850976aee3d0197f",
+   "registrySha": "5cc277a497f6e13fc75ff4821da73164a12570c9",
+   "url": "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js",
+   "sha256": "GLLnEQNapHBe4oFTClXcIzj/Be7T1wrhbVQQUoKnXtU="
+  },
+  "models": {
+   "limb": {
+    "loaded": {
+     "how": "load",
+     "loadMs": 174,
+     "eventNames": [
+      "progress",
+      "camera-change",
+      "load",
+      "poster-dismissed",
+      "model-visibility"
+     ],
+     "dimensions": [
+      0.09000000357627869,
+      0.30000001192092896,
+      0.09000000357627869
+     ],
+     "center": [
+      0,
+      0.15000000596046448,
+      0
+     ],
+     "animations": [
+      "bend"
+     ],
+     "duration": 0,
+     "orbit": [
+      0,
+      1.308997,
+      0.635327
+     ],
+     "fov": 30,
+     "loaded": true,
+     "modelIsVisible": true,
+     "materials": 1,
+     "remote": [
+      "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"
+     ]
+    },
+    "seek": [
+     {
+      "t": 0,
+      "currentTime": 0,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "57161e15e159ff826846e351d231352842f0b6a8e05e1c4db53a44c937e8e80c",
+      "inkPixels": 33823
+     },
+     {
+      "t": 0.5,
+      "currentTime": 0.5,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "588a956490a54efc9c232ac5460b41b1b1bd7d378659b15c97eb2718568d5b41",
+      "inkPixels": 28080
+     },
+     {
+      "t": 1,
+      "currentTime": 1,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "f13a33bc9022f16a7fdc6bb8bc4778b64a82cfe005e0527c31363a040f494881",
+      "inkPixels": 34299
+     },
+     {
+      "t": 0.5,
+      "currentTime": 0.5,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "588a956490a54efc9c232ac5460b41b1b1bd7d378659b15c97eb2718568d5b41",
+      "inkPixels": 28080
+     },
+     {
+      "t": 0,
+      "currentTime": 0,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "57161e15e159ff826846e351d231352842f0b6a8e05e1c4db53a44c937e8e80c",
+      "inkPixels": 33823
+     },
+     {
+      "t": 0.5,
+      "currentTime": 0.5,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "588a956490a54efc9c232ac5460b41b1b1bd7d378659b15c97eb2718568d5b41",
+      "inkPixels": 28080
+     },
+     {
+      "t": 0.5,
+      "currentTime": 0.5,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "588a956490a54efc9c232ac5460b41b1b1bd7d378659b15c97eb2718568d5b41",
+      "inkPixels": 28080
+     }
+    ],
+    "immediate": {
+     "staleEqualsPrevious": true
+    }
+   },
+   "skerry": {
+    "loaded": {
+     "how": "load",
+     "loadMs": 573,
+     "eventNames": [
+      "progress",
+      "camera-change",
+      "load",
+      "poster-dismissed",
+      "model-visibility"
+     ],
+     "dimensions": [
+      1.4687545928924934,
+      2.07676003597397,
+      0.9329933670175642
+     ],
+     "center": [
+      -2.204181304144015e-8,
+      1.0383798589635622,
+      -0.20950327318305378
+     ],
+     "animations": [
+      "hover",
+      "landing",
+      "liftoff"
+     ],
+     "duration": 0,
+     "orbit": [
+      0.349066,
+      1.396263,
+      13
+     ],
+     "fov": 30,
+     "loaded": true,
+     "modelIsVisible": true,
+     "materials": 11,
+     "remote": [
+      "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"
+     ]
+    },
+    "seek": [
+     {
+      "t": 0,
+      "currentTime": 0,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "33d005c2d03e1dd0908fca563146489148f4b49aa819dc503bebad68942df37b",
+      "inkPixels": 4288
+     },
+     {
+      "t": 0.5,
+      "currentTime": 0.5,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "e1d9a700900bc1edb21662a6c5afec3f17ff83ea177987ec63807b8b1f9b1601",
+      "inkPixels": 4288
+     },
+     {
+      "t": 1,
+      "currentTime": 1,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "440ac4d8c520d58836b6f01e70be714e8c9e4cb545c37e4c218bd2e5e2c459ec",
+      "inkPixels": 4323
+     },
+     {
+      "t": 0.5,
+      "currentTime": 0.5,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "e1d9a700900bc1edb21662a6c5afec3f17ff83ea177987ec63807b8b1f9b1601",
+      "inkPixels": 4288
+     },
+     {
+      "t": 0,
+      "currentTime": 0,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "33d005c2d03e1dd0908fca563146489148f4b49aa819dc503bebad68942df37b",
+      "inkPixels": 4288
+     },
+     {
+      "t": 0.5,
+      "currentTime": 0.5,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "e1d9a700900bc1edb21662a6c5afec3f17ff83ea177987ec63807b8b1f9b1601",
+      "inkPixels": 4288
+     },
+     {
+      "t": 0.5,
+      "currentTime": 0.5,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "e1d9a700900bc1edb21662a6c5afec3f17ff83ea177987ec63807b8b1f9b1601",
+      "inkPixels": 4288
+     }
+    ],
+    "immediate": {
+     "staleEqualsPrevious": true
+    }
+   },
+   "popup": {
+    "loaded": {
+     "how": "load",
+     "loadMs": 115,
+     "eventNames": [
+      "progress",
+      "camera-change",
+      "load",
+      "poster-dismissed",
+      "model-visibility"
+     ],
+     "dimensions": [
+      0.3059999965771458,
+      0.08619872394071194,
+      0.20599999818588732
+     ],
+     "center": [
+      0,
+      0.040674362018039666,
+      -2.618483443961317e-9
+     ],
+     "animations": [
+      "fold-open"
+     ],
+     "duration": 0,
+     "orbit": [
+      0,
+      1.308997,
+      0.768409
+     ],
+     "fov": 30,
+     "loaded": true,
+     "modelIsVisible": true,
+     "materials": 2,
+     "remote": [
+      "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"
+     ]
+    },
+    "seek": [
+     {
+      "t": 0.5,
+      "currentTime": 0.5,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "0ed7871837786a8d95fded5016a38a08a8260bc2b7e69e3dea4208be2991b005",
+      "inkPixels": 10269
+     },
+     {
+      "t": 2,
+      "currentTime": 2,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "a12e0bd4872e11bbbbe90af1aa1b1f714cf9f13bca83ad8e98827b64d65da60c",
+      "inkPixels": 12229
+     },
+     {
+      "t": 3.5,
+      "currentTime": 3.5,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "7497ab67457741a18df061bd5875eea58386786cf4a2b0156859aec0ea9a23c7",
+      "inkPixels": 24980
+     },
+     {
+      "t": 2,
+      "currentTime": 2,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "a12e0bd4872e11bbbbe90af1aa1b1f714cf9f13bca83ad8e98827b64d65da60c",
+      "inkPixels": 12229
+     },
+     {
+      "t": 0.5,
+      "currentTime": 0.5,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "0ed7871837786a8d95fded5016a38a08a8260bc2b7e69e3dea4208be2991b005",
+      "inkPixels": 10269
+     },
+     {
+      "t": 2,
+      "currentTime": 2,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "a12e0bd4872e11bbbbe90af1aa1b1f714cf9f13bca83ad8e98827b64d65da60c",
+      "inkPixels": 12229
+     },
+     {
+      "t": 2,
+      "currentTime": 2,
+      "paused": true,
+      "w": 400,
+      "h": 400,
+      "hash": "a12e0bd4872e11bbbbe90af1aa1b1f714cf9f13bca83ad8e98827b64d65da60c",
+      "inkPixels": 12229
+     }
+    ],
+    "immediate": {
+     "staleEqualsPrevious": true
+    }
+   }
+  },
+  "dims": {
+   "limb": {
+    "modelViewer": [
+     0.09,
+     0.3,
+     0.09
+    ],
+    "own": [
+     0.09,
+     0.3,
+     0.09
+    ],
+    "maxDifference": 0,
+    "centerDifference": 0
+   },
+   "skerry": {
+    "modelViewer": [
+     1.46875,
+     2.07676,
+     0.93299
+    ],
+    "own": [
+     1.46875,
+     2.07676,
+     0.93299
+    ],
+    "maxDifference": 0,
+    "centerDifference": 0
+   },
+   "popup": {
+    "modelViewer": [
+     0.306,
+     0.0862,
+     0.206
+    ],
+    "own": [
+     0.306,
+     0.0862,
+     0.206
+    ],
+    "maxDifference": 0,
+    "centerDifference": 0
+   }
+  },
+  "scaling": [
+   [
+    1400,
+    1000
+   ],
+   [
+    1400,
+    1000
+   ],
+   [
+    1106,
+    790
+   ],
+   [
+    868,
+    620
+   ],
+   [
+    700,
+    500
+   ],
+   [
+    700,
+    500
+   ],
+   [
+    700,
+    500
+   ],
+   [
+    700,
+    500
+   ],
+   [
+    700,
+    500
+   ],
+   [
+    700,
+    500
+   ],
+   [
+    700,
+    500
+   ],
+   [
+    700,
+    500
+   ],
+   [
+    700,
+    500
+   ],
+   [
+    700,
+    500
+   ]
+  ],
+  "promptDrift": [
+   {
+    "t": 0.5,
+    "currentTime": 0.5,
+    "paused": true,
+    "w": 400,
+    "h": 400,
+    "hash": "3e1bd3715b46399be97afdbbaf8a2e070677efd206eccdba5853dce358f47d21",
+    "inkPixels": 28609
+   },
+   {
+    "t": 0.5,
+    "currentTime": 0.5,
+    "paused": true,
+    "w": 400,
+    "h": 400,
+    "hash": "bd78f5d35d88ec270455a9351e2b4251b2ba480f535e105610e07c925654f526",
+    "inkPixels": 28785
+   },
+   {
+    "t": 0.5,
+    "currentTime": 0.5,
+    "paused": true,
+    "w": 400,
+    "h": 400,
+    "hash": "0e8ddef0de80063f315d2f8974847eae8ecdafa58885b9021722f484fdc4844e",
+    "inkPixels": 28911
+   },
+   {
+    "t": 0.5,
+    "currentTime": 0.5,
+    "paused": true,
+    "w": 400,
+    "h": 400,
+    "hash": "0e8d0038dad3902941ba34171f75f1ba17ed7271b706c10ecb17104929f9da17",
+    "inkPixels": 28992
+   },
+   {
+    "t": 0.5,
+    "currentTime": 0.5,
+    "paused": true,
+    "w": 400,
+    "h": 400,
+    "hash": "9460413237b0885eae80621fe1889d73a4cab3b679a48d65e791d9120a0b745a",
+    "inkPixels": 29036
+   },
+   {
+    "t": 0.5,
+    "currentTime": 0.5,
+    "paused": true,
+    "w": 400,
+    "h": 400,
+    "hash": "1f1094bca8af5f0f93a5f63d1347c419eee3b76f3c12163f6f1ea0bbf9fe2244",
+    "inkPixels": 29038
+   }
+  ],
+  "a11y": {
+   "alt": "A toy limb with one bending joint",
+   "input": {
+    "role": "img",
+    "tabIndex": 0,
+    "ariaLabel": "A toy limb with one bending joint. Use mouse, touch or arrow keys to move."
+   },
+   "hostAriaLabel": null,
+   "live": [],
+   "sizeOfTouchAction": null
+  },
+  "keys": {
+   "start": {
+    "theta": 0,
+    "phi": 1.308997,
+    "radius": 0.635327,
+    "fov": 30
+   },
+   "label0": "View from stage front",
+   "ArrowRight": {
+    "theta": -0.392699,
+    "phi": 1.308997,
+    "radius": 0.635327,
+    "fov": 30
+   },
+   "ArrowUp": {
+    "theta": -0.392699,
+    "phi": 1.701696,
+    "radius": 0.635327,
+    "fov": 30
+   },
+   "PageUp": {
+    "theta": -0.392699,
+    "phi": 1.701696,
+    "radius": 0.635327,
+    "fov": 30
+   },
+   "PageDown": {
+    "theta": -0.392699,
+    "phi": 1.701696,
+    "radius": 0.622633,
+    "fov": 28.823683
+   },
+   "afterFiveRight": {
+    "theta": -1.963495,
+    "phi": 1.701696,
+    "radius": 0.622633,
+    "fov": 28.823683
+   },
+   "label1": "View from stage left"
+  },
+  "focus": {
+   "outer": "MODEL-VIEWER",
+   "inner": "userInput show"
+  },
+  "poster": {
+   "before": {
+    "slotShown": true,
+    "backgroundImageSet": true,
+    "role": null,
+    "ariaLabel": "A toy limb with one bending joint",
+    "tag": "BUTTON",
+    "tabIndex": 0,
+    "ariaHidden": null,
+    "modelVisible": false,
+    "loadedWhileManual": false
+   },
+   "after": {
+    "modelVisible": true,
+    "events": [
+     "progress",
+     "progress",
+     "progress",
+     "camera-change",
+     "camera-change",
+     "camera-change",
+     "camera-change",
+     "progress",
+     "progress",
+     "progress",
+     "camera-change",
+     "load",
+     "poster-dismissed",
+     "progress",
+     "model-visibility"
+    ]
+   }
+  },
+  "motion": {
+   "no-preference": {
+    "spin": {
+     "reduceMatches": false,
+     "turntableDelta": 0.148902,
+     "timeDelta": 1.5167,
+     "paused": false
+    },
+    "prompt": {
+     "promptVisible": false,
+     "thetaRange": 0.390958,
+     "containerTransform": "matrix(1, 0, 0, 1, 0, 0)"
+    }
+   },
+   "reduce": {
+    "spin": {
+     "reduceMatches": true,
+     "turntableDelta": 0.147252,
+     "timeDelta": 1.4999,
+     "paused": false
+    },
+    "prompt": {
+     "promptVisible": false,
+     "thetaRange": 0.391209,
+     "containerTransform": "matrix(1, 0, 0, 1, 0, 0)"
+    }
+   }
+  },
+  "ar": {
+   "desktop": {
+    "webxr": {
+     "how": "load",
+     "modes": "webxr",
+     "canActivateAR": false,
+     "buttonShown": false,
+     "buttonBox": [
+      0,
+      0
+     ],
+     "hasSlot": true,
+     "webxrImmersiveAR": false,
+     "relListSupportsAR": false,
+     "isSecureContext": true
+    },
+    "scene-viewer": {
+     "how": "load",
+     "modes": "scene-viewer",
+     "canActivateAR": false,
+     "buttonShown": false,
+     "buttonBox": [
+      0,
+      0
+     ],
+     "hasSlot": true,
+     "webxrImmersiveAR": false,
+     "relListSupportsAR": false,
+     "isSecureContext": true
+    },
+    "quick-look": {
+     "how": "load",
+     "modes": "quick-look",
+     "canActivateAR": false,
+     "buttonShown": false,
+     "buttonBox": [
+      0,
+      0
+     ],
+     "hasSlot": true,
+     "webxrImmersiveAR": false,
+     "relListSupportsAR": false,
+     "isSecureContext": true
+    },
+    "webxr scene-viewer quick-look": {
+     "how": "load",
+     "modes": "webxr scene-viewer quick-look",
+     "canActivateAR": false,
+     "buttonShown": false,
+     "buttonBox": [
+      0,
+      0
+     ],
+     "hasSlot": true,
+     "webxrImmersiveAR": false,
+     "relListSupportsAR": false,
+     "isSecureContext": true
+    }
+   },
+   "android": {
+    "webxr": {
+     "how": "load",
+     "modes": "webxr",
+     "canActivateAR": false,
+     "buttonShown": false,
+     "buttonBox": [
+      0,
+      0
+     ],
+     "hasSlot": true,
+     "webxrImmersiveAR": false,
+     "relListSupportsAR": false,
+     "isSecureContext": true
+    },
+    "scene-viewer": {
+     "how": "load",
+     "modes": "scene-viewer",
+     "canActivateAR": true,
+     "buttonShown": true,
+     "buttonBox": [
+      40,
+      40
+     ],
+     "hasSlot": true,
+     "webxrImmersiveAR": false,
+     "relListSupportsAR": false,
+     "isSecureContext": true
+    },
+    "quick-look": {
+     "how": "load",
+     "modes": "quick-look",
+     "canActivateAR": false,
+     "buttonShown": false,
+     "buttonBox": [
+      0,
+      0
+     ],
+     "hasSlot": true,
+     "webxrImmersiveAR": false,
+     "relListSupportsAR": false,
+     "isSecureContext": true
+    },
+    "webxr scene-viewer quick-look": {
+     "how": "load",
+     "modes": "webxr scene-viewer quick-look",
+     "canActivateAR": true,
+     "buttonShown": true,
+     "buttonBox": [
+      40,
+      40
+     ],
+     "hasSlot": true,
+     "webxrImmersiveAR": false,
+     "relListSupportsAR": false,
+     "isSecureContext": true
+    }
+   },
+   "iphone": {
+    "webxr": {
+     "how": "load",
+     "modes": "webxr",
+     "canActivateAR": false,
+     "buttonShown": false,
+     "buttonBox": [
+      0,
+      0
+     ],
+     "hasSlot": true,
+     "webxrImmersiveAR": false,
+     "relListSupportsAR": false,
+     "isSecureContext": true
+    },
+    "scene-viewer": {
+     "how": "load",
+     "modes": "scene-viewer",
+     "canActivateAR": false,
+     "buttonShown": false,
+     "buttonBox": [
+      0,
+      0
+     ],
+     "hasSlot": true,
+     "webxrImmersiveAR": false,
+     "relListSupportsAR": false,
+     "isSecureContext": true
+    },
+    "quick-look": {
+     "how": "load",
+     "modes": "quick-look",
+     "canActivateAR": false,
+     "buttonShown": false,
+     "buttonBox": [
+      0,
+      0
+     ],
+     "hasSlot": true,
+     "webxrImmersiveAR": false,
+     "relListSupportsAR": false,
+     "isSecureContext": true
+    },
+    "webxr scene-viewer quick-look": {
+     "how": "load",
+     "modes": "webxr scene-viewer quick-look",
+     "canActivateAR": false,
+     "buttonShown": false,
+     "buttonBox": [
+      0,
+      0
+     ],
+     "hasSlot": true,
+     "webxrImmersiveAR": false,
+     "relListSupportsAR": false,
+     "isSecureContext": true
+    }
+   }
+  },
+  "wallClock": [
+   {
+    "currentTime": 0.15,
+    "w": 400,
+    "h": 400,
+    "hash": "d6deca6317929840baca407f70507609b9491ee0729319f2efe80270557957f4",
+    "inkPixels": 34299
+   },
+   {
+    "currentTime": 0.5667,
+    "w": 400,
+    "h": 400,
+    "hash": "9a21f9d39d0830d566af5e0e48921bf3efba50350715feceef8f569841aeb982",
+    "inkPixels": 27813
+   }
+  ],
+  "skerryHoverAutoFrame": {
+   "t": 0.5,
+   "currentTime": 0.5,
+   "paused": true,
+   "w": 400,
+   "h": 400,
+   "hash": "3d00ed86b663cd1b8ac82b105257cd109412f92dca442048532439f920a7f645",
+   "inkPixels": 0
+  },
+  "modules": [
+   "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+%% render: auto
+%% title: Furnished room
+%% desc: A dimensioned plan becomes a room manifest, props go in by name, and numbers pass before anyone walks it.
+flowchart TD
+    A["Brief • room, uses, camera"]:::slate
+    B["Plan • Arcada or Pascal scene"]:::purple
+    C["Room manifest • walls, openings"]:::amber
+    D["Props • KayKit Furniture Bits"]:::blue
+    I["Proxies • colliders, nav links"]:::amber
+    E["Build • GLB from the manifest"]:::amber
+    F{"Numbers match the plan?"}
+    G["Walk and look • cameras"]:::teal
+    H["Delivered • GLB and manifest"]:::green
+    A --> B
+    B -->|reviewed adapter| C
+    C -->|place by name| D
+    C -->|per prop| I
+    D --> E
+    I --> E
+    E --> F
+    F -->|yes| G
+    F -->|no, patch numbers| C
+    G --> H
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

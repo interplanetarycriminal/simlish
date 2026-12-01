@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1284 1122" role="img" aria-labelledby="title desc">
+<title id="title">Code-driven film</title><desc id="desc">Each shot gets its cheapest sufficient method, proves its frames, then joins one timeline.</desc>
+<style>
+svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:#152137} .sub{fill:#465773} .line{stroke:#62738d;fill:none;stroke-width:2} .dash{stroke-dasharray:6 5} .panel{fill:#fff;stroke:#d0d9e7} .lab{fill:#fbfcff} .arrow{fill:#62738d}
+@media(prefers-color-scheme:dark){.bg{fill:#101829} text{fill:#f2f5fb} .sub{fill:#c2cee1} .line{stroke:#a4b7d1} .panel{fill:#182439;stroke:#435570} .lab{fill:#101829} .arrow{fill:#a4b7d1}}
+</style>
+<defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path class="arrow" d="M0 0 7 3.5 0 7z"/></marker></defs>
+<rect width="1284" height="1122" rx="22" class="bg"/>
+<text x="36" y="48" font-size="29" font-weight="750">Code-driven film</text>
+<text x="37" y="75" font-size="15" font-weight="450" class="sub">Each shot gets its cheapest sufficient method, proves its frames, then joins one timeline.</text>
+<path d="M642 180 V242" class="line" marker-end="url(#end)"/>
+<path d="M642 298 V330 H266 V360" class="line" marker-end="url(#end)"/>
+<path d="M642 298 V360" class="line" marker-end="url(#end)"/>
+<path d="M642 298 V330 H1018 V360" class="line" marker-end="url(#end)"/>
+<path d="M266 434 V466 H642 V496" class="line" marker-end="url(#end)"/>
+<path d="M642 434 V496" class="line" marker-end="url(#end)"/>
+<path d="M1018 434 V466 H642 V496" class="line" marker-end="url(#end)"/>
+<path d="M642 570 V632" class="line" marker-end="url(#end)"/>
+<path d="M642 688 V750" class="line" marker-end="url(#end)"/>
+<path d="M642 824 V886" class="line" marker-end="url(#end)"/>
+<path d="M642 942 V1004" class="line" marker-end="url(#end)"/>
+<rect x="272" y="337" width="104" height="20" rx="5" class="lab"/><text x="278" y="351" font-size="12.5" font-weight="560" class="sub">drawn by code</text>
+<rect x="648" y="336" width="161" height="20" rx="5" class="lab"/><text x="654" y="350" font-size="12.5" font-weight="560" class="sub">real screens or clips</text>
+<rect x="1024" y="337" width="147" height="20" rx="5" class="lab"/><text x="1030" y="351" font-size="12.5" font-weight="560" class="sub">lit 3D, long render</text>
+<rect x="648" y="711" width="111" height="20" rx="5" class="lab"/><text x="654" y="725" font-size="12.5" font-weight="560" class="sub">yes, all shots</text>
+<rect x="492" y="108" width="300" height="72" rx="13" class="panel"/><rect x="504" y="132" width="7" height="24" rx="3.5" fill="#733ed0"/>
+<text x="520" y="140" font-size="16.5" font-weight="720">Brief and shot list</text><text x="520" y="160" font-size="13" font-weight="450" class="sub">one authority</text>
+<rect x="492" y="244" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M508 262 L517 271 L508 280 L499 271Z" fill="#596b84"/>
+<text x="520" y="277" font-size="17" font-weight="720">Method per shot?</text>
+<rect x="116" y="362" width="300" height="72" rx="13" class="panel"/><rect x="128" y="386" width="7" height="24" rx="3.5" fill="#2363cf"/>
+<text x="144" y="394" font-size="16.5" font-weight="720">Code-drawn shots</text><text x="144" y="414" font-size="13" font-weight="450" class="sub">page or Remotion</text>
+<rect x="492" y="362" width="300" height="72" rx="13" class="panel"/><rect x="504" y="386" width="7" height="24" rx="3.5" fill="#087d73"/>
+<text x="520" y="394" font-size="16.5" font-weight="720">Captured shots</text><text x="520" y="414" font-size="13" font-weight="450" class="sub">screens, footage</text>
+<rect x="868" y="362" width="300" height="72" rx="13" class="panel"/><rect x="880" y="386" width="7" height="24" rx="3.5" fill="#a05212"/>
+<text x="896" y="394" font-size="16.5" font-weight="720">Offline 3D shots</text><text x="896" y="414" font-size="13" font-weight="450" class="sub">Blender frames</text>
+<rect x="492" y="498" width="300" height="72" rx="13" class="panel"/><rect x="504" y="522" width="7" height="24" rx="3.5" fill="#596b84"/>
+<text x="520" y="530" font-size="16.5" font-weight="720">Shot render manifests</text><text x="520" y="550" font-size="13" font-weight="450" class="sub">per shot</text>
+<rect x="492" y="634" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M508 652 L517 661 L508 670 L499 661Z" fill="#bf315c"/>
+<text x="520" y="667" font-size="17" font-weight="720">Frame gates pass?</text>
+<rect x="492" y="752" width="300" height="72" rx="13" class="panel"/><rect x="504" y="776" width="7" height="24" rx="3.5" fill="#087d73"/>
+<text x="520" y="784" font-size="16.5" font-weight="720">One assembly timeline</text><text x="520" y="804" font-size="13" font-weight="450" class="sub">one owner</text>
+<rect x="492" y="888" width="300" height="54" rx="13" class="panel"/><rect x="504" y="903" width="7" height="24" rx="3.5" fill="#198047"/>
+<text x="520" y="921" font-size="17" font-weight="720">Sound, grade, picture QA</text>
+<rect x="492" y="1006" width="300" height="72" rx="13" class="panel"/><rect x="504" y="1030" width="7" height="24" rx="3.5" fill="#198047"/>
+<text x="520" y="1038" font-size="16.5" font-weight="720">Master MP4</text><text x="520" y="1058" font-size="13" font-weight="450" class="sub">plus editable source</text>
+</svg>

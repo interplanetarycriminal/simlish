@@ -1,0 +1,228 @@
+{
+ "tool": "kit/filmgate",
+ "contract": "film/filmgate.json",
+ "film": "out/a-good-wind.mp4",
+ "film_sha256": "b1699ff59fc0aae2fb66fbd2846dc87c7076f79c390255c2bb24c7fa7d1397f7",
+ "numbers": {
+  "frames": 360,
+  "width": 1920,
+  "height": 1080,
+  "lufs": -15,
+  "dbtp": -3.1,
+  "cuts": 4,
+  "freezes": 0
+ },
+ "events": [
+  {
+   "id": "lamp",
+   "frame": 40,
+   "sample": 64000,
+   "status": "PASS",
+   "detail": "-1.3 ms"
+  },
+  {
+   "id": "stitch-1",
+   "frame": 100,
+   "sample": 160000,
+   "status": "PASS",
+   "detail": "+0.3 ms"
+  },
+  {
+   "id": "stitch-2",
+   "frame": 120,
+   "sample": 192000,
+   "status": "PASS",
+   "detail": "+0.3 ms"
+  },
+  {
+   "id": "stitch-3",
+   "frame": 140,
+   "sample": 224000,
+   "status": "PASS",
+   "detail": "+0.2 ms"
+  },
+  {
+   "id": "snip",
+   "frame": 150,
+   "sample": 240000,
+   "status": "PASS",
+   "detail": "-3.2 ms"
+  },
+  {
+   "id": "chime",
+   "frame": 180,
+   "sample": 288000,
+   "status": "PASS",
+   "detail": "-0.1 ms"
+  },
+  {
+   "id": "smile",
+   "frame": 205,
+   "sample": 328000,
+   "status": "PASS",
+   "detail": "+1.5 ms"
+  },
+  {
+   "id": "latch",
+   "frame": 225,
+   "sample": 360000,
+   "status": "PASS",
+   "detail": "-1.2 ms"
+  },
+  {
+   "id": "wind",
+   "frame": 265,
+   "sample": 424000,
+   "status": "PASS",
+   "detail": "+0.0 ms"
+  },
+  {
+   "id": "rise",
+   "frame": 290,
+   "sample": 464000,
+   "status": "PASS",
+   "detail": "+0.3 ms"
+  },
+  {
+   "id": "home",
+   "frame": 340,
+   "sample": 544000,
+   "status": "PASS",
+   "detail": "+0.3 ms"
+  }
+ ],
+ "checks": {
+  "evidence": {
+   "status": "PASS",
+   "detail": "report bound to film SHA-256 b1699ff59fc0aae2... (the contract names no hash)"
+  },
+  "container": {
+   "status": "PASS",
+   "detail": "360 frames at 30 fps, 1920x1080, 12.000 s, h264 High yuv420p"
+  },
+  "decode": {
+   "status": "PASS",
+   "detail": "every stream decodes to the end, 360 frames, no error"
+  },
+  "faststart": {
+   "status": "PASS",
+   "detail": "box order ftyp moov free mdat"
+  },
+  "colorTags": {
+   "status": "PASS",
+   "detail": "bt709, bt709, bt709, tv; page pixels agree with bt709"
+  },
+  "cadence": {
+   "status": "PASS",
+   "detail": "frames evenly spaced, none repeated or dropped (loopgate timestamps, repeats, dropped)"
+  },
+  "coverage": {
+   "status": "PASS",
+   "detail": "6 shots cover frames 0 to 359 without gap or overlap"
+  },
+  "cuts": {
+   "status": "PASS",
+   "detail": "4 declared cuts found at their exact frames, no others"
+  },
+  "freezeFrame": {
+   "status": "PASS",
+   "detail": "no undeclared still span of 0.5 s (freezedetect at -60 dB: 0 span(s); block motion: 0; declared holds: 0)"
+  },
+  "freezeSubject": {
+   "status": "PASS",
+   "detail": "subjects keep moving apart from the camera in 4 shots"
+  },
+  "holdBudget": {
+   "status": "PASS",
+   "detail": "declared holds cover 0% of the film"
+  },
+  "subjectSize": {
+   "status": "PASS",
+   "detail": "visible width measured in 4 shots: S2 498 px, S3 672 px, S4 232 px, S5 198 px"
+  },
+  "wideExceptions": {
+   "status": "PASS",
+   "detail": "2 of 6 shots are exceptions, 27% of the film"
+  },
+  "framing": {
+   "status": "PASS",
+   "detail": "4 subjects and texts inside the 5% safe area, none clipped"
+  },
+  "eventList": {
+   "status": "PASS",
+   "detail": "12 events in order, inside the film, frames and samples exact"
+  },
+  "eventPicture": {
+   "status": "PASS",
+   "detail": "6 picture events seen at their frames"
+  },
+  "eventSound": {
+   "status": "PASS",
+   "detail": "11 sounds start at their events, worst 3.2 ms"
+  },
+  "soundExtra": {
+   "status": "N/A",
+   "detail": "4 other onsets, declared as a music box and felt piano waltz on the same beat grid, wind that follows the gu"
+  },
+  "audioStream": {
+   "status": "PASS",
+   "detail": "aac 48000 Hz, 2 channels"
+  },
+  "audioLength": {
+   "status": "PASS",
+   "detail": "audio 12.011 s, picture 12.000 s (difference +11 ms, limit 34 ms)"
+  },
+  "loudness": {
+   "status": "PASS",
+   "detail": "-15.0 LUFS after encode (target -15 within 1), range 2.8 LU"
+  },
+  "truePeak": {
+   "status": "PASS",
+   "detail": "-3.10 dBTP after encode (limit -2; ffmpeg -3.1, ours -3.13)"
+  },
+  "clipping": {
+   "status": "PASS",
+   "detail": "0 samples over full scale, 0 runs pinned at the top"
+  },
+  "silence": {
+   "status": "PASS",
+   "detail": "no undeclared silence of 1 s (under -60 dBFS)"
+  },
+  "balance": {
+   "status": "PASS",
+   "detail": "left minus right +1.61 dB, correlation 0.49"
+  },
+  "readingTime": {
+   "status": "N/A",
+   "detail": "no text declared"
+  },
+  "textContrast": {
+   "status": "N/A",
+   "detail": "no text declared"
+  },
+  "pageMatch": {
+   "status": "PASS",
+   "detail": "10 frames drawn by the page match the film within 2.59 gray levels (worst 2.92), best at no time shift in 8 of 8 moving samples"
+  },
+  "seek": {
+   "status": "PASS",
+   "detail": "loopgate, 12 times spread over the film: 12 frames byte-identical in shuffled order and after a fresh load (window.seek)"
+  },
+  "loopSeam": {
+   "status": "N/A",
+   "detail": "not declared as a loop"
+  },
+  "humanWatch": {
+   "status": "UNKNOWN",
+   "detail": "PENDING: no signed record by a person"
+  },
+  "humanListen": {
+   "status": "UNKNOWN",
+   "detail": "PENDING: no signed record by a person"
+  },
+  "humanPhone": {
+   "status": "UNKNOWN",
+   "detail": "PENDING: no signed record by a person"
+  }
+ }
+}

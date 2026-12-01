@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "id": "skerry-vane",
+  "name": "Skerry Vane",
+  "title": "Keeper of the Ninth Light",
+  "originality": "Original fictional character made for this fixture. Design language: a lighthouse lantern room (drum lens, bullseye, shutters, gallery rail, ventilator roof) worn as a helmet, and ship bells used for boots, shoulders, cuffs and thruster nozzles. No existing character, emblem or design was used as a reference.",
+  "brief": "A stout, toy-proportioned beacon keeper. When a lighthouse goes dark she flies out and becomes the light.",
+  "fiction_note": "The thrusters are a visual effect for a fictional character. Nothing here describes real propulsion.",
+  "units": "meters",
+  "axes": { "blender": "Z up, character faces -Y, character left is +X", "gltf": "Y up, character faces +Z, character left is +X" },
+  "dimensions_m": { "height": 2.08, "height_tolerance": 0.03, "ground_z": 0.0 },
+  "palette_srgb": {
+    "ivory": "#EDE3CC", "petrol": "#0F3B45", "vermilion": "#D9402A", "brass": "#C9974A",
+    "verdigris": "#4C9C8C", "rubber": "#17191E", "rope": "#B99B6B", "lens": "#FFB54A", "ember": "#FF8A3C"
+  },
+  "silhouette": [
+    "lantern head with a flared conical roof and a vent-ball finial",
+    "bell boots, bell shoulders and bell nozzles",
+    "four thruster pods on folding yoke arms: a narrow pack on the ground, a wide X in flight",
+    "one swallow-tailed pennant for follow-through"
+  ],
+  "asymmetry": ["left shoulder bell is larger and carries nine brass tally studs", "right forearm is rope-wrapped"],
+  "budget": {
+    "triangles_max": 60000, "materials_max": 12, "texture_bytes_max": 700000, "texture_edge_max": 512,
+    "draw_calls_character_max": 120, "bones_max": 48, "glb_bytes_max": 1800000,
+    "scene_triangles_max": 120000, "scene_draw_calls_max": 260
+  },
+  "frame_rate": { "num": 24, "den": 1 }
+}

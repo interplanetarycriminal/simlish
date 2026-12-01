@@ -1,0 +1,249 @@
+{
+ "engine": "5.7.3-50162420+++UE5+Release-5.7",
+ "finished": true,
+ "attempts": [
+  {
+   "name": "create a Blueprint asset",
+   "ok": true,
+   "result": "<Object '/Game/PyProbe.PyProbe' Class 'Blueprint'>"
+  },
+  {
+   "name": "add a member variable (double)",
+   "ok": true,
+   "result": "True"
+  },
+  {
+   "name": "add a member variable (int)",
+   "ok": true,
+   "result": "True"
+  },
+  {
+   "name": "add a function graph",
+   "ok": true,
+   "result": "<Object '/Game/PyProbe.PyProbe:ApplyPose' Class 'EdGraph'>"
+  },
+  {
+   "name": "find the event graph",
+   "ok": true,
+   "result": "<Object '/Game/PyProbe.PyProbe:EventGraph' Class 'EdGraph'>"
+  },
+  {
+   "name": "add a component to the Blueprint",
+   "ok": true,
+   "result": "component added"
+  },
+  {
+   "name": "implement an interface",
+   "ok": false,
+   "result": "AttributeError: type object 'BlueprintEditorLibrary' has no attribute 'implement_interface'"
+  },
+  {
+   "name": "read EdGraph.nodes",
+   "ok": false,
+   "result": "Exception: EdGraph: Property 'Nodes' for attribute 'nodes' on 'EdGraph' is protected and cannot be read"
+  },
+  {
+   "name": "read EdGraph.schema",
+   "ok": false,
+   "result": "Exception: EdGraph: Property 'Schema' for attribute 'schema' on 'EdGraph' is protected and cannot be read"
+  },
+  {
+   "name": "add an event override node",
+   "ok": false,
+   "result": "AttributeError: type object 'BlueprintEditorLibrary' has no attribute 'add_event'"
+  },
+  {
+   "name": "name the node type unreal.K2Node_CallFunction",
+   "ok": false,
+   "result": "AttributeError: module 'unreal' has no attribute 'K2Node_CallFunction'"
+  },
+  {
+   "name": "load the node class by path instead",
+   "ok": true,
+   "result": "<Object '/Script/BlueprintGraph.K2Node_CallFunction' Class 'Class'>"
+  },
+  {
+   "name": "construct that node inside the graph",
+   "ok": true,
+   "result": "<Object '/Game/PyProbe.PyProbe:EventGraph.K2Node_CallFunction_0' Class 'K2Node_CallFunction'>"
+  },
+  {
+   "name": "read the node's function_reference",
+   "ok": false,
+   "result": "Exception: K2Node: Failed to find property 'function_reference' for attribute 'function_reference' on 'K2Node_CallFunction'"
+  },
+  {
+   "name": "set the node's function_reference",
+   "ok": false,
+   "result": "Exception: K2Node: Failed to find property 'function_reference' for attribute 'function_reference' on 'K2Node_CallFunction'"
+  },
+  {
+   "name": "read the node's pins",
+   "ok": false,
+   "result": "Exception: K2Node: Failed to find property 'pins' for attribute 'pins' on 'K2Node_CallFunction'"
+  },
+  {
+   "name": "allocate default pins",
+   "ok": false,
+   "result": "AttributeError: 'K2Node' object has no attribute 'allocate_default_pins'"
+  },
+  {
+   "name": "call AllocateDefaultPins by name",
+   "ok": false,
+   "result": "Exception: K2Node: Failed to find function 'AllocateDefaultPins' on 'K2Node_CallFunction'"
+  },
+  {
+   "name": "add the node to the graph",
+   "ok": false,
+   "result": "AttributeError: 'EdGraph' object has no attribute 'add_node'"
+  },
+  {
+   "name": "call AddNode by name",
+   "ok": false,
+   "result": "Exception: EdGraph: Failed to find function 'AddNode' on 'EdGraph'"
+  },
+  {
+   "name": "find a pin on the node",
+   "ok": false,
+   "result": "AttributeError: 'K2Node' object has no attribute 'find_pin'"
+  },
+  {
+   "name": "connect two pins through the schema",
+   "ok": false,
+   "result": "AttributeError: module 'unreal' has no attribute 'EdGraphSchema_K2'"
+  },
+  {
+   "name": "compile the Blueprint",
+   "ok": true,
+   "result": "compiled"
+  },
+  {
+   "name": "export the Blueprint as text (read only)",
+   "ok": true,
+   "result": "exported 13808 characters, graph node lists hold 5 entries"
+  },
+  {
+   "name": "import that text back as a Blueprint",
+   "ok": false,
+   "result": "RuntimeError: no factory imported the exported text"
+  },
+  {
+   "name": "paste nodes from clipboard text",
+   "ok": false,
+   "result": "AttributeError: module 'unreal' has no attribute 'EdGraphUtilities'"
+  },
+  {
+   "name": "call a C++ function library of the project",
+   "ok": true,
+   "result": "DoorLabLibrary.emit_door_event"
+  }
+ ],
+ "surface": {
+  "BlueprintEditorLibrary": [
+   "add_function_graph",
+   "add_member_variable",
+   "compare_asset_save_version_to",
+   "compare_soft_object_save_version_to",
+   "compile_blueprint",
+   "create_blueprint_asset_with_parent",
+   "find_event_graph",
+   "find_graph",
+   "generated_class",
+   "get_array_type",
+   "get_basic_type_by_name",
+   "get_blueprint_asset",
+   "get_blueprint_for_class",
+   "get_class_reference_type",
+   "get_current_engine_version",
+   "get_map_type",
+   "get_object_reference_type",
+   "get_saved_by_engine_version",
+   "get_set_type",
+   "get_struct_type",
+   "refresh_all_open_blueprint_editors",
+   "refresh_open_editors_for_blueprint",
+   "remove_function_graph",
+   "remove_graph",
+   "remove_unused_nodes",
+   "remove_unused_variables",
+   "rename_graph",
+   "reparent_blueprint",
+   "replace_variable_references",
+   "set_blueprint_variable_expose_on_spawn",
+   "set_blueprint_variable_expose_to_cinematics",
+   "set_blueprint_variable_instance_editable",
+   "upgrade_operator_nodes"
+  ],
+  "EdGraph": [],
+  "EdGraphNode": [],
+  "K2Node_CallFunction": "not exposed",
+  "EdGraphPin": "not exposed",
+  "EdGraphPinType": [
+   "assign",
+   "copy",
+   "export_text",
+   "import_text",
+   "static_struct",
+   "to_tuple"
+  ],
+  "EdGraphSchema_K2": "not exposed",
+  "EdGraphUtilities": "not exposed",
+  "SubobjectDataSubsystem": [
+   "add_new_subobject",
+   "attach_subobject",
+   "can_copy_subobjects",
+   "can_paste_subobjects",
+   "change_subobject_class",
+   "copy_subobjects",
+   "create_new_bp_component",
+   "create_new_cpp_component",
+   "delete_subobject",
+   "delete_subobjects",
+   "detach_subobject",
+   "duplicate_subobjects",
+   "find_handle_for_object",
+   "is_valid_rename",
+   "k2_delete_subobject_from_instance",
+   "k2_delete_subobjects_from_instance",
+   "k2_find_subobject_data_from_handle",
+   "k2_gather_subobject_data_for_blueprint",
+   "k2_gather_subobject_data_for_instance",
+   "make_new_scene_root",
+   "paste_subobjects",
+   "rename_subobject",
+   "rename_subobject_member_variable",
+   "reparent_subobject",
+   "reparent_subobjects"
+  ],
+  "visible types starting with K2Node": [
+   "K2Node"
+  ],
+  "classes with node or link calls": {
+   "AnimBlueprint": [
+    "add_node_asset_override"
+   ],
+   "AnimationLibrary": [
+    "add_node_asset_override"
+   ],
+   "InterchangeBaseNode": [
+    "add_target_node_uid"
+   ],
+   "InterchangeBaseNodeContainer": [
+    "add_node"
+   ],
+   "InterchangeFactoryBaseNode": [
+    "add_target_node_uid"
+   ],
+   "InterchangeSourceNode": [
+    "add_target_node_uid"
+   ],
+   "MaterialEditingLibrary": [
+    "connect_material_expressions",
+    "connect_material_property"
+   ],
+   "VimBlueprint": [
+    "add_node_asset_override"
+   ]
+  }
+ }
+}

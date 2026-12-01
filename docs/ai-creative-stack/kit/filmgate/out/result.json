@@ -1,0 +1,764 @@
+{
+ "pass": true,
+ "seconds": 1318,
+ "planted": 90,
+ "clean": 20,
+ "not_run": [],
+ "checks": [
+  {
+   "name": "truth_beats",
+   "pass": true,
+   "detail": "400 beats at 110 BPM and 29.97 fps equal integer arithmetic; adding rounded steps would be 139 frames off by then"
+  },
+  {
+   "name": "truth_sample",
+   "pass": true,
+   "detail": "frame 61 at 60 fps is sample 48800; frame 1 at 23.976 is 2002"
+  },
+  {
+   "name": "truth_adopts_the_template",
+   "pass": true,
+   "detail": "templates/director-contract.json: 3 shots, 9 events, coverage, beats and samples consistent; the tick one frame late is sample 264800"
+  },
+  {
+   "name": "truth_real_contracts_load",
+   "pass": true,
+   "detail": "[('gears', True, []), ('lantern-rock', True, []), ('teaser', True, [])]"
+  },
+  {
+   "name": "truth_loudness_0.1",
+   "pass": true,
+   "detail": "997 Hz stereo sine of amplitude 0.1 is -20.00 LUFS by definition; ours -20.00, ffmpeg -20.0"
+  },
+  {
+   "name": "truth_loudness_0.5",
+   "pass": true,
+   "detail": "997 Hz stereo sine of amplitude 0.5 is -6.02 LUFS by definition; ours -6.02, ffmpeg -6.0"
+  },
+  {
+   "name": "truth_true_peak",
+   "pass": true,
+   "detail": "true peak -4.42 dBTP, closed form -4.44; the samples alone read 3.01 dB lower"
+  },
+  {
+   "name": "truth_onsets",
+   "pass": true,
+   "detail": "24 sounds at known samples read back after AAC; worst error click 0.9 ms, bell 0.8 ms, thump 3.4 ms, burst 0.5 ms; 0 false"
+  },
+  {
+   "name": "truth_visible_width",
+   "pass": true,
+   "detail": "a 150 px block reads 150; two 6 px slivers of it read 12 although their box is 150"
+  },
+  {
+   "name": "truth_width_after_encode",
+   "pass": true,
+   "detail": "drawn and measured after H.264: 40 and 40 px, 57 and 56 px, 120 and 120 px, 211 and 210 px"
+  },
+  {
+   "name": "truth_camera",
+   "pass": true,
+   "detail": "pan drawn at 4.00 px per frame, measured 4.01; cuts found at [60, 120]"
+  },
+  {
+   "name": "truth_freeze_span",
+   "pass": true,
+   "detail": "frames 78 to 102 show one picture; freezedetect [[78, 103]], ours [[78, 103]]"
+  },
+  {
+   "name": "truth_event_kinds",
+   "pass": true,
+   "detail": "drawn at start 21, stop 40, turn 70, light 90; asked 2 frames off, found {'start': 21, 'stop': 40, 'hit': 70, 'light': 90}; nothing found where nothing moves"
+  },
+  {
+   "name": "truth_contrast",
+   "pass": true,
+   "detail": "white on black reads 21.00 to 1, 21 by definition"
+  },
+  {
+   "name": "planted_frozen_film",
+   "pass": true,
+   "detail": "freezeFrame FAIL: B stands still from frame 78 to 103 (0.83 s)"
+  },
+  {
+   "name": "planted_hold_declared_too_short",
+   "pass": true,
+   "detail": "freezeFrame FAIL: B stands still from frame 84 to 103 (0.63 s)"
+  },
+  {
+   "name": "planted_actor_frozen_while_camera_pans",
+   "pass": true,
+   "detail": "freezeSubject FAIL: B: hero does not move from frame 60 to 118 (1.93 s) while the camera does"
+  },
+  {
+   "name": "planted_actor_frozen_nearer_than_background",
+   "pass": true,
+   "detail": "freezeSubject FAIL: B: hero does not move from frame 60 to 112 (1.73 s) while the camera does"
+  },
+  {
+   "name": "planted_actor_frozen_during_push_in",
+   "pass": true,
+   "detail": "freezeSubject FAIL: C: hero does not move from frame 120 to 178 (1.93 s) while the camera does"
+  },
+  {
+   "name": "planted_actor_frozen_for_under_a_second",
+   "pass": true,
+   "detail": "freezeSubject FAIL: B: hero does not move from frame 72 to 100 (0.93 s) while the camera does"
+  },
+  {
+   "name": "planted_actor_frozen_under_flickering_light",
+   "pass": true,
+   "detail": "freezeSubject FAIL: A: hero does not move from frame 0 to 22 (0.73 s), hero does not move from frame 24 to 46 (0.73 s)"
+  },
+  {
+   "name": "planted_nothing_but_the_camera_moves_and_no_mask",
+   "pass": true,
+   "detail": "freezeSubject FAIL: A: nothing but the camera moves from frame 0 to 25 (0.83 s), so hero does not, nothing but the camera moves from frame 27 to 52 (0.83 s), so hero does not"
+  },
+  {
+   "name": "planted_something_moves_and_no_mask",
+   "pass": true,
+   "detail": "freezeSubject UNKNOWN: A: no mask is declared: something moves apart from the camera, but nothing says it is the subject"
+  },
+  {
+   "name": "planted_crate_fixed_to_the_set",
+   "pass": true,
+   "detail": "freezeSubject FAIL: A: hero does not move from frame 3 to 73 (2.33 s) while the camera does"
+  },
+  {
+   "name": "planted_crate_still_but_nearer",
+   "pass": true,
+   "detail": "freezeSubject UNKNOWN: A: hero moves against the background exactly as a still object at another distance would"
+  },
+  {
+   "name": "planted_cut_one_frame_late",
+   "pass": true,
+   "detail": "cuts FAIL: B is declared to cut in at frame 60, the picture cuts at 61 (+1)"
+  },
+  {
+   "name": "planted_cut_one_frame_early",
+   "pass": true,
+   "detail": "cuts FAIL: C is declared to cut in at frame 120, the picture cuts at 119 (-1)"
+  },
+  {
+   "name": "planted_cut_missing",
+   "pass": true,
+   "detail": "cuts FAIL: B is declared to cut in at frame 60, but the picture carries on (100% of it unchanged)"
+  },
+  {
+   "name": "planted_cut_not_declared",
+   "pass": true,
+   "detail": "cuts FAIL: undeclared cut at frame 150, inside C"
+  },
+  {
+   "name": "planted_dissolve_that_is_a_cut",
+   "pass": true,
+   "detail": "cuts FAIL: B is declared as a dissolve, the picture cuts at 60"
+  },
+  {
+   "name": "planted_coverage_gap",
+   "pass": true,
+   "detail": "coverage FAIL: frames 55 to 59 belong to no shot"
+  },
+  {
+   "name": "planted_coverage_overlap",
+   "pass": true,
+   "detail": "coverage FAIL: shot B starts at 58, inside the shot before it, which ends at 60"
+  },
+  {
+   "name": "planted_coverage_past_the_end",
+   "pass": true,
+   "detail": "coverage FAIL: the last shot ends at 181, the film has 180 frames"
+  },
+  {
+   "name": "planted_ball_lands_three_frames_late",
+   "pass": true,
+   "detail": "eventPicture FAIL: hit1 (hit): velocity changes most here (7.8 px per frame) at frame 18, declared 15 (+3); hit2 (hit): velocity changes most here (7.7 px per frame) at frame 48, declared 4"
+  },
+  {
+   "name": "planted_ball_never_moves",
+   "pass": true,
+   "detail": "eventPicture FAIL: hit1 (hit): nothing moves there (largest change 0.00 levels); hit2 (hit): nothing moves there (largest change 0.00 levels); hit4 (hit): velocity changes most here (0.3 px"
+  },
+  {
+   "name": "planted_sound_two_frames_late",
+   "pass": true,
+   "detail": "eventSound FAIL: hit4: 66 ms late (tolerance 23 ms, 2.0 frames)"
+  },
+  {
+   "name": "planted_sound_one_frame_early",
+   "pass": true,
+   "detail": "eventSound FAIL: hit3: 34 ms early (tolerance 23 ms, 1.0 frames)"
+  },
+  {
+   "name": "planted_sound_missing",
+   "pass": true,
+   "detail": "eventSound FAIL: hit5: no onset within 250 ms of 4.533 s, the nearest is 999 ms away"
+  },
+  {
+   "name": "planted_whole_track_starts_late_in_the_container",
+   "pass": true,
+   "detail": "eventSound FAIL: hit1: 119 ms late (tolerance 23 ms, 3.6 frames); hit2: 118 ms late (tolerance 23 ms, 3.6 frames); hit3: 118 ms late (tolerance 23 ms, 3.6 frames); hit4: 119 ms late (tole"
+  },
+  {
+   "name": "planted_sound_nobody_listed",
+   "pass": true,
+   "detail": "soundExtra FAIL: 1 onset(s) belong to no event: 3.199 s (frame 96.0, +69 dB)"
+  },
+  {
+   "name": "planted_dense_music_proves_nothing",
+   "pass": true,
+   "detail": "eventSound UNKNOWN: hit1: an onset is there (-1 ms), but onsets are so dense that one would be there by chance 32% of the time: declare a band; hit2: an onset is there (-1 ms), but onsets ar"
+  },
+  {
+   "name": "planted_beats_rounded_step_by_step",
+   "pass": true,
+   "detail": "eventList FAIL: event hit3: beat 2 at 110 BPM and 30 fps is frame 48, the contract says 47; event hit4: beat 3 at 110 BPM and 30 fps is frame 64, the contract says 63; event hit5: beat 4"
+  },
+  {
+   "name": "planted_sample_index_off_by_one",
+   "pass": true,
+   "detail": "eventList FAIL: event hit2: sample 73601 is declared, frame 45 with offset 1 is sample 73600"
+  },
+  {
+   "name": "planted_events_out_of_order",
+   "pass": true,
+   "detail": "eventList FAIL: event hit5 is out of order; event hit4 is out of order; event hit3 is out of order; event hit2 is out of order; event hit1 is out of order"
+  },
+  {
+   "name": "planted_event_that_drives_nothing",
+   "pass": true,
+   "detail": "eventList FAIL: event idle drives neither picture nor sound"
+  },
+  {
+   "name": "planted_sound_offset_of_half_a_second",
+   "pass": true,
+   "detail": "eventList FAIL: event hit2: sound offset 15 frames is more than 3"
+  },
+  {
+   "name": "planted_too_quiet",
+   "pass": true,
+   "detail": "loudness FAIL: -25.2 LUFS after encode (target -16 within 1), range 0.0 LU"
+  },
+  {
+   "name": "planted_peaks_too_high",
+   "pass": true,
+   "detail": "truePeak FAIL: -1.54 dBTP after encode (limit -3; ffmpeg -1.6, ours -1.54)"
+  },
+  {
+   "name": "planted_clipped",
+   "pass": true,
+   "detail": "clipping FAIL: 926 samples over full scale, 183 runs pinned at the top, first at 0.534 s"
+  },
+  {
+   "name": "planted_hole_in_the_sound",
+   "pass": true,
+   "detail": "silence FAIL: silent from 2.80 to 3.40 s"
+  },
+  {
+   "name": "planted_one_channel_dead",
+   "pass": true,
+   "detail": "balance FAIL: one channel is silent"
+  },
+  {
+   "name": "planted_channels_out_of_phase",
+   "pass": true,
+   "detail": "balance FAIL: channels are out of phase (correlation -1.00), so mono playback cancels"
+  },
+  {
+   "name": "planted_sound_ends_early",
+   "pass": true,
+   "detail": "audioLength FAIL: audio 5.760 s, picture 6.000 s (difference -240 ms, limit 34 ms)"
+  },
+  {
+   "name": "planted_no_sound_at_all",
+   "pass": true,
+   "detail": "audioStream FAIL: the contract declares audio and the film has none"
+  },
+  {
+   "name": "planted_sound_nobody_declared",
+   "pass": true,
+   "detail": "audioStream FAIL: the film has an audio stream and the contract declares none"
+  },
+  {
+   "name": "planted_tagged_25_fps",
+   "pass": true,
+   "detail": "container FAIL: frame rate 25, contract 30; average frame rate 25, contract 30; duration 7.2000 s, contract 6.0000 s"
+  },
+  {
+   "name": "planted_tagged_2997_fps",
+   "pass": true,
+   "detail": "container FAIL: frame rate 30000/1001, contract 30; average frame rate 30000/1001, contract 30"
+  },
+  {
+   "name": "planted_one_frame_short",
+   "pass": true,
+   "detail": "container FAIL: 179 frames decode, contract 180; duration 5.9667 s, contract 6.0000 s"
+  },
+  {
+   "name": "planted_duration_does_not_match_frames",
+   "pass": true,
+   "detail": "container FAIL: the contract's duration 61/10 s is not 180 frames at 30 fps (6.0000 s); duration 6.0000 s, contract 6.1000 s"
+  },
+  {
+   "name": "planted_repeated_frames",
+   "pass": true,
+   "detail": "cadence FAIL: repeats: motion stops dead at frames 83 to 84, 89 to 90, 95 to 96; dropped: 3 step(s) about 1.86 times as long as steady neighbours, first into frame 85"
+  },
+  {
+   "name": "planted_index_at_the_end",
+   "pass": true,
+   "detail": "faststart FAIL: box order ftyp free mdat moov: a player must fetch the end of the file first"
+  },
+  {
+   "name": "planted_damaged_bytes",
+   "pass": true,
+   "detail": "decode FAIL: [aac @ 00000208062e5940] channel element 3.13 is not allocated; [aist#0:1/aac @ 000002080626e1c0] [dec:aac @ 000002080692ed40] Error submitting packet to decoder: Invalid"
+  },
+  {
+   "name": "planted_color_tags_missing",
+   "pass": true,
+   "detail": "colorTags FAIL: matrix not tagged, contract bt709; primaries not tagged, contract bt709; transfer not tagged, contract bt709; range not tagged, contract tv"
+  },
+  {
+   "name": "planted_color_tags_missing_and_not_asked_for",
+   "pass": true,
+   "detail": "colorTags UNKNOWN: matrix, primaries, transfer, range not tagged, so players choose"
+  },
+  {
+   "name": "planted_wrong_hash",
+   "pass": true,
+   "detail": "evidence FAIL: film SHA-256 07a22e596711ff4b..., the contract is for 0000000000000000..."
+  },
+  {
+   "name": "planted_tiny_hero",
+   "pass": true,
+   "detail": "subjectSize FAIL: A: hero is 51 px wide (median, 56% of samples under 56.7 px); B: hero is 43 px wide (median, 78% of samples under 56.7 px); C: hero is 37 px wide (median, 100% of samples"
+  },
+  {
+   "name": "planted_hero_seen_through_two_slots",
+   "pass": true,
+   "detail": "subjectSize FAIL: A: hero is 22 px wide (median, 100% of samples under 56.7 px); B: hero is 12 px wide (median, 100% of samples under 56.7 px); C: hero is 12 px wide (median, 100% of sampl"
+  },
+  {
+   "name": "planted_hero_behind_a_fence",
+   "pass": true,
+   "detail": "subjectSize UNKNOWN: A: hero is seen in pieces: 132 px of it is visible, the widest piece is 14 px of 56.7 needed; B: hero is seen in pieces: 115 px of it is visible, the widest piece is 14 p"
+  },
+  {
+   "name": "planted_minimum_quietly_lowered",
+   "pass": true,
+   "detail": "subjectSize FAIL: B: the minimum is lowered to 10 px, under the film's 56.7 px, with no wide reason"
+  },
+  {
+   "name": "planted_declared_box_is_not_a_measurement",
+   "pass": true,
+   "detail": "subjectSize UNKNOWN: A: a declared box is not a measurement; B: a declared box is not a measurement; C: a declared box is not a measurement"
+  },
+  {
+   "name": "planted_hero_cut_by_the_edge",
+   "pass": true,
+   "detail": "framing FAIL: A: hero is cut by the left edge at 8 of 9 samples, first at frame 0; A: hero passes the 5% safe edge at 9 of 9 samples, most at frame 0 (32 px past the left)"
+  },
+  {
+   "name": "planted_hero_outside_the_safe_area",
+   "pass": true,
+   "detail": "framing FAIL: A: hero passes the 5% safe edge at 9 of 9 samples, most at frame 0 (14 px past the bottom)"
+  },
+  {
+   "name": "planted_text_outside_the_safe_area",
+   "pass": true,
+   "detail": "framing FAIL: text title is 20 px past the 5% safe edge"
+  },
+  {
+   "name": "planted_every_shot_is_wide",
+   "pass": true,
+   "detail": "wideExceptions FAIL: every shot is an exception (3 of 3)"
+  },
+  {
+   "name": "planted_most_of_the_film_is_wide",
+   "pass": true,
+   "detail": "wideExceptions FAIL: exceptions cover 67% of the film, the limit is 50%"
+  },
+  {
+   "name": "planted_wide_for_no_reason",
+   "pass": true,
+   "detail": "wideExceptions FAIL: A: the wide exception gives no reason"
+  },
+  {
+   "name": "planted_subject_left_out",
+   "pass": true,
+   "detail": "wideExceptions FAIL: A: names no subject and gives no reason (noSubject)"
+  },
+  {
+   "name": "planted_floor_of_the_whole_film_lowered",
+   "pass": true,
+   "detail": "wideExceptions FAIL: the film's own minimum is 5 px, under half of the starting value 57 px"
+  },
+  {
+   "name": "planted_holds_cover_everything",
+   "pass": true,
+   "detail": "holdBudget FAIL: declared holds cover 100% of the film, the limit is 50%"
+  },
+  {
+   "name": "planted_hold_for_no_reason",
+   "pass": true,
+   "detail": "holdBudget FAIL: A: hold 10 to 30 gives no reason"
+  },
+  {
+   "name": "planted_text_too_brief",
+   "pass": true,
+   "detail": "readingTime FAIL: title: 2 words need 1.1 s, readable for 0.67 s (frames 20 to 40)"
+  },
+  {
+   "name": "planted_text_too_faint",
+   "pass": true,
+   "detail": "textContrast FAIL: title: contrast 2.40 to 1 at half size, 4.5 needed"
+  },
+  {
+   "name": "planted_text_too_small",
+   "pass": true,
+   "detail": "textContrast FAIL: title: contrast 3.14 to 1 at half size, 4.5 needed; title: letters are 5.0 px tall at half size, 6 needed"
+  },
+  {
+   "name": "planted_text_not_there",
+   "pass": true,
+   "detail": "textContrast FAIL: title: no lettering found in its box"
+  },
+  {
+   "name": "planted_loop_jumps_at_the_seam",
+   "pass": true,
+   "detail": "loopSeam FAIL: seam: last to first differs by 3.514; steps next to the seam 0.183 to 1.033, all ordinary steps median 0.811, p95 1.201; limit 2.416; flow 6.94 px against 0.66 to 2.79 (l"
+  },
+  {
+   "name": "planted_page_of_another_film",
+   "pass": true,
+   "detail": "pageMatch FAIL: page frames differ from the film by 5.7 levels (worst 5.8), so this page did not make it"
+  },
+  {
+   "name": "planted_page_two_frames_off",
+   "pass": true,
+   "detail": "pageMatch FAIL: page frames differ from the film by 5.5 levels (worst 5.8), so this page did not make it; page time +2 frame(s) from the film at 10 of 10 moving samples"
+  },
+  {
+   "name": "planted_page_with_chance_in_it",
+   "pass": true,
+   "detail": "seek FAIL: loopgate, 8 times spread over the film: 8 of 8 frames change when visited out of order, 8 after a fresh load"
+  },
+  {
+   "name": "planted_mask_hook_that_draws_a_bigger_hero",
+   "pass": true,
+   "detail": "subjectSize UNKNOWN: P: the mask outline does not follow edges in the film (ratio 0.90)"
+  },
+  {
+   "name": "planted_mask_hook_that_is_just_the_picture",
+   "pass": true,
+   "detail": "subjectSize UNKNOWN: P: 31 of 31 masks are missing or are not black and white"
+  },
+  {
+   "name": "planted_page_without_a_mask_hook",
+   "pass": true,
+   "detail": "subjectSize UNKNOWN: P: the page has no window.__mask"
+  },
+  {
+   "name": "planted_page_hero_behind_a_wall",
+   "pass": true,
+   "detail": "subjectSize FAIL: P: hero is 30 px wide (median, 100% of samples under 56.7 px)"
+  },
+  {
+   "name": "planted_bounds_alone_never_pass",
+   "pass": true,
+   "detail": "subjectSize UNKNOWN: P: projected bounds are 193 px wide, an over-estimate that cannot pass alone"
+  },
+  {
+   "name": "planted_bounds_too_small_still_fail",
+   "pass": true,
+   "detail": "subjectSize FAIL: P: even the projected bounds, an over-estimate, are 49 px wide, 56.7 needed"
+  },
+  {
+   "name": "planted_page_actor_frozen_under_camera",
+   "pass": true,
+   "detail": "freezeSubject FAIL: P: hero does not move from frame 0 to 88 (2.93 s) while the camera does"
+  },
+  {
+   "name": "planted_page_actor_frozen_seen_by_pose_only",
+   "pass": true,
+   "detail": "freezeSubject FAIL: P: hero does not move from frame 0 to 88 (2.93 s) while the camera does"
+  },
+  {
+   "name": "planted_page_actor_frozen_masks_far_apart",
+   "pass": true,
+   "detail": "freezeSubject FAIL: P: hero does not move from frame 0 to 90 (3.00 s) while the camera does"
+  },
+  {
+   "name": "planted_encoded_601_tagged_709",
+   "pass": true,
+   "detail": "colorTags FAIL: the picture was made with the BT601 matrix and is tagged bt709; a player that assumes BT709 shows vivid colors 3.9 levels off on average instead of 1.1"
+  },
+  {
+   "name": "planted_encoded_709_untagged_small",
+   "pass": true,
+   "detail": "colorTags FAIL: the picture was made with the BT709 matrix and is not tagged; a player that assumes BT601 shows vivid colors 4.3 levels off on average instead of 0.9"
+  },
+  {
+   "name": "planted_page_state_three_frames_late",
+   "pass": true,
+   "detail": "eventPicture FAIL: lamp (state): page state first true at frame 30 (+3)"
+  },
+  {
+   "name": "planted_nobody_watched",
+   "pass": true,
+   "detail": "humanWatch UNKNOWN: PENDING: no signed record by a person"
+  },
+  {
+   "name": "planted_signed_for_another_file",
+   "pass": true,
+   "detail": "humanWatch UNKNOWN: PENDING: the record is for another file"
+  },
+  {
+   "name": "planted_phone_size_not_mentioned",
+   "pass": true,
+   "detail": "humanPhone UNKNOWN: PENDING: the record does not say it was watched at phone size"
+  },
+  {
+   "name": "planted_listener_says_no",
+   "pass": true,
+   "detail": "humanListen FAIL: A. Viewer did not approve it: the last click is harsh"
+  },
+  {
+   "name": "clean_the_base_film",
+   "pass": true,
+   "detail": "27 PASS, 3 N/A"
+  },
+  {
+   "name": "clean_an_intentional_hold",
+   "pass": true,
+   "detail": "26 PASS, 4 N/A"
+  },
+  {
+   "name": "clean_an_actor_hold_under_a_pan",
+   "pass": true,
+   "detail": "27 PASS, 3 N/A"
+  },
+  {
+   "name": "clean_a_hard_cut_film",
+   "pass": true,
+   "detail": "14 PASS, 17 N/A"
+  },
+  {
+   "name": "clean_a_slow_push_in",
+   "pass": true,
+   "detail": "14 PASS, 17 N/A"
+  },
+  {
+   "name": "clean_a_still_title_card",
+   "pass": true,
+   "detail": "16 PASS, 15 N/A"
+  },
+  {
+   "name": "clean_a_whip_pan",
+   "pass": true,
+   "detail": "14 PASS, 17 N/A"
+  },
+  {
+   "name": "clean_a_strobing_light",
+   "pass": true,
+   "detail": "14 PASS, 17 N/A"
+  },
+  {
+   "name": "clean_two_white_flashes",
+   "pass": true,
+   "detail": "14 PASS, 17 N/A"
+  },
+  {
+   "name": "clean_music_with_many_onsets",
+   "pass": true,
+   "detail": "25 PASS, 5 N/A"
+  },
+  {
+   "name": "clean_a_seamless_loop",
+   "pass": true,
+   "detail": "15 PASS, 16 N/A"
+  },
+  {
+   "name": "clean_sixty_fps_at_128_bpm",
+   "pass": true,
+   "detail": "25 PASS, 5 N/A"
+  },
+  {
+   "name": "clean_a_2398_fps_film",
+   "pass": true,
+   "detail": "14 PASS, 17 N/A"
+  },
+  {
+   "name": "clean_a_dissolve",
+   "pass": true,
+   "detail": "14 PASS, 17 N/A"
+  },
+  {
+   "name": "clean_a_small_hero_on_a_plain_set",
+   "pass": true,
+   "detail": "14 PASS, 17 N/A"
+  },
+  {
+   "name": "clean_one_honest_wide",
+   "pass": true,
+   "detail": "27 PASS, 3 N/A"
+  },
+  {
+   "name": "clean_a_clipped_close_up_on_purpose",
+   "pass": true,
+   "detail": "27 PASS, 3 N/A"
+  },
+  {
+   "name": "clean_a_crate_that_moves_under_a_pan",
+   "pass": true,
+   "detail": "14 PASS, 17 N/A"
+  },
+  {
+   "name": "clean_a_page_and_its_film",
+   "pass": true,
+   "detail": "18 PASS, 13 N/A"
+  },
+  {
+   "name": "clean_a_signed_film",
+   "pass": true,
+   "detail": "30 PASS, 3 N/A"
+  },
+  {
+   "name": "starter_reported_width_190,_hero_45_px_wide_on_film",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate subjectSize FAIL: S1: hero is 51 px wide (median, 78% of samples under 60 px); S2: hero is 43 px wide (median, 78% of samples under 60 px); S3: hero"
+  },
+  {
+   "name": "starter_every_shot_carries_a_wide_reason",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate wideExceptions FAIL: every shot is an exception (3 of 3)"
+  },
+  {
+   "name": "starter_wide_reason_is_one_space",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate wideExceptions FAIL: S1: the wide exception gives no reason"
+  },
+  {
+   "name": "starter_required_width_lowered_to_1_px",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate subjectSize FAIL: S1: hero is 51 px wide (median, 78% of samples under 60 px); S2: the minimum is lowered to 1 px, under the film's 56.7 px, with no"
+  },
+  {
+   "name": "starter_required_width_5000_px,_reported_6000",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate subjectSize FAIL: S2: the minimum 5000 px is wider than the picture; S2: hero is 143 px wide (median, 100% of samples under 5000 px)"
+  },
+  {
+   "name": "starter_film_is_30_fps,_manifest_says_60",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate container FAIL: frame rate 30, contract 60; average frame rate 30, contract 60; duration 6.0000 s, contract 3.0000 s"
+  },
+  {
+   "name": "starter_film_is_one_frame_short",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate container FAIL: 179 frames decode, contract 180; duration 5.9667 s, contract 6.0000 s"
+  },
+  {
+   "name": "starter_picture_cuts_one_frame_late",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate cuts FAIL: S2 is declared to cut in at frame 60, the picture cuts at 61 (+1)"
+  },
+  {
+   "name": "starter_cut_that_no_shot_declares",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate cuts FAIL: undeclared cut at frame 150, inside S3"
+  },
+  {
+   "name": "starter_film_frozen_for_0.8_s",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate freezeFrame FAIL: S2 stands still from frame 78 to 103 (0.83 s)"
+  },
+  {
+   "name": "starter_actor_frozen_under_a_pan",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate freezeSubject FAIL: S2: hero does not move from frame 60 to 118 (1.93 s) while the camera does"
+  },
+  {
+   "name": "starter_sound_two_frames_late",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate eventSound FAIL: hit4: 66 ms late (tolerance 23 ms, 2.0 frames)"
+  },
+  {
+   "name": "starter_sound_missing",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate eventSound FAIL: hit5: no onset within 250 ms of 4.533 s, the nearest is 999 ms away"
+  },
+  {
+   "name": "starter_sound_nobody_listed",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate soundExtra FAIL: 1 onset(s) belong to no event: 3.199 s (frame 96.0, +69 dB)"
+  },
+  {
+   "name": "starter_audio_frame_40_frames_before_its_picture",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate eventList FAIL: event hit3: sound offset -40 frames is more than 3"
+  },
+  {
+   "name": "starter_no_events,_film_full_of_sounds",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate soundExtra FAIL: 6 onset(s) belong to no event: 0.533 s (frame 16.0, +69 dB); 1.532 s (frame 46.0, +69 dB); 2.532 s (frame 76.0, +69 dB); 3.533 s ("
+  },
+  {
+   "name": "starter_evidence_status_claims_a_finished_review",
+   "pass": true,
+   "detail": "validate.py accepts; filmgate humanWatch UNKNOWN: PENDING: no signed record by a person"
+  },
+  {
+   "name": "starter_shape_misspelled_key_evnts",
+   "pass": true,
+   "detail": "validate.py accepts: []"
+  },
+  {
+   "name": "starter_shape_events_is_null",
+   "pass": true,
+   "detail": "validate.py crashes: TypeError: 'NoneType' object is not iterable"
+  },
+  {
+   "name": "starter_shape_manifest_is_a_list",
+   "pass": true,
+   "detail": "validate.py crashes: AttributeError: 'list' object has no attribute 'get'"
+  },
+  {
+   "name": "starter_shape_shot_is_a_string",
+   "pass": true,
+   "detail": "validate.py crashes: AttributeError: 'str' object has no attribute 'get'"
+  },
+  {
+   "name": "exit_codes_0_and_2",
+   "pass": true,
+   "detail": "signed and clean 0, unsigned 2, unsigned with --measured-only 0"
+  },
+  {
+   "name": "report_is_bound",
+   "pass": true,
+   "detail": "report names the film's own SHA-256 and says measured PASS, verdict UNKNOWN"
+  },
+  {
+   "name": "exit_code_1_and_verify",
+   "pass": true,
+   "detail": "late sound 1; verify own film 0, another film 1"
+  },
+  {
+   "name": "exit_code_3",
+   "pass": true,
+   "detail": "bad input: {'unknown key': 3, 'float fps': 3, 'float bpm': 3, 'no shots': 3, 'events null': 3, 'boolean frame': 3, 'undeclared subject': 3, 'music with no bed': 3, 'not a film': 3, 'no film': 3}"
+  },
+  {
+   "name": "compare_worse",
+   "pass": true,
+   "detail": "WORSE: ['eventSound']; one onset moved by 66.7 ms (2 frames are 66.7)"
+  },
+  {
+   "name": "compare_better_same_and_where",
+   "pass": true,
+   "detail": "BETTER, SAME; a patch drawn on frames 130 to 139 found at [[130, 140]]"
+  }
+ ]
+}

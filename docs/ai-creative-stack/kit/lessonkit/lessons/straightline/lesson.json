@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "id": "straightline",
+  "title": "The rod that draws a line",
+  "question": "Can hinged rods draw a perfectly straight line?",
+  "learning_objective": "Explain why this linkage draws a straight line only when the crank is exactly as long as the base: the rods keep OP x OQ constant, and that turns a circle through O into a line.",
+  "model_kind": "planar rigid-link kinematics, closed form",
+  "assumptions": [
+    "Rods are perfectly rigid and hinges have no play.",
+    "The two long rods are 100 mm each. The four short rods are equal.",
+    "Rods lie in layers, so they pass over each other.",
+    "The crank swings to and fro, stopping 4 mm before the rods would lock."
+  ],
+  "omissions": [
+    "Forces, friction, weight and speed limits.",
+    "Rod width and the stacking a real linkage needs.",
+    "Hinge play, which in practice limits how straight the line can be.",
+    "The half turn the crank cannot reach."
+  ],
+  "inputs": [
+    { "name": "crank", "label": "Crank, M to P", "unit": "mm", "unit_name": "millimeters", "min": 28, "max": 37, "step": 0.5, "default": 32 },
+    { "name": "base", "label": "Base, O to M", "unit": "mm", "unit_name": "millimeters", "min": 28, "max": 37, "step": 0.5, "default": 32 },
+    { "name": "short", "label": "Short rods", "unit": "mm", "unit_name": "millimeters", "min": 56, "max": 64, "step": 0.5, "default": 60 }
+  ],
+  "expected_cases": [
+    { "note": "Worked by hand: 100 squared minus 60 squared is 6400, over 2 x 32 gives a line 100 mm above O.", "inputs": { "crank": 32, "base": 32, "short": 60 }, "seconds": 0, "expect": { "pen.y": 100, "pen.x": 0, "dist.op": 64, "dist.oq": 100, "dist.product": 6400, "path.bow": 0 }, "tolerance": 1e-9 },
+    { "note": "End of the swing: P is 44 mm from O, so Q is 6400 / 44 = 145.4545 mm out, still 100 mm up.", "inputs": { "crank": 32, "base": 32, "short": 60 }, "seconds": 2, "expect": { "dist.op": 44, "dist.oq": 145.45454545, "pen.y": 100, "pen.x": 105.62682 }, "tolerance": 1e-4 },
+    { "note": "Base longer than crank: the pen starts at 6400 / 68 = 94.1176 mm and the ends curl up.", "inputs": { "crank": 32, "base": 36, "short": 60 }, "seconds": 0, "expect": { "pen.y": 94.1176470588, "dist.op": 68, "circle.gap": 4 }, "tolerance": 1e-9 },
+    { "note": "Shorter short rods move the line out: (10000 - 3136) / 64 = 107.25.", "inputs": { "crank": 32, "base": 32, "short": 56 }, "seconds": 0, "expect": { "pen.y": 107.25 }, "tolerance": 1e-9 }
+  ],
+  "properties": [
+    { "name": "OP times OQ never changes during a swing", "kind": "conserved", "expr": "dist.product", "tolerance": 1e-8 },
+    { "name": "OP times OQ is long squared minus short squared", "kind": "equal", "left": "dist.product", "right": "rods.long^2 - in.short^2", "tolerance": 1e-8 },
+    { "name": "equal crank and base give a straight line", "kind": "limit", "inputs": { "crank": 33, "base": 33 }, "expr": "path.bow", "value": 0, "tolerance": 1e-9 },
+    { "name": "the pen's path is straight exactly when the red circle passes through O", "kind": "equal", "left": "sign(round(path.bow * 1000))", "right": "sign(in.base - in.crank)", "tolerance": 0 },
+    { "name": "a longer base always lifts the ends more", "kind": "monotonic", "input": "base", "expr": "path.bow", "direction": "increasing" },
+    { "name": "left and right swings mirror each other", "kind": "symmetry", "time": "clock + 4", "left": "pen.x", "right": "-pen.x", "tolerance": 1e-8 },
+    { "name": "the pen is level at mirrored times", "kind": "symmetry", "time": "clock + 4", "left": "pen.y", "right": "pen.y", "tolerance": 1e-8 },
+    { "name": "red stays inside the rods' reach", "kind": "bounds", "expr": "dist.op", "min": "rods.long - in.short + 3.999", "max": "sqrt(dist.power)" },
+    { "name": "the diamond never folds flat", "kind": "bounds", "expr": "diamond.half", "min": 5, "max": 100 },
+    { "name": "the crank angle is where P is", "kind": "equal", "left": "angdiff(crank.orient, deg(atan2(P.y - M.y, P.x - M.x)))", "right": "0", "tolerance": 1e-9 },
+    { "name": "every rod keeps its length", "kind": "equal", "left": "abs(hypot(A.x, A.y) - rods.long) + abs(hypot(C.x - P.x, C.y - P.y) - in.short) + abs(hypot(Q.x - A.x, Q.y - A.y) - in.short) + abs(hypot(P.x - M.x, P.y - M.y) - in.crank)", "right": "0", "tolerance": 1e-9 }
+  ],
+  "source_notes": [
+    "The linkage was published by Charles-Nicolas Peaucellier in 1864 and found independently by Lippman Lipkin in 1871. James Watt's linkage of 1784 only comes close to a line.",
+    "The model uses the closed form Q = (long squared - short squared) / OP along the ray from O through P.",
+    "checks.mjs solves the rod lengths numerically, without that formula, and compares."
+  ],
+  "inks": [
+    { "ink": "cause", "label": "what you swing" },
+    { "ink": "effect", "label": "the pen that follows" },
+    { "ink": "shared", "label": "what never changes" }
+  ],
+  "figure": {
+    "name": "A seven-rod linkage with a red crank and a blue pen",
+    "frame": { "cx": "0", "cy": "56", "w": "250", "h": "146" },
+    "compact_aspect": 1.5,
+    "grid": 10,
+    "scale_note": "1 square = 10 mm"
+  },
+  "readouts": [
+    { "label": "Pin to red, OP", "value": "dist.op", "unit": "mm", "digits": 1, "ink": "cause" },
+    { "label": "Pin to pen, OQ", "value": "dist.oq", "unit": "mm", "digits": 1, "ink": "effect" },
+    { "label": "OP × OQ", "value": "dist.product", "unit": "mm²", "digits": 0, "ink": "shared" },
+    { "label": "Pen height above O", "value": "pen.y", "unit": "mm", "digits": 2, "ink": "effect" },
+    { "label": "Bow of the whole path", "value": "path.bow", "unit": "mm", "digits": 2, "ink": "effect" }
+  ],
+  "words": "Seven rods hang from two fixed pins, O at the bottom and M {rods.base|1} mm above it. The red crank, {crank.length|1} mm long, points {abs(crank.swing)|0} degrees from straight up. Its joint P is {dist.op|1} mm from O. The blue pen Q lies on the same ray, {dist.oq|1} mm from O and {pen.y|2} mm above it. Over a full swing the pen moves {path.ends}, {path.span|0} mm wide, with a bow of {path.bow|2} mm.",
+  "drawn": [
+    { "name": "red joint P", "selector": "[data-joint=P]", "measure": "center", "expect": ["P.x", "P.y"], "tolerance": 0.02, "pixels": true },
+    { "name": "blue pen Q", "selector": "[data-joint=Q]", "measure": "center", "expect": ["Q.x", "Q.y"], "tolerance": 0.02, "pixels": true },
+    { "name": "joint A", "selector": "[data-joint=A]", "measure": "center", "expect": ["A.x", "A.y"], "tolerance": 0.02, "pixels": true },
+    { "name": "joint C", "selector": "[data-joint=C]", "measure": "center", "expect": ["C.x", "C.y"], "tolerance": 0.02 },
+    { "name": "fixed pin M", "selector": "[data-joint=M]", "measure": "center", "expect": ["M.x", "M.y"], "tolerance": 0.02 },
+    { "name": "crank angle", "selector": "[data-rod=MP]", "measure": "rotation", "expect": "deg(atan2(P.y - M.y, P.x - M.x))", "tolerance": 0.02 },
+    { "name": "crank length", "selector": "[data-rod=MP]", "measure": "scale", "expect": "hypot(P.x - M.x, P.y - M.y)", "tolerance": 0.02 },
+    { "name": "rod A to Q length", "selector": "[data-rod=AQ]", "measure": "scale", "expect": "hypot(Q.x - A.x, Q.y - A.y)", "tolerance": 0.02 },
+    { "name": "rod A to Q start", "selector": "[data-rod=AQ]", "measure": "origin", "expect": ["A.x", "A.y"], "tolerance": 0.02 },
+    { "name": "rod C to P angle", "selector": "[data-rod=CP]", "measure": "rotation", "expect": "deg(atan2(P.y - C.y, P.x - C.x))", "tolerance": 0.05 },
+    { "name": "pen path", "selector": "[data-trace]", "measure": "vertices", "expect": "path.points", "tolerance": 0.02 },
+    { "name": "constant-area rectangle", "selector": "[data-area]", "measure": "area", "expect": "dist.op * dist.oq / 16", "tolerance": 0.5 }
+  ],
+  "story": {
+    "layers": ["trace", "ruler", "dist", "area", "circle"],
+    "stages": [
+      { "id": "meet", "title": "Swing one, watch the other", "seconds": 6, "rate": 1, "show": [],
+        "caption": "Two pins are fixed. Everything else hangs from hinges. You swing the red crank. The blue pen can only go where the rods let it.",
+        "film_caption": "Red swings. Blue goes where the rods let it." },
+      { "id": "line", "title": "Red goes round, blue goes straight", "seconds": 7, "rate": 1, "show": ["trace", "ruler", "circle"],
+        "caption": "The red joint runs on part of a circle. The pen's whole path bows by {path.bow|2} mm. With equal crank and base, that is not close to a line. It is one.",
+        "film_caption": "With crank and base equal, the pen's path bows by {path.bow|2} mm: a line." },
+      { "id": "product", "title": "One thing never changes", "seconds": 8, "rate": 0.8, "show": ["dist", "area"],
+        "caption": "Red and blue stay on one ray from pin O. When red comes closer, blue goes farther, and the two distances always multiply to {dist.product|0}. The rectangle changes shape but not area.",
+        "film_caption": "Red closer, blue farther: the two distances always multiply to {dist.product|0}. The rectangle keeps its area." },
+      { "id": "predict", "title": "Stretch the base", "seconds": 10, "rate": 1, "show": ["circle"], "set": { "base": { "to": 36, "over": 1.2 } },
+        "caption": "The crank stays {crank.length|0} mm. The base from O to M is now {rods.base|0} mm, so the red circle misses pin O by {circle.gap|0} mm.",
+        "film_caption": "The circle misses O by {circle.gap|0} mm.",
+        "predict": { "after": 4, "question": "What will the pen draw?", "answer": "path.bend", "hide": ["path", "pen.off"], "show": ["trace", "ruler"],
+          "options": [ { "label": "A straight line", "value": "straight" }, { "label": "An arc, ends up", "value": "up" }, { "label": "An arc, ends down", "value": "down" } ],
+          "film_reveal": "It bows by {path.bow|1} mm.", "reveal": "The pen moves {path.ends}. Its whole path bows by {path.bow|1} mm." } },
+      { "id": "through", "title": "The circle must pass through O", "seconds": 7, "rate": 1, "show": ["trace", "ruler", "circle"], "set": { "base": { "to": 32, "over": 1.2 } },
+        "caption": "Make crank and base equal and the red circle passes through O. Nearer and nearer to O means farther and farther for the pen, with no end. An arc with no end is a line.",
+        "film_caption": "Closer to O sends the pen farther, without end. An endless arc is a line." },
+      { "id": "try", "title": "Your turn", "seconds": 4, "rate": 1, "show": ["trace", "ruler", "circle"], "open": true,
+        "caption": "Change the rods. Find another pair of lengths that draws a straight line. What do the short rods change?",
+        "film_caption": "Find another pair of lengths that draws a straight line." }
+    ]
+  },
+  "verification": {
+    "model": "node lessonkit.mjs check lessons/straightline (expected cases, properties, numeric rod-length solve)",
+    "browser": "node lessonkit.mjs check lessons/straightline (headless Chrome)",
+    "video": "node lessonkit.mjs film lessons/straightline"
+  }
+}

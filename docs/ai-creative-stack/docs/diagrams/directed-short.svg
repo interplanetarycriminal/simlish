@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 908 1276" role="img" aria-labelledby="title desc">
+<title id="title">Directed short</title><desc id="desc">Room-first and terrain-first films share one contract, one clock and one read-only world manifest.</desc>
+<style>
+svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:#152137} .sub{fill:#465773} .line{stroke:#62738d;fill:none;stroke-width:2} .dash{stroke-dasharray:6 5} .panel{fill:#fff;stroke:#d0d9e7} .lab{fill:#fbfcff} .arrow{fill:#62738d}
+@media(prefers-color-scheme:dark){.bg{fill:#101829} text{fill:#f2f5fb} .sub{fill:#c2cee1} .line{stroke:#a4b7d1} .panel{fill:#182439;stroke:#435570} .lab{fill:#101829} .arrow{fill:#a4b7d1}}
+</style>
+<defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path class="arrow" d="M0 0 7 3.5 0 7z"/></marker></defs>
+<rect width="908" height="1276" rx="22" class="bg"/>
+<text x="36" y="48" font-size="29" font-weight="750">Directed short</text>
+<text x="37" y="75" font-size="15" font-weight="450" class="sub">Room-first and terrain-first films share one contract, one clock and one read-only world manifest.</text>
+<path d="M454 180 V242" class="line" marker-end="url(#end)"/>
+<path d="M454 298 V330 H266 V360" class="line" marker-end="url(#end)"/>
+<path d="M454 298 V330 H642 V360" class="line" marker-end="url(#end)"/>
+<path d="M266 434 V466 H454 V496" class="line" marker-end="url(#end)"/>
+<path d="M642 434 V466 H454 V496" class="line" marker-end="url(#end)"/>
+<path d="M454 570 V632" class="line" marker-end="url(#end)"/>
+<path d="M454 706 V768" class="line" marker-end="url(#end)"/>
+<path d="M454 842 V904" class="line" marker-end="url(#end)"/>
+<path d="M454 960 V1022" class="line" marker-end="url(#end)"/>
+<path d="M604 933 H828 V670 H606" class="line" marker-end="url(#end)"/>
+<path d="M454 1096 V1158" class="line" marker-end="url(#end)"/>
+<rect x="272" y="337" width="69" height="20" rx="5" class="lab"/><text x="278" y="351" font-size="12.5" font-weight="560" class="sub">one room</text>
+<rect x="648" y="337" width="90" height="20" rx="5" class="lab"/><text x="654" y="351" font-size="12.5" font-weight="560" class="sub">a landscape</text>
+<rect x="460" y="983" width="33" height="20" rx="5" class="lab"/><text x="466" y="997" font-size="12.5" font-weight="560" class="sub">yes</text>
+<rect x="608" y="910" width="111" height="20" rx="5" class="lab"/><text x="614" y="924" font-size="12.5" font-weight="560" class="sub">no, within cap</text>
+<rect x="304" y="108" width="300" height="72" rx="13" class="panel"/><rect x="316" y="132" width="7" height="24" rx="3.5" fill="#733ed0"/>
+<text x="332" y="140" font-size="16.5" font-weight="720">Idea and audience</text><text x="332" y="160" font-size="13" font-weight="450" class="sub">one change per shot</text>
+<rect x="304" y="244" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M320 262 L329 271 L320 280 L311 271Z" fill="#596b84"/>
+<text x="332" y="277" font-size="16.9" font-weight="720">Room-first or terrain-first?</text>
+<rect x="116" y="362" width="300" height="72" rx="13" class="panel"/><rect x="128" y="386" width="7" height="24" rx="3.5" fill="#2363cf"/>
+<text x="144" y="394" font-size="16.5" font-weight="720">Room film</text><text x="144" y="414" font-size="13" font-weight="450" class="sub">one inhabitant, three stills</text>
+<rect x="492" y="362" width="300" height="72" rx="13" class="panel"/><rect x="504" y="386" width="7" height="24" rx="3.5" fill="#087d73"/>
+<text x="520" y="394" font-size="16.5" font-weight="720">Terrain film</text><text x="520" y="414" font-size="13" font-weight="450" class="sub">scale, ridge, travel</text>
+<rect x="304" y="498" width="300" height="72" rx="13" class="panel"/><rect x="316" y="522" width="7" height="24" rx="3.5" fill="#596b84"/>
+<text x="332" y="530" font-size="16.5" font-weight="720">Director contract</text><text x="332" y="550" font-size="13" font-weight="450" class="sub">one event list</text>
+<rect x="304" y="634" width="300" height="72" rx="13" class="panel"/><rect x="316" y="658" width="7" height="24" rx="3.5" fill="#a05212"/>
+<text x="332" y="666" font-size="16.5" font-weight="720">Approved stills</text><text x="332" y="686" font-size="13" font-weight="450" class="sub">then one shot</text>
+<rect x="304" y="770" width="300" height="72" rx="13" class="panel"/><rect x="316" y="794" width="7" height="24" rx="3.5" fill="#a05212"/>
+<text x="332" y="802" font-size="16.5" font-weight="720">Seekable frames and sound</text><text x="332" y="822" font-size="13" font-weight="450" class="sub">draft</text>
+<rect x="304" y="906" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M320 924 L329 933 L320 942 L311 933Z" fill="#bf315c"/>
+<text x="332" y="939" font-size="17" font-weight="720">Draft evidence holds?</text>
+<rect x="304" y="1024" width="300" height="72" rx="13" class="panel"/><rect x="316" y="1048" width="7" height="24" rx="3.5" fill="#087d73"/>
+<text x="332" y="1056" font-size="16.5" font-weight="720">Final encode</text><text x="332" y="1076" font-size="13" font-weight="450" class="sub">measured again</text>
+<rect x="304" y="1160" width="300" height="72" rx="13" class="panel"/><rect x="316" y="1184" width="7" height="24" rx="3.5" fill="#198047"/>
+<text x="332" y="1192" font-size="16.5" font-weight="720">Playback by a person</text><text x="332" y="1212" font-size="13" font-weight="450" class="sub">then finished</text>
+</svg>

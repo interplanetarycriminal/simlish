@@ -1,0 +1,26 @@
+{
+  "tool": "oraclegate",
+  "version": "1.0.0",
+  "command": "scope-check",
+  "date": "2026-11-29T11:14:24+00:00",
+  "verdict": "FAIL",
+  "scope_file": "out/fixtures/scope_missing.json",
+  "target": {
+    "id": "synthetic-frame-clock",
+    "sha256": null,
+    "version": "example-1",
+    "synthetic": true
+  },
+  "findings": [
+    {
+      "level": "FAIL",
+      "field": "retention",
+      "message": "missing"
+    },
+    {
+      "level": "FAIL",
+      "field": "question",
+      "message": "must be a non-empty string"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+ "tool": "loopgate",
+ "input": "seam_jump",
+ "kind": "frames",
+ "frames": 40,
+ "size": [
+  320,
+  192
+ ],
+ "loop": "seamless",
+ "alpha": "none",
+ "verdict": "FAIL",
+ "optional": [
+  "colorTags"
+ ],
+ "checks": {
+  "container": {
+   "status": "N/A",
+   "detail": "not a video file"
+  },
+  "timestamps": {
+   "status": "N/A",
+   "detail": "not a video file"
+  },
+  "colorTags": {
+   "status": "N/A",
+   "detail": "not a video file"
+  },
+  "alphaPresent": {
+   "status": "N/A",
+   "detail": "opaque, as declared",
+   "channel": false,
+   "minimum": 1.0,
+   "transparentShare": 0.0,
+   "partialShare": 0.0
+  },
+  "sequence": {
+   "status": "PASS",
+   "detail": "40 frames of 320x192, numbering without gaps",
+   "frames": 40,
+   "size": [
+    320,
+    192
+   ]
+  },
+  "seam": {
+   "status": "FAIL",
+   "detail": "last to first differs by 8.379; steps next to the seam 3.613 to 3.984, all ordinary steps median 3.830, p95 4.001; limit 6.016; flow 13.78 px against 5.73 to 6.07 (limit 10.06)",
+   "seamSpeed": 13.778573,
+   "localSpeedMax": 6.071557,
+   "speedLimit": 10.064491,
+   "seam": 8.378834,
+   "localMax": 3.984286,
+   "localMedian": 3.804114,
+   "ordinaryMedian": 3.830022,
+   "ordinaryP95": 4.000804,
+   "percentile": 100.0,
+   "limit": 6.016429,
+   "cuts": []
+  },
+  "seamVelocity": {
+   "status": "FAIL",
+   "detail": "velocity change at the seam 16.68 px per frame (ordinary p98 1.20, limit 2.07); difference-energy change 4.708 (limit 0.998); flow explains 89% of ordinary change",
+   "method": "flow",
+   "seamAcceleration": 16.677036,
+   "ordinaryP98": 1.20248,
+   "ordinaryMedian": 1.04478,
+   "limit": 2.073969,
+   "medianSpeed": 6.027625,
+   "flowExplains": 0.887116,
+   "seamFlowExplains": 0.489478,
+   "stepChange": 4.70833,
+   "stepChangeLimit": 0.99774
+  },
+  "terminalDuplicate": {
+   "status": "PASS",
+   "detail": "last and first frames differ by 8.379; neighbouring steps 3.804",
+   "seam": 8.378834,
+   "local": 3.804114,
+   "identical": false
+  },
+  "overrun": {
+   "status": "PASS",
+   "detail": "no run of the last frames replays the first ones"
+  },
+  "repeats": {
+   "status": "PASS",
+   "detail": "no repeated frame in 40; smallest step 3.613, median moving step 3.830",
+   "smallest": 3.612584,
+   "median": 3.830022
+  },
+  "dropped": {
+   "status": "PASS",
+   "detail": "no double-length step among 39 moving steps; 0 hard cut(s) set aside; flow explains 89% of change",
+   "suspects": [],
+   "unexplainedSteps": 0,
+   "cuts": []
+  },
+  "seek": {
+   "status": "N/A",
+   "detail": "not a page"
+  },
+  "alphaConvention": {
+   "status": "N/A",
+   "detail": "no alpha declared"
+  },
+  "alphaFringe": {
+   "status": "N/A",
+   "detail": "no alpha declared"
+  },
+  "matteHoles": {
+   "status": "N/A",
+   "detail": "no alpha declared"
+  },
+  "maskFlicker": {
+   "status": "N/A",
+   "detail": "no alpha and no mask folder"
+  }
+ },
+ "motion": {
+  "steps": [
+   3.6705,
+   3.635,
+   3.6126,
+   3.6444,
+   3.621,
+   3.6908,
+   3.7528,
+   3.83,
+   3.8128,
+   3.8648,
+   3.8319,
+   3.8646,
+   3.8758,
+   3.8708,
+   3.8771,
+   3.8704,
+   3.8678,
+   3.8294,
+   3.7646,
+   3.7361,
+   3.698,
+   3.6899,
+   3.6521,
+   3.6713,
+   3.6695,
+   3.654,
+   3.7306,
+   3.7899,
+   3.8592,
+   3.8986,
+   3.9482,
+   3.9843,
+   4.0,
+   4.0083,
+   4.0374,
+   3.9961,
+   3.9843,
+   3.971,
+   3.9377
+  ],
+  "seam": 8.378834,
+  "cuts": [],
+  "speeds": [
+   5.726,
+   5.81,
+   5.833,
+   5.786,
+   5.78,
+   5.842,
+   6.029,
+   6.074,
+   6.198,
+   6.096,
+   6.123,
+   6.231,
+   6.149,
+   6.171,
+   6.085,
+   6.0,
+   5.961,
+   5.952,
+   5.906,
+   5.809,
+   5.741,
+   5.721,
+   5.751,
+   5.637,
+   5.65,
+   5.799,
+   5.79,
+   5.833,
+   6.028,
+   6.034,
+   6.176,
+   6.116,
+   6.221,
+   6.185,
+   6.238,
+   6.171,
+   6.072,
+   6.052,
+   6.032,
+   13.779
+  ]
+ }
+}

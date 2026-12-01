@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>shaderkit host</title>
+<style>html, body { margin: 0; background: #000 } canvas { display: block }</style>
+<canvas id="c" width="4" height="4"></canvas>
+<script type="module">
+  import { install } from './host.js';
+  install(document.getElementById('c'));
+</script>
+</html>

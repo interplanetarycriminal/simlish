@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "contract_id": "pressure-plate-door",
+  "status": "template, not executed",
+  "feature": {
+    "summary": "A door that is open while someone stands on its plate and shut otherwise.",
+    "player_sees": "Step on the plate and that door swings open. Step off and it swings shut. The next door along never moves.",
+    "out_of_scope": ["Sound", "Networking", "Saving the door state"]
+  },
+  "engine": {
+    "name": null,
+    "version": null,
+    "distribution": null,
+    "platform": null,
+    "target_package": null,
+    "compiler": null,
+    "project_revision": null,
+    "plugins": [],
+    "tool_schema_snapshot": null
+  },
+  "representation": {
+    "rules": null,
+    "presentation": null,
+    "reason": null,
+    "editor_only": [],
+    "ships": []
+  },
+  "timing": {"fixed_steps_hz": [60, 20], "seed": null, "max_seconds": 60},
+  "state_table": [
+    {"state": "shut", "event": "first body on plate", "next": "opening", "effects": ["opened count + 1"]},
+    {"state": "opening", "event": "angle reaches open", "next": "open", "effects": []},
+    {"state": "open", "event": "last body leaves plate", "next": "closing", "effects": ["closed count + 1"]},
+    {"state": "opening", "event": "last body leaves plate", "next": "closing", "effects": ["closed count + 1"]},
+    {"state": "closing", "event": "first body on plate", "next": "opening", "effects": ["opened count + 1"]},
+    {"state": "closing", "event": "angle reaches shut", "next": "shut", "effects": []}
+  ],
+  "cases": [
+    {"id": "opens", "kind": "positive", "given": "Door shut, plate empty", "when": "A body steps on at 1 s and stays", "then": [
+      {"id": "open_angle", "observe": "Largest visible panel, degrees from its starting pose", "at_s": 3, "op": "within", "expected": 90, "tolerance": 2},
+      {"id": "stays_open", "observe": "Largest visible panel, degrees from its starting pose", "at_s": 8, "op": "within", "expected": 90, "tolerance": 2},
+      {"id": "opened_once", "observe": "Opened events", "at_s": 8, "op": "count", "expected": 1}
+    ]},
+    {"id": "shuts", "kind": "reset", "given": "Door open", "when": "The last body leaves at 9 s", "then": [
+      {"id": "shut_angle", "observe": "Largest visible panel, degrees from its starting pose", "at_s": 11, "op": "within", "expected": 0, "tolerance": 2}
+    ]},
+    {"id": "second_cycle", "kind": "repeat", "given": "One full cycle done", "when": "A body steps on again at 12 s", "then": [
+      {"id": "reopen_angle", "observe": "Largest visible panel, degrees from its starting pose", "at_s": 14, "op": "within", "expected": 90, "tolerance": 2},
+      {"id": "opened_twice", "observe": "Opened events", "at_s": 14, "op": "count", "expected": 2}
+    ]},
+    {"id": "two_bodies", "kind": "negative", "given": "Two bodies on the plate", "when": "One leaves", "then": [
+      {"id": "still_open", "observe": "Largest visible panel, degrees from its starting pose", "at_s": 18, "op": "within", "expected": 90, "tolerance": 2}
+    ]},
+    {"id": "neighbor", "kind": "control", "given": "A second, identical plate and door nobody touches", "when": "The whole run", "then": [
+      {"id": "neighbor_shut", "observe": "Largest angle of the second door over the run, degrees", "at_s": null, "op": "at most", "expected": 2}
+    ]},
+    {"id": "travels", "kind": "limit", "given": "Any open or close", "when": "The whole run", "then": [
+      {"id": "no_snap", "observe": "Largest panel speed over the run, degrees per second", "at_s": null, "op": "at most", "expected": 360}
+    ]}
+  ],
+  "wrong_variants": [
+    {"id": "unchanged_project", "what": "Nothing implemented", "must_fail_at": "open_angle", "observed": null},
+    {"id": "timer_door", "what": "Opens on contact and shuts after three seconds regardless", "must_fail_at": "stays_open", "observed": null},
+    {"id": "one_shot", "what": "Opens once and never again", "must_fail_at": "reopen_angle", "observed": null},
+    {"id": "counts_exits_not_bodies", "what": "Shuts when any body leaves", "must_fail_at": "still_open", "observed": null},
+    {"id": "moves_every_door", "what": "Every plate drives every door", "must_fail_at": "neighbor_shut", "observed": null},
+    {"id": "teleport", "what": "Sets the final angle in one frame", "must_fail_at": "no_snap", "observed": null}
+  ],
+  "expectations": {"author": null, "frozen_revision": null, "visible_to_implementer": "cases only"},
+  "gates": {
+    "build": {"required": true, "status": "UNKNOWN", "checks": [
+      {"id": "editor_target", "method": "Build.bat <Project>Editor Win64 Development -project=<path>", "status": "UNKNOWN", "evidence": null},
+      {"id": "game_target", "method": "Build.bat <Project> Win64 Development -project=<path>", "status": "UNKNOWN", "evidence": null}
+    ]},
+    "asset": {"required": true, "status": "UNKNOWN", "checks": [
+      {"id": "reopen", "method": "Save, close, open in a new process, read the placed actors and references", "status": "UNKNOWN", "evidence": null}
+    ]},
+    "runtime": {"required": true, "status": "UNKNOWN", "checks": [
+      {"id": "cases_60hz", "method": "Functional test at 60 Hz, every then-check reported by name", "status": "UNKNOWN", "evidence": null},
+      {"id": "cases_20hz", "method": "The same test at 20 Hz", "status": "UNKNOWN", "evidence": null},
+      {"id": "wrong_variants", "method": "Each variant fails at its named check", "status": "UNKNOWN", "evidence": null}
+    ]},
+    "package": {"required": false, "status": "N/A", "checks": []}
+  },
+  "rights": {"engine_license": "pending", "asset_rights": "pending", "data_leaving_the_machine": "None approved"},
+  "limits": {"max_retries": 3, "max_minutes": null, "max_cost": null},
+  "known_defects": [],
+  "unrun_checks": ["All of them: this file is a template"]
+}

@@ -1,0 +1,1005 @@
+{
+ "schema_version": "1.0",
+ "rational_fps": {
+  "num": 24,
+  "den": 1
+ },
+ "width": 1280,
+ "height": 720,
+ "assets": [
+  {
+   "id": "character",
+   "path": "out/skerry.glb",
+   "sha256": "7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d",
+   "license_ref": "original work"
+  },
+  {
+   "id": "vfx-events",
+   "path": "vfx-event-manifest.json",
+   "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
+   "license_ref": "original work"
+  },
+  {
+   "id": "score",
+   "path": "film/score.py",
+   "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
+   "license_ref": "original work, synthesized"
+  }
+ ],
+ "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
+ "alpha_mode": "none",
+ "shot_id": "FILM",
+ "route": "code",
+ "note": "The Ninth Light, 19.25 s teaser. shots[] holds one manifest per shot and the offline still.",
+ "frame_start": 0,
+ "frame_end": 462,
+ "renderer": {
+  "name": "framecap",
+  "version": "Chrome/158.0.8127.37",
+  "build": null,
+  "clock": "seek(t)"
+ },
+ "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
+ "seed": 903,
+ "seeds": [
+  903,
+  902,
+  901,
+  904
+ ],
+ "cache_policy": "none",
+ "outputs": [
+  {
+   "kind": "video",
+   "path": "out/teaser.mp4",
+   "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
+   "frame_count": 462
+  }
+ ],
+ "audio_cue_ids": [
+  "sea",
+  "lens-tick",
+  "unfold",
+  "ignite",
+  "spool",
+  "launch",
+  "hover",
+  "answer-1",
+  "answer-2",
+  "answer-3",
+  "blink",
+  "flare",
+  "touchdown",
+  "stow",
+  "tower"
+ ],
+ "tolerance": {
+  "kind": "byte",
+  "scope": "same host, same browser build",
+  "value": null
+ },
+ "render_evidence": {
+  "command": "node run.mjs --film",
+  "same_frame_twice": "PASS",
+  "after_later_frame": "PASS",
+  "fresh_browser": "PASS",
+  "deep_link": "PASS",
+  "host": {
+   "platform": "win32",
+   "cpu": "12th Gen Intel(R) Core(TM) i9-12900KF",
+   "threads": 24,
+   "gpu": "not used (software WebGL, Cycles CPU)"
+  },
+  "capture_seconds": 1151.339,
+  "per_frame_seconds": 2.492,
+  "stream": {
+   "frames": true,
+   "size": true,
+   "fps": true,
+   "duration": true,
+   "color": true,
+   "audioStream": true,
+   "audioDuration": true
+  },
+  "evidence_files": [
+   "out/result.json",
+   "out/contact-sheet.jpg"
+  ]
+ },
+ "comparison": {
+  "question": "Code-only shot against offline 3D, same character and event levels",
+  "code": {
+   "seconds_per_frame": 2.492,
+   "frames": 462
+  },
+  "offline3d": {
+   "seconds_per_frame": 49.99,
+   "frames": 1,
+   "samples": 128
+  },
+  "note": "One machine under shared load. A full offline film was not rendered."
+ },
+ "shots": [
+  {
+   "schema_version": "1.0",
+   "rational_fps": {
+    "num": 24,
+    "den": 1
+   },
+   "width": 1280,
+   "height": 720,
+   "assets": [
+    {
+     "id": "character",
+     "path": "out/skerry.glb",
+     "sha256": "7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d",
+     "license_ref": "original work"
+    },
+    {
+     "id": "vfx-events",
+     "path": "vfx-event-manifest.json",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
+     "license_ref": "original work"
+    },
+    {
+     "id": "score",
+     "path": "film/score.py",
+     "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
+     "license_ref": "original work, synthesized"
+    }
+   ],
+   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
+   "alpha_mode": "none",
+   "shot_id": "S1",
+   "route": "code",
+   "note": "wide, dark tower, lens wakes",
+   "frame_start": 0,
+   "frame_end": 72,
+   "handles": [
+    0,
+    0
+   ],
+   "renderer": {
+    "name": "framecap",
+    "version": "Chrome/158.0.8127.37",
+    "build": null,
+    "clock": "seek(t)"
+   },
+   "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
+   "seed": 903,
+   "seeds": [
+    903,
+    902,
+    901,
+    904
+   ],
+   "cache_policy": "none",
+   "outputs": [
+    {
+     "kind": "video",
+     "path": "out/teaser.mp4",
+     "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
+     "frame_count": 72,
+     "film_frame_start": 0
+    }
+   ],
+   "audio_cue_ids": [
+    "sea",
+    "lens-tick"
+   ],
+   "tolerance": {
+    "kind": "byte",
+    "scope": "same host, same browser build",
+    "value": null
+   },
+   "render_evidence": {
+    "command": "node run.mjs --film",
+    "same_frame_twice": "PASS",
+    "after_later_frame": "PASS",
+    "fresh_browser": "PASS",
+    "deep_link": "PASS",
+    "host": {
+     "platform": "win32",
+     "cpu": "12th Gen Intel(R) Core(TM) i9-12900KF",
+     "threads": 24,
+     "gpu": "not used (software WebGL, Cycles CPU)"
+    },
+    "capture_seconds": 1151.339,
+    "per_frame_seconds": 2.492,
+    "stream": {
+     "frames": true,
+     "size": true,
+     "fps": true,
+     "duration": true,
+     "color": true,
+     "audioStream": true,
+     "audioDuration": true
+    },
+    "evidence_files": [
+     "out/result.json",
+     "out/contact-sheet.jpg"
+    ]
+   }
+  },
+  {
+   "schema_version": "1.0",
+   "rational_fps": {
+    "num": 24,
+    "den": 1
+   },
+   "width": 1280,
+   "height": 720,
+   "assets": [
+    {
+     "id": "character",
+     "path": "out/skerry.glb",
+     "sha256": "7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d",
+     "license_ref": "original work"
+    },
+    {
+     "id": "vfx-events",
+     "path": "vfx-event-manifest.json",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
+     "license_ref": "original work"
+    },
+    {
+     "id": "score",
+     "path": "film/score.py",
+     "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
+     "license_ref": "original work, synthesized"
+    }
+   ],
+   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
+   "alpha_mode": "none",
+   "shot_id": "S2",
+   "route": "code",
+   "note": "close, wake and unfold",
+   "frame_start": 72,
+   "frame_end": 96,
+   "handles": [
+    0,
+    0
+   ],
+   "renderer": {
+    "name": "framecap",
+    "version": "Chrome/158.0.8127.37",
+    "build": null,
+    "clock": "seek(t)"
+   },
+   "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
+   "seed": 903,
+   "seeds": [
+    903,
+    902,
+    901,
+    904
+   ],
+   "cache_policy": "none",
+   "outputs": [
+    {
+     "kind": "video",
+     "path": "out/teaser.mp4",
+     "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
+     "frame_count": 24,
+     "film_frame_start": 72
+    }
+   ],
+   "audio_cue_ids": [
+    "unfold",
+    "ignite"
+   ],
+   "tolerance": {
+    "kind": "byte",
+    "scope": "same host, same browser build",
+    "value": null
+   },
+   "render_evidence": {
+    "command": "node run.mjs --film",
+    "same_frame_twice": "PASS",
+    "after_later_frame": "PASS",
+    "fresh_browser": "PASS",
+    "deep_link": "PASS",
+    "host": {
+     "platform": "win32",
+     "cpu": "12th Gen Intel(R) Core(TM) i9-12900KF",
+     "threads": 24,
+     "gpu": "not used (software WebGL, Cycles CPU)"
+    },
+    "capture_seconds": 1151.339,
+    "per_frame_seconds": 2.492,
+    "stream": {
+     "frames": true,
+     "size": true,
+     "fps": true,
+     "duration": true,
+     "color": true,
+     "audioStream": true,
+     "audioDuration": true
+    },
+    "evidence_files": [
+     "out/result.json",
+     "out/contact-sheet.jpg"
+    ]
+   }
+  },
+  {
+   "schema_version": "1.0",
+   "rational_fps": {
+    "num": 24,
+    "den": 1
+   },
+   "width": 1280,
+   "height": 720,
+   "assets": [
+    {
+     "id": "character",
+     "path": "out/skerry.glb",
+     "sha256": "7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d",
+     "license_ref": "original work"
+    },
+    {
+     "id": "vfx-events",
+     "path": "vfx-event-manifest.json",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
+     "license_ref": "original work"
+    },
+    {
+     "id": "score",
+     "path": "film/score.py",
+     "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
+     "license_ref": "original work, synthesized"
+    }
+   ],
+   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
+   "alpha_mode": "none",
+   "shot_id": "S3",
+   "route": "code",
+   "note": "low wide, crouch, hold and launch",
+   "frame_start": 96,
+   "frame_end": 135,
+   "handles": [
+    0,
+    0
+   ],
+   "renderer": {
+    "name": "framecap",
+    "version": "Chrome/158.0.8127.37",
+    "build": null,
+    "clock": "seek(t)"
+   },
+   "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
+   "seed": 903,
+   "seeds": [
+    903,
+    902,
+    901,
+    904
+   ],
+   "cache_policy": "none",
+   "outputs": [
+    {
+     "kind": "video",
+     "path": "out/teaser.mp4",
+     "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
+     "frame_count": 39,
+     "film_frame_start": 96
+    }
+   ],
+   "audio_cue_ids": [
+    "spool",
+    "launch"
+   ],
+   "tolerance": {
+    "kind": "byte",
+    "scope": "same host, same browser build",
+    "value": null
+   },
+   "render_evidence": {
+    "command": "node run.mjs --film",
+    "same_frame_twice": "PASS",
+    "after_later_frame": "PASS",
+    "fresh_browser": "PASS",
+    "deep_link": "PASS",
+    "host": {
+     "platform": "win32",
+     "cpu": "12th Gen Intel(R) Core(TM) i9-12900KF",
+     "threads": 24,
+     "gpu": "not used (software WebGL, Cycles CPU)"
+    },
+    "capture_seconds": 1151.339,
+    "per_frame_seconds": 2.492,
+    "stream": {
+     "frames": true,
+     "size": true,
+     "fps": true,
+     "duration": true,
+     "color": true,
+     "audioStream": true,
+     "audioDuration": true
+    },
+    "evidence_files": [
+     "out/result.json",
+     "out/contact-sheet.jpg"
+    ]
+   }
+  },
+  {
+   "schema_version": "1.0",
+   "rational_fps": {
+    "num": 24,
+    "den": 1
+   },
+   "width": 1280,
+   "height": 720,
+   "assets": [
+    {
+     "id": "character",
+     "path": "out/skerry.glb",
+     "sha256": "7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d",
+     "license_ref": "original work"
+    },
+    {
+     "id": "vfx-events",
+     "path": "vfx-event-manifest.json",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
+     "license_ref": "original work"
+    },
+    {
+     "id": "score",
+     "path": "film/score.py",
+     "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
+     "license_ref": "original work, synthesized"
+    }
+   ],
+   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
+   "alpha_mode": "none",
+   "shot_id": "S4",
+   "route": "code",
+   "note": "rising arc, overshoot and settle",
+   "frame_start": 135,
+   "frame_end": 185,
+   "handles": [
+    0,
+    0
+   ],
+   "renderer": {
+    "name": "framecap",
+    "version": "Chrome/158.0.8127.37",
+    "build": null,
+    "clock": "seek(t)"
+   },
+   "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
+   "seed": 903,
+   "seeds": [
+    903,
+    902,
+    901,
+    904
+   ],
+   "cache_policy": "none",
+   "outputs": [
+    {
+     "kind": "video",
+     "path": "out/teaser.mp4",
+     "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
+     "frame_count": 50,
+     "film_frame_start": 135
+    }
+   ],
+   "audio_cue_ids": [
+    "hover"
+   ],
+   "tolerance": {
+    "kind": "byte",
+    "scope": "same host, same browser build",
+    "value": null
+   },
+   "render_evidence": {
+    "command": "node run.mjs --film",
+    "same_frame_twice": "PASS",
+    "after_later_frame": "PASS",
+    "fresh_browser": "PASS",
+    "deep_link": "PASS",
+    "host": {
+     "platform": "win32",
+     "cpu": "12th Gen Intel(R) Core(TM) i9-12900KF",
+     "threads": 24,
+     "gpu": "not used (software WebGL, Cycles CPU)"
+    },
+    "capture_seconds": 1151.339,
+    "per_frame_seconds": 2.492,
+    "stream": {
+     "frames": true,
+     "size": true,
+     "fps": true,
+     "duration": true,
+     "color": true,
+     "audioStream": true,
+     "audioDuration": true
+    },
+    "evidence_files": [
+     "out/result.json",
+     "out/contact-sheet.jpg"
+    ]
+   }
+  },
+  {
+   "schema_version": "1.0",
+   "rational_fps": {
+    "num": 24,
+    "den": 1
+   },
+   "width": 1280,
+   "height": 720,
+   "assets": [
+    {
+     "id": "character",
+     "path": "out/skerry.glb",
+     "sha256": "7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d",
+     "license_ref": "original work"
+    },
+    {
+     "id": "vfx-events",
+     "path": "vfx-event-manifest.json",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
+     "license_ref": "original work"
+    },
+    {
+     "id": "score",
+     "path": "film/score.py",
+     "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
+     "license_ref": "original work, synthesized"
+    }
+   ],
+   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
+   "alpha_mode": "none",
+   "shot_id": "S5",
+   "route": "code",
+   "note": "behind and to the side, beam sweep, beacons answer",
+   "frame_start": 185,
+   "frame_end": 267,
+   "handles": [
+    0,
+    0
+   ],
+   "renderer": {
+    "name": "framecap",
+    "version": "Chrome/158.0.8127.37",
+    "build": null,
+    "clock": "seek(t)"
+   },
+   "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
+   "seed": 903,
+   "seeds": [
+    903,
+    902,
+    901,
+    904
+   ],
+   "cache_policy": "none",
+   "outputs": [
+    {
+     "kind": "video",
+     "path": "out/teaser.mp4",
+     "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
+     "frame_count": 82,
+     "film_frame_start": 185
+    }
+   ],
+   "audio_cue_ids": [
+    "hover",
+    "answer-1",
+    "answer-2",
+    "answer-3"
+   ],
+   "tolerance": {
+    "kind": "byte",
+    "scope": "same host, same browser build",
+    "value": null
+   },
+   "render_evidence": {
+    "command": "node run.mjs --film",
+    "same_frame_twice": "PASS",
+    "after_later_frame": "PASS",
+    "fresh_browser": "PASS",
+    "deep_link": "PASS",
+    "host": {
+     "platform": "win32",
+     "cpu": "12th Gen Intel(R) Core(TM) i9-12900KF",
+     "threads": 24,
+     "gpu": "not used (software WebGL, Cycles CPU)"
+    },
+    "capture_seconds": 1151.339,
+    "per_frame_seconds": 2.492,
+    "stream": {
+     "frames": true,
+     "size": true,
+     "fps": true,
+     "duration": true,
+     "color": true,
+     "audioStream": true,
+     "audioDuration": true
+    },
+    "evidence_files": [
+     "out/result.json",
+     "out/contact-sheet.jpg"
+    ]
+   }
+  },
+  {
+   "schema_version": "1.0",
+   "rational_fps": {
+    "num": 24,
+    "den": 1
+   },
+   "width": 1280,
+   "height": 720,
+   "assets": [
+    {
+     "id": "character",
+     "path": "out/skerry.glb",
+     "sha256": "7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d",
+     "license_ref": "original work"
+    },
+    {
+     "id": "vfx-events",
+     "path": "vfx-event-manifest.json",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
+     "license_ref": "original work"
+    },
+    {
+     "id": "score",
+     "path": "film/score.py",
+     "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
+     "license_ref": "original work, synthesized"
+    }
+   ],
+   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
+   "alpha_mode": "none",
+   "shot_id": "S6",
+   "route": "code",
+   "note": "close, blink",
+   "frame_start": 267,
+   "frame_end": 298,
+   "handles": [
+    0,
+    0
+   ],
+   "renderer": {
+    "name": "framecap",
+    "version": "Chrome/158.0.8127.37",
+    "build": null,
+    "clock": "seek(t)"
+   },
+   "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
+   "seed": 903,
+   "seeds": [
+    903,
+    902,
+    901,
+    904
+   ],
+   "cache_policy": "none",
+   "outputs": [
+    {
+     "kind": "video",
+     "path": "out/teaser.mp4",
+     "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
+     "frame_count": 31,
+     "film_frame_start": 267
+    }
+   ],
+   "audio_cue_ids": [
+    "hover",
+    "blink"
+   ],
+   "tolerance": {
+    "kind": "byte",
+    "scope": "same host, same browser build",
+    "value": null
+   },
+   "render_evidence": {
+    "command": "node run.mjs --film",
+    "same_frame_twice": "PASS",
+    "after_later_frame": "PASS",
+    "fresh_browser": "PASS",
+    "deep_link": "PASS",
+    "host": {
+     "platform": "win32",
+     "cpu": "12th Gen Intel(R) Core(TM) i9-12900KF",
+     "threads": 24,
+     "gpu": "not used (software WebGL, Cycles CPU)"
+    },
+    "capture_seconds": 1151.339,
+    "per_frame_seconds": 2.492,
+    "stream": {
+     "frames": true,
+     "size": true,
+     "fps": true,
+     "duration": true,
+     "color": true,
+     "audioStream": true,
+     "audioDuration": true
+    },
+    "evidence_files": [
+     "out/result.json",
+     "out/contact-sheet.jpg"
+    ]
+   }
+  },
+  {
+   "schema_version": "1.0",
+   "rational_fps": {
+    "num": 24,
+    "den": 1
+   },
+   "width": 1280,
+   "height": 720,
+   "assets": [
+    {
+     "id": "character",
+     "path": "out/skerry.glb",
+     "sha256": "7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d",
+     "license_ref": "original work"
+    },
+    {
+     "id": "vfx-events",
+     "path": "vfx-event-manifest.json",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
+     "license_ref": "original work"
+    },
+    {
+     "id": "score",
+     "path": "film/score.py",
+     "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
+     "license_ref": "original work, synthesized"
+    }
+   ],
+   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
+   "alpha_mode": "none",
+   "shot_id": "S7",
+   "route": "code",
+   "note": "low, touchdown, absorb, fold",
+   "frame_start": 298,
+   "frame_end": 354,
+   "handles": [
+    0,
+    0
+   ],
+   "renderer": {
+    "name": "framecap",
+    "version": "Chrome/158.0.8127.37",
+    "build": null,
+    "clock": "seek(t)"
+   },
+   "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
+   "seed": 903,
+   "seeds": [
+    903,
+    902,
+    901,
+    904
+   ],
+   "cache_policy": "none",
+   "outputs": [
+    {
+     "kind": "video",
+     "path": "out/teaser.mp4",
+     "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
+     "frame_count": 56,
+     "film_frame_start": 298
+    }
+   ],
+   "audio_cue_ids": [
+    "flare",
+    "touchdown",
+    "stow"
+   ],
+   "tolerance": {
+    "kind": "byte",
+    "scope": "same host, same browser build",
+    "value": null
+   },
+   "render_evidence": {
+    "command": "node run.mjs --film",
+    "same_frame_twice": "PASS",
+    "after_later_frame": "PASS",
+    "fresh_browser": "PASS",
+    "deep_link": "PASS",
+    "host": {
+     "platform": "win32",
+     "cpu": "12th Gen Intel(R) Core(TM) i9-12900KF",
+     "threads": 24,
+     "gpu": "not used (software WebGL, Cycles CPU)"
+    },
+    "capture_seconds": 1151.339,
+    "per_frame_seconds": 2.492,
+    "stream": {
+     "frames": true,
+     "size": true,
+     "fps": true,
+     "duration": true,
+     "color": true,
+     "audioStream": true,
+     "audioDuration": true
+    },
+    "evidence_files": [
+     "out/result.json",
+     "out/contact-sheet.jpg"
+    ]
+   }
+  },
+  {
+   "schema_version": "1.0",
+   "rational_fps": {
+    "num": 24,
+    "den": 1
+   },
+   "width": 1280,
+   "height": 720,
+   "assets": [
+    {
+     "id": "character",
+     "path": "out/skerry.glb",
+     "sha256": "7952a8ef79aca25ad1e3dc036592427738e30894c654f728a4abdb93a6505f7d",
+     "license_ref": "original work"
+    },
+    {
+     "id": "vfx-events",
+     "path": "vfx-event-manifest.json",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
+     "license_ref": "original work"
+    },
+    {
+     "id": "score",
+     "path": "film/score.py",
+     "sha256": "3ef8ebbb84463942edfe0bc83fcd8d687eaacc7aa079c35dcf538e13ebba9141",
+     "license_ref": "original work, synthesized"
+    }
+   ],
+   "color_transform": "linear scene, ACES-style curve and grade in web/post.js, sRGB out; H.264 yuv420p, BT.709 limited range and tagged",
+   "alpha_mode": "none",
+   "shot_id": "S8",
+   "route": "code",
+   "note": "final wide, the tower lights",
+   "frame_start": 354,
+   "frame_end": 462,
+   "handles": [
+    0,
+    0
+   ],
+   "renderer": {
+    "name": "framecap",
+    "version": "Chrome/158.0.8127.37",
+    "build": null,
+    "clock": "seek(t)"
+   },
+   "scene_revision": "sha256:ef12d9f649cab4e76787cd03c251d31fc1ec50a8b152e39d275ae88640504fdb",
+   "seed": 903,
+   "seeds": [
+    903,
+    902,
+    901,
+    904
+   ],
+   "cache_policy": "none",
+   "outputs": [
+    {
+     "kind": "video",
+     "path": "out/teaser.mp4",
+     "sha256": "59aa314d465a1c1e15b7f2f6bf8978699f9ed1ac15d7303842a6ccd1091918ab",
+     "frame_count": 108,
+     "film_frame_start": 354
+    }
+   ],
+   "audio_cue_ids": [
+    "tower",
+    "sea"
+   ],
+   "tolerance": {
+    "kind": "byte",
+    "scope": "same host, same browser build",
+    "value": null
+   },
+   "render_evidence": {
+    "command": "node run.mjs --film",
+    "same_frame_twice": "PASS",
+    "after_later_frame": "PASS",
+    "fresh_browser": "PASS",
+    "deep_link": "PASS",
+    "host": {
+     "platform": "win32",
+     "cpu": "12th Gen Intel(R) Core(TM) i9-12900KF",
+     "threads": 24,
+     "gpu": "not used (software WebGL, Cycles CPU)"
+    },
+    "capture_seconds": 1151.339,
+    "per_frame_seconds": 2.492,
+    "stream": {
+     "frames": true,
+     "size": true,
+     "fps": true,
+     "duration": true,
+     "color": true,
+     "audioStream": true,
+     "audioDuration": true
+    },
+    "evidence_files": [
+     "out/result.json",
+     "out/contact-sheet.jpg"
+    ]
+   }
+  },
+  {
+   "schema_version": "1.0",
+   "rational_fps": {
+    "num": 24,
+    "den": 1
+   },
+   "width": 1280,
+   "height": 720,
+   "assets": [
+    {
+     "id": "character-source",
+     "path": "handoff/animator/anim.blend",
+     "sha256": "379dee3b2a2441cc1b9818ca02e8292be55af406fc0c0e715c2d193aa9d3986c",
+     "license_ref": "original work, rebuilt by run.mjs"
+    },
+    {
+     "id": "vfx-events",
+     "path": "vfx-event-manifest.json",
+     "sha256": "2c7115eb3a45b807b62d3fe8867e69927bd3ff62d0d44d8de86e62f2f595c995",
+     "license_ref": "original work"
+    }
+   ],
+   "color_transform": "Blender AgX - High Contrast, sRGB JPEG",
+   "alpha_mode": "none",
+   "shot_id": "HERO",
+   "route": "offline3d",
+   "note": "Cycles still, same source character and event levels",
+   "frame_start": 27,
+   "frame_end": 28,
+   "handles": [
+    0,
+    0
+   ],
+   "renderer": {
+    "name": "Cycles",
+    "version": "Blender 5.2.2 LTS",
+    "build": "d13f752e3b9c",
+    "clock": "blender-frame"
+   },
+   "scene_revision": "sha256:5b5e9eeadf920e603cc17e32eac82598988bcc3baf8f8d88a3fd0d188613780c",
+   "seed": 9,
+   "cache_policy": "none",
+   "outputs": [
+    {
+     "kind": "still",
+     "path": "out/hero.jpg",
+     "sha256": "799c99960e2ad5dc7bd4ba1c74646154fcb80b907858ed739f784e883f0db9f3",
+     "frame_count": 1
+    }
+   ],
+   "audio_cue_ids": [],
+   "tolerance": {
+    "kind": "psnr",
+    "scope": "same host",
+    "value": null
+   },
+   "render_evidence": {
+    "command": "python roles/blender.py film/hero.py",
+    "samples": 128,
+    "denoiser": "OpenImageDenoise",
+    "device": "CPU",
+    "seconds": 49.99,
+    "host": {
+     "platform": "win32",
+     "cpu": "12th Gen Intel(R) Core(TM) i9-12900KF",
+     "threads": 24,
+     "gpu": "not used (software WebGL, Cycles CPU)"
+    },
+    "clip": "hover"
+   }
+  }
+ ]
+}

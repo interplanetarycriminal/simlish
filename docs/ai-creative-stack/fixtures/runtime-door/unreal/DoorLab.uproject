@@ -1,0 +1,14 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.7",
+	"Category": "Fixture",
+	"Description": "Disposable project for the runtime-door acceptance fixture.",
+	"DisableEnginePluginsByDefault": true,
+	"Modules": [
+		{ "Name": "DoorLab", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "DoorLabEditor", "Type": "Editor", "LoadingPhase": "Default" }
+	],
+	"Plugins": [
+		{ "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": [ "Editor" ] }
+	]
+}

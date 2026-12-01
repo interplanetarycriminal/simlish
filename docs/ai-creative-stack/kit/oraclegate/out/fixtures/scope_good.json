@@ -1,0 +1,30 @@
+{
+  "question": "Does our own frame-timing function return exact reduced-fraction timestamps for the frame rates we ship, and reject malformed input?",
+  "target": {
+    "id": "synthetic-frame-clock",
+    "sha256": null,
+    "version": "example-1",
+    "synthetic": true
+  },
+  "authorization": {
+    "by": "project owner",
+    "reference": "kit/oraclegate synthetic example",
+    "date": "2026-11-29"
+  },
+  "allowed": [
+    "read the local cases file",
+    "run the local example implementation",
+    "write reports under out/"
+  ],
+  "disallowed": [
+    "external targets",
+    "third-party binaries",
+    "network capture",
+    "installation",
+    "MCP registration"
+  ],
+  "environment": "local Python 3.10 or later, standard library only, no network",
+  "retry_budget": 3,
+  "retention": "delete run reports after review; keep the cases file and its oracle lock",
+  "publication": "aggregate results in the project docs after reviewer approval"
+}

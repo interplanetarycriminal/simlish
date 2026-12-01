@@ -1,0 +1,239 @@
+{
+  "what": "The V14 package example, checked unmodified through adapters/v14-gears.mjs",
+  "counts": {
+    "PASS": 26,
+    "FAIL": 9,
+    "UNKNOWN": 1,
+    "N/A": 2
+  },
+  "results": [
+    {
+      "group": "model",
+      "name": "independent expected cases",
+      "status": "PASS",
+      "detail": "5 values in 2 cases"
+    },
+    {
+      "group": "model",
+      "name": "pure: equal inputs and time give equal state, in any order",
+      "status": "PASS",
+      "detail": "40 states resampled in shuffled order, 0 differ; no shared mutable state"
+    },
+    {
+      "group": "model",
+      "name": "every state is finite over the whole range",
+      "status": "PASS",
+      "detail": "2040 numbers"
+    },
+    {
+      "group": "model",
+      "name": "invalid inputs are refused",
+      "status": "PASS",
+      "detail": "27 invalid calls all threw RangeError"
+    },
+    {
+      "group": "model",
+      "name": "more driven teeth, slower output",
+      "status": "PASS",
+      "detail": "320 samples, strictly decreasing"
+    },
+    {
+      "group": "model",
+      "name": "teeth per minute are the same on both wheels",
+      "status": "PASS",
+      "detail": "200 samples, worst error 9.1e-13 (tolerance 1e-9)"
+    },
+    {
+      "group": "model",
+      "name": "swapping the wheels inverts the ratio",
+      "status": "PASS",
+      "detail": "200 samples, worst error 4.4e-16 (tolerance 1e-12)"
+    },
+    {
+      "group": "model",
+      "name": "equal wheels turn at equal speed",
+      "status": "PASS",
+      "detail": "200 samples, worst error 0.0e+0 (tolerance 1e-9)"
+    },
+    {
+      "group": "model",
+      "name": "independent check of the model",
+      "status": "UNKNOWN",
+      "detail": "the lesson has no checks.mjs with an independent method"
+    },
+    {
+      "group": "page",
+      "name": "page opens and becomes ready",
+      "status": "PASS",
+      "detail": "Chrome/158.0.8127.37"
+    },
+    {
+      "group": "page",
+      "name": "no script errors, nothing fetched from elsewhere",
+      "status": "PASS",
+      "detail": "offline and clean"
+    },
+    {
+      "group": "clock",
+      "name": "model time follows the declared rates",
+      "status": "N/A",
+      "detail": "the page has no story clock"
+    },
+    {
+      "group": "readouts",
+      "name": "every state can be reached through the page controls",
+      "status": "PASS",
+      "detail": "22 random seeks with random inputs, set on the controls"
+    },
+    {
+      "group": "readouts",
+      "name": "every readout equals the model",
+      "status": "PASS",
+      "detail": "66 readings, within displayed rounding"
+    },
+    {
+      "group": "readouts",
+      "name": "no number in the figure is typed or worked out by the view",
+      "status": "PASS",
+      "detail": "every figure label with digits names its state path"
+    },
+    {
+      "group": "readouts",
+      "name": "the text description says what the model says",
+      "status": "FAIL",
+      "detail": "the page has no description made from state"
+    },
+    {
+      "group": "geometry",
+      "name": "the drawing agrees with the model",
+      "status": "PASS",
+      "detail": "176 transforms and outlines read back, worst 1% of tolerance"
+    },
+    {
+      "group": "geometry",
+      "name": "the frame of the drawing is true: uniform scale, right way up",
+      "status": "PASS",
+      "detail": "screen matrix 1.795 0.000 0.000 1.795"
+    },
+    {
+      "group": "geometry",
+      "name": "pixels: marks are painted where the model says",
+      "status": "PASS",
+      "detail": "8 marks found in pixels, worst 0.04 px"
+    },
+    {
+      "group": "geometry",
+      "name": "every input changes the picture and a readout",
+      "status": "FAIL",
+      "detail": "input_rpm: declared, but the page has no control for it"
+    },
+    {
+      "group": "state",
+      "name": "one state store: change the model, and readouts, words and picture all follow",
+      "status": "PASS",
+      "detail": "5 state values bent one at a time, 7 followers checked"
+    },
+    {
+      "group": "seek",
+      "name": "seek order does not matter",
+      "status": "PASS",
+      "detail": "7 times, twice shuffled and on a fresh page; 3 compared as pixels (at most 0 antialiasing pixels differ)"
+    },
+    {
+      "group": "seek",
+      "name": "stopping live play shows the same as seeking there",
+      "status": "PASS",
+      "detail": "paused at 1.150 s of live play"
+    },
+    {
+      "group": "seek",
+      "name": "bad times are refused",
+      "status": "PASS",
+      "detail": "NaN, Infinity, negative and text all throw and change nothing"
+    },
+    {
+      "group": "seek",
+      "name": "follows the time contract",
+      "status": "FAIL",
+      "detail": "no window.__scene, so kit/framecap and other drivers cannot seek this page"
+    },
+    {
+      "group": "transport",
+      "name": "play moves, pause holds, restart returns to the start",
+      "status": "FAIL",
+      "detail": "restart leaves input_teeth at 60"
+    },
+    {
+      "group": "predict",
+      "name": "a prediction comes before the reveal",
+      "status": "FAIL",
+      "detail": "the page never asks the learner to predict"
+    },
+    {
+      "group": "inputs",
+      "name": "invalid entries are rejected or visibly clamped",
+      "status": "N/A",
+      "detail": "range sliders only: nothing invalid can be typed"
+    },
+    {
+      "group": "keyboard",
+      "name": "every stage is reachable with the keyboard alone",
+      "status": "FAIL",
+      "detail": "the page has no stages"
+    },
+    {
+      "group": "keyboard",
+      "name": "every control can be focused, and the focus can be seen",
+      "status": "PASS",
+      "detail": "4 stops, each compared as pixels with and without focus"
+    },
+    {
+      "group": "names",
+      "name": "every control and the figure have a name a screen reader can say",
+      "status": "PASS",
+      "detail": "4 controls in the accessibility tree"
+    },
+    {
+      "group": "names",
+      "name": "the figure description changes with the state",
+      "status": "FAIL",
+      "detail": "it stays the same when an input changes"
+    },
+    {
+      "group": "names",
+      "name": "live regions stay quiet while the story plays",
+      "status": "PASS",
+      "detail": "nothing announced in 1.6 s of play in 1 stages"
+    },
+    {
+      "group": "motion",
+      "name": "reduced motion is honored",
+      "status": "FAIL",
+      "detail": "play still animates (157 different pictures in 2.6 s)"
+    },
+    {
+      "group": "layout",
+      "name": "readable at 390 px: nothing overflows, overlaps or shrinks",
+      "status": "FAIL",
+      "detail": "20 problems: \"Input\" is 8.8 px ( t=0.0); \"Driven\" is 8.8 px ( t=0.0); \"Input\" is 8.8 px ( t=1.3)"
+    },
+    {
+      "group": "layout",
+      "name": "readable at 1280 px: nothing overflows, overlaps or shrinks",
+      "status": "PASS",
+      "detail": "210 text boxes in 10 states"
+    },
+    {
+      "group": "layout",
+      "name": "text contrast, measured in pixels, is at least 4.5 to 1",
+      "status": "PASS",
+      "detail": "38 pieces of text, the closest is 1.34 times what it needs"
+    },
+    {
+      "group": "page",
+      "name": "still no script errors after all of it",
+      "status": "PASS",
+      "detail": "clean"
+    }
+  ]
+}

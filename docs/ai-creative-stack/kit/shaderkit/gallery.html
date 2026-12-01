@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A cabinet of 327 procedural shader studies by Gokay Aydogan, each with its license, notices and a live stage.">
+<title>Shader Cabinet</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="gallery.css">
+<script>try { const t = localStorage.getItem('cabinet-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch { /* storage may be blocked */ }</script>
+</head>
+<body>
+<a class="skip" href="#trays">Skip to the trays</a>
+
+<div class="room">
+  <aside class="cabinet" aria-label="Cabinet of collections">
+    <button class="cabinet-door" id="door" type="button" aria-expanded="false" aria-controls="drawers">Open the cabinet</button>
+    <ol class="drawers" id="drawers"></ol>
+  </aside>
+
+  <main>
+    <header class="head">
+      <h1>The shader cabinet</h1>
+      <p class="credit">Every study here is the work of <a href="https://github.com/gokayfem/glsl-studies">G&ouml;kay Aydo&#287;an, GLSL Studies</a>, MIT License, kept unmodified at commit <span id="commit">3afb59a</span>. The cabinet, the stage and the thumbnails are ours. Some helpers inside the studies carry their own notices: the paper slips on each slide count them.</p>
+      <button class="plain" id="theme" type="button">Switch to night</button>
+    </header>
+
+    <form class="finder" id="finder" role="search">
+      <label class="field wide"><span>Search</span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="iris, velvet, uOpen, Hoskins"></label>
+      <label class="field"><span>Drawer</span><select id="drawer"><option value="">All drawers</option></select></label>
+      <label class="field"><span>Kind</span><select id="kind"><option value="">All kinds</option></select></label>
+      <label class="field"><span>Control</span><select id="control">
+        <option value="">Any control</option><option value="time">Moves with time</option><option value="open">Opens</option>
+        <option value="camera">Has a camera</option><option value="light">Has lights</option><option value="wind">Has wind</option></select></label>
+      <label class="field"><span>Arrange by</span><select id="order"><option value="drawer">Drawer</option><option value="color">Color</option><option value="length">Length of code</option></select></label>
+      <button class="plain" id="reset" type="reset">Clear</button>
+    </form>
+
+    <p class="count" id="count" role="status">Opening the cabinet.</p>
+    <p class="keys" id="keys">Arrow keys walk the slides, Enter puts one on the stage, <kbd>/</kbd> goes to the search.</p>
+    <p class="warn" id="warn" hidden></p>
+    <div id="trays" tabindex="-1"></div>
+    <p class="under" id="under" aria-hidden="true">Point at a slide, or walk to it, to read its label.</p>
+    <noscript><p class="warn">This page reads the library with JavaScript. Without it, see library/glsl-studies/upstream.</p></noscript>
+  </main>
+</div>
+
+<dialog id="bench" aria-labelledby="bench-title">
+  <div class="bench">
+    <header class="bench-head">
+      <p class="acc" id="bench-acc"></p>
+      <h2 id="bench-title" tabindex="-1"></h2>
+      <div class="bench-nav">
+        <button class="plain" id="prev" type="button">Previous</button>
+        <button class="plain" id="next" type="button">Next</button>
+        <button class="plain" id="close" type="button">Close</button>
+      </div>
+    </header>
+    <section class="stage" aria-label="Stage">
+      <div class="field-of-view" id="view">
+        <img id="poster" alt="" width="176" height="132">
+        <canvas id="live" role="img" hidden></canvas>
+        <p class="blank" id="blank" hidden></p>
+        <progress id="progress" max="1" value="0" hidden aria-label="Drawing"></progress>
+      </div>
+      <p class="say" id="say" role="status"></p>
+      <div class="row" id="run-row">
+        <button class="strong" id="run" type="button">Light the stage</button>
+        <button class="plain" id="play" type="button" hidden>Play</button>
+        <button class="plain" id="full" type="button" hidden>Draw at full size anyway</button>
+        <button class="plain" id="copy" type="button">Copy shader with notices</button>
+      </div>
+      <div class="knobs" id="knobs"></div>
+    </section>
+    <section class="slips" aria-label="License and notices" id="slips"></section>
+  </div>
+</dialog>
+
+<script type="module" src="gallery.js"></script>
+</body>
+</html>

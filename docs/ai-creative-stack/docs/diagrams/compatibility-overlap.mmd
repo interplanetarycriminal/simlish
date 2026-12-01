@@ -1,0 +1,49 @@
+%% render: auto
+%% title: Compatibility and functional overlap
+%% desc: Each card holds alternatives: pick one. Solid arrows were tested by a fixture here; dashed ones are documented upstream or proposed.
+flowchart TD
+    %% rank: E 1
+    %% rank: T 1
+    %% rank: I 1
+    %% rank: A 2
+    %% rank: R 2
+    %% rank: G 2
+    %% rank: J 2
+    %% rank: B 3
+    %% rank: X 3
+    %% rank: F 3
+    %% rank: K 3
+    %% rank: C 4
+    D["One generator • SF3D, SAM 3D, TRELLIS.2, TripoSG…"]:::amber
+    H["One memory • Graphify, Claude Mem or a decision log"]:::purple
+    E["One rig owner • UniRig, GameRig, BlenRig, Blender"]:::amber
+    T["One terrain route • BlenderGIS, Blosm, TouchTerrain"]:::amber
+    I["One critic per pass • Impeccable, Hallmark, unslop"]:::green
+    A["Blender • authoring and validation"]:::amber
+    R["One room source • worldkit, Pascal or Arcada plan"]:::amber
+    G["One editor • Scarlet, Video Use, Auto-Editor"]:::rose
+    J["One effects source • Magic UI or React Bits"]:::blue
+    B["Three.js • interactive delivery"]:::blue
+    X["One film director • cinetic, CineCode, Shotcraft…"]:::teal
+    F["One timeline • HyperFrames, Remotion or Motion Canvas"]:::teal
+    K["kit framecap • seeks GSAP, CSS and time-contract pages"]:::green
+    C["FFmpeg • encode and probe"]:::rose
+    D -.->|GLB, proposed| E
+    H -.->|context| I
+    E -.->|FBX, documented| A
+    T -.->|scene, documented| A
+    A -->|GLB, tested| B
+    R -->|GLB, tested| B
+    J -.->|components| B
+    G -.->|overlays, documented| F
+    B -->|frames, tested| C
+    F -.->|master, documented| C
+    X -.->|renders, documented| C
+    K -->|frames, tested| C
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

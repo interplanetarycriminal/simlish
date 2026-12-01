@@ -1,0 +1,48 @@
+Using bundled DotNet SDK version: 8.0.412 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" DoorLabEditor Win64 Development -Project=<work>\ue\DoorLab.uproject -WaitMutex -NoUBA -NoXGE -NoFASTBuild -NoHotReload -MaxParallelActions=8 -Log=<work>\unreal\ubt.log
+[... 7 lines cut ...]
+Using Visual Studio 2022 14.44.35223 toolchain (<path>/Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207) and Windows 10.0.22621.0 SDK (<path>/Program Files (x86)\Windows Kits\10).
+[... 1 lines cut ...]
+Using Parallel executor to run 21 action(s)
+[... 1 lines cut ...]
+[1/21] Resource Default.rc2
+[2/21] Resource Default.rc2
+[3/21] Compile [x64] SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.cpp
+[4/21] Compile [x64] DoorLab.cpp
+[5/21] Compile [x64] PerModuleInline.gen.cpp
+[6/21] Compile [x64] DoorActor.cpp
+[7/21] Compile [x64] DoorControl.cpp
+[8/21] Compile [x64] DoorDefects.cpp
+[9/21] Compile [x64] DoorComponent.cpp
+[10/21] Compile [x64] Module.DoorLab.gen.cpp
+[11/21] Compile [x64] DoorLabEditor.cpp
+[12/21] Compile [x64] PerModuleInline.gen.cpp
+[13/21] Compile [x64] Module.DoorLabEditor.gen.cpp
+[14/21] Link [x64] UnrealEditor-DoorLab.lib
+[... 1 lines cut ...]
+[15/21] Compile [x64] DoorLabAssetsCommandlet.cpp
+[16/21] Link [x64] UnrealEditor-DoorLab.dll
+[17/21] Compile [x64] DoorContractTests.cpp
+[18/21] Compile [x64] DoorGraphBuilder.cpp
+[19/21] Link [x64] UnrealEditor-DoorLabEditor.lib
+[... 1 lines cut ...]
+[20/21] Link [x64] UnrealEditor-DoorLabEditor.dll
+[21/21] WriteMetadata DoorLabEditor.target
+[... 3 lines cut ...]
+Result: Succeeded
+Total execution time: 251.41 seconds
+[... 50 lines cut ...]
+LogInit: Build: ++UE5+Release-5.7-CL-50162420
+[... 3 lines cut ...]
+LogInit: Engine Version: 5.7.3-50162420+++UE5+Release-5.7
+[... 2 lines cut ...]
+LogInit: OS: Windows 11 (25H2) [10.0.26200.9974] (), CPU: 12th Gen Intel(R) Core(TM) i9-12900KF, GPU: NVIDIA GeForce RTX 3090
+[... 560 lines cut ...]
+[2026.11.30-04.28.24:302][  0]LogDoorLab: Display: DoorLab saved /Game/BP_Door: yes
+[... 6 lines cut ...]
+[2026.11.30-04.28.24:832][  0]LogDoorLab: Display: DoorLab saved /Game/BP_DoorNoReverse: yes
+[... 2 lines cut ...]
+[2026.11.30-04.28.24:877][  0]LogDoorLab: Display: DoorLab saved /Game/DoorLevel: yes
+[... 25 lines cut ...]
+[2026.11.30-04.28.26:168][  0]LogExit: Exiting.
+[2026.11.30-04.28.26:227][  0]Log file closed, 11/30/26 14:28:26

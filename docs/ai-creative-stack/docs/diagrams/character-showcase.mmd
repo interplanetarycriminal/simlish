@@ -1,0 +1,32 @@
+%% render: auto
+%% title: Character showcase
+%% desc: A neutral turntable proves the asset; a stylized rig and optional shaken camera make the hero shot.
+flowchart TD
+    A["Approved asset • version and hash"]:::slate
+    B["Neutral rig • fixed light, exposure"]:::teal
+    C["Inspection turntable • steady camera"]:::teal
+    D["Stylized rig • LightStudio profile"]:::amber
+    E["Hero camera • optional Shakify"]:::amber
+    F["Frame test • few frames, low samples"]:::blue
+    G{"Frames readable and steady?"}:::slate
+    H["Full render • frames, not video"]:::blue
+    I["Encode and loop check • FFmpeg"]:::rose
+    J["Showcase pack • frames, video, scene"]:::green
+    A --> B
+    A --> D
+    B --> C
+    D --> E
+    C --> F
+    E --> F
+    F --> G
+    G -->|yes| H
+    G -.->|no: adjust| F
+    H --> I
+    I --> J
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

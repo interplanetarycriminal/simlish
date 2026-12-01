@@ -1,0 +1,31 @@
+%% render: auto
+%% title: Paper world
+%% desc: Named parts, hinges and print art become one scene; fold checks pass before any frame is captured.
+flowchart TD
+    A["Scene sketch • named parts on a board"]:::purple
+    B["Part hierarchy • pivots, open angles"]:::amber
+    C["Print art • layered, rights noted"]:::amber
+    D["Scene source • papercraft kit"]:::blue
+    E["Fold checks • overlap and contacts"]:::teal
+    F{"Folds and framing pass?"}:::slate
+    H["Capture frames • fixed clock"]:::teal
+    G["Fix hinges and order • numbers only"]:::rose
+    I["Playback check • count, seam, audio"]:::green
+    J["Deliver • scene source and clip"]:::green
+    A --> B
+    B --> C
+    C --> D
+    D -->|parameters| E
+    E --> F
+    F -->|yes| H
+    F -->|no| G
+    G -.->|rerun checks| D
+    H -->|frames| I
+    I --> J
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

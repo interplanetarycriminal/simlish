@@ -1,0 +1,21 @@
+{
+  "tool": "oraclegate",
+  "version": "1.0.0",
+  "command": "scope-check",
+  "date": "2026-11-29T11:14:23+00:00",
+  "verdict": "FAIL",
+  "scope_file": "out/fixtures/scope_overlap.json",
+  "target": {
+    "id": "synthetic-frame-clock",
+    "sha256": null,
+    "version": "example-1",
+    "synthetic": true
+  },
+  "findings": [
+    {
+      "level": "FAIL",
+      "field": "allowed/disallowed",
+      "message": "the same action is both allowed and disallowed: Network  Capture"
+    }
+  ]
+}

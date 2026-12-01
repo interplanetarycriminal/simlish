@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "gears",
+  "title": "Two gears",
+  "question": "Why does the bigger wheel turn slower?",
+  "learning_objective": "Predict the speed and direction of a driven gear from the two tooth counts, and say why: the same number of teeth, and the same length of rim, passes the contact on both sides.",
+  "model_kind": "ideal rigid-body kinematics of two external spur gears with involute teeth",
+  "assumptions": [
+    "Both wheels are rigid and sit exactly at their center distance.",
+    "Teeth are standard 20 degree involutes, module 2 mm, cut by a rack with a rounded tip.",
+    "The tooth that pushes always touches the tooth it pushes. Backlash of 0.06 mm sits on the other side.",
+    "Counterclockwise is positive."
+  ],
+  "omissions": [
+    "Forces, torque and power: a slower wheel also turns harder, which this lesson does not show.",
+    "Friction, heat, noise, wear and bending of teeth.",
+    "Manufacturing error, profile shift and tip relief, so this is not a drawing to make gears from.",
+    "Wheels with fewer than 18 teeth, which a standard cutter would undercut."
+  ],
+  "inputs": [
+    { "name": "driver_teeth", "label": "Red teeth", "unit": "count", "min": 18, "max": 36, "step": 1, "default": 20 },
+    { "name": "driven_teeth", "label": "Blue teeth", "unit": "count", "min": 18, "max": 54, "step": 1, "default": 40 },
+    { "name": "driver_rpm", "label": "Red speed", "unit": "rpm", "unit_name": "turns per minute", "min": 1, "max": 15, "step": 0.5, "default": 6 }
+  ],
+  "expected_cases": [
+    { "note": "Two to one reduction, opposite direction.", "inputs": { "driver_teeth": 20, "driven_teeth": 40, "driver_rpm": 6 }, "seconds": 10, "expect": { "driven.rpm": -3, "driver.turns": 1, "driven.turns": -0.5, "mesh.passed": 20, "mesh.per_minute": 120 } },
+    { "note": "Swapped: the small wheel speeds up.", "inputs": { "driver_teeth": 36, "driven_teeth": 18, "driver_rpm": 15 }, "seconds": 4, "expect": { "driven.rpm": -30, "driver.turn": 360, "driven.turn": -720 } },
+    { "note": "Equal wheels turn alike, opposite ways.", "inputs": { "driver_teeth": 24, "driven_teeth": 24, "driver_rpm": 2.5 }, "seconds": 60, "expect": { "driven.rpm": -2.5, "driven.turns": -2.5 } },
+    { "note": "Module 2 mm, 20 degrees: pitch, base and tip radii worked by hand.", "inputs": { "driver_teeth": 20, "driven_teeth": 40, "driver_rpm": 6 }, "seconds": 0, "expect": { "driver.pitch": 20, "driven.pitch": 40, "driver.tip": 22, "driven.root": 37.5, "driver.base": 18.793852415718 }, "tolerance": 1e-9 },
+    { "note": "Contact ratio of a 20/40 pair from the textbook formula, worked by hand: (5.058576 + 4.595991) / 5.904263.", "inputs": { "driver_teeth": 20, "driven_teeth": 40, "driver_rpm": 6 }, "seconds": 0, "expect": { "mesh.contact_ratio": 1.635186 }, "tolerance": 2e-6 }
+  ],
+  "properties": [
+    { "name": "more blue teeth, slower blue wheel", "kind": "monotonic", "input": "driven_teeth", "expr": "driven.speed", "direction": "decreasing" },
+    { "name": "more red teeth, faster blue wheel", "kind": "monotonic", "input": "driver_teeth", "expr": "driven.speed", "direction": "increasing" },
+    { "name": "teeth per minute are the same on both wheels", "kind": "equal", "left": "driver.rpm * in.driver_teeth", "right": "-driven.rpm * in.driven_teeth", "tolerance": 1e-9 },
+    { "name": "the same length of rim passes on both wheels", "kind": "equal", "left": "rad(driver.turn) * driver.pitch", "right": "-rad(driven.turn) * driven.pitch", "tolerance": 1e-7 },
+    { "name": "the two drawn rim arcs are equally long", "kind": "equal", "left": "rad(lap.driver) * driver.pitch", "right": "rad(lap.driven) * driven.pitch", "tolerance": 1e-9 },
+    { "name": "swapping the wheels inverts the ratio", "kind": "symmetry", "map": { "driver_teeth": "max(18, min(36, in.driven_teeth))", "driven_teeth": "in.driver_teeth" }, "when": "in.driven_teeth <= 36", "left": "ratio", "right": "1 / ratio", "tolerance": 1e-12 },
+    { "name": "equal wheels turn at equal speed", "kind": "limit", "inputs": { "driver_teeth": 24, "driven_teeth": 24 }, "expr": "driver.rpm + driven.rpm", "value": 0, "tolerance": 1e-12 },
+    { "name": "one or two pairs of teeth always touch", "kind": "bounds", "expr": "mesh.pairs", "min": 1, "max": 2 },
+    { "name": "the angle between the wheels is conserved", "kind": "conserved", "expr": "driver.turn * in.driver_teeth + driven.turn * in.driven_teeth", "tolerance": 1e-6 },
+    { "name": "motion reads: never more than half a tooth per frame at 30 fps", "kind": "bounds", "expr": "mesh.per_second / 30", "min": 0, "max": 0.5 }
+  ],
+  "source_notes": [
+    "Ratio and pitch-circle rule: standard kinematics of external gears, stated here from first principles.",
+    "Involute teeth: generated as the envelope of a 20 degree rack and checked against the closed-form involute in checks.mjs.",
+    "No manufacturer data is used."
+  ],
+  "inks": [
+    { "ink": "cause", "label": "what you turn" },
+    { "ink": "effect", "label": "what follows" },
+    { "ink": "shared", "label": "what both share" }
+  ],
+  "figure": {
+    "name": "A red gear driving a blue gear",
+    "frame": { "cx": "driven.pitch - driver.pitch", "cy": "2.5", "w": "max(132, 2 * driver.tip + 2 * driven.tip + 2)", "h": "2 * max(driver.tip, driven.tip) + 18" },
+    "grid": 10,
+    "scale_note": "1 square = 10 mm"
+  },
+  "readouts": [
+    { "label": "Red speed", "value": "driver.rpm", "unit": "rpm", "digits": 1, "ink": "cause" },
+    { "label": "Blue speed", "value": "driven.rpm", "unit": "rpm", "digits": 1, "ink": "effect" },
+    { "label": "Blue turns per red turn", "value": "ratio", "digits": 3, "ink": "effect" },
+    { "label": "Teeth meeting each minute, both wheels", "value": "mesh.per_minute", "digits": 0, "ink": "shared" },
+    { "label": "Tooth pairs touching now", "value": "mesh.pairs", "digits": 0, "ink": "shared" }
+  ],
+  "words": "A red gear with {driver.teeth} teeth turns {driver.sense} at {driver.rpm|1} rpm. It pushes a blue gear with {driven.teeth} teeth, which turns {driven.sense} at {driven.speed|1} rpm. Since the start red has made {driver.turns|2} turns and blue {abs(driven.turns)|2} the other way. {mesh.passed|1} teeth of each wheel have passed the contact.",
+  "drawn": [
+    { "name": "red wheel angle", "selector": "[data-part=driver]", "measure": "rotation", "expect": "driver.orient", "tolerance": 0.02 },
+    { "name": "blue wheel angle", "selector": "[data-part=driven]", "measure": "rotation", "expect": "driven.orient", "tolerance": 0.02 },
+    { "name": "red wheel center", "selector": "[data-part=driver]", "measure": "origin", "expect": ["driver.x", "driver.y"], "tolerance": 0.01 },
+    { "name": "blue wheel center", "selector": "[data-part=driven]", "measure": "origin", "expect": ["driven.x", "driven.y"], "tolerance": 0.01 },
+    { "name": "red painted tooth", "selector": "[data-part=driver] [data-dot]", "measure": "center", "expect": ["driver.x + (driver.pitch - 4.6) * cos(rad(driver.orient))", "(driver.pitch - 4.6) * sin(rad(driver.orient))"], "tolerance": 0.05, "pixels": true },
+    { "name": "blue painted tooth", "selector": "[data-part=driven] [data-dot]", "measure": "center", "expect": ["driven.x + (driven.pitch - 4.6) * cos(rad(driven.orient))", "(driven.pitch - 4.6) * sin(rad(driven.orient))"], "tolerance": 0.05, "pixels": true },
+    { "name": "red one-second arrow", "selector": "[data-arrow=driver]", "measure": "origin", "expect": ["driver.x + (driver.tip + 4) * cos(rad(90 + 6 * driver.rpm))", "(driver.tip + 4) * sin(rad(90 + 6 * driver.rpm))"], "tolerance": 0.02 },
+    { "name": "blue one-second arrow", "selector": "[data-arrow=driven]", "measure": "origin", "expect": ["driven.x + (driven.tip + 4) * cos(rad(90 + 6 * driven.rpm))", "(driven.tip + 4) * sin(rad(90 + 6 * driven.rpm))"], "tolerance": 0.02 },
+    { "name": "contact points", "selector": "[data-contact]", "measure": "centers", "expect": "mesh.contacts", "tolerance": 0.02 },
+    { "name": "red rim arc this turn", "selector": "[data-lap=driver]", "measure": "length", "expect": "rad(lap.driver) * driver.pitch", "tolerance": 0.05, "jumps": "starts again from nothing at each full turn of the driver" },
+    { "name": "blue rim arc this turn", "selector": "[data-lap=driven]", "measure": "length", "expect": "rad(lap.driven) * driven.pitch", "tolerance": 0.05, "jumps": "starts again from nothing at each full turn of the driver" }
+  ],
+  "story": {
+    "layers": ["lap", "count", "contact", "speed"],
+    "stages": [
+      { "id": "meet", "title": "Red turns, blue follows", "seconds": 5, "rate": 1, "show": ["speed"],
+        "caption": "Red has {driver.teeth} teeth and a motor. Blue has {driven.teeth} and nothing but red to push it. Each arrow shows how far its wheel turns in one second.",
+        "film_caption": "Red has {driver.teeth} teeth, blue has {driven.teeth}." },
+      { "id": "count", "title": "Tooth for tooth", "seconds": 6, "rate": 1, "show": ["count"],
+        "caption": "Every red tooth that crosses the middle pushes exactly one blue tooth. No tooth can be skipped, so both wheels have passed the same number: {mesh.passed|0}.",
+        "film_caption": "Every red tooth pushes one blue tooth. Both wheels have passed the same number: {mesh.passed|0}." },
+      { "id": "rim", "title": "The same length of rim", "seconds": 6, "rate": 1.72, "show": ["lap"],
+        "caption": "So the same length of rim goes by on both sides. For red that length is one whole turn. For blue it is {ratio|2} of a turn.",
+        "film_caption": "Both rims pass the same length: one red turn, {ratio|2} blue turns." },
+      { "id": "predict", "title": "Swap the wheels", "seconds": 8, "rate": 1, "show": ["speed"], "set": { "driver_teeth": { "to": 36, "over": 1.2 }, "driven_teeth": { "to": 18, "over": 1.2 } },
+        "caption": "Same motor, different wheels. Red has {driver.teeth} teeth, still at {driver.rpm|0} rpm. Blue has {driven.teeth}.",
+        "film_caption": "Red {driver.teeth} teeth, blue {driven.teeth}.",
+        "predict": { "after": 3.2, "question": "How fast will blue turn?", "answer": "driven.speed", "hide": ["driven.rpm", "driven.speed", "driven.turns", "driven.turn", "ratio"],
+          "options": [ { "label": "3 rpm", "value": 3 }, { "label": "6 rpm", "value": 6 }, { "label": "12 rpm", "value": 12 } ],
+          "film_reveal": "Blue turns at {driven.speed|1} rpm.", "reveal": "Blue turns at {driven.speed|1} rpm. {driver.teeth} teeth against {driven.teeth} make {ratio|2} blue turns for each red one." } },
+      { "id": "touch", "title": "Where they touch", "seconds": 7, "rate": 0.35, "show": ["contact"], "set": { "driver_teeth": { "to": 20, "over": 1.2 }, "driven_teeth": { "to": 40, "over": 1.2 } }, "camera": { "x": 0, "y": 0, "zoom": 3, "pull": 1 },
+        "caption": "Close up, the push slides along one straight line and its direction always passes the middle point. That is why the speeds keep the same ratio from tooth to tooth.",
+        "film_caption": "The push stays on one line through the middle point, so the speed ratio never changes." },
+      { "id": "try", "title": "Your turn", "seconds": 4, "rate": 1, "show": ["speed", "count"], "open": true,
+        "caption": "Change the teeth and the speed. Can you make blue turn exactly one third as fast as red? Say what you expect before you press play.",
+        "film_caption": "Make blue turn one third as fast as red. What do you expect?" }
+    ]
+  },
+  "verification": {
+    "model": "node lessonkit.mjs check lessons/gears (expected cases, properties, independent involute and mesh checks)",
+    "browser": "node lessonkit.mjs check lessons/gears (headless Chrome)",
+    "video": "node lessonkit.mjs film lessons/gears"
+  }
+}

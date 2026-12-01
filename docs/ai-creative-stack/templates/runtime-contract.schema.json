@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Runtime contract",
+  "description": "One gameplay feature: the runtime it was built for, the acceptance cases written before the implementation, and the evidence per gate. Engine neutral. A schema pass means the contract is complete, not that the feature works. Rules a schema cannot express are listed in docs/runtime-verification/README.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "contract_id", "status", "feature", "engine", "representation", "timing", "state_table", "cases", "wrong_variants", "expectations", "gates", "rights", "limits", "known_defects", "unrun_checks"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "contract_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "status": {"enum": ["template, not executed", "approved", "executed"]},
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "player_sees", "out_of_scope"],
+      "properties": {
+        "summary": {"type": "string", "minLength": 10},
+        "player_sees": {"type": "string", "minLength": 10},
+        "out_of_scope": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "distribution", "platform", "target_package", "compiler", "project_revision", "plugins", "tool_schema_snapshot"],
+      "properties": {
+        "name": {"type": ["string", "null"]},
+        "version": {"type": ["string", "null"], "description": "Full version, major.minor.patch, read from the install."},
+        "distribution": {"enum": ["launcher build", "source build", "package manager", "browser", null]},
+        "platform": {"type": ["string", "null"]},
+        "target_package": {"type": ["string", "null"]},
+        "compiler": {"type": ["string", "null"]},
+        "project_revision": {"type": ["string", "null"]},
+        "plugins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "version", "experimental"],
+            "properties": {"name": {"type": "string"}, "version": {"type": ["string", "null"]}, "experimental": {"type": "boolean"}}
+          }
+        },
+        "tool_schema_snapshot": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["path", "sha256", "captured"],
+          "properties": {
+            "path": {"type": "string"},
+            "sha256": {"$ref": "#/$defs/sha256"},
+            "captured": {"type": "string", "format": "date"}
+          }
+        }
+      }
+    },
+    "representation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rules", "presentation", "reason", "editor_only", "ships"],
+      "properties": {
+        "rules": {"enum": ["native code", "visual graph", "data asset", "procedural graph", "script", "editor automation", null]},
+        "presentation": {"enum": ["native code", "visual graph", "data asset", "procedural graph", "script", "none", null]},
+        "reason": {"type": ["string", "null"], "description": "Why here, in this project. A benchmark result alone is not a reason."},
+        "editor_only": {"type": "array", "items": {"type": "string"}},
+        "ships": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fixed_steps_hz", "seed", "max_seconds"],
+      "properties": {
+        "fixed_steps_hz": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "number", "exclusiveMinimum": 0}, "description": "Run every timed case at two rates, for example 60 and 20."},
+        "seed": {"type": ["integer", "null"]},
+        "max_seconds": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "state_table": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["state", "event", "next", "effects"],
+        "properties": {
+          "state": {"type": "string"},
+          "event": {"type": "string"},
+          "next": {"type": "string"},
+          "effects": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "given", "when", "then"],
+        "properties": {
+          "id": {"$ref": "#/$defs/name"},
+          "kind": {"enum": ["positive", "negative", "reset", "repeat", "control", "limit"]},
+          "given": {"type": "string", "minLength": 1},
+          "when": {"type": "string", "minLength": 1},
+          "then": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "observe", "at_s", "op", "expected"],
+              "properties": {
+                "id": {"$ref": "#/$defs/name"},
+                "observe": {"type": "string", "minLength": 1, "description": "The measured quantity and its unit. Find the thing by tag or name the spec gives, never by the implementation's class."},
+                "at_s": {"type": ["number", "null"], "minimum": 0, "description": "Game time of the sample, or null for a whole-run check."},
+                "op": {"enum": ["exact", "within", "at least", "at most", "count"]},
+                "expected": {"type": ["number", "boolean", "string"]},
+                "tolerance": {"type": "number", "minimum": 0}
+              },
+              "allOf": [
+                {"if": {"properties": {"op": {"const": "within"}}}, "then": {"required": ["tolerance"], "properties": {"expected": {"type": "number"}}}},
+                {"if": {"properties": {"op": {"const": "count"}}}, "then": {"properties": {"expected": {"type": "integer", "minimum": 0}}}},
+                {"if": {"properties": {"op": {"enum": ["at least", "at most"]}}}, "then": {"properties": {"expected": {"type": "number"}}}}
+              ]
+            }
+          }
+        }
+      },
+      "allOf": [
+        {"contains": {"properties": {"kind": {"const": "positive"}}}},
+        {"contains": {"properties": {"kind": {"const": "negative"}}}},
+        {"contains": {"properties": {"kind": {"const": "reset"}}}},
+        {"contains": {"properties": {"kind": {"const": "repeat"}}}}
+      ]
+    },
+    "wrong_variants": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Deliberately wrong implementations, or the unchanged project. Each must fail, and at the named check.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "what", "must_fail_at", "observed"],
+        "properties": {
+          "id": {"$ref": "#/$defs/name"},
+          "what": {"type": "string", "minLength": 5},
+          "must_fail_at": {"$ref": "#/$defs/name", "description": "The id of a then-check."},
+          "observed": {"type": ["string", "null"], "description": "The check that actually failed, or null while not run."}
+        }
+      },
+      "contains": {"properties": {"id": {"const": "unchanged_project"}}}
+    },
+    "expectations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["author", "frozen_revision", "visible_to_implementer"],
+      "properties": {
+        "author": {"type": ["string", "null"]},
+        "frozen_revision": {"type": ["string", "null"], "description": "Commit or SHA-256 of the cases before implementation began."},
+        "visible_to_implementer": {"enum": ["cases and tests", "cases only", "neither"]}
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["build", "asset", "runtime", "package"],
+      "properties": {
+        "build": {"$ref": "#/$defs/gate"},
+        "asset": {"$ref": "#/$defs/gate"},
+        "runtime": {"$ref": "#/$defs/gate"},
+        "package": {"$ref": "#/$defs/gate"}
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engine_license", "asset_rights", "data_leaving_the_machine"],
+      "properties": {
+        "engine_license": {"enum": ["pending", "reviewed"]},
+        "asset_rights": {"enum": ["pending", "reviewed"]},
+        "data_leaving_the_machine": {"type": "string", "minLength": 1}
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_retries", "max_minutes", "max_cost"],
+      "properties": {
+        "max_retries": {"type": "integer", "minimum": 0},
+        "max_minutes": {"type": ["number", "null"]},
+        "max_cost": {"type": ["number", "null"]}
+      }
+    },
+    "known_defects": {"type": "array", "items": {"type": "string"}},
+    "unrun_checks": {"type": "array", "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "executed"}}},
+      "then": {
+        "properties": {
+          "engine": {"properties": {"name": {"type": "string"}, "version": {"type": "string"}, "platform": {"type": "string"}, "project_revision": {"type": "string"}}},
+          "representation": {"properties": {"rules": {"type": "string"}, "reason": {"type": "string"}}},
+          "expectations": {"properties": {"author": {"type": "string"}, "frozen_revision": {"type": "string"}}},
+          "wrong_variants": {"items": {"properties": {"observed": {"type": "string"}}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "template, not executed"}}},
+      "then": {
+        "properties": {
+          "gates": {"properties": {"build": {"properties": {"status": {"enum": ["UNKNOWN", "N/A"]}}}, "asset": {"properties": {"status": {"enum": ["UNKNOWN", "N/A"]}}}, "runtime": {"properties": {"status": {"enum": ["UNKNOWN", "N/A"]}}}, "package": {"properties": {"status": {"enum": ["UNKNOWN", "N/A"]}}}}}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "command", "exit_code", "build_sha256", "date"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "command": {"type": "string", "minLength": 1},
+        "exit_code": {"type": ["integer", "null"], "description": "Recorded, never the verdict."},
+        "build_sha256": {"$ref": "#/$defs/sha256", "description": "Hash of the binary or project state the evidence came from. Evidence from another build is stale."},
+        "date": {"type": "string", "format": "date"}
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "status", "checks"],
+      "properties": {
+        "required": {"type": "boolean"},
+        "status": {"enum": ["PASS", "FAIL", "UNKNOWN", "N/A"]},
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "method", "status", "evidence"],
+            "properties": {
+              "id": {"$ref": "#/$defs/name"},
+              "method": {"type": "string", "minLength": 1},
+              "status": {"enum": ["PASS", "FAIL", "UNKNOWN", "N/A"]},
+              "observed": {"type": ["number", "boolean", "string", "null"]},
+              "evidence": {"anyOf": [{"$ref": "#/$defs/evidence"}, {"type": "null"}]}
+            },
+            "allOf": [
+              {"if": {"properties": {"status": {"enum": ["PASS", "FAIL"]}}}, "then": {"properties": {"evidence": {"type": "object"}}}}
+            ]
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "PASS"}}},
+          "then": {"properties": {"checks": {"minItems": 1, "items": {"properties": {"status": {"enum": ["PASS", "N/A"]}}}, "contains": {"properties": {"status": {"const": "PASS"}}}}}}
+        },
+        {
+          "if": {"properties": {"required": {"const": true}}},
+          "then": {"properties": {"status": {"enum": ["PASS", "FAIL", "UNKNOWN"]}}}
+        }
+      ]
+    }
+  }
+}

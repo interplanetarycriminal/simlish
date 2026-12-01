@@ -1,0 +1,30 @@
+%% render: auto
+%% title: Miniature film and showcase
+%% desc: One versioned scene serves live play, a frame-exact film and a web page; film gates run before the edit.
+    %% rank: E 4
+flowchart TD
+    A["Scene manifest • versioned"]:::amber
+    B["Camera path • by frame index"]:::purple
+    C["Runtime scene • seekable"]:::blue
+    D["Frames • framecap renders"]:::teal
+    H["Isolated GLB • model-viewer"]:::blue
+    E{"Film gates pass?"}
+    F["Edit, sound • Remotion, FFmpeg"]:::amber
+    I["Web page • poster, AR tested"]:::green
+    G["Film • MP4 and poster"]:::green
+    A --> C
+    B --> C
+    C -->|render| D
+    C -->|publish| H
+    D --> E
+    E -->|yes| F
+    E -->|no, fix the scene| C
+    F --> G
+    H --> I
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

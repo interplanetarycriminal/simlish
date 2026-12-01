@@ -1,0 +1,31 @@
+%% render: auto
+%% title: Style study short
+%% desc: Study one style's grammar, write it down, then build an original story with a fixed clock and a draft gate.
+flowchart TD
+    A["Pick one style • audience, not novelty"]:::purple
+    B["Study the film • grammar, not assets"]:::slate
+    C["Style card • rules to keep"]:::purple
+    D["Original story • new assets, cues"]:::amber
+    E["Frame clock • one renderer"]:::blue
+    F["Draft render • 10 seconds or less"]:::teal
+    G{"Matches card and story?"}:::slate
+    I["Final render • verify the file"]:::green
+    H["Revise • one change at a time"]:::rose
+    J["Deliver • source, card, notes"]:::green
+    A --> B
+    B -->|signature features| C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G -->|yes| I
+    G -->|no| H
+    H -.->|new draft| F
+    I --> J
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

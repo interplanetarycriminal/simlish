@@ -1,0 +1,353 @@
+{
+  "lesson": "gears",
+  "counts": {
+    "PASS": 57,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "N/A": 0
+  },
+  "results": [
+    {
+      "group": "contract",
+      "name": "lesson.json matches the schema",
+      "status": "PASS",
+      "detail": "all required fields, known fields only"
+    },
+    {
+      "group": "contract",
+      "name": "ranges, steps, stages and layers are consistent",
+      "status": "PASS",
+      "detail": "3 inputs, 6 stages"
+    },
+    {
+      "group": "contract",
+      "name": "every state path exists",
+      "status": "PASS",
+      "detail": "readouts, drawn parts, captions, answers, properties"
+    },
+    {
+      "group": "contract",
+      "name": "no typed numbers in captions",
+      "status": "PASS",
+      "detail": "every number comes from state"
+    },
+    {
+      "group": "contract",
+      "name": "each question has exactly one option the model agrees with",
+      "status": "PASS",
+      "detail": "predict: model says 12, 1 option match"
+    },
+    {
+      "group": "contract",
+      "name": "no clocks, chance or requests in the model or view",
+      "status": "PASS",
+      "detail": "source scan"
+    },
+    {
+      "group": "model",
+      "name": "independent expected cases",
+      "status": "PASS",
+      "detail": "16 values in 5 cases"
+    },
+    {
+      "group": "model",
+      "name": "pure: equal inputs and time give equal state, in any order",
+      "status": "PASS",
+      "detail": "40 states resampled in shuffled order, 0 differ; no shared mutable state"
+    },
+    {
+      "group": "model",
+      "name": "every state is finite over the whole range",
+      "status": "PASS",
+      "detail": "16506 numbers"
+    },
+    {
+      "group": "model",
+      "name": "invalid inputs are refused",
+      "status": "PASS",
+      "detail": "27 invalid calls all threw RangeError"
+    },
+    {
+      "group": "model",
+      "name": "rephase keeps the pose",
+      "status": "PASS",
+      "detail": "60 random input changes, worst jump 0.0e+0 degrees"
+    },
+    {
+      "group": "model",
+      "name": "motion is continuous between transitions",
+      "status": "PASS",
+      "detail": "900 frames at 30 fps, no part jumps without a stated reason"
+    },
+    {
+      "group": "model",
+      "name": "more blue teeth, slower blue wheel",
+      "status": "PASS",
+      "detail": "288 samples, strictly decreasing"
+    },
+    {
+      "group": "model",
+      "name": "more red teeth, faster blue wheel",
+      "status": "PASS",
+      "detail": "144 samples, strictly increasing"
+    },
+    {
+      "group": "model",
+      "name": "teeth per minute are the same on both wheels",
+      "status": "PASS",
+      "detail": "200 samples, worst error 1.1e-13 (tolerance 1e-9)"
+    },
+    {
+      "group": "model",
+      "name": "the same length of rim passes on both wheels",
+      "status": "PASS",
+      "detail": "200 samples, worst error 2.3e-13 (tolerance 1e-7)"
+    },
+    {
+      "group": "model",
+      "name": "the two drawn rim arcs are equally long",
+      "status": "PASS",
+      "detail": "200 samples, worst error 5.7e-14 (tolerance 1e-9)"
+    },
+    {
+      "group": "model",
+      "name": "swapping the wheels inverts the ratio",
+      "status": "PASS",
+      "detail": "102 samples, worst error 2.2e-16 (tolerance 1e-12)"
+    },
+    {
+      "group": "model",
+      "name": "equal wheels turn at equal speed",
+      "status": "PASS",
+      "detail": "200 samples, worst error 0.0e+0 (tolerance 1e-12)"
+    },
+    {
+      "group": "model",
+      "name": "one or two pairs of teeth always touch",
+      "status": "PASS",
+      "detail": "200 samples"
+    },
+    {
+      "group": "model",
+      "name": "the angle between the wheels is conserved",
+      "status": "PASS",
+      "detail": "384 samples, worst error 1.5e-11 (tolerance 0.000001)"
+    },
+    {
+      "group": "model",
+      "name": "motion reads: never more than half a tooth per frame at 30 fps",
+      "status": "PASS",
+      "detail": "200 samples"
+    },
+    {
+      "group": "model",
+      "name": "tooth flanks are involutes, against the closed form",
+      "status": "PASS",
+      "detail": "5018 flank points, worst 8.8e-14 mm from the involute"
+    },
+    {
+      "group": "model",
+      "name": "outlines stay between root and tip circles and close once",
+      "status": "PASS",
+      "detail": "37 tooth counts, radii exact, winding number 1"
+    },
+    {
+      "group": "model",
+      "name": "teeth mesh over a full tooth cycle: no overlap beyond 0.004 mm, always in contact",
+      "status": "PASS",
+      "detail": "5 pairs x 32 phases: deepest overlap 0.00000 mm, widest gap 0.00322 mm, the normal where the outlines touch passes the pitch point within 0.29 mm and lies within 0.12 mm of the line of action (limited by the 14 chords per flank), pitch-point pass within 8.9e-16 mm"
+    },
+    {
+      "group": "model",
+      "name": "contact points sit on both flanks, against the closed form",
+      "status": "PASS",
+      "detail": "386 contact and flank pairs, worst 6.2e-14 mm"
+    },
+    {
+      "group": "model",
+      "name": "a speed change does not move the wheels",
+      "status": "PASS",
+      "detail": "worst jump 1.4e-14 degrees"
+    },
+    {
+      "group": "page",
+      "name": "page opens and becomes ready",
+      "status": "PASS",
+      "detail": "Chrome/158.0.8127.37"
+    },
+    {
+      "group": "page",
+      "name": "no script errors, nothing fetched from elsewhere",
+      "status": "PASS",
+      "detail": "offline and clean"
+    },
+    {
+      "group": "clock",
+      "name": "model time follows the declared rates",
+      "status": "PASS",
+      "detail": "23 story times against stepped integration, worst 4.0e-8 s"
+    },
+    {
+      "group": "readouts",
+      "name": "every state can be reached through the page controls",
+      "status": "PASS",
+      "detail": "22 random seeks with random inputs, set on the controls"
+    },
+    {
+      "group": "readouts",
+      "name": "every readout equals the model",
+      "status": "PASS",
+      "detail": "176 readings, within displayed rounding"
+    },
+    {
+      "group": "readouts",
+      "name": "no number in the figure is typed or worked out by the view",
+      "status": "PASS",
+      "detail": "every figure label with digits names its state path"
+    },
+    {
+      "group": "readouts",
+      "name": "the text description says what the model says",
+      "status": "PASS",
+      "detail": "22 descriptions, every number checked"
+    },
+    {
+      "group": "geometry",
+      "name": "the drawing agrees with the model",
+      "status": "PASS",
+      "detail": "242 transforms and outlines read back, worst 29% of tolerance"
+    },
+    {
+      "group": "geometry",
+      "name": "the frame of the drawing is true: uniform scale, right way up",
+      "status": "PASS",
+      "detail": "screen matrix 3.269 0.000 0.000 -3.269"
+    },
+    {
+      "group": "geometry",
+      "name": "pixels: marks are painted where the model says",
+      "status": "PASS",
+      "detail": "6 marks found in pixels, worst 0.21 px"
+    },
+    {
+      "group": "geometry",
+      "name": "every input changes the picture and a readout",
+      "status": "PASS",
+      "detail": "3 inputs swept end to end"
+    },
+    {
+      "group": "state",
+      "name": "one state store: change the model, and readouts, words and picture all follow",
+      "status": "PASS",
+      "detail": "26 state values bent one at a time, 38 followers checked"
+    },
+    {
+      "group": "seek",
+      "name": "seek order does not matter",
+      "status": "PASS",
+      "detail": "21 times, twice shuffled and on a fresh page; 3 compared as pixels (at most 2 antialiasing pixels differ)"
+    },
+    {
+      "group": "seek",
+      "name": "stopping live play shows the same as seeking there",
+      "status": "PASS",
+      "detail": "paused at 1.884 s of live play"
+    },
+    {
+      "group": "seek",
+      "name": "bad times are refused",
+      "status": "PASS",
+      "detail": "NaN, Infinity, negative and text all throw and change nothing"
+    },
+    {
+      "group": "seek",
+      "name": "follows the time contract",
+      "status": "PASS",
+      "detail": "6 beats, 36 s"
+    },
+    {
+      "group": "transport",
+      "name": "play moves, pause holds, restart returns to the start",
+      "status": "PASS",
+      "detail": "clicked on the page"
+    },
+    {
+      "group": "predict",
+      "name": "question in \"Swap the wheels\" comes before its answer",
+      "status": "PASS",
+      "detail": "hidden at 3 times, stops play, slider, stage list and Next; right, wrong and Show me all reveal 12"
+    },
+    {
+      "group": "inputs",
+      "name": "invalid entries are rejected or visibly clamped",
+      "status": "PASS",
+      "detail": "3 fields typed into with too big, too small, not a number, empty, fraction and good values"
+    },
+    {
+      "group": "keyboard",
+      "name": "every stage is reachable with the keyboard alone",
+      "status": "PASS",
+      "detail": "6 stages with Tab, Enter and Space only, 1 question answered; stage list and slider keys work"
+    },
+    {
+      "group": "keyboard",
+      "name": "every control can be focused, and the focus can be seen",
+      "status": "PASS",
+      "detail": "14 stops, each compared as pixels with and without focus"
+    },
+    {
+      "group": "names",
+      "name": "every control and the figure have a name a screen reader can say",
+      "status": "PASS",
+      "detail": "39 controls in the accessibility tree"
+    },
+    {
+      "group": "names",
+      "name": "the figure description changes with the state",
+      "status": "PASS",
+      "detail": "follows inputs and time"
+    },
+    {
+      "group": "names",
+      "name": "live regions stay quiet while the story plays",
+      "status": "PASS",
+      "detail": "nothing announced in 1.6 s of play in 3 stages"
+    },
+    {
+      "group": "motion",
+      "name": "reduced motion is honored",
+      "status": "PASS",
+      "detail": "29 pictures in 2.7 s of play normally, 2 stills in 2.6 s with reduced motion"
+    },
+    {
+      "group": "layout",
+      "name": "readable at 390 px: nothing overflows, overlaps or shrinks",
+      "status": "PASS",
+      "detail": "1598 text boxes in 20 states"
+    },
+    {
+      "group": "layout",
+      "name": "readable at 1280 px: nothing overflows, overlaps or shrinks",
+      "status": "PASS",
+      "detail": "1706 text boxes in 20 states"
+    },
+    {
+      "group": "layout",
+      "name": "text contrast, measured in pixels, is at least 4.5 to 1",
+      "status": "PASS",
+      "detail": "379 pieces of text, the closest is 1.16 times what it needs"
+    },
+    {
+      "group": "geometry",
+      "name": "drawn teeth mesh on the page: no overlap beyond 0.004 mm",
+      "status": "PASS",
+      "detail": "21 drawn poses: deepest overlap 0.00000 mm, widest gap 0.00192 mm"
+    },
+    {
+      "group": "page",
+      "name": "still no script errors after all of it",
+      "status": "PASS",
+      "detail": "clean"
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+ "tool": "springbake verify",
+ "version": "1.0.0",
+ "file": "again.glb",
+ "checks": [
+  {
+   "check": "channels",
+   "verdict": "PASS",
+   "measured": [],
+   "target": [],
+   "note": "each chain bone has one rotation channel and no translation or scale"
+  },
+  {
+   "check": "sampling",
+   "verdict": "PASS",
+   "measured": 30.0,
+   "target": 30,
+   "note": "uniform keys at the configured rate, shared by all chain bones"
+  },
+  {
+   "check": "finite_unit_rotations",
+   "verdict": "PASS",
+   "measured": 2.98083e-08,
+   "target": 0.001
+  },
+  {
+   "check": "bone_length_drift",
+   "verdict": "PASS",
+   "measured": 2.22045e-15,
+   "target": 1e-05,
+   "note": "largest relative change, at and between keys"
+  },
+  {
+   "check": "anchors_outside_colliders",
+   "verdict": "PASS",
+   "measured": {},
+   "target": {},
+   "note": "a fixed chain root inside a collider cannot be pushed out"
+  },
+  {
+   "check": "collider_penetration",
+   "verdict": "PASS",
+   "measured": 0.000882414,
+   "target": 0.002,
+   "note": "deepest: cloak_5 bone 2 in skirt at 1.283 s"
+  },
+  {
+   "check": "mesh_penetration",
+   "verdict": "N/A",
+   "measured": {
+    "max_m": 0.0474688,
+    "max_vertices_inside": 17,
+    "driver_clip_max_m": 0.08062
+   },
+   "target": null,
+   "note": "skinned vertices the chains carry, inside the bare colliders; driver_clip is the same without secondary motion"
+  },
+  {
+   "check": "cone_limits",
+   "verdict": "PASS",
+   "measured": 0.0,
+   "target": 1.0,
+   "note": "degrees past the limit; collisions may win over limits"
+  },
+  {
+   "check": "jitter",
+   "verdict": "PASS",
+   "measured": 0.00231258,
+   "target": 0.004,
+   "note": "worst chain tip, RMS above 10.0 Hz, in the anchor frame"
+  },
+  {
+   "check": "moves",
+   "verdict": "PASS",
+   "measured": 0.609759,
+   "target": 0.001,
+   "note": "the chains do move relative to their anchors"
+  },
+  {
+   "check": "settle_time",
+   "verdict": "PASS",
+   "measured": 1.96667,
+   "target": 2.2,
+   "note": "after the stop at 1.333 s, to 5 percent of the peak"
+  },
+  {
+   "check": "overshoot",
+   "verdict": "PASS",
+   "measured": 0.397988,
+   "target": 0.75,
+   "note": "swing past the resting place, over the first peak"
+  },
+  {
+   "check": "seam_spread",
+   "verdict": "PASS",
+   "measured": 1.38049,
+   "target": 1.8,
+   "note": "distance between linked chains over rest; smallest 0.741"
+  },
+  {
+   "check": "loop_closure",
+   "verdict": "N/A",
+   "measured": null,
+   "target": null,
+   "note": "loop not requested"
+  },
+  {
+   "check": "seek_determinism",
+   "verdict": "PASS",
+   "measured": 1.8783e-05,
+   "target": 0.05,
+   "note": "baked clip sought in random order against a fresh simulation from the start"
+  }
+ ],
+ "measured": {
+  "penetration": {
+   "max_depth_m": 0.000882414,
+   "where": [
+    "skirt",
+    "cloak_5 bone 2",
+    1.28333
+   ],
+   "clearance_by_collider_m": {
+    "chest": 0.0444526,
+    "waist": 0.0127346,
+    "hips": 0.00729139,
+    "skirt": -0.000882414,
+    "thigh_L": 1.33642e-07,
+    "thigh_R": 6.19629e-09,
+    "shin_L": 2.36953e-07,
+    "shin_R": 1.58359e-07
+   }
+  },
+  "mesh_penetration": {
+   "max_m": 0.0474688,
+   "max_vertices_inside": 17,
+   "driver_clip_max_m": 0.08062
+  },
+  "jitter": {
+   "rms_m": 0.00231258,
+   "energy_fraction": 0.000203401,
+   "above_hz": 10.0
+  },
+  "tip_travel_m": 0.609759,
+  "settle": {
+   "stop_s": 1.33333,
+   "chains": {
+    "cloak_0": {
+     "peak_m": 0.425046,
+     "peak_at_s": 0.233333,
+     "overshoot": 0.0604255,
+     "settle_s": 1.10833,
+     "settled": true
+    },
+    "cloak_1": {
+     "peak_m": 0.356168,
+     "peak_at_s": 0.2,
+     "overshoot": 0.0464259,
+     "settle_s": 0.891667,
+     "settled": true
+    },
+    "cloak_2": {
+     "peak_m": 0.243862,
+     "peak_at_s": 0.166667,
+     "overshoot": 0.0645717,
+     "settle_s": 1.65,
+     "settled": true
+    },
+    "cloak_3": {
+     "peak_m": 0.136069,
+     "peak_at_s": 0.00833326,
+     "overshoot": 0.113562,
+     "settle_s": 1.96667,
+     "settled": true
+    },
+    "cloak_4": {
+     "peak_m": 0.290565,
+     "peak_at_s": 0.266667,
+     "overshoot": 0.00828178,
+     "settle_s": 1.55,
+     "settled": true
+    },
+    "cloak_5": {
+     "peak_m": 0.350623,
+     "peak_at_s": 0.2,
+     "overshoot": 0.0244518,
+     "settle_s": 1.05833,
+     "settled": true
+    },
+    "cloak_6": {
+     "peak_m": 0.417735,
+     "peak_at_s": 0.2,
+     "overshoot": 0.116358,
+     "settle_s": 1.54167,
+     "settled": true
+    },
+    "plume_L": {
+     "peak_m": 0.177472,
+     "peak_at_s": 0.00833326,
+     "overshoot": 0.39316,
+     "settle_s": 0.975,
+     "settled": true
+    },
+    "plume_R": {
+     "peak_m": 0.172847,
+     "peak_at_s": 0.0333333,
+     "overshoot": 0.397988,
+     "settle_s": 0.983333,
+     "settled": true
+    }
+   }
+  },
+  "seam": {
+   "min_ratio": 0.741189,
+   "max_ratio": 1.38049
+  },
+  "seek": {
+   "max_deg": 1.8783e-05,
+   "seeks": 109,
+   "order": "random permutation, seed 7"
+  }
+ },
+ "verdict": "PASS",
+ "bake": {
+  "substep_hz": 480,
+  "fps": 30,
+  "substeps": 1728,
+  "start_velocity": [
+   0.0438855,
+   -0.129825,
+   3.2002
+  ],
+  "out_clip": "run_stop__spring",
+  "chains": 9,
+  "bones": 41,
+  "keys": 109,
+  "channels_replaced": 0,
+  "duration_s": 3.6,
+  "sha256": "a87af72b79e48e9a6a4f424c1e589ac8d139db0ceffb57c10599dcfd2999cc2a"
+ }
+}

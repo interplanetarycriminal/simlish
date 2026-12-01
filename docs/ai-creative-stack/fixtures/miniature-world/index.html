@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Lull Hill</title>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+<style>
+  :root { --ink: #2b3a45; --paper: rgba(251, 246, 234, .90); --line: rgba(43, 58, 69, .24); --teal: #2f6b69; --teal-deep: #234f52; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe3e4; color: var(--ink); font: 16px/1.45 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+  #c { display: block; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; cursor: grab; outline: none; }
+  #c:active { cursor: grabbing; }
+  #c:focus-visible { box-shadow: inset 0 0 0 3px var(--teal); }
+  header { position: absolute; left: max(22px, env(safe-area-inset-left)); top: max(16px, env(safe-area-inset-top)); max-width: 30ch; pointer-events: none; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 10px 18px 11px; }
+  h1 { margin: 0; font: 400 26px/1.1 inherit; font-family: inherit; letter-spacing: .02em; }
+  header p { margin: 4px 0 0; font-size: 16px; }
+  button { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; min-height: 44px; min-width: 44px; cursor: pointer; }
+  button:hover { border-color: var(--teal); }
+  button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--teal); color: #fdf9ec; border-color: var(--teal); }
+  #tools { position: absolute; right: max(18px, env(safe-area-inset-right)); top: max(16px, env(safe-area-inset-top)); display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; max-width: 62vw; }
+  #go { position: absolute; left: max(22px, env(safe-area-inset-left)); bottom: max(18px, env(safe-area-inset-bottom)); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; max-width: 56vw; margin: 0; padding: 0; border: 0; }
+  #go legend { float: left; padding: 9px 14px; margin-right: 0; background: var(--paper); border-radius: 999px; }
+  #keys { position: absolute; right: max(22px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 9px 18px; font-size: 15px; }
+  kbd { font: 13px ui-monospace, Consolas, monospace; background: var(--paper); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+  #act { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--teal-deep); color: #fdf9ec; border-color: transparent; padding: 12px 24px; font-size: 18px; }
+  #act kbd { color: var(--ink); margin-right: 6px; }
+  #msg { position: absolute; left: 50%; bottom: 160px; transform: translateX(-50%); width: max-content; max-width: min(90vw, 560px); text-align: center; padding: 8px 16px; border-radius: 12px; background: var(--paper); opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #msg.on { opacity: 1; }
+  #pad { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); display: none; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(2, 52px); gap: 6px; }
+  #pad button { padding: 0; border-radius: 14px; font-size: 20px; touch-action: none; user-select: none; }
+  #pad button:nth-child(1) { grid-column: 2; } #pad button:nth-child(2) { grid-column: 1; grid-row: 2; } #pad button:nth-child(3) { grid-column: 2; grid-row: 2; } #pad button:nth-child(4) { grid-column: 3; grid-row: 2; }
+  [hidden] { display: none !important; }
+  @media (max-width: 1320px) { #keys { display: none; } }
+  @media (pointer: coarse), (max-width: 760px) { #pad { display: grid; } #keys { display: none; } #act kbd { display: none; } }
+  @media (max-width: 760px) { header { padding: 7px 14px 8px; } header p { display: none; } h1 { font-size: 22px; } #go legend { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; padding: 0; } #tools { max-width: calc(100vw - 146px); gap: 6px; right: max(12px, env(safe-area-inset-right)); } #tools button { padding: 8px 11px; font-size: 14px; } #go { max-width: calc(100vw - 222px); gap: 6px; } #go button { padding: 8px 12px; font-size: 15px; } #act { bottom: 150px; white-space: nowrap; } #msg { bottom: 214px; } }
+  @media (max-height: 480px) and (min-width: 600px) { #go { max-width: 40vw; } #act { left: 59vw; bottom: 18px; padding: 10px 16px; font-size: 16px; } #msg { bottom: 84px; left: 59vw; max-width: 46vw; } header p { display: none; } }
+  @media (prefers-reduced-motion: reduce) { #msg { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="A small hill above a sea of mist. A path climbs from a gate to a kite mender's house. You are a visitor in a teal coat."></canvas>
+<header><h1>Lull Hill</h1><p>Climb to the kite mender's door. Your kite is ready.</p></header>
+<div id="tools">
+  <button id="mode" aria-pressed="false">Look around</button>
+  <button id="lift" aria-pressed="false">Open the house</button>
+  <button id="sound" aria-pressed="false">Sound off</button>
+  <button id="again">Start again</button>
+</div>
+<fieldset id="go"><legend>Walk to</legend>
+  <button data-go="door">The door</button><button data-go="lamp">The lamp</button><button data-go="kite">The kite</button><button data-go="chime">The chime</button>
+</fieldset>
+<div id="keys"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows walk &nbsp; <kbd>E</kbd> use &nbsp; drag to look &nbsp; <kbd>O</kbd> orbit &nbsp; <kbd>R</kbd> open the house</div>
+<div id="pad" role="group" aria-label="Walk"><button data-dir="0,1" aria-label="Walk away">&uarr;</button><button data-dir="-1,0" aria-label="Walk left">&larr;</button><button data-dir="0,-1" aria-label="Walk closer">&darr;</button><button data-dir="1,0" aria-label="Walk right">&rarr;</button></div>
+<button id="act" hidden><kbd aria-hidden="true">E</kbd> <span></span></button>
+<div id="msg" role="status" aria-live="polite"></div>
+<script>window.__ready = false;</script>
+<script type="module" src="web/play.js"></script>
+</body>
+</html>

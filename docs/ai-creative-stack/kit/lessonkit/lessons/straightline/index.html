@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The rod that draws a line</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../player/player.css">
+</head>
+<body>
+<main id="lesson"><noscript>This lesson needs JavaScript to run its model.</noscript></main>
+<script type="module">
+import { mount } from '../../player/player.mjs';
+import * as model from './model.mjs';
+import * as view from './view.mjs';
+const lesson = await (await fetch('./lesson.json')).json();
+mount({ root: document.getElementById('lesson'), lesson, model, view });
+</script>
+</body>
+</html>

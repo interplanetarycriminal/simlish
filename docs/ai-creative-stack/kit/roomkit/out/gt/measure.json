@@ -1,0 +1,538 @@
+{
+  "tolerance": 0.001,
+  "items": [
+    {
+      "name": "floor area (m²)",
+      "spec": 25,
+      "measured": 25,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "floor perimeter",
+      "spec": 22,
+      "measured": 22,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "ceiling height",
+      "spec": 2.6,
+      "measured": 2.6,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "wall 0 length",
+      "spec": 6,
+      "measured": 6,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "wall 0 thickness",
+      "spec": 0.12,
+      "measured": 0.12,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "opening win-south offset",
+      "spec": 1.5,
+      "measured": 1.5,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "opening win-south width",
+      "spec": 1.6,
+      "measured": 1.6,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "opening win-south height",
+      "spec": 1.2,
+      "measured": 1.2,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "opening win-south sill",
+      "spec": 0.9,
+      "measured": 0.9,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "wall 1 length",
+      "spec": 3,
+      "measured": 3,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "wall 1 thickness",
+      "spec": 0.12,
+      "measured": 0.12,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "wall 2 length",
+      "spec": 2.5,
+      "measured": 2.5,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "wall 2 thickness",
+      "spec": 0.12,
+      "measured": 0.12,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "wall 3 length",
+      "spec": 2,
+      "measured": 2,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "wall 3 thickness",
+      "spec": 0.12,
+      "measured": 0.12,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "wall 4 length",
+      "spec": 3.5,
+      "measured": 3.5,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "wall 4 thickness",
+      "spec": 0.12,
+      "measured": 0.12,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "opening win-north offset",
+      "spec": 1,
+      "measured": 1,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "opening win-north width",
+      "spec": 1.2,
+      "measured": 1.2,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "opening win-north height",
+      "spec": 1.1,
+      "measured": 1.1,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "opening win-north sill",
+      "spec": 1,
+      "measured": 1,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "wall 5 length",
+      "spec": 5,
+      "measured": 5,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "wall 5 thickness",
+      "spec": 0.12,
+      "measured": 0.12,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "opening door offset",
+      "spec": 2.6,
+      "measured": 2.6,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "opening door width",
+      "spec": 0.9,
+      "measured": 0.9,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "opening door height",
+      "spec": 2.1,
+      "measured": 2.1,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "opening door sill",
+      "spec": 0,
+      "measured": 0,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "wall count",
+      "spec": 6,
+      "measured": 6,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object table footprint area (m²)",
+      "spec": 1.44,
+      "measured": 1.44,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object table centre x",
+      "spec": 3.4,
+      "measured": 3.4,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object table centre z",
+      "spec": 1.4,
+      "measured": 1.4,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object table bottom",
+      "spec": 0,
+      "measured": 0,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object table height",
+      "spec": 0.75,
+      "measured": 0.75,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object shelf footprint area (m²)",
+      "spec": 0.42,
+      "measured": 0.42,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object shelf centre x",
+      "spec": 0.18,
+      "measured": 0.18,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object shelf centre z",
+      "spec": 4,
+      "measured": 4,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object shelf bottom",
+      "spec": 0,
+      "measured": 0,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object shelf height",
+      "spec": 1.8,
+      "measured": 1.8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object lamp footprint area (m²)",
+      "spec": 0.101135,
+      "measured": 0.101135,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object lamp centre x",
+      "spec": 5.5,
+      "measured": 5.5,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object lamp centre z",
+      "spec": 2.5,
+      "measured": 2.5,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object lamp bottom",
+      "spec": 0,
+      "measured": 0,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object lamp height",
+      "spec": 1.5,
+      "measured": 1.5,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object sofa footprint area (m²)",
+      "spec": 2.08,
+      "measured": 2.08,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object sofa centre x",
+      "spec": 1.746154,
+      "measured": 1.746154,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object sofa centre z",
+      "spec": 3.846154,
+      "measured": 3.846154,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object sofa bottom",
+      "spec": 0,
+      "measured": 0,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "name": "object sofa height",
+      "spec": 0.8,
+      "measured": 0.8,
+      "delta": 0,
+      "ok": true
+    }
+  ],
+  "floor": {
+    "area": 25,
+    "perimeter": 22,
+    "ceilingHeight": 2.6
+  },
+  "walls": [
+    {
+      "index": 0,
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        6,
+        0
+      ],
+      "inwardNormal": [
+        0,
+        1
+      ],
+      "length": 6,
+      "height": 2.6,
+      "thickness": 0.12
+    },
+    {
+      "index": 1,
+      "start": [
+        6,
+        0
+      ],
+      "end": [
+        6,
+        3
+      ],
+      "inwardNormal": [
+        -1,
+        0
+      ],
+      "length": 3,
+      "height": 2.6,
+      "thickness": 0.12
+    },
+    {
+      "index": 2,
+      "start": [
+        6,
+        3
+      ],
+      "end": [
+        3.5,
+        3
+      ],
+      "inwardNormal": [
+        0,
+        -1
+      ],
+      "length": 2.5,
+      "height": 2.6,
+      "thickness": 0.12
+    },
+    {
+      "index": 3,
+      "start": [
+        3.5,
+        3
+      ],
+      "end": [
+        3.5,
+        5
+      ],
+      "inwardNormal": [
+        -1,
+        0
+      ],
+      "length": 2,
+      "height": 2.6,
+      "thickness": 0.12
+    },
+    {
+      "index": 4,
+      "start": [
+        3.5,
+        5
+      ],
+      "end": [
+        0,
+        5
+      ],
+      "inwardNormal": [
+        0,
+        -1
+      ],
+      "length": 3.5,
+      "height": 2.6,
+      "thickness": 0.12
+    },
+    {
+      "index": 5,
+      "start": [
+        0,
+        5
+      ],
+      "end": [
+        0,
+        0
+      ],
+      "inwardNormal": [
+        1,
+        0
+      ],
+      "length": 5,
+      "height": 2.6,
+      "thickness": 0.12
+    }
+  ],
+  "openings": [
+    {
+      "wall": 0,
+      "id": "win-south",
+      "rectangular": true,
+      "centre": [
+        2.3,
+        1.5,
+        0
+      ],
+      "offset": 1.5,
+      "width": 1.6,
+      "height": 1.2,
+      "sill": 0.9
+    },
+    {
+      "wall": 4,
+      "id": "win-north",
+      "rectangular": true,
+      "centre": [
+        1.9,
+        1.55,
+        5
+      ],
+      "offset": 1,
+      "width": 1.2,
+      "height": 1.1,
+      "sill": 1
+    },
+    {
+      "wall": 5,
+      "id": "door",
+      "rectangular": true,
+      "centre": [
+        0,
+        1.05,
+        1.95
+      ],
+      "offset": 2.6,
+      "width": 0.9,
+      "height": 2.1,
+      "sill": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "table",
+      "footprintArea": 1.44,
+      "centreX": 3.4,
+      "centreZ": 1.4,
+      "bottom": 0,
+      "height": 0.75
+    },
+    {
+      "id": "shelf",
+      "footprintArea": 0.42,
+      "centreX": 0.18,
+      "centreZ": 4,
+      "bottom": 0,
+      "height": 1.8
+    },
+    {
+      "id": "lamp",
+      "footprintArea": 0.101135,
+      "centreX": 5.5,
+      "centreZ": 2.5,
+      "bottom": 0,
+      "height": 1.5
+    },
+    {
+      "id": "sofa",
+      "footprintArea": 2.08,
+      "centreX": 1.746154,
+      "centreZ": 3.846154,
+      "bottom": 0,
+      "height": 0.8
+    }
+  ],
+  "compared": 48,
+  "withinTolerance": 48,
+  "pass": true,
+  "maxAbsDelta": 0
+}

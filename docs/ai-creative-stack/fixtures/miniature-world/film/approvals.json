@@ -1,0 +1,170 @@
+{
+ "schema": "lull-hill-approvals/1",
+ "date": "2026-11-30",
+ "by": "the building agent, not a person",
+ "when": "drafts of these three frames were judged before any motion was rendered at full size; the files below are the same frames of the final capture at half size, looked at again by the building agent",
+ "human_review": "pending: nobody has watched or listened to the film",
+ "stills": [
+  {
+   "id": "S2-142",
+   "shot": "S2",
+   "frame": 142,
+   "file": "stills/S2-142.jpg",
+   "sha256": "25116f402f704d80130006bf1320c640810b0db1786104825079c32a752185d9",
+   "size": [
+    960,
+    540
+   ],
+   "judged": "face, hands, thread and patch read at once; the one red is the brightest thing in the frame",
+   "approved": true
+  },
+  {
+   "id": "S3-210",
+   "shot": "S3",
+   "frame": 210,
+   "file": "stills/S3-210.jpg",
+   "sha256": "62a933639b2c8326b218641331d0d00166bd42786891f1c6a871964b8ecda74e",
+   "size": [
+    960,
+    540
+   ],
+   "judged": "the smile and the chime in one frame; flowers give depth; nothing crosses her face",
+   "approved": true
+  },
+  {
+   "id": "S5-357",
+   "shot": "S5",
+   "frame": 357,
+   "file": "stills/S5-357.jpg",
+   "sha256": "7f65f465d9eabfc25d2213aab1eed2f21cd87f1f8a006d603c5c91570c21b91d",
+   "size": [
+    960,
+    540
+   ],
+   "judged": "the last picture: kite over the tree, string to her hand, open door, smoke and bunting agree on the wind",
+   "approved": true
+  }
+ ],
+ "revisions": [
+  {
+   "shot": "S1",
+   "n": 1,
+   "saw": "a boulder hid the door and the lower half was empty grass",
+   "changed": "moved the boulder and lowered the camera"
+  },
+  {
+   "shot": "S1",
+   "n": 2,
+   "saw": "the first and the last shot had nothing to say to each other",
+   "changed": "the film now opens on the frame it ends on"
+  },
+  {
+   "shot": "S1",
+   "n": 3,
+   "saw": "the lit window did not change the picture",
+   "changed": "darker dawn, brighter panes, a moon"
+  },
+  {
+   "shot": "S2",
+   "n": 1,
+   "saw": "the sewing hand crossed her face and the kite overhung her lap",
+   "changed": "kite turned along the bench, patch moved near her hand"
+  },
+  {
+   "shot": "S2",
+   "n": 2,
+   "saw": "a profile from behind, no face",
+   "changed": "camera moved across the bench"
+  },
+  {
+   "shot": "S2",
+   "n": 3,
+   "saw": "the curtain and the window reveal filled a quarter of the frame",
+   "changed": "camera half a step into the room"
+  },
+  {
+   "shot": "S2",
+   "n": 4,
+   "saw": "the knitting needle and bun were cut by the frame at the end of the push",
+   "changed": "a wider lens; this is one revision over the cap of three, taken by the building agent"
+  },
+  {
+   "shot": "S3",
+   "n": 1,
+   "saw": "she was small behind a wide window",
+   "changed": "longer lens, flowers in the foreground"
+  },
+  {
+   "shot": "S3",
+   "n": 2,
+   "saw": "curtain, shutter bars and chime tubes striped her face with shadow",
+   "changed": "narrower curtain, leaves folded back, chime hung on the shaded side, where it also swings into the frame"
+  },
+  {
+   "shot": "S4",
+   "n": 1,
+   "saw": "the reel post stood in front of her",
+   "changed": "post moved to the lookout, camera moved"
+  },
+  {
+   "shot": "S4",
+   "n": 2,
+   "saw": "the kite passed through the door jamb",
+   "changed": "carried edge-on until she is outside"
+  },
+  {
+   "shot": "S4",
+   "n": 3,
+   "saw": "the opening door swept through her, and a wall plane seen exactly edge-on drew a dashed line over everything",
+   "changed": "she starts deeper in the room; run.mjs now measures the leaf against her and the kite; camera moved 20 cm"
+  },
+  {
+   "shot": "S5",
+   "n": 1,
+   "saw": "her back and a lot of roof",
+   "changed": "camera to the other side, so house, tree, kite and face share the frame"
+  },
+  {
+   "shot": "S5",
+   "n": 2,
+   "saw": "the kite left the safe area, shrank to 150 px and the patch fought the sail for depth",
+   "changed": "lower flight, closer camera, finer sail, patch follows the cloth"
+  },
+  {
+   "shot": "S2",
+   "n": 5,
+   "saw": "the seek test differed in three frames: the hand read the patch as the previous frame had left it",
+   "changed": "the patch is posed for this frame before the needle is placed"
+  },
+  {
+   "shot": "S1",
+   "n": 4,
+   "saw": "filmgate: the lamp lit over four frames and its largest step came three frames late",
+   "changed": "it catches in two frames and flickers after"
+  },
+  {
+   "shot": "S2",
+   "n": 6,
+   "saw": "filmgate and run.mjs: the hand jumped between stitches and floated 156 mm from the needle",
+   "changed": "the hand travels from stitch to stitch, she leans closer, the left hand holds the patch"
+  },
+  {
+   "shot": "S3",
+   "n": 3,
+   "saw": "filmgate: no start of motion from rest at the look up, because the camera was already moving",
+   "changed": "the camera waits until she lifts her head"
+  },
+  {
+   "shot": "S4",
+   "n": 4,
+   "saw": "run.mjs: the kite cut the door leaf by 25 mm and the jamb by 103 mm, and her boots slid",
+   "changed": "she comes from deeper in the room and turns the kite outside; every footfall is planted on the beat grid; the camera tilts down with her, because filmgate saw her boots cut"
+  },
+  {
+   "shot": "S5",
+   "n": 3,
+   "saw": "her hand floated 93 mm from the string and she jumped 1.5 m across the cut",
+   "changed": "the string is held in reach and she runs there in five footfalls"
+  }
+ ]
+}

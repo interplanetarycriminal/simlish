@@ -1,0 +1,99 @@
+{
+  "kind": "contact-sheet",
+  "tool": "meshgate",
+  "tool_version": "1.0.0",
+  "versions": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.17.1",
+    "trimesh": "4.12.2"
+  },
+  "input": {
+    "path": "out/fixtures/cube20.glb",
+    "format": "glb",
+    "sha256": "832e0a714bfd25f40361a5d8944329e9a0d48d499e3686985ce1e4b20c23c70f",
+    "bytes": 1016
+  },
+  "output": {
+    "path": "out/cube_sheet.png",
+    "sha256": "87bd3d6617f23697ac1204cc9a19d9c248976ec982a5907a423f3120a19f5893",
+    "width": 1096,
+    "height": 818
+  },
+  "views": [
+    "front",
+    "rear",
+    "left",
+    "right",
+    "top",
+    "three_quarter"
+  ],
+  "tile_px": 360,
+  "label_px": 28,
+  "pad_px": 4,
+  "render": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 16,
+    "denoise": false,
+    "resolution": 360,
+    "camera": "orthographic, same ortho scale for every view, 3 x diagonal away, aimed at the bounds centre",
+    "ortho_scale_m": 0.03810511529,
+    "bounds_min_m": [
+      -0.009999999776,
+      -0.009999999776,
+      -0.009999999776
+    ],
+    "bounds_max_m": [
+      0.009999999776,
+      0.009999999776,
+      0.009999999776
+    ],
+    "views": {
+      "front": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "rear": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "left": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "top": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "three_quarter": [
+        1.0,
+        -1.0,
+        0.8
+      ]
+    },
+    "view_axes": "Blender: front looks along +Y from -Y, left from -X, right from +X, top down -Z",
+    "lighting": "uniform grey world at 0.55 plus one sun fixed relative to each camera (upper left)",
+    "seconds_per_view": {
+      "front": 0.24,
+      "rear": 0.08,
+      "left": 0.09,
+      "right": 0.1,
+      "top": 0.08,
+      "three_quarter": 0.11
+    },
+    "blender_version": "5.2.2 LTS"
+  },
+  "blender_seconds": 3.27,
+  "visual_review": "pending",
+  "note": "A contact sheet is evidence for a human visual review, never a pass by itself."
+}

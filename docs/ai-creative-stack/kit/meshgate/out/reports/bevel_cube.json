@@ -1,0 +1,1247 @@
+{
+  "kind": "blender-check",
+  "tool": "meshgate",
+  "tool_version": "1.0.0",
+  "versions": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.17.1",
+    "trimesh": "4.12.2"
+  },
+  "input": {
+    "path": "out/fixtures/bevel_cube_build.py",
+    "format": "py",
+    "sha256": "92d6b32826a8007768e4691795d423bc899c9ed75c914c511cc8b93e68b8d85f",
+    "bytes": 459
+  },
+  "spec": {
+    "path": "out/fixtures/bevel_cube.spec.json",
+    "sha256": "e2c85d27bc5e1c538543e21ab397091b8ff193a459d7467108c8ac1f31bc85c5",
+    "canonical_sha256": "e78a8d11c084d7e5f6ace02a977203f231dafb054a2cddff2ef4b093a040e3a1",
+    "asset_id": "bevel-cube-20mm"
+  },
+  "runtime": {
+    "executable": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+    "version": [
+      5,
+      2,
+      2
+    ],
+    "version_string": "5.2.2 LTS",
+    "version_cycle": "release",
+    "build_hash": "d13f752e3b9c",
+    "build_branch": "blender-v5.2-release",
+    "build_date": "2026-09-15",
+    "build_time": "01:37:04",
+    "build_commit_date": "2026-09-14",
+    "build_platform": "Windows",
+    "build_type": "Release",
+    "python_version": "3.13.13 (main, May  8 2026, 12:37:03) [MSC v.1944 64 bit (AMD64)]",
+    "background": true,
+    "factory_startup": true,
+    "render_engines": [
+      "BLENDER_EEVEE",
+      "BLENDER_WORKBENCH",
+      "CYCLES"
+    ],
+    "render_engine_probe": {
+      "static_enum_items": [
+        "BLENDER_EEVEE"
+      ],
+      "from_rna_error": [
+        "BLENDER_EEVEE",
+        "BLENDER_WORKBENCH",
+        "CYCLES"
+      ]
+    },
+    "default_engine": "BLENDER_EEVEE",
+    "addons_enabled": [
+      {
+        "module": "bl_pkg",
+        "version": "0.0.1"
+      },
+      {
+        "module": "cycles",
+        "version": null
+      },
+      {
+        "module": "io_anim_bvh",
+        "version": "1.0.1"
+      },
+      {
+        "module": "io_curve_svg",
+        "version": null
+      },
+      {
+        "module": "io_mesh_uv_layout",
+        "version": "1.2.0"
+      },
+      {
+        "module": "io_scene_fbx",
+        "version": "5.15.0"
+      },
+      {
+        "module": "io_scene_gltf2",
+        "version": "5.2.40"
+      },
+      {
+        "module": "pose_library",
+        "version": "2.0"
+      }
+    ]
+  },
+  "export_settings": {
+    "operator": "bpy.ops.export_scene.gltf",
+    "applied": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_apply": true,
+      "export_yup": true,
+      "export_texcoords": true,
+      "export_normals": true,
+      "export_materials": "EXPORT",
+      "export_attributes": false,
+      "export_cameras": false,
+      "export_lights": false,
+      "export_extras": false,
+      "export_skins": true,
+      "export_animations": false,
+      "use_mesh_edges": false,
+      "use_mesh_vertices": false
+    },
+    "not_in_this_build": [],
+    "path": "out/bevel_work/export.glb"
+  },
+  "objects": [
+    {
+      "name": "cube",
+      "index": 0,
+      "base_vertices": 8,
+      "base_polygons": 6,
+      "evaluated_vertices": 96,
+      "evaluated_triangles": 188,
+      "modifiers": [
+        {
+          "name": "bevel",
+          "type": "BEVEL",
+          "show_render": true,
+          "show_viewport": true
+        }
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.009999999776
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stage": "evaluated (viewport depsgraph)"
+    }
+  ],
+  "work_dir": "out/bevel_work",
+  "blender_seconds": 2.78,
+  "stages": {
+    "evaluated": {
+      "kind": "check",
+      "tool": "meshgate",
+      "tool_version": "1.0.0",
+      "versions": {
+        "python": "3.14.3",
+        "numpy": "2.5.1",
+        "scipy": "1.17.1",
+        "trimesh": "4.12.2"
+      },
+      "stage": "evaluated",
+      "input": {
+        "path": "out/fixtures/bevel_cube_build.py",
+        "format": "py",
+        "sha256": "92d6b32826a8007768e4691795d423bc899c9ed75c914c511cc8b93e68b8d85f",
+        "bytes": 459
+      },
+      "spec": {
+        "path": "out/fixtures/bevel_cube.spec.json",
+        "sha256": "e2c85d27bc5e1c538543e21ab397091b8ff193a459d7467108c8ac1f31bc85c5",
+        "canonical_sha256": "e78a8d11c084d7e5f6ace02a977203f231dafb054a2cddff2ef4b093a040e3a1",
+        "asset_id": "bevel-cube-20mm"
+      },
+      "frame": {
+        "metres_per_unit": 1.0,
+        "metres_per_unit_source": "spec",
+        "up_axis": "+Z",
+        "up_axis_source": "Blender world",
+        "space": "Blender world space (matrix_world applied), evaluated depsgraph",
+        "scene_unit_scale_length": 1.0,
+        "name": "world_aabb"
+      },
+      "required_checks": [
+        "numeric_hygiene",
+        "dimensions",
+        "edge_incidence",
+        "winding",
+        "degeneracy",
+        "connectivity",
+        "self_intersection",
+        "thickness_clearance",
+        "solid",
+        "delivery",
+        "runtime"
+      ],
+      "parts": {
+        "cube": {
+          "profile": "closed",
+          "in_spec": false,
+          "mirrored_transform": false,
+          "vertices": 96,
+          "faces": 188,
+          "gates": {
+            "numeric_hygiene": {
+              "status": "PASS",
+              "method": "finite coordinates, integer indices in [0, V), nonempty",
+              "threshold": {
+                "nonfinite": 0,
+                "out_of_range": 0,
+                "min_faces": 1
+              },
+              "evidence": {
+                "vertices": 96,
+                "faces": 188,
+                "nonfinite_vertices": 0,
+                "out_of_range_indices": 0,
+                "problems": []
+              }
+            },
+            "dimensions": {
+              "status": "N/A",
+              "method": "measured, not asserted",
+              "threshold": {},
+              "evidence": {
+                "world_aabb_m": [
+                  0.01999999955,
+                  0.01999999955,
+                  0.01999999955
+                ],
+                "world_aabb_min_m": [
+                  -0.009999999776,
+                  -0.009999999776,
+                  0.0
+                ],
+                "world_aabb_max_m": [
+                  0.009999999776,
+                  0.009999999776,
+                  0.01999999955
+                ],
+                "oriented_extents_sorted_m": [
+                  0.01999999955,
+                  0.01999999955,
+                  0.01999999955
+                ],
+                "oriented_method": "minimum-volume oriented box (trimesh.bounds.oriented_bounds)",
+                "frame": "world_aabb",
+                "reason": "no expectation for this level in spec; another level carries one"
+              }
+            },
+            "edge_incidence": {
+              "status": "PASS",
+              "method": "undirected edge incidence counts on welded faces",
+              "threshold": {
+                "rule": "closed: 0 boundary and 0 over-connected edges after weld",
+                "weld_tolerance_m": 3.464101538e-08
+              },
+              "evidence": {
+                "raw": {
+                  "edges": 282,
+                  "boundary": 0,
+                  "overconnected": 0
+                },
+                "welded": {
+                  "edges": 282,
+                  "boundary": 0,
+                  "overconnected": 0
+                },
+                "weld": {
+                  "tolerance_m": 3.464101538e-08,
+                  "raw_vertices": 96,
+                  "welded_vertices": 96,
+                  "welded_vertices_used": 96,
+                  "faces_collapsed_by_weld": 0
+                },
+                "profile": "closed"
+              }
+            },
+            "winding": {
+              "status": "PASS",
+              "method": "directed edge pairing on manifold edges; signed volume; per shell, the sign of its own volume must match its nesting depth (even: positive, odd: a cavity, negative); nesting by ray parity",
+              "threshold": {
+                "inconsistent_edges": 0,
+                "signed_volume_m3": "> 0",
+                "every_shell_outward": true
+              },
+              "evidence": {
+                "manifold_edges": 282,
+                "inconsistent_edges": 0,
+                "signed_volume_m3": 7.773560015e-06,
+                "shell_signed_volumes_m3": [
+                  7.773560015e-06
+                ],
+                "shell_nesting_depth": [
+                  0
+                ],
+                "shells_outward": [
+                  true
+                ]
+              }
+            },
+            "degeneracy": {
+              "status": "PASS",
+              "method": "face areas against a scale-aware threshold; duplicate vertex sets after weld; unreferenced vertices",
+              "threshold": {
+                "face_area_m2": 1.199999946e-13,
+                "rule": "area <= threshold is degenerate",
+                "default": "face_area_relative x bbox_diagonal^2"
+              },
+              "evidence": {
+                "tiny_or_zero_area_faces": 0,
+                "faces_collapsed_by_weld": 0,
+                "duplicate_faces_welded": 0,
+                "duplicate_faces_raw": 0,
+                "loose_vertices": 0,
+                "min_face_area_m2": 2.313377084e-07,
+                "bbox_diagonal_m": 0.03464101538
+              }
+            },
+            "connectivity": {
+              "status": "PASS",
+              "method": "face components through shared welded edges",
+              "threshold": {
+                "expected": 1
+              },
+              "evidence": {
+                "face_connected_components": 1,
+                "expected": 1,
+                "component_face_counts": [
+                  188
+                ]
+              }
+            },
+            "self_intersection": {
+              "status": "PASS",
+              "method": "broad phase: bounding spheres in a cKDTree plus AABB filter; narrow phase: exact interval test after Moller with a 2D coplanar test; pairs sharing a vertex or edge are tested beyond the shared feature",
+              "threshold": {
+                "crossing_pairs": 0,
+                "contact_tolerance_m": 3.464101538e-08,
+                "self_contact_allowed": false
+              },
+              "evidence": {
+                "faces_tested": 188,
+                "degenerate_faces_skipped": 0,
+                "candidate_pairs": 1290,
+                "duplicate_pairs_skipped": 0,
+                "crossing_pairs": 0,
+                "contact_pairs": 0,
+                "by_type": {},
+                "samples": [],
+                "seconds": 0.015
+              }
+            },
+            "thickness_clearance": {
+              "status": "PASS",
+              "method": "rays cast inward along the negative face normal from area-weighted surface samples to the next hit (sampled, not exhaustive)",
+              "threshold": {
+                "min_wall_m": 0.001,
+                "statistic": "minimum over samples"
+              },
+              "evidence": {
+                "samples": 1500,
+                "hits": 1500,
+                "misses": 0,
+                "min_m": 0.01999999955,
+                "p01_m": 0.01999999955,
+                "median_m": 0.01999999955,
+                "worst": [
+                  {
+                    "from_m": [
+                      -0.007069288056,
+                      0.005073676583,
+                      0.01999999955
+                    ],
+                    "to_m": [
+                      -0.007069288056,
+                      0.005073676583,
+                      3.469446952e-18
+                    ],
+                    "thickness_m": 0.01999999955
+                  },
+                  {
+                    "from_m": [
+                      0.00256587401,
+                      -0.0002744825641,
+                      0.01999999955
+                    ],
+                    "to_m": [
+                      0.00256587401,
+                      -0.0002744825641,
+                      3.469446952e-18
+                    ],
+                    "thickness_m": 0.01999999955
+                  },
+                  {
+                    "from_m": [
+                      -0.004623815434,
+                      0.005844866203,
+                      0.01999999955
+                    ],
+                    "to_m": [
+                      -0.004623815434,
+                      0.005844866203,
+                      3.469446952e-18
+                    ],
+                    "thickness_m": 0.01999999955
+                  },
+                  {
+                    "from_m": [
+                      -0.002251519029,
+                      0.007440929906,
+                      0.01999999955
+                    ],
+                    "to_m": [
+                      -0.002251519029,
+                      0.007440929906,
+                      3.469446952e-18
+                    ],
+                    "thickness_m": 0.01999999955
+                  },
+                  {
+                    "from_m": [
+                      -0.004448337776,
+                      -0.005646680819,
+                      0.01999999955
+                    ],
+                    "to_m": [
+                      -0.004448337776,
+                      -0.005646680819,
+                      3.469446952e-18
+                    ],
+                    "thickness_m": 0.01999999955
+                  }
+                ]
+              }
+            },
+            "solid": {
+              "status": "PASS",
+              "method": "welded edge census, winding, signed volume (divergence theorem), V - E + F",
+              "threshold": {
+                "watertight": true,
+                "winding_consistent": true,
+                "volume_m3": "> 0"
+              },
+              "evidence": {
+                "watertight_after_weld": true,
+                "winding_consistent": true,
+                "volume_m3": 7.773560015e-06,
+                "euler_characteristic": 2,
+                "shells": 1,
+                "genus_total": 0.0
+              }
+            }
+          }
+        }
+      },
+      "assembly": {
+        "parts": [
+          "cube"
+        ],
+        "gates": {
+          "runtime": {
+            "status": "PASS",
+            "method": "bpy.app.version recorded inside the run",
+            "threshold": {
+              "expected_version": "5.2.2"
+            },
+            "evidence": {
+              "version": "5.2.2",
+              "executable": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+              "build_hash": "d13f752e3b9c",
+              "reason": null
+            }
+          },
+          "dimensions": {
+            "status": "PASS",
+            "method": "world_aabb extents of transformed vertices in metres",
+            "threshold": {
+              "tolerance_abs_m": 1e-06,
+              "tolerance_rel": 0.0
+            },
+            "evidence": {
+              "world_aabb_m": [
+                0.01999999955,
+                0.01999999955,
+                0.01999999955
+              ],
+              "world_aabb_min_m": [
+                -0.009999999776,
+                -0.009999999776,
+                0.0
+              ],
+              "world_aabb_max_m": [
+                0.009999999776,
+                0.009999999776,
+                0.01999999955
+              ],
+              "oriented_extents_sorted_m": [
+                0.01999999955,
+                0.01999999955,
+                0.01999999955
+              ],
+              "oriented_method": "minimum-volume oriented box (trimesh.bounds.oriented_bounds)",
+              "frame": "world_aabb",
+              "compared": "world-axis extents x, y, z",
+              "expected_m": [
+                0.02,
+                0.02,
+                0.02
+              ],
+              "measured_m": [
+                0.01999999955,
+                0.01999999955,
+                0.01999999955
+              ],
+              "residual_m": [
+                -4.470348362e-10,
+                -4.470348362e-10,
+                -4.470348362e-10
+              ],
+              "allowed_m": [
+                1e-06,
+                1e-06,
+                1e-06
+              ]
+            }
+          },
+          "connectivity": {
+            "status": "N/A",
+            "method": "part census",
+            "threshold": {},
+            "evidence": {
+              "parts_found": [
+                "cube"
+              ],
+              "count": 1,
+              "reason": "spec names no parts and no expected_parts"
+            }
+          },
+          "thickness_clearance": {
+            "status": "N/A",
+            "method": "exact triangle-pair intersection test between parts, then exact minimum distance (point-triangle and edge-edge) on candidate pairs within the vertex-distance bound; ray parity for nesting",
+            "threshold": {},
+            "evidence": {
+              "reason": "single part"
+            }
+          },
+          "delivery": {
+            "status": "PASS",
+            "method": "units and axes, GLB round trip, skin census (character), target playback evidence",
+            "threshold": {
+              "round_trip_tolerance_m": 1e-06
+            },
+            "evidence": {
+              "units_axes": {
+                "status": "PASS",
+                "rule": "BLEND carries no unit; the spec value is the contract",
+                "metres_per_unit": 1.0,
+                "up_axis": "+Z",
+                "up_axis_source": "Blender world"
+              },
+              "round_trip": {
+                "objects": {
+                  "cube": {
+                    "triangles": [
+                      188,
+                      188
+                    ],
+                    "welded_vertices": [
+                      96,
+                      96
+                    ],
+                    "raw_vertices": [
+                      96,
+                      384
+                    ],
+                    "bounds_residual_m": 0.0,
+                    "volume_m3": [
+                      7.773560015e-06,
+                      7.773560015e-06
+                    ],
+                    "area_m2": [
+                      0.002179575484,
+                      0.002179575484
+                    ],
+                    "volume_rel_diff": 0.0,
+                    "area_rel_diff": 0.0,
+                    "y_extent_in_glb_vs_blender_z_m": [
+                      0.01999999955,
+                      0.01999999955
+                    ],
+                    "status": "PASS"
+                  }
+                },
+                "stages": [
+                  "evaluated",
+                  "exported"
+                ],
+                "status": "PASS",
+                "method": "evaluated depsgraph mesh vs exported GLB reloaded with trimesh, same frame: bounds, triangles, welded vertices, area, volume",
+                "tolerance_m": 1e-06
+              },
+              "skin": {
+                "status": "N/A",
+                "reason": "no character-profile part"
+              },
+              "target_playback": {
+                "engine": null,
+                "status": "UNKNOWN",
+                "reason": "no target-engine playback evidence supplied; meshgate cannot run the target engine",
+                "counted": false,
+                "note": "spec names no target_engine and does not require target playback, so playback is not part of this contract and does not set the gate"
+              }
+            }
+          }
+        }
+      },
+      "gates": {
+        "runtime": {
+          "status": "PASS",
+          "required": true
+        },
+        "numeric_hygiene": {
+          "status": "PASS",
+          "required": true
+        },
+        "dimensions": {
+          "status": "PASS",
+          "required": true
+        },
+        "edge_incidence": {
+          "status": "PASS",
+          "required": true
+        },
+        "winding": {
+          "status": "PASS",
+          "required": true
+        },
+        "degeneracy": {
+          "status": "PASS",
+          "required": true
+        },
+        "connectivity": {
+          "status": "PASS",
+          "required": true
+        },
+        "self_intersection": {
+          "status": "PASS",
+          "required": true
+        },
+        "thickness_clearance": {
+          "status": "PASS",
+          "required": true
+        },
+        "solid": {
+          "status": "PASS",
+          "required": true
+        },
+        "delivery": {
+          "status": "PASS",
+          "required": true
+        }
+      },
+      "overall_status": "PASS",
+      "exit_code": 0,
+      "visual_review": "pending",
+      "contact_sheet": null,
+      "notes": [
+        "Visual acceptance is a separate human gate; numeric gates cannot prove artistic quality.",
+        "Wall thickness is sampled by rays, not exhaustive."
+      ],
+      "seconds": 0.088
+    },
+    "exported": {
+      "kind": "check",
+      "tool": "meshgate",
+      "tool_version": "1.0.0",
+      "versions": {
+        "python": "3.14.3",
+        "numpy": "2.5.1",
+        "scipy": "1.17.1",
+        "trimesh": "4.12.2"
+      },
+      "stage": "exported",
+      "input": {
+        "path": "out/bevel_work/export.glb",
+        "format": "glb",
+        "sha256": "d725dc6ca2f594cebedd576eb6b51615b342813a6d611b62d26577a5e9718344",
+        "bytes": 11260
+      },
+      "spec": {
+        "path": "out/fixtures/bevel_cube.spec.json",
+        "sha256": "e2c85d27bc5e1c538543e21ab397091b8ff193a459d7467108c8ac1f31bc85c5",
+        "canonical_sha256": "e78a8d11c084d7e5f6ace02a977203f231dafb054a2cddff2ef4b093a040e3a1",
+        "asset_id": "bevel-cube-20mm"
+      },
+      "frame": {
+        "metres_per_unit": 1.0,
+        "metres_per_unit_source": "spec",
+        "up_axis": "+Z",
+        "up_axis_source": "glTF +Y mapped back to Blender +Z for comparison",
+        "space": "exported GLB, node transforms applied, mapped to Blender world axes",
+        "file_up_axis": "+Y",
+        "name": "world_aabb"
+      },
+      "required_checks": [
+        "numeric_hygiene",
+        "dimensions",
+        "edge_incidence",
+        "winding",
+        "degeneracy",
+        "connectivity",
+        "self_intersection",
+        "thickness_clearance",
+        "solid",
+        "delivery",
+        "runtime"
+      ],
+      "parts": {
+        "cube": {
+          "profile": "closed",
+          "in_spec": false,
+          "mirrored_transform": false,
+          "vertices": 384,
+          "faces": 188,
+          "gates": {
+            "numeric_hygiene": {
+              "status": "PASS",
+              "method": "finite coordinates, integer indices in [0, V), nonempty",
+              "threshold": {
+                "nonfinite": 0,
+                "out_of_range": 0,
+                "min_faces": 1
+              },
+              "evidence": {
+                "vertices": 384,
+                "faces": 188,
+                "nonfinite_vertices": 0,
+                "out_of_range_indices": 0,
+                "problems": []
+              }
+            },
+            "dimensions": {
+              "status": "N/A",
+              "method": "measured, not asserted",
+              "threshold": {},
+              "evidence": {
+                "world_aabb_m": [
+                  0.01999999955,
+                  0.01999999955,
+                  0.01999999955
+                ],
+                "world_aabb_min_m": [
+                  -0.009999999776,
+                  -0.009999999776,
+                  0.0
+                ],
+                "world_aabb_max_m": [
+                  0.009999999776,
+                  0.009999999776,
+                  0.01999999955
+                ],
+                "oriented_extents_sorted_m": [
+                  0.01999999955,
+                  0.01999999955,
+                  0.01999999955
+                ],
+                "oriented_method": "minimum-volume oriented box (trimesh.bounds.oriented_bounds)",
+                "frame": "world_aabb",
+                "reason": "no expectation for this level in spec; another level carries one"
+              }
+            },
+            "edge_incidence": {
+              "status": "PASS",
+              "method": "undirected edge incidence counts on welded faces",
+              "threshold": {
+                "rule": "closed: 0 boundary and 0 over-connected edges after weld",
+                "weld_tolerance_m": 3.464101538e-08
+              },
+              "evidence": {
+                "raw": {
+                  "edges": 474,
+                  "boundary": 384,
+                  "overconnected": 0
+                },
+                "welded": {
+                  "edges": 282,
+                  "boundary": 0,
+                  "overconnected": 0
+                },
+                "weld": {
+                  "tolerance_m": 3.464101538e-08,
+                  "raw_vertices": 384,
+                  "welded_vertices": 96,
+                  "welded_vertices_used": 96,
+                  "faces_collapsed_by_weld": 0
+                },
+                "profile": "closed"
+              }
+            },
+            "winding": {
+              "status": "PASS",
+              "method": "directed edge pairing on manifold edges; signed volume; per shell, the sign of its own volume must match its nesting depth (even: positive, odd: a cavity, negative); nesting by ray parity",
+              "threshold": {
+                "inconsistent_edges": 0,
+                "signed_volume_m3": "> 0",
+                "every_shell_outward": true
+              },
+              "evidence": {
+                "manifold_edges": 282,
+                "inconsistent_edges": 0,
+                "signed_volume_m3": 7.773560015e-06,
+                "shell_signed_volumes_m3": [
+                  7.773560015e-06
+                ],
+                "shell_nesting_depth": [
+                  0
+                ],
+                "shells_outward": [
+                  true
+                ]
+              }
+            },
+            "degeneracy": {
+              "status": "PASS",
+              "method": "face areas against a scale-aware threshold; duplicate vertex sets after weld; unreferenced vertices",
+              "threshold": {
+                "face_area_m2": 1.199999946e-13,
+                "rule": "area <= threshold is degenerate",
+                "default": "face_area_relative x bbox_diagonal^2"
+              },
+              "evidence": {
+                "tiny_or_zero_area_faces": 0,
+                "faces_collapsed_by_weld": 0,
+                "duplicate_faces_welded": 0,
+                "duplicate_faces_raw": 0,
+                "loose_vertices": 0,
+                "min_face_area_m2": 2.313377084e-07,
+                "bbox_diagonal_m": 0.03464101538
+              }
+            },
+            "connectivity": {
+              "status": "PASS",
+              "method": "face components through shared welded edges",
+              "threshold": {
+                "expected": 1
+              },
+              "evidence": {
+                "face_connected_components": 1,
+                "expected": 1,
+                "component_face_counts": [
+                  188
+                ]
+              }
+            },
+            "self_intersection": {
+              "status": "PASS",
+              "method": "broad phase: bounding spheres in a cKDTree plus AABB filter; narrow phase: exact interval test after Moller with a 2D coplanar test; pairs sharing a vertex or edge are tested beyond the shared feature",
+              "threshold": {
+                "crossing_pairs": 0,
+                "contact_tolerance_m": 3.464101538e-08,
+                "self_contact_allowed": false
+              },
+              "evidence": {
+                "faces_tested": 188,
+                "degenerate_faces_skipped": 0,
+                "candidate_pairs": 1290,
+                "duplicate_pairs_skipped": 0,
+                "crossing_pairs": 0,
+                "contact_pairs": 0,
+                "by_type": {},
+                "samples": [],
+                "seconds": 0.013
+              }
+            },
+            "thickness_clearance": {
+              "status": "PASS",
+              "method": "rays cast inward along the negative face normal from area-weighted surface samples to the next hit (sampled, not exhaustive)",
+              "threshold": {
+                "min_wall_m": 0.001,
+                "statistic": "minimum over samples"
+              },
+              "evidence": {
+                "samples": 1500,
+                "hits": 1500,
+                "misses": 0,
+                "min_m": 0.01999999955,
+                "p01_m": 0.01999999955,
+                "median_m": 0.01999999955,
+                "worst": [
+                  {
+                    "from_m": [
+                      -0.007069288056,
+                      0.005073676583,
+                      0.01999999955
+                    ],
+                    "to_m": [
+                      -0.007069288056,
+                      0.005073676583,
+                      3.469446952e-18
+                    ],
+                    "thickness_m": 0.01999999955
+                  },
+                  {
+                    "from_m": [
+                      0.00256587401,
+                      -0.0002744825641,
+                      0.01999999955
+                    ],
+                    "to_m": [
+                      0.00256587401,
+                      -0.0002744825641,
+                      3.469446952e-18
+                    ],
+                    "thickness_m": 0.01999999955
+                  },
+                  {
+                    "from_m": [
+                      -0.004623815434,
+                      0.005844866203,
+                      0.01999999955
+                    ],
+                    "to_m": [
+                      -0.004623815434,
+                      0.005844866203,
+                      3.469446952e-18
+                    ],
+                    "thickness_m": 0.01999999955
+                  },
+                  {
+                    "from_m": [
+                      -0.002251519029,
+                      0.007440929906,
+                      0.01999999955
+                    ],
+                    "to_m": [
+                      -0.002251519029,
+                      0.007440929906,
+                      3.469446952e-18
+                    ],
+                    "thickness_m": 0.01999999955
+                  },
+                  {
+                    "from_m": [
+                      -0.004448337776,
+                      -0.005646680819,
+                      0.01999999955
+                    ],
+                    "to_m": [
+                      -0.004448337776,
+                      -0.005646680819,
+                      3.469446952e-18
+                    ],
+                    "thickness_m": 0.01999999955
+                  }
+                ]
+              }
+            },
+            "solid": {
+              "status": "PASS",
+              "method": "welded edge census, winding, signed volume (divergence theorem), V - E + F",
+              "threshold": {
+                "watertight": true,
+                "winding_consistent": true,
+                "volume_m3": "> 0"
+              },
+              "evidence": {
+                "watertight_after_weld": true,
+                "winding_consistent": true,
+                "volume_m3": 7.773560015e-06,
+                "euler_characteristic": 2,
+                "shells": 1,
+                "genus_total": 0.0
+              }
+            }
+          }
+        }
+      },
+      "assembly": {
+        "parts": [
+          "cube"
+        ],
+        "gates": {
+          "runtime": {
+            "status": "PASS",
+            "method": "bpy.app.version recorded inside the run",
+            "threshold": {
+              "expected_version": "5.2.2"
+            },
+            "evidence": {
+              "version": "5.2.2",
+              "executable": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+              "build_hash": "d13f752e3b9c",
+              "reason": null
+            }
+          },
+          "dimensions": {
+            "status": "PASS",
+            "method": "world_aabb extents of transformed vertices in metres",
+            "threshold": {
+              "tolerance_abs_m": 1e-06,
+              "tolerance_rel": 0.0
+            },
+            "evidence": {
+              "world_aabb_m": [
+                0.01999999955,
+                0.01999999955,
+                0.01999999955
+              ],
+              "world_aabb_min_m": [
+                -0.009999999776,
+                -0.009999999776,
+                0.0
+              ],
+              "world_aabb_max_m": [
+                0.009999999776,
+                0.009999999776,
+                0.01999999955
+              ],
+              "oriented_extents_sorted_m": [
+                0.01999999955,
+                0.01999999955,
+                0.01999999955
+              ],
+              "oriented_method": "minimum-volume oriented box (trimesh.bounds.oriented_bounds)",
+              "frame": "world_aabb",
+              "compared": "world-axis extents x, y, z",
+              "expected_m": [
+                0.02,
+                0.02,
+                0.02
+              ],
+              "measured_m": [
+                0.01999999955,
+                0.01999999955,
+                0.01999999955
+              ],
+              "residual_m": [
+                -4.470348362e-10,
+                -4.470348362e-10,
+                -4.470348362e-10
+              ],
+              "allowed_m": [
+                1e-06,
+                1e-06,
+                1e-06
+              ]
+            }
+          },
+          "connectivity": {
+            "status": "N/A",
+            "method": "part census",
+            "threshold": {},
+            "evidence": {
+              "parts_found": [
+                "cube"
+              ],
+              "count": 1,
+              "reason": "spec names no parts and no expected_parts"
+            }
+          },
+          "thickness_clearance": {
+            "status": "N/A",
+            "method": "exact triangle-pair intersection test between parts, then exact minimum distance (point-triangle and edge-edge) on candidate pairs within the vertex-distance bound; ray parity for nesting",
+            "threshold": {},
+            "evidence": {
+              "reason": "single part"
+            }
+          },
+          "delivery": {
+            "status": "PASS",
+            "method": "units and axes, GLB round trip, skin census (character), target playback evidence",
+            "threshold": {
+              "round_trip_tolerance_m": 1e-06
+            },
+            "evidence": {
+              "units_axes": {
+                "status": "PASS",
+                "rule": "glTF is metres and +Y up by definition",
+                "metres_per_unit": 1.0,
+                "file_up_axis": "+Y"
+              },
+              "y_up": {
+                "status": "PASS",
+                "rule": "the GLB's +Y extent equals Blender's +Z extent (glTF is +Y up)"
+              },
+              "round_trip": {
+                "asset_version": "2.0",
+                "bytes": 7632,
+                "parts": {
+                  "cube": {
+                    "vertices": [
+                      384,
+                      384
+                    ],
+                    "faces": [
+                      188,
+                      188
+                    ],
+                    "bounds_residual_m": 0.0,
+                    "max_vertex_residual_m": 9.313225746e-10,
+                    "counts_match": true
+                  }
+                },
+                "y_extent_after_export_m": 0.01999999955,
+                "source_up_axis": "+Z",
+                "axis_conversion": "(x, y, z) -> (x, z, -y)",
+                "status": "PASS",
+                "max_residual_m": 9.313225746e-10,
+                "tolerance_m": 1e-06,
+                "method": "trimesh GLB export to a temp folder, reload with process=False, compare counts, bounds and vertices"
+              },
+              "skin": {
+                "status": "N/A",
+                "reason": "no character-profile part"
+              },
+              "target_playback": {
+                "engine": null,
+                "status": "UNKNOWN",
+                "reason": "no target-engine playback evidence supplied; meshgate cannot run the target engine",
+                "counted": false,
+                "note": "spec names no target_engine and does not require target playback, so playback is not part of this contract and does not set the gate"
+              }
+            }
+          }
+        }
+      },
+      "gates": {
+        "runtime": {
+          "status": "PASS",
+          "required": true
+        },
+        "numeric_hygiene": {
+          "status": "PASS",
+          "required": true
+        },
+        "dimensions": {
+          "status": "PASS",
+          "required": true
+        },
+        "edge_incidence": {
+          "status": "PASS",
+          "required": true
+        },
+        "winding": {
+          "status": "PASS",
+          "required": true
+        },
+        "degeneracy": {
+          "status": "PASS",
+          "required": true
+        },
+        "connectivity": {
+          "status": "PASS",
+          "required": true
+        },
+        "self_intersection": {
+          "status": "PASS",
+          "required": true
+        },
+        "thickness_clearance": {
+          "status": "PASS",
+          "required": true
+        },
+        "solid": {
+          "status": "PASS",
+          "required": true
+        },
+        "delivery": {
+          "status": "PASS",
+          "required": true
+        }
+      },
+      "overall_status": "PASS",
+      "exit_code": 0,
+      "visual_review": "pending",
+      "contact_sheet": null,
+      "notes": [
+        "Visual acceptance is a separate human gate; numeric gates cannot prove artistic quality.",
+        "Wall thickness is sampled by rays, not exhaustive."
+      ],
+      "seconds": 0.078
+    }
+  },
+  "round_trip": {
+    "status": "PASS",
+    "method": "evaluated depsgraph mesh vs exported GLB reloaded with trimesh, same frame: bounds, triangles, welded vertices, area, volume",
+    "threshold": {
+      "bounds_tolerance_m": 1e-06,
+      "relative_tolerance": 1e-05,
+      "counts": "equal"
+    },
+    "evidence": {
+      "objects": {
+        "cube": {
+          "triangles": [
+            188,
+            188
+          ],
+          "welded_vertices": [
+            96,
+            96
+          ],
+          "raw_vertices": [
+            96,
+            384
+          ],
+          "bounds_residual_m": 0.0,
+          "volume_m3": [
+            7.773560015e-06,
+            7.773560015e-06
+          ],
+          "area_m2": [
+            0.002179575484,
+            0.002179575484
+          ],
+          "volume_rel_diff": 0.0,
+          "area_rel_diff": 0.0,
+          "y_extent_in_glb_vs_blender_z_m": [
+            0.01999999955,
+            0.01999999955
+          ],
+          "status": "PASS"
+        }
+      },
+      "stages": [
+        "evaluated",
+        "exported"
+      ]
+    }
+  },
+  "overall_status": "PASS",
+  "exit_code": 0,
+  "visual_review": "pending",
+  "contact_sheet": null
+}

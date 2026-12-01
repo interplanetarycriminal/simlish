@@ -1,0 +1,307 @@
+{
+  "$description": "Design tokens exported by kit/designmd from DESIGN.md \"Round trip\".",
+  "$extensions": {
+    "kit.designmd": {
+      "name": "Round trip",
+      "generator": "kit/designmd 1.0.0",
+      "components": {
+        "button-primary": {
+          "backgroundColor": "{colors.primary}",
+          "textColor": "{colors.on-primary}",
+          "rounded": "{rounded.radius-1}"
+        },
+        "page": {
+          "backgroundColor": "{colors.background}",
+          "textColor": "{colors.on-background}"
+        }
+      }
+    }
+  },
+  "color": {
+    "$type": "color",
+    "brand": {
+      "brand-1": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1373,
+            0.3882,
+            0.8118
+          ],
+          "hex": "#2363cf"
+        },
+        "$extensions": {
+          "kit.designmd": {
+            "css": "#2363cf"
+          }
+        }
+      },
+      "brand-2": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.749,
+            0.1922,
+            0.3608
+          ],
+          "hex": "#bf315c"
+        },
+        "$extensions": {
+          "kit.designmd": {
+            "css": "#bf315c"
+          }
+        }
+      }
+    },
+    "neutral": {
+      "neutral-1": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0824,
+            0.1294,
+            0.2157
+          ],
+          "hex": "#152137"
+        },
+        "$extensions": {
+          "kit.designmd": {
+            "css": "#152137"
+          }
+        }
+      },
+      "neutral-2": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9843,
+            0.9882,
+            1
+          ],
+          "hex": "#fbfcff"
+        },
+        "$extensions": {
+          "kit.designmd": {
+            "css": "#fbfcff"
+          }
+        }
+      },
+      "neutral-3": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8157,
+            0.851,
+            0.9059
+          ],
+          "hex": "#d0d9e7"
+        },
+        "$extensions": {
+          "kit.designmd": {
+            "css": "#d0d9e7"
+          }
+        }
+      }
+    },
+    "primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1373,
+          0.3882,
+          0.8118
+        ],
+        "hex": "#2363cf"
+      },
+      "$extensions": {
+        "kit.designmd": {
+          "ref": "colors.brand.brand-1",
+          "css": "#2363cf"
+        }
+      }
+    },
+    "background": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.9882,
+          1
+        ],
+        "hex": "#fbfcff"
+      },
+      "$extensions": {
+        "kit.designmd": {
+          "ref": "colors.neutral.neutral-2",
+          "css": "#fbfcff"
+        }
+      }
+    },
+    "on-background": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0824,
+          0.1294,
+          0.2157
+        ],
+        "hex": "#152137"
+      },
+      "$extensions": {
+        "kit.designmd": {
+          "ref": "colors.neutral.neutral-1",
+          "css": "#152137"
+        }
+      }
+    },
+    "on-primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.9882,
+          1
+        ],
+        "hex": "#fbfcff"
+      },
+      "$extensions": {
+        "kit.designmd": {
+          "ref": "colors.neutral.neutral-2",
+          "css": "#fbfcff"
+        }
+      }
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "text-1": {
+      "$value": {
+        "fontFamily": [
+          "Verdana",
+          "sans-serif"
+        ],
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "text-2": {
+      "$value": {
+        "fontFamily": [
+          "Georgia",
+          "serif"
+        ],
+        "fontSize": {
+          "value": 32,
+          "unit": "px"
+        },
+        "fontWeight": 700,
+        "lineHeight": 1.25,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "radius-1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "radius-2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "space-1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "space-2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "space-3": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "space-4": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "duration-1": {
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      }
+    }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "easing-1": {
+      "$value": [
+        0,
+        0,
+        0.58,
+        1
+      ],
+      "$extensions": {
+        "kit.designmd": {
+          "css": "cubic-bezier(0, 0, 0.58, 1)"
+        }
+      }
+    }
+  },
+  "transition": {
+    "$type": "transition",
+    "transition-1": {
+      "$value": {
+        "duration": {
+          "value": 200,
+          "unit": "ms"
+        },
+        "delay": {
+          "value": 0,
+          "unit": "ms"
+        },
+        "timingFunction": [
+          0,
+          0,
+          0.58,
+          1
+        ]
+      },
+      "$extensions": {
+        "kit.designmd": {
+          "css": "cubic-bezier(0, 0, 0.58, 1)"
+        }
+      }
+    }
+  }
+}

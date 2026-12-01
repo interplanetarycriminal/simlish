@@ -1,0 +1,327 @@
+{
+ "schema": "runtimegate.report/1",
+ "overall": "FAIL",
+ "checked_at": "2026-11-30T04:34:37.574Z",
+ "contract": "runtime-door",
+ "implementation": "threejs-open85",
+ "engine": {
+  "name": "three.js",
+  "version": "0.187.0"
+ },
+ "build_id": "rg-ce805df79855982622045eb8",
+ "built_at": "2026-11-30T04:22:19.066Z",
+ "gates": {
+  "lock": {
+   "PASS": 5,
+   "FAIL": 0,
+   "UNKNOWN": 0,
+   "N/A": 0,
+   "status": "PASS"
+  },
+  "build": {
+   "PASS": 8,
+   "FAIL": 0,
+   "UNKNOWN": 0,
+   "N/A": 0,
+   "status": "PASS"
+  },
+  "asset": {
+   "PASS": 28,
+   "FAIL": 0,
+   "UNKNOWN": 0,
+   "N/A": 0,
+   "status": "PASS"
+  },
+  "runtime": {
+   "PASS": 146,
+   "FAIL": 31,
+   "UNKNOWN": 0,
+   "N/A": 0,
+   "status": "FAIL"
+  },
+  "packaged": {
+   "PASS": 0,
+   "FAIL": 0,
+   "UNKNOWN": 1,
+   "N/A": 0,
+   "status": "UNKNOWN"
+  },
+  "budget": {
+   "PASS": 1,
+   "FAIL": 0,
+   "UNKNOWN": 0,
+   "N/A": 0,
+   "status": "PASS"
+  }
+ },
+ "counts": {
+  "PASS": 188,
+  "FAIL": 31,
+  "UNKNOWN": 1
+ },
+ "flaky": [],
+ "attempts": 1,
+ "failed": [
+  {
+   "name": "open_once.angle_series",
+   "detail": "observed 5, expected 0 +/- 0.05 deg"
+  },
+  {
+   "name": "open_once.state_agrees",
+   "detail": "observed 30, expected 0"
+  },
+  {
+   "name": "open_once.final_angle",
+   "detail": "observed 85, expected 90 +/- 0.01 deg"
+  },
+  {
+   "name": "toggle_cycle.angle_series",
+   "detail": "observed 5, expected 0 +/- 0.05 deg"
+  },
+  {
+   "name": "toggle_cycle.state_agrees",
+   "detail": "observed 36, expected 0"
+  },
+  {
+   "name": "press_while_opening.angle_series",
+   "detail": "observed 4.21875, expected 0 +/- 0.05 deg"
+  },
+  {
+   "name": "press_while_closing.angle_series",
+   "detail": "observed 5, expected 0 +/- 0.05 deg"
+  },
+  {
+   "name": "press_while_closing.state_agrees",
+   "detail": "observed 49, expected 0"
+  },
+  {
+   "name": "press_while_closing.final_angle",
+   "detail": "observed 85, expected 90 +/- 0.01 deg"
+  },
+  {
+   "name": "blocked_closing.angle_series",
+   "detail": "observed 5, expected 0 +/- 0.05 deg"
+  },
+  {
+   "name": "blocked_closing.state_agrees",
+   "detail": "observed 38, expected 0"
+  },
+  {
+   "name": "blocked_closing.final_angle",
+   "detail": "observed 85, expected 90 +/- 0.01 deg"
+  },
+  {
+   "name": "blocked_opening.angle_series",
+   "detail": "observed 10.1489, expected 0 +/- 0.05 deg"
+  },
+  {
+   "name": "reset_while_moving.angle_series",
+   "detail": "observed 5, expected 0 +/- 0.05 deg"
+  },
+  {
+   "name": "reset_while_moving.state_agrees",
+   "detail": "observed 12, expected 0"
+  },
+  {
+   "name": "reset_while_moving.final_angle",
+   "detail": "observed 85, expected 90 +/- 0.01 deg"
+  },
+  {
+   "name": "repeat_cycles.angle_series",
+   "detail": "observed 5, expected 0 +/- 0.05 deg"
+  },
+  {
+   "name": "repeat_cycles.state_agrees",
+   "detail": "observed 54, expected 0"
+  },
+  {
+   "name": "bounce.angle_series",
+   "detail": "observed 5, expected 0 +/- 0.05 deg"
+  },
+  {
+   "name": "bounce.state_agrees",
+   "detail": "observed 48, expected 0"
+  },
+  {
+   "name": "cadence.angle_series",
+   "detail": "observed 5, expected 0 +/- 0.05 deg"
+  },
+  {
+   "name": "cadence.state_agrees",
+   "detail": "observed 13, expected 0"
+  },
+  {
+   "name": "open_once.open_angle",
+   "detail": "observed 85, expected 90 +/- 0.1 deg"
+  },
+  {
+   "name": "open_once.quarter_angle",
+   "detail": "observed 13.2812, expected 14.0625 +/- 0.05 deg"
+  },
+  {
+   "name": "open_once.peak_rate",
+   "detail": "observed 106.221, expected 112.471 +/- 0.5 deg/s"
+  },
+  {
+   "name": "press_while_opening.peak_angle",
+   "detail": "observed 71.7188, expected 75.9375 +/- 0.05 deg"
+  },
+  {
+   "name": "press_while_closing.dip_angle",
+   "detail": "observed 42.5, expected 45 +/- 0.05 deg"
+  },
+  {
+   "name": "blocked_closing.contact_angle",
+   "detail": "observed 14.6335, expected 14.0625 +/- 0.05 deg"
+  },
+  {
+   "name": "blocked_opening.contact_angle",
+   "detail": "observed 75.4695, expected 75.9375 +/- 0.05 deg"
+  },
+  {
+   "name": "blocked_opening.time_blocked_0",
+   "detail": "observed 1.46667, expected 1.4 +/- 0.018 s"
+  },
+  {
+   "name": "blocked_opening.time_closed_0",
+   "detail": "observed 2.41667, expected 2.3 +/- 0.018 s"
+  }
+ ],
+ "unknown": [
+  {
+   "name": "packaged.run",
+   "detail": "NOT RUN: no packaged build was made for this fixture",
+   "required": false
+  }
+ ],
+ "scope": "Consistency of this evidence with the contract. It does not prove that the person who produced the bundle did not fabricate all of it.",
+ "assertions": {
+  "asset.panel_width": {"status": "PASS", "values": [0.9, 0.9, 0.9], "spread": 0.0},
+  "asset.panel_height": {"status": "PASS", "values": [2, 2, 2], "spread": 0},
+  "asset.panel_thickness": {"status": "PASS", "values": [0.05, 0.05, 0.05], "spread": 0.0},
+  "asset.hinge_to_near_edge": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "asset.panel_parent": {"status": "PASS", "values": ["hinge", "hinge", "hinge"], "spread": null},
+  "asset.hinge_parent": {"status": "PASS", "values": ["frame", "frame", "frame"], "spread": null},
+  "asset.lever_parent": {"status": "PASS", "values": ["leverpivot", "leverpivot", "leverpivot"], "spread": null},
+  "asset.rest_angle": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "asset.rest_lever": {"status": "PASS", "values": [-30, -30, -30], "spread": 0},
+  "asset.missing_references": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "asset.reload_errors": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "asset.panel_solid": {"status": "PASS", "values": [true, true, true], "spread": null},
+  "asset.reopened_from_disk": {"status": "PASS", "values": [true, true, true], "spread": null},
+  "open_once.angle_series": {"status": "FAIL", "values": [5.0, 5.0, 5.0], "spread": 0.0, "detail": "observed 5, expected 0 +/- 0.05 deg"},
+  "open_once.tip_agrees": {"status": "PASS", "values": [0.000363476, 0.000363476, 0.000363476], "spread": 0.0},
+  "open_once.state_agrees": {"status": "FAIL", "values": [30, 30, 30], "spread": 0, "detail": "observed 30, expected 0"},
+  "open_once.event_order": {"status": "PASS", "values": [["pressed", "opening", "opened"], ["pressed", "opening", "opened"], ["pressed", "opening", "opened"]], "spread": null},
+  "open_once.final_angle": {"status": "FAIL", "values": [85, 85, 85], "spread": 0, "detail": "observed 85, expected 90 +/- 0.01 deg"},
+  "toggle_cycle.angle_series": {"status": "FAIL", "values": [5.0, 5.0, 5.0], "spread": 0.0, "detail": "observed 5, expected 0 +/- 0.05 deg"},
+  "toggle_cycle.tip_agrees": {"status": "PASS", "values": [0.000363476, 0.000363476, 0.000363476], "spread": 0.0},
+  "toggle_cycle.state_agrees": {"status": "FAIL", "values": [36, 36, 36], "spread": 0, "detail": "observed 36, expected 0"},
+  "toggle_cycle.event_order": {"status": "PASS", "values": [["pressed", "opening", "opened", "pressed", "closing", "closed"], ["pressed", "opening", "opened", "pressed", "closing", "closed"], ["pressed", "opening", "opened", "pressed", "closing", "closed"]], "spread": null},
+  "toggle_cycle.final_angle": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "press_while_opening.angle_series": {"status": "FAIL", "values": [4.21875, 4.21875, 4.21875], "spread": 0.0, "detail": "observed 4.21875, expected 0 +/- 0.05 deg"},
+  "press_while_opening.tip_agrees": {"status": "PASS", "values": [0.000363476, 0.000363476, 0.000363476], "spread": 0.0},
+  "press_while_opening.state_agrees": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "press_while_opening.event_order": {"status": "PASS", "values": [["pressed", "opening", "pressed", "closing", "closed"], ["pressed", "opening", "pressed", "closing", "closed"], ["pressed", "opening", "pressed", "closing", "closed"]], "spread": null},
+  "press_while_opening.final_angle": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "press_while_closing.angle_series": {"status": "FAIL", "values": [5.0, 5.0, 5.0], "spread": 0.0, "detail": "observed 5, expected 0 +/- 0.05 deg"},
+  "press_while_closing.tip_agrees": {"status": "PASS", "values": [0.000363476, 0.000363476, 0.000363476], "spread": 0.0},
+  "press_while_closing.state_agrees": {"status": "FAIL", "values": [49, 49, 49], "spread": 0, "detail": "observed 49, expected 0"},
+  "press_while_closing.event_order": {"status": "PASS", "values": [["pressed", "opening", "opened", "pressed", "closing", "pressed", "opening", "opened"], ["pressed", "opening", "opened", "pressed", "closing", "pressed", "opening", "opened"], ["pressed", "opening", "opened", "pressed", "closing", "pressed", "opening", "opened"]], "spread": null},
+  "press_while_closing.final_angle": {"status": "FAIL", "values": [85, 85, 85], "spread": 0, "detail": "observed 85, expected 90 +/- 0.01 deg"},
+  "blocked_closing.angle_series": {"status": "FAIL", "values": [5.0, 5.0, 5.0], "spread": 0.0, "detail": "observed 5, expected 0 +/- 0.05 deg"},
+  "blocked_closing.tip_agrees": {"status": "PASS", "values": [0.000363476, 0.000363476, 0.000363476], "spread": 0.0},
+  "blocked_closing.state_agrees": {"status": "FAIL", "values": [38, 38, 38], "spread": 0, "detail": "observed 38, expected 0"},
+  "blocked_closing.event_order": {"status": "PASS", "values": [["pressed", "opening", "opened", "pressed", "closing", "blocked", "opening", "opened"], ["pressed", "opening", "opened", "pressed", "closing", "blocked", "opening", "opened"], ["pressed", "opening", "opened", "pressed", "closing", "blocked", "opening", "opened"]], "spread": null},
+  "blocked_closing.final_angle": {"status": "FAIL", "values": [85, 85, 85], "spread": 0, "detail": "observed 85, expected 90 +/- 0.01 deg"},
+  "blocked_opening.angle_series": {"status": "FAIL", "values": [10.1489175, 10.1489175, 10.1489175], "spread": 0.0, "detail": "observed 10.1489, expected 0 +/- 0.05 deg"},
+  "blocked_opening.tip_agrees": {"status": "PASS", "values": [0.000378462, 0.000378462, 0.000378462], "spread": 0.0},
+  "blocked_opening.state_agrees": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "blocked_opening.event_order": {"status": "PASS", "values": [["pressed", "opening", "blocked", "closing", "closed"], ["pressed", "opening", "blocked", "closing", "closed"], ["pressed", "opening", "blocked", "closing", "closed"]], "spread": null},
+  "blocked_opening.final_angle": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "reset_while_moving.angle_series": {"status": "FAIL", "values": [5.0, 5.0, 5.0], "spread": 0.0, "detail": "observed 5, expected 0 +/- 0.05 deg"},
+  "reset_while_moving.tip_agrees": {"status": "PASS", "values": [0.000363476, 0.000363476, 0.000363476], "spread": 0.0},
+  "reset_while_moving.state_agrees": {"status": "FAIL", "values": [12, 12, 12], "spread": 0, "detail": "observed 12, expected 0"},
+  "reset_while_moving.event_order": {"status": "PASS", "values": [["pressed", "opening", "reset", "pressed", "opening", "opened"], ["pressed", "opening", "reset", "pressed", "opening", "opened"], ["pressed", "opening", "reset", "pressed", "opening", "opened"]], "spread": null},
+  "reset_while_moving.final_angle": {"status": "FAIL", "values": [85, 85, 85], "spread": 0, "detail": "observed 85, expected 90 +/- 0.01 deg"},
+  "repeat_cycles.angle_series": {"status": "FAIL", "values": [5.0, 5.0, 5.0], "spread": 0.0, "detail": "observed 5, expected 0 +/- 0.05 deg"},
+  "repeat_cycles.tip_agrees": {"status": "PASS", "values": [0.000363476, 0.000363476, 0.000363476], "spread": 0.0},
+  "repeat_cycles.state_agrees": {"status": "FAIL", "values": [54, 54, 54], "spread": 0, "detail": "observed 54, expected 0"},
+  "repeat_cycles.event_order": {"status": "PASS", "values": [["pressed", "opening", "opened", "pressed", "closing", "closed", "pressed", "opening", "opened", "pressed", "closing", "closed", "pressed", "opening", "opened", "pressed", "closing", "closed"], ["pressed", "opening", "opened", "pressed", "closing", "closed", "pressed", "opening", "opened", "pressed", "closing", "closed", "pressed", "opening", "opened", "pressed", "closing", "closed"], ["pressed", "opening", "opened", "pressed", "closing", "closed", "pressed", "opening", "opened", "pressed", "closing", "closed", "pressed", "opening", "opened", "pressed", "closing", "closed"]], "spread": null},
+  "repeat_cycles.final_angle": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "bounce.angle_series": {"status": "FAIL", "values": [5.0, 5.0, 5.0], "spread": 0.0, "detail": "observed 5, expected 0 +/- 0.05 deg"},
+  "bounce.tip_agrees": {"status": "PASS", "values": [0.000363476, 0.000363476, 0.000363476], "spread": 0.0},
+  "bounce.state_agrees": {"status": "FAIL", "values": [48, 48, 48], "spread": 0, "detail": "observed 48, expected 0"},
+  "bounce.event_order": {"status": "PASS", "values": [["pressed", "opening", "press_ignored", "press_ignored", "opened", "pressed", "closing", "press_ignored", "closed"], ["pressed", "opening", "press_ignored", "press_ignored", "opened", "pressed", "closing", "press_ignored", "closed"], ["pressed", "opening", "press_ignored", "press_ignored", "opened", "pressed", "closing", "press_ignored", "closed"]], "spread": null},
+  "bounce.final_angle": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "cadence.angle_series": {"status": "FAIL", "values": [5.0, 5.0, 5.0], "spread": 0.0, "detail": "observed 5, expected 0 +/- 0.05 deg"},
+  "cadence.tip_agrees": {"status": "PASS", "values": [0.000441423, 0.000441423, 0.000441423], "spread": 0.0},
+  "cadence.state_agrees": {"status": "FAIL", "values": [13, 13, 13], "spread": 0, "detail": "observed 13, expected 0"},
+  "cadence.event_order": {"status": "PASS", "values": [["pressed", "opening", "opened", "pressed", "closing", "closed"], ["pressed", "opening", "opened", "pressed", "closing", "closed"], ["pressed", "opening", "opened", "pressed", "closing", "closed"]], "spread": null},
+  "cadence.final_angle": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "open_once.closed_before": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "open_once.open_angle": {"status": "FAIL", "values": [85, 85, 85], "spread": 0, "detail": "observed 85, expected 90 +/- 0.1 deg"},
+  "open_once.quarter_angle": {"status": "FAIL", "values": [13.28125, 13.28125, 13.28125], "spread": 0.0, "detail": "observed 13.2812, expected 14.0625 +/- 0.05 deg"},
+  "open_once.state_before": {"status": "PASS", "values": ["closed", "closed", "closed"], "spread": null},
+  "open_once.state_during": {"status": "PASS", "values": ["opening", "opening", "opening"], "spread": null},
+  "open_once.state_after": {"status": "PASS", "values": ["open", "open", "open"], "spread": null},
+  "open_once.lever_before": {"status": "PASS", "values": [-30, -30, -30], "spread": 0},
+  "open_once.lever_after": {"status": "PASS", "values": [30, 30, 30], "spread": 0},
+  "open_once.open_time": {"status": "PASS", "values": [1.216667, 1.216667, 1.216667], "spread": 0.0},
+  "open_once.peak_rate": {"status": "FAIL", "values": [106.220675586, 106.220675586, 106.220675586], "spread": 0.0, "detail": "observed 106.221, expected 112.471 +/- 0.5 deg/s"},
+  "open_once.count_pressed": {"status": "PASS", "values": [1, 1, 1], "spread": 0},
+  "open_once.count_opened": {"status": "PASS", "values": [1, 1, 1], "spread": 0},
+  "open_once.count_closed": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "open_once.time_pressed_0": {"status": "PASS", "values": [0.5, 0.5, 0.5], "spread": 0.0},
+  "open_once.time_opened_0": {"status": "PASS", "values": [1.716667, 1.716667, 1.716667], "spread": 0.0},
+  "toggle_cycle.doorway_closed": {"status": "PASS", "values": [true, true, true], "spread": null},
+  "toggle_cycle.doorway_open": {"status": "PASS", "values": [false, false, false], "spread": null},
+  "toggle_cycle.doorway_closed_again": {"status": "PASS", "values": [true, true, true], "spread": null},
+  "toggle_cycle.lever_closed_again": {"status": "PASS", "values": [-30, -30, -30], "spread": 0},
+  "toggle_cycle.tip_radius_max": {"status": "PASS", "values": [0.900005331, 0.900005331, 0.900005331], "spread": 0.0},
+  "toggle_cycle.tip_radius_min": {"status": "PASS", "values": [0.89999452, 0.89999452, 0.89999452], "spread": 0.0},
+  "toggle_cycle.count_pressed": {"status": "PASS", "values": [2, 2, 2], "spread": 0},
+  "toggle_cycle.count_opened": {"status": "PASS", "values": [1, 1, 1], "spread": 0},
+  "toggle_cycle.count_closed": {"status": "PASS", "values": [1, 1, 1], "spread": 0},
+  "toggle_cycle.time_closed_0": {"status": "PASS", "values": [3.516667, 3.516667, 3.516667], "spread": 0.0},
+  "press_while_opening.peak_angle": {"status": "FAIL", "values": [71.71875, 71.71875, 71.71875], "spread": 0.0, "detail": "observed 71.7188, expected 75.9375 +/- 0.05 deg"},
+  "press_while_opening.count_opened": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "press_while_opening.count_closed": {"status": "PASS", "values": [1, 1, 1], "spread": 0},
+  "press_while_opening.time_closed_0": {"status": "PASS", "values": [2.316667, 2.316667, 2.316667], "spread": 0.0},
+  "press_while_closing.dip_angle": {"status": "FAIL", "values": [42.5, 42.5, 42.5], "spread": 0.0, "detail": "observed 42.5, expected 45 +/- 0.05 deg"},
+  "press_while_closing.count_opened": {"status": "PASS", "values": [2, 2, 2], "spread": 0},
+  "press_while_closing.count_closed": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "press_while_closing.time_opened_1": {"status": "PASS", "values": [3.2, 3.2, 3.2], "spread": 0.0},
+  "blocked_closing.contact_angle": {"status": "FAIL", "values": [14.63351, 14.63351, 14.63351], "spread": 0.0, "detail": "observed 14.6335, expected 14.0625 +/- 0.05 deg"},
+  "blocked_closing.count_blocked": {"status": "PASS", "values": [1, 1, 1], "spread": 0},
+  "blocked_closing.count_opened": {"status": "PASS", "values": [2, 2, 2], "spread": 0},
+  "blocked_closing.count_closed": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "blocked_closing.time_blocked_0": {"status": "PASS", "values": [2.9, 2.9, 2.9], "spread": 0.0},
+  "blocked_closing.time_opened_1": {"status": "PASS", "values": [3.783333, 3.783333, 3.783333], "spread": 0.0},
+  "blocked_opening.contact_angle": {"status": "FAIL", "values": [75.46947, 75.46947, 75.46947], "spread": 0.0, "detail": "observed 75.4695, expected 75.9375 +/- 0.05 deg"},
+  "blocked_opening.count_blocked": {"status": "PASS", "values": [1, 1, 1], "spread": 0},
+  "blocked_opening.count_opened": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "blocked_opening.count_closed": {"status": "PASS", "values": [1, 1, 1], "spread": 0},
+  "blocked_opening.time_blocked_0": {"status": "FAIL", "values": [1.466667, 1.466667, 1.466667], "spread": 0.0, "detail": "observed 1.46667, expected 1.4 +/- 0.018 s"},
+  "blocked_opening.time_closed_0": {"status": "FAIL", "values": [2.416667, 2.416667, 2.416667], "spread": 0.0, "detail": "observed 2.41667, expected 2.3 +/- 0.018 s"},
+  "reset_while_moving.rest_drift": {"status": "PASS", "values": [0, 0, 0], "spread": 0},
+  "reset_while_moving.state_after_reset": {"status": "PASS", "values": ["closed", "closed", "closed"], "spread": null},
+  "reset_while_moving.lever_after_reset": {"status": "PASS", "values": [-30, -30, -30], "spread": 0},
+  "reset_while_moving.count_reset": {"status": "PASS", "values": [1, 1, 1], "spread": 0},
+  "reset_while_moving.count_opened": {"status": "PASS", "values": [1, 1, 1], "spread": 0},
+  "reset_while_moving.count_pressed": {"status": "PASS", "values": [2, 2, 2], "spread": 0},
+  "reset_while_moving.time_opened_0": {"status": "PASS", "values": [3.216667, 3.216667, 3.216667], "spread": 0.0},
+  "repeat_cycles.count_pressed": {"status": "PASS", "values": [6, 6, 6], "spread": 0},
+  "repeat_cycles.count_opening": {"status": "PASS", "values": [3, 3, 3], "spread": 0},
+  "repeat_cycles.count_opened": {"status": "PASS", "values": [3, 3, 3], "spread": 0},
+  "repeat_cycles.count_closing": {"status": "PASS", "values": [3, 3, 3], "spread": 0},
+  "repeat_cycles.count_closed": {"status": "PASS", "values": [3, 3, 3], "spread": 0},
+  "repeat_cycles.time_closed_2": {"status": "PASS", "values": [9.2, 9.2, 9.2], "spread": 0.0},
+  "bounce.count_pressed": {"status": "PASS", "values": [2, 2, 2], "spread": 0},
+  "bounce.count_press_ignored": {"status": "PASS", "values": [3, 3, 3], "spread": 0},
+  "bounce.count_opened": {"status": "PASS", "values": [1, 1, 1], "spread": 0},
+  "bounce.count_closed": {"status": "PASS", "values": [1, 1, 1], "spread": 0},
+  "cadence.count_opened": {"status": "PASS", "values": [1, 1, 1], "spread": 0},
+  "cadence.count_closed": {"status": "PASS", "values": [1, 1, 1], "spread": 0}
+ }
+}

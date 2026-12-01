@@ -1,0 +1,2846 @@
+{
+ "fixture": "world-tools",
+ "date": "2026-11-30",
+ "chrome": "Chrome/158.0.8127.37",
+ "pass": true,
+ "summary": {
+  "gate": {
+   "PASS": 67,
+   "FAIL": 0,
+   "UNKNOWN": 0
+  },
+  "control": {
+   "PASS": 17,
+   "FAIL": 0,
+   "UNKNOWN": 0
+  },
+  "property": {
+   "PASS": 16,
+   "FAIL": 49,
+   "UNKNOWN": 2
+  }
+ },
+ "checks": [
+  {
+   "tool": "harness",
+   "name": "with the CDN blocked, a tool reports NOT RUN",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "seen": "NOT RUN"
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: CDN file matches the pinned SHA-256",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "bytes": 4016624,
+    "sha256": "oIxRUEnvLyYG5XUjp12scPHuveV9XpchAdfc8PQtY6w="
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: same seed gives identical geometry bytes",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "seeds": [
+     1,
+     2,
+     3,
+     35729,
+     99999,
+     123456
+    ],
+    "presets": [
+     "Oak Small",
+     "Pine Small",
+     "Bush 1",
+     "Aspen Small"
+    ],
+    "regenerateInPlace": true,
+    "interleavedWithAnotherTree": true,
+    "hashes": [
+     "ccb2254197938897",
+     "55dca029624a5f74",
+     "cd21f24743b9a8d8",
+     "0df0a48b9bd5d6d3",
+     "0a9059fd8d3632c9",
+     "c0d073480c92fcbd"
+    ]
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: identical in a fresh browser",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "seeds": 6
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: different seeds give different geometry",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "distinct": 6
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: loading another preset first changes nothing",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "trellisThenOak": [
+     "d00a3c02e2e3516a",
+     "d00a3c02e2e3516a"
+    ],
+    "pineThenOak": [
+     "d00a3c02e2e3516a",
+     "d00a3c02e2e3516a"
+    ]
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: perturbed seed (35729 vs 35730) is detected",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": [
+    "0df0a48b9bd5d6d3",
+    "b4e348d198614e2c"
+   ]
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: one vertex moved by one unit in the last place is detected",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": [
+    "37e217f0c6b6a1e9",
+    "c25f066d8d60a592"
+   ]
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: triangle and vertex counts equal a count from the parameters",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "presets": 16,
+    "smallest": 3616,
+    "largest": 22566,
+    "mismatches": []
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: no NaN, no index outside the vertex buffer in any preset",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "presets": 16
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: normals are unit length and agree with the winding in every preset",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "badNormals": 0,
+    "trianglesAgainstWinding": 2297,
+    "worst": "Bush 3"
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: no degenerate triangles in any preset",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "degenerate": {
+     "Bush 3": 198,
+     "Pine Small": 8,
+     "Pine Medium": 8,
+     "Pine Large": 8
+    }
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: branch mesh is closed",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "openEdges": {
+     "Ash Small": 400,
+     "Ash Medium": 1084,
+     "Ash Large": 1478,
+     "Aspen Small": 184,
+     "Aspen Medium": 400,
+     "Aspen Large": 664,
+     "Bush 1": 640,
+     "Bush 2": 352,
+     "Bush 3": 1446,
+     "Oak Small": 384,
+     "Oak Medium": 872,
+     "Oak Large": 1494,
+     "Pine Small": 1100,
+     "Pine Medium": 992,
+     "Pine Large": 1208,
+     "Trellis": 576
+    }
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: every preset fits its 16-bit index buffer",
+   "kind": "property",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "largestVertexCount": 21760
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: a denser legal setting stays valid",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "leafVertices": 453024,
+    "branchVertices": 16148,
+    "indexType": "Uint16Array",
+    "leafMaxIndex": 65535,
+    "branchMaxIndex": 16147,
+    "presetLeafCount": 10
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: preset heights are plausible if one unit is one meter (trees up to 45 m, bushes up to 5 m)",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "heights": {
+     "Ash Small": 48.878,
+     "Ash Medium": 77.387,
+     "Ash Large": 96.013,
+     "Aspen Small": 38.966,
+     "Aspen Medium": 70.905,
+     "Aspen Large": 102.29,
+     "Bush 1": 26.898,
+     "Bush 2": 30.84,
+     "Bush 3": 18.384,
+     "Oak Small": 44.668,
+     "Oak Medium": 64.732,
+     "Oak Large": 102.023,
+     "Pine Small": 40.371,
+     "Pine Medium": 51.138,
+     "Pine Large": 68.182,
+     "Trellis": 36.289
+    },
+    "trunkRadius": {
+     "Ash Small": 0.81,
+     "Ash Medium": 2,
+     "Ash Large": 3.03,
+     "Aspen Small": 0.37,
+     "Aspen Medium": 0.72,
+     "Aspen Large": 1.11,
+     "Bush 1": 0.579,
+     "Bush 2": 0.579,
+     "Bush 3": 0.579,
+     "Oak Small": 1,
+     "Oak Medium": 1.41,
+     "Oak Large": 3,
+     "Pine Small": 0.55,
+     "Pine Medium": 1.05,
+     "Pine Large": 1.272,
+     "Trellis": 0.27
+    },
+    "factorForA20mOakMedium": 0.309
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: trees stand on the ground plane",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "lowestPoint": {
+     "Bush 1": -3.176,
+     "Bush 2": -0.019,
+     "Bush 3": -2.457
+    }
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: bark and leaf textures load from the package itself",
+   "kind": "property",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "textures": [
+     {
+      "material": "branches",
+      "slot": "map",
+      "width": 1024,
+      "height": 1024,
+      "source": "data:image/jpeg;base64",
+      "colorSpace": "srgb"
+     },
+     {
+      "material": "branches",
+      "slot": "aoMap",
+      "width": 1024,
+      "height": 1024,
+      "source": "data:image/jpeg;base64",
+      "colorSpace": ""
+     },
+     {
+      "material": "branches",
+      "slot": "normalMap",
+      "width": 1024,
+      "height": 1024,
+      "source": "data:image/jpeg;base64",
+      "colorSpace": ""
+     },
+     {
+      "material": "branches",
+      "slot": "roughnessMap",
+      "width": 1024,
+      "height": 1024,
+      "source": "data:image/jpeg;base64",
+      "colorSpace": ""
+     },
+     {
+      "material": "leaves",
+      "slot": "map",
+      "width": 1024,
+      "height": 1024,
+      "source": "data:image/png;base64,",
+      "colorSpace": "srgb"
+     }
+    ],
+    "extraImageRequests": 0
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: two trees do not share mutable texture state",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "before": [
+     1,
+     0.1
+    ],
+    "after": [
+     3,
+     0.5
+    ],
+    "sameObject": true
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: GLB export round-trips through GLTFLoader and through our own reader",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "triangles": 6806,
+    "bounds": [
+     36.834,
+     44.668,
+     36.261
+    ],
+    "maxPositionDifference": 0,
+    "bytes": 6880680,
+    "meshes": [
+     {
+      "name": "mesh_0",
+      "material": "MeshStandardMaterial",
+      "map": true,
+      "alphaTest": 0,
+      "doubleSided": false,
+      "roughness": 1,
+      "metalness": 0
+     },
+     {
+      "name": "mesh_1",
+      "material": "MeshStandardMaterial",
+      "map": true,
+      "alphaTest": 0.5,
+      "doubleSided": true,
+      "roughness": 1,
+      "metalness": 0
+     }
+    ],
+    "images": [
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png"
+    ],
+    "extensionsUsed": [
+     "KHR_texture_transform"
+    ],
+    "warnings": [
+     "GLTFExporter: Use MeshStandardMaterial or MeshBasicMaterial for best results.",
+     "THREE.GLTFExporter: Merged metalnessMap and roughnessMap textures.",
+     "GLTFExporter: Use MeshStandardMaterial or MeshBasicMaterial for best results."
+    ]
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: a GLB exported after rendering carries no shader source",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "extrasBytesFresh": 42,
+    "extrasBytesAfterRender": 19684
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: wind survives export",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "animations": 0,
+    "note": "wind lives in a vertex shader; the GLB has no clip, so an exported tree is still"
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: wind is seekable (same t gives identical pixels, in any order and in a fresh browser)",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "times": [
+     0,
+     1,
+     3,
+     1,
+     0,
+     7.25,
+     1
+    ],
+    "hashes": [
+     "476c6c589fe5",
+     "63809afa7672",
+     "209fa74ca256",
+     "63809afa7672",
+     "476c6c589fe5",
+     "19929fed6374",
+     "63809afa7672"
+    ]
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: nothing moves the wind by itself",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "shaderMissingBeforeFirstRender": true,
+    "uTimeAtStart": 0,
+    "uTimeAfterIdle": 0,
+    "framesRendered": 32,
+    "strength": [
+     0.5,
+     0,
+     0.5
+    ],
+    "frequency": 0.5,
+    "scale": 70
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: a wall-clock seek is detected as not repeatable",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "uTime": [
+     7.935,
+     7.983,
+     8.028,
+     8.076,
+     8.122,
+     8.17,
+     8.215
+    ],
+    "hashes": [
+     "355e8348ed86",
+     "abe9ca800fbd",
+     "f6edeee4094c",
+     "3eb13f463a60",
+     "f1bc4ee29289",
+     "416c834a0210",
+     "dc4f571f03f0"
+    ]
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: update(t) before the first render takes effect on that render",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "firstUniform": 0,
+    "firstFrameIsAtT": false,
+    "uTimeAfterRegenerate": 0
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: two trees at different places sway out of step",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": [
+    {
+     "t": 0,
+     "leafPixels": 16228,
+     "differingPixels": 0
+    },
+    {
+     "t": 2.5,
+     "leafPixels": 16399,
+     "differingPixels": 0
+    },
+    {
+     "t": 5,
+     "leafPixels": 16313,
+     "differingPixels": 0
+    }
+   ]
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: InstancedMesh with the library's leaf material draws every instance in place",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "clones": [
+     4654,
+     4654,
+     4654
+    ],
+    "instanced": [
+     0,
+     4654,
+     0
+    ],
+    "pixelDiff": 9308
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: one added shader line makes instanced leaves match ordinary meshes exactly",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "clones": [
+     4654,
+     4654,
+     4654
+    ],
+    "instanced": [
+     4654,
+     4654,
+     4654
+    ],
+    "pixelDiff": 0
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: clone() gives a clean copy with working wind",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "originalChildren": 2,
+    "cloneChildren": 4,
+    "emptyMeshesInClone": 2,
+    "cloneLeavesMeshIsEmpty": true,
+    "cloneLeavesMeshIsChildWithGeometry": false
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "npm 1.1.0: cost of 200 trees is measured (renderer.info)",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "instances": {
+     "calls": 2,
+     "triangles": 1361200,
+     "geometriesAdded": 2,
+     "texturesAdded": 0,
+     "softwareFrameMs": 551
+    },
+    "clones": {
+     "calls": 400,
+     "triangles": 1361200,
+     "geometriesAdded": 402,
+     "texturesAdded": 0,
+     "softwareFrameMs": 290
+    },
+    "unique": {
+     "calls": 400,
+     "triangles": 1361200,
+     "geometriesAdded": 400,
+     "texturesAdded": 0,
+     "softwareFrameMs": 319
+    }
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: same seed gives identical geometry bytes",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "seeds": [
+     1,
+     2,
+     3,
+     35729,
+     99999,
+     123456
+    ],
+    "presets": [
+     "Oak Small",
+     "Pine Small",
+     "Bush 1",
+     "Aspen Small"
+    ],
+    "regenerateInPlace": true,
+    "interleavedWithAnotherTree": true,
+    "hashes": [
+     "2341249910d1940b",
+     "b4cf9d60d4e50ae3",
+     "e4339057b2128d9f",
+     "8a86b9db7ccc49a7",
+     "a98b44c14652b44e",
+     "8e33e2f223982a9a"
+    ]
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: identical in a fresh browser",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "seeds": 6
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: different seeds give different geometry",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "distinct": 6
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: loading another preset first changes nothing",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "trellisThenOak": [
+     "6c75285ce506a4f1",
+     "6c75285ce506a4f1"
+    ],
+    "pineThenOak": [
+     "6c75285ce506a4f1",
+     "6c75285ce506a4f1"
+    ]
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: perturbed seed (35729 vs 35730) is detected",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": [
+    "8a86b9db7ccc49a7",
+    "89c652e4d0f99480"
+   ]
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: one vertex moved by one unit in the last place is detected",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": [
+    "ac366706fb1778f0",
+    "d87b2c7bbc4db09f"
+   ]
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: triangle and vertex counts equal a count from the parameters",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "presets": 16,
+    "smallest": 3616,
+    "largest": 22566,
+    "mismatches": []
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: no NaN, no index outside the vertex buffer in any preset",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "presets": 16
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: normals are unit length and agree with the winding in every preset",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "badNormals": 0,
+    "trianglesAgainstWinding": 1475,
+    "worst": "Bush 3"
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: no degenerate triangles in any preset",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "degenerate": {
+     "Bush 3": 199,
+     "Pine Small": 8,
+     "Pine Medium": 8,
+     "Pine Large": 8
+    }
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: branch mesh is closed",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "openEdges": {
+     "Ash Small": 400,
+     "Ash Medium": 1084,
+     "Ash Large": 1478,
+     "Aspen Small": 184,
+     "Aspen Medium": 400,
+     "Aspen Large": 664,
+     "Bush 1": 640,
+     "Bush 2": 352,
+     "Bush 3": 1448,
+     "Oak Small": 384,
+     "Oak Medium": 872,
+     "Oak Large": 1494,
+     "Pine Small": 1100,
+     "Pine Medium": 992,
+     "Pine Large": 1208,
+     "Trellis": 576
+    }
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: every preset fits its 16-bit index buffer",
+   "kind": "property",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "largestVertexCount": 21760
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: a denser legal setting stays valid",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "leafVertices": 453024,
+    "branchVertices": 16148,
+    "indexType": "Uint16Array",
+    "leafMaxIndex": 65535,
+    "branchMaxIndex": 16147,
+    "presetLeafCount": 10
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: preset heights are plausible if one unit is one meter (trees up to 45 m, bushes up to 5 m)",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "heights": {
+     "Ash Small": 49.395,
+     "Ash Medium": 83.69,
+     "Ash Large": 95.815,
+     "Aspen Small": 39.018,
+     "Aspen Medium": 70.274,
+     "Aspen Large": 104.967,
+     "Bush 1": 26.183,
+     "Bush 2": 31.064,
+     "Bush 3": 18.896,
+     "Oak Small": 50.866,
+     "Oak Medium": 71.688,
+     "Oak Large": 108.075,
+     "Pine Small": 40.374,
+     "Pine Medium": 51.101,
+     "Pine Large": 68.516,
+     "Trellis": 41.298
+    },
+    "trunkRadius": {
+     "Ash Small": 0.81,
+     "Ash Medium": 2,
+     "Ash Large": 3.03,
+     "Aspen Small": 0.37,
+     "Aspen Medium": 0.72,
+     "Aspen Large": 1.11,
+     "Bush 1": 0.579,
+     "Bush 2": 0.579,
+     "Bush 3": 0.579,
+     "Oak Small": 1,
+     "Oak Medium": 1.41,
+     "Oak Large": 3,
+     "Pine Small": 0.55,
+     "Pine Medium": 1.05,
+     "Pine Large": 1.272,
+     "Trellis": 0.27
+    },
+    "factorForA20mOakMedium": 0.279
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: trees stand on the ground plane",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "lowestPoint": {
+     "Bush 1": -2.102,
+     "Bush 2": -0.032,
+     "Bush 3": -0.284
+    }
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: bark and leaf textures load from the package itself",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "textures": 0,
+    "lfsThroughTheCdn": {
+     "leaf": {
+      "status": 200,
+      "type": "image/png",
+      "startsWith": "version https://git-lfs.github.com/spec/v1"
+     },
+     "bark": {
+      "status": 200,
+      "type": "image/jpeg",
+      "startsWith": "version https://git-lfs.github.com/spec/v1"
+     }
+    }
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: GLB export round-trips through GLTFLoader and through our own reader",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "triangles": 6806,
+    "bounds": [
+     33.339,
+     50.866,
+     24.288
+    ],
+    "maxPositionDifference": 0,
+    "bytes": 348852,
+    "meshes": [
+     {
+      "name": "mesh_0",
+      "material": "MeshStandardMaterial",
+      "map": false,
+      "alphaTest": 0,
+      "doubleSided": false,
+      "roughness": 1,
+      "metalness": 0
+     },
+     {
+      "name": "mesh_1",
+      "material": "MeshStandardMaterial",
+      "map": false,
+      "alphaTest": 0.5,
+      "doubleSided": true,
+      "roughness": 1,
+      "metalness": 0
+     }
+    ],
+    "images": [],
+    "extensionsUsed": [],
+    "warnings": []
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: a GLB exported after rendering carries no shader source",
+   "kind": "property",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "extrasBytesFresh": 42,
+    "extrasBytesAfterRender": 42
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: wind survives export",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "animations": 0,
+    "note": "wind lives in a vertex shader; the GLB has no clip, so an exported tree is still"
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: wind is seekable (same t gives identical pixels, in any order and in a fresh browser)",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "times": [
+     0,
+     1,
+     3,
+     1,
+     0,
+     7.25,
+     1
+    ],
+    "hashes": [
+     "4e0a16f2f8e3",
+     "44f0e59a8702",
+     "fc4b77893275",
+     "44f0e59a8702",
+     "4e0a16f2f8e3",
+     "df86ff4dbec0",
+     "44f0e59a8702"
+    ]
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: nothing moves the wind by itself",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "shaderMissingBeforeFirstRender": true,
+    "uTimeAtStart": 0,
+    "uTimeAfterIdle": 0,
+    "framesRendered": 29,
+    "strength": [
+     0.5,
+     0,
+     0.5
+    ],
+    "frequency": 0.5,
+    "scale": 70
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: a wall-clock seek is detected as not repeatable",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "uTime": [
+     8.135,
+     8.183,
+     8.23,
+     8.291,
+     8.338,
+     8.385,
+     8.431
+    ],
+    "hashes": [
+     "71a0f30e5821",
+     "1fade6707b84",
+     "5a46bacd62c4",
+     "940f526cda6e",
+     "42484cd7d4fc",
+     "4d1850f12a39",
+     "d8d373842976"
+    ]
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: update(t) before the first render takes effect on that render",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "firstUniform": 0,
+    "firstFrameIsAtT": false,
+    "uTimeAfterRegenerate": 0
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: two trees at different places sway out of step",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": [
+    {
+     "t": 0,
+     "leafPixels": 21149,
+     "differingPixels": 0
+    },
+    {
+     "t": 2.5,
+     "leafPixels": 21179,
+     "differingPixels": 0
+    },
+    {
+     "t": 5,
+     "leafPixels": 21224,
+     "differingPixels": 0
+    }
+   ]
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: InstancedMesh with the library's leaf material draws every instance in place",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "clones": [
+     6074,
+     6074,
+     6074
+    ],
+    "instanced": [
+     0,
+     6074,
+     0
+    ],
+    "pixelDiff": 12148
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: one added shader line makes instanced leaves match ordinary meshes exactly",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "clones": [
+     6074,
+     6074,
+     6074
+    ],
+    "instanced": [
+     6074,
+     6074,
+     6074
+    ],
+    "pixelDiff": 0
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: clone() gives a clean copy with working wind",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "originalChildren": 2,
+    "cloneChildren": 4,
+    "emptyMeshesInClone": 2,
+    "cloneLeavesMeshIsEmpty": true,
+    "cloneLeavesMeshIsChildWithGeometry": false
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: cost of 200 trees is measured (renderer.info)",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "instances": {
+     "calls": 2,
+     "triangles": 1361200,
+     "geometriesAdded": 2,
+     "texturesAdded": 0,
+     "softwareFrameMs": 559
+    },
+    "clones": {
+     "calls": 400,
+     "triangles": 1361200,
+     "geometriesAdded": 402,
+     "texturesAdded": 0,
+     "softwareFrameMs": 364
+    },
+    "unique": {
+     "calls": 400,
+     "triangles": 1361200,
+     "geometriesAdded": 400,
+     "texturesAdded": 0,
+     "softwareFrameMs": 360
+    }
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "commit dcf309b: default LODs reach about 40% and 20% of full detail, as the README says (within 5 points)",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "Oak Medium": [
+     1,
+     0.485,
+     0.274
+    ],
+    "Ash Large": [
+     1,
+     0.417,
+     0.202
+    ],
+    "Pine Medium": [
+     1,
+     0.415,
+     0.174
+    ],
+    "Aspen Small": [
+     1,
+     0.358,
+     0.164
+    ],
+    "Bush 1": [
+     1,
+     0.395,
+     0.198
+    ]
+   }
+  },
+  {
+   "tool": "ez-tree",
+   "name": "the same preset and seed give the same tree in npm 1.1.0 and at commit dcf309b",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "npmOakSmallHeight": 44.668,
+    "commitOakSmallHeight": 50.866
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "CDN file matches the pinned SHA-256",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "bytes": 1069272,
+    "sha256": "GLLnEQNapHBe4oFTClXcIzj/Be7T1wrhbVQQUoKnXtU="
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "limb: load event fires",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "loadMs": 174,
+    "events": [
+     "progress",
+     "camera-change",
+     "load",
+     "poster-dismissed",
+     "model-visibility"
+    ],
+    "materials": 1
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "limb: getDimensions equals the GLB's own bounds (within 0.1% and 1 mm)",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "modelViewer": [
+     0.09,
+     0.3,
+     0.09
+    ],
+    "own": [
+     0.09,
+     0.3,
+     0.09
+    ],
+    "maxDifference": 0,
+    "centerDifference": 0
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "limb: animation names match the file",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "animations": [
+     "bend"
+    ],
+    "durationBeforeAClipIsChosen": 0
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "limb: paused seeking is deterministic (same time twice, out of order) and shows the model",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "clip": "bend",
+    "order": [
+     0,
+     0.5,
+     1,
+     0.5,
+     0,
+     0.5,
+     0.5
+    ],
+    "inkPixels": [
+     33823,
+     28080,
+     34299,
+     28080,
+     33823,
+     28080,
+     28080
+    ],
+    "hashes": [
+     "57161e15e1",
+     "588a956490",
+     "f13a33bc90",
+     "588a956490",
+     "57161e15e1",
+     "588a956490",
+     "588a956490"
+    ]
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "limb: identical in a fresh browser",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": [
+    "57161e15e1",
+    "588a956490",
+    "f13a33bc90"
+   ]
+  },
+  {
+   "tool": "model-viewer",
+   "name": "skerry: load event fires",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "loadMs": 573,
+    "events": [
+     "progress",
+     "camera-change",
+     "load",
+     "poster-dismissed",
+     "model-visibility"
+    ],
+    "materials": 11
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "skerry: getDimensions equals the GLB's own bounds (within 0.1% and 1 mm)",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "modelViewer": [
+     1.46875,
+     2.07676,
+     0.93299
+    ],
+    "own": [
+     1.46875,
+     2.07676,
+     0.93299
+    ],
+    "maxDifference": 0,
+    "centerDifference": 0
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "skerry: animation names match the file",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "animations": [
+     "hover",
+     "landing",
+     "liftoff"
+    ],
+    "durationBeforeAClipIsChosen": 0
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "skerry: paused seeking is deterministic (same time twice, out of order) and shows the model",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "clip": "hover",
+    "order": [
+     0,
+     0.5,
+     1,
+     0.5,
+     0,
+     0.5,
+     0.5
+    ],
+    "inkPixels": [
+     4288,
+     4288,
+     4323,
+     4288,
+     4288,
+     4288,
+     4288
+    ],
+    "hashes": [
+     "33d005c2d0",
+     "e1d9a70090",
+     "440ac4d8c5",
+     "e1d9a70090",
+     "33d005c2d0",
+     "e1d9a70090",
+     "e1d9a70090"
+    ]
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "skerry: identical in a fresh browser",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": [
+    "33d005c2d0",
+    "e1d9a70090",
+    "440ac4d8c5"
+   ]
+  },
+  {
+   "tool": "model-viewer",
+   "name": "popup: load event fires",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "loadMs": 115,
+    "events": [
+     "progress",
+     "camera-change",
+     "load",
+     "poster-dismissed",
+     "model-visibility"
+    ],
+    "materials": 2
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "popup: getDimensions equals the GLB's own bounds (within 0.1% and 1 mm)",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "modelViewer": [
+     0.306,
+     0.0862,
+     0.206
+    ],
+    "own": [
+     0.306,
+     0.0862,
+     0.206
+    ],
+    "maxDifference": 0,
+    "centerDifference": 0
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "popup: animation names match the file",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "animations": [
+     "fold-open"
+    ],
+    "durationBeforeAClipIsChosen": 0
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "popup: paused seeking is deterministic (same time twice, out of order) and shows the model",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "clip": "fold-open",
+    "order": [
+     0.5,
+     2,
+     3.5,
+     2,
+     0.5,
+     2,
+     2
+    ],
+    "inkPixels": [
+     10269,
+     12229,
+     24980,
+     12229,
+     10269,
+     12229,
+     12229
+    ],
+    "hashes": [
+     "0ed7871837",
+     "a12e0bd487",
+     "7497ab6745",
+     "a12e0bd487",
+     "0ed7871837",
+     "a12e0bd487",
+     "a12e0bd487"
+    ]
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "popup: identical in a fresh browser",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": [
+    "0ed7871837",
+    "a12e0bd487",
+    "7497ab6745"
+   ]
+  },
+  {
+   "tool": "model-viewer",
+   "name": "a wrong scale (1.1) is caught by the same dimension check",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "modelViewer": [
+     0.099,
+     0.33,
+     0.099
+    ],
+    "own": [
+     0.09,
+     0.3,
+     0.09
+    ]
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "a wall-clock capture (left playing) is detected as not repeatable",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "first": {
+     "t": 0.15,
+     "hash": "d6deca6317"
+    },
+    "second": {
+     "t": 0.5667,
+     "hash": "9a21f9d39d"
+    }
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "toBlob right after setting currentTime shows the new time",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "staleImage": {
+     "limb": true,
+     "skerry": true,
+     "popup": true
+    }
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "auto framing keeps an animated character in view",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "clip": "hover",
+    "rootHeightInClip": [
+     2.4,
+     2.475
+    ],
+    "storedPoseHeight": 2.077,
+    "inkPixelsWithAutoFraming": 0,
+    "inkPixelsWithCameraTarget": 4288
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "captures keep the element size on a slow machine (default settings)",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "element": "1400x1000",
+    "sizesSeen": [
+     "1400x1000",
+     "1106x790",
+     "868x620",
+     "700x500"
+    ]
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "with minimumRenderScale = 1 every capture keeps the element size",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "captures": 21
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "alt text becomes the accessible name of the model",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "alt": "A toy limb with one bending joint",
+    "input": {
+     "role": "img",
+     "tabIndex": 0,
+     "ariaLabel": "A toy limb with one bending joint. Use mouse, touch or arrow keys to move."
+    },
+    "hostAriaLabel": null,
+    "live": [],
+    "sizeOfTouchAction": null
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "poster shows until dismissed and carries the alt text",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "before": {
+     "slotShown": true,
+     "backgroundImageSet": true,
+     "role": null,
+     "ariaLabel": "A toy limb with one bending joint",
+     "tag": "BUTTON",
+     "tabIndex": 0,
+     "ariaHidden": null,
+     "modelVisible": false,
+     "loadedWhileManual": false
+    },
+    "after": {
+     "modelVisible": true,
+     "events": [
+      "progress",
+      "progress",
+      "progress",
+      "camera-change",
+      "camera-change",
+      "camera-change",
+      "camera-change",
+      "progress",
+      "progress",
+      "progress",
+      "camera-change",
+      "load",
+      "poster-dismissed",
+      "progress",
+      "model-visibility"
+     ]
+    }
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "keyboard: Tab reaches the model; arrows orbit; Page Down zooms",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "focus": {
+     "outer": "MODEL-VIEWER",
+     "inner": "userInput show"
+    },
+    "start": {
+     "theta": 0,
+     "phi": 1.308997,
+     "radius": 0.635327,
+     "fov": 30
+    },
+    "afterArrowRight": {
+     "theta": -0.392699,
+     "phi": 1.308997,
+     "radius": 0.635327,
+     "fov": 30
+    },
+    "afterArrowUp": {
+     "theta": -0.392699,
+     "phi": 1.701696,
+     "radius": 0.635327,
+     "fov": 30
+    },
+    "afterPageUp": {
+     "theta": -0.392699,
+     "phi": 1.701696,
+     "radius": 0.635327,
+     "fov": 30
+    },
+    "afterPageDown": {
+     "theta": -0.392699,
+     "phi": 1.701696,
+     "radius": 0.622633,
+     "fov": 28.823683
+    }
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "a status message announces the new view after keyboard orbit",
+   "kind": "property",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "before": "View from stage front",
+    "after": "View from stage left",
+    "thetaAfter": -1.963495
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "a poster given as a quoted SVG data URI shows",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "quoted": false,
+    "base64": true
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "paused captures stay identical with camera-controls at its defaults",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "capturesOfOneTime": 6,
+    "distinctImages": 6
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "reduced-motion emulation is active and auto-rotate and autoplay do move without it",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "noPreference": {
+     "reduceMatches": false,
+     "turntableDelta": 0.148902,
+     "timeDelta": 1.5167,
+     "paused": false
+    }
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "prefers-reduced-motion stops auto-rotate",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "turntableRadiansIn1500ms": {
+     "reduce": 0.147252,
+     "noPreference": 0.148902
+    }
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "prefers-reduced-motion stops an autoplaying clip",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "secondsPlayed": {
+     "reduce": 1.4999,
+     "noPreference": 1.5167
+    }
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "prefers-reduced-motion stops the interaction prompt",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "reduce": {
+     "promptVisible": false,
+     "thetaRange": 0.391209,
+     "containerTransform": "matrix(1, 0, 0, 1, 0, 0)"
+    },
+    "noPreference": {
+     "promptVisible": false,
+     "thetaRange": 0.390958,
+     "containerTransform": "matrix(1, 0, 0, 1, 0, 0)"
+    }
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "AR button: shown for Scene Viewer on an Android user agent, hidden on desktop",
+   "kind": "property",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "desktop": {
+     "webxr": "no button",
+     "scene-viewer": "no button",
+     "quick-look": "no button",
+     "webxr scene-viewer quick-look": "no button"
+    },
+    "android": {
+     "webxr": "no button",
+     "scene-viewer": "button 40x40 px",
+     "quick-look": "no button",
+     "webxr scene-viewer quick-look": "button 40x40 px"
+    },
+    "iphone": {
+     "webxr": "no button",
+     "scene-viewer": "no button",
+     "quick-look": "no button",
+     "webxr scene-viewer quick-look": "no button"
+    }
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "AR really starts on a device (WebXR, Scene Viewer, Quick Look)",
+   "kind": "property",
+   "status": "UNKNOWN",
+   "pass": null,
+   "detail": {
+    "webxrImmersiveARHeadless": false,
+    "relListSupportsARHeadless": false,
+    "why": "needs real Android and iOS devices; a user agent string proves only that the button is drawn"
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "Draco, KTX2 and Meshopt models",
+   "kind": "property",
+   "status": "UNKNOWN",
+   "pass": null,
+   "detail": {
+    "why": "not loaded here. The component points at decoders on www.gstatic.com by default, which a privacy or offline rule must replace."
+   }
+  },
+  {
+   "tool": "model-viewer",
+   "name": "plain GLBs cause no third-party request beyond the pinned module",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": [
+    "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"
+   ]
+  },
+  {
+   "tool": "kaykit",
+   "name": "city: every file both list has the same size on the CDN and on GitHub",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "github": 301,
+    "cdn": 208,
+    "leftOutOfTheCdnListing": {
+     "gitattributes": 1,
+     "gitignore": 1,
+     "txt": 1,
+     "md": 1,
+     "fbx": 82,
+     "png": 5,
+     "url": 2
+    }
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "city: the live tree equals the saved evidence tree",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "saved": 301,
+    "live": 301
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "city: model count backs the README claim (32+)",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "counts": {
+     "gltf": 41,
+     "fbx": 41,
+     "fbxUnity": 41,
+     "obj": 61
+    },
+    "withoutBaseVariants": 8,
+    "distinctModels": 33,
+    "readmeClaim": "32+",
+    "objOnlyParts": [
+     "car_hatchback_wheel_front_left",
+     "car_hatchback_wheel_front_right",
+     "car_hatchback_wheel_rear_left",
+     "car_hatchback_wheel_rear_right",
+     "car_police_wheel_front_left",
+     "car_police_wheel_front_right",
+     "car_police_wheel_rear_left",
+     "car_police_wheel_rear_right",
+     "car_sedan_wheel_front_left",
+     "car_sedan_wheel_front_right",
+     "car_sedan_wheel_rear_left",
+     "car_sedan_wheel_rear_right",
+     "car_stationwagon_wheel_front_left",
+     "car_stationwagon_wheel_front_right",
+     "car_stationwagon_wheel_rear_left",
+     "car_stationwagon_wheel_rear_right",
+     "car_taxi_wheel_front_left",
+     "car_taxi_wheel_front_right",
+     "car_taxi_wheel_rear_left",
+     "car_taxi_wheel_rear_right"
+    ],
+    "sameSetInGltfAndFbx": true,
+    "bytes": 9987603,
+    "source": "GitHub tree at the pinned SHA",
+    "listedOnlyOnGithub": {
+     "gitattributes": 1,
+     "gitignore": 1,
+     "txt": 1,
+     "md": 1,
+     "fbx": 82,
+     "png": 5,
+     "url": 2
+    }
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "city: glTF, FBX and OBJ hold the same set of models",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "counts": {
+     "gltf": 41,
+     "fbx": 41,
+     "fbxUnity": 41,
+     "obj": 61
+    },
+    "objOnlyParts": 20
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: every file both list has the same size on the CDN and on GitHub",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "github": 333,
+    "cdn": 216,
+    "leftOutOfTheCdnListing": {
+     "gitattributes": 1,
+     "gitignore": 1,
+     "txt": 1,
+     "md": 1,
+     "fbx": 106,
+     "png": 5,
+     "url": 2
+    }
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: the live tree equals the saved evidence tree",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "saved": 333,
+    "live": 333
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: model count backs the README claim (50+)",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "counts": {
+     "gltf": 53,
+     "fbx": 53,
+     "fbxUnity": 53,
+     "obj": 53
+    },
+    "withoutBaseVariants": 0,
+    "distinctModels": 53,
+    "readmeClaim": "50+",
+    "objOnlyParts": [],
+    "sameSetInGltfAndFbx": true,
+    "bytes": 7095318,
+    "source": "GitHub tree at the pinned SHA",
+    "listedOnlyOnGithub": {
+     "gitattributes": 1,
+     "gitignore": 1,
+     "txt": 1,
+     "md": 1,
+     "fbx": 106,
+     "png": 5,
+     "url": 2
+    }
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: glTF, FBX and OBJ hold the same set of models",
+   "kind": "property",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "counts": {
+     "gltf": 53,
+     "fbx": 53,
+     "fbxUnity": 53,
+     "obj": 53
+    },
+    "objOnlyParts": 0
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "every glTF in both packs loads, and two readers agree on triangles and bounds",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "models": 94,
+    "triangles": {
+     "city": 26813,
+     "furniture": 15344
+    },
+    "perModel": {
+     "cityMax": 1885,
+     "furnitureMax": 1018
+    }
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "city: one shared atlas, 1024 x 1024, one material name",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "atlas": [
+     "citybits_texture.png"
+    ],
+    "bytes": 19885,
+    "materials": [
+     "citybits_texture"
+    ],
+    "distinctTexelColors": 3782
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "city: GLTFLoader shares the atlas between files by itself",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "files": 41,
+    "textureObjects": 41
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "city: a 128 px atlas keeps the colors (README claim; channel error up to 16 of 255)",
+   "kind": "property",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "to": 128,
+    "triangles": 26813,
+    "meanChannelError": 0.8588744265841196,
+    "maxChannelError": 8
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "city: normals are unit length and no triangle is degenerate",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "degenerate": {
+     "building_F": 2,
+     "building_F_withoutBase": 2,
+     "road_corner": 4
+    }
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "city: instancing is safe (no root transform, no scale, one primitive per mesh, no skin)",
+   "kind": "property",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "multiMeshModels": [
+     "car_hatchback (5)",
+     "car_police (5)",
+     "car_sedan (5)",
+     "car_stationwagon (5)",
+     "car_taxi (5)"
+    ]
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "city: every model's pivot sits on the floor",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "onFloor": 28,
+    "others": {
+     "building_A_withoutBase": 0.1,
+     "building_B_withoutBase": 0.1,
+     "building_C_withoutBase": 0.1,
+     "building_D_withoutBase": 0.1,
+     "building_E_withoutBase": 0.1,
+     "building_F_withoutBase": 0.1,
+     "building_G_withoutBase": 0.1,
+     "building_H_withoutBase": 0.1,
+     "car_hatchback": -0.061,
+     "car_police": -0.061,
+     "car_sedan": -0.061,
+     "car_stationwagon": -0.061,
+     "car_taxi": -0.061
+    }
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: one shared atlas, 1024 x 1024, one material name",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "atlas": [
+     "furniturebits_texture.png"
+    ],
+    "bytes": 15605,
+    "materials": [
+     "furniture_texture"
+    ],
+    "distinctTexelColors": 1992
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: GLTFLoader shares the atlas between files by itself",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "files": 53,
+    "textureObjects": 53
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: a 128 px atlas keeps the colors (README claim; channel error up to 16 of 255)",
+   "kind": "property",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "to": 128,
+    "triangles": 15344,
+    "meanChannelError": 0.8892075078206465,
+    "maxChannelError": 4
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: normals are unit length and no triangle is degenerate",
+   "kind": "property",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "degenerate": {}
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: instancing is safe (no root transform, no scale, one primitive per mesh, no skin)",
+   "kind": "property",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "multiMeshModels": []
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: every model's pivot sits on the floor",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "onFloor": 37,
+    "others": {
+     "book_set": -0.25,
+     "book_single": -0.25,
+     "pictureframe_large_A": -0.6,
+     "pictureframe_large_B": -0.6,
+     "pictureframe_medium": -0.45,
+     "pictureframe_small_A": -0.3,
+     "pictureframe_small_B": -0.22,
+     "pictureframe_small_C": -0.25,
+     "pillow_A": -0.1,
+     "pillow_B": -0.1,
+     "shelf_A_big": -0.3,
+     "shelf_A_small": -0.3,
+     "shelf_B_large": -0.1,
+     "shelf_B_large_decorated": -0.1,
+     "shelf_B_small": -0.1,
+     "shelf_B_small_decorated": -0.1
+    }
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "road tiles and base are a 2 x 2 unit module with side planes exactly at plus and minus 1",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "module": 2,
+    "maxPlaneError": 2.384185791015625e-7,
+    "tiles": 7
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "every open road edge has the same height and color profile, symmetric, so any two meet exactly",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "openEdges": 15,
+    "samplesPerEdge": 401,
+    "maxHeightDifference": 1.322628494782041e-7,
+    "maxColorMismatches": 0
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "every closed edge (curb side and base) has the same profile",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "closedEdges": 13,
+    "maxHeightDifference": 1.4901161221603232e-8,
+    "maxColorMismatches": 0
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "a road tile shifted by 0.01 fails the plane check and the profile check",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "planeError": 0.01,
+    "profileError": 0.01,
+    "cleanPlaneError": 0
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "a road tile raised by 0.01 changes its edge profile",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "profileDifference": 0.01
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "every building with a base stays inside its 2 x 2 module",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "building_D": [
+     2,
+     2.97,
+     2.0204
+    ],
+    "building_E": [
+     2.0067,
+     2.35,
+     2
+    ],
+    "building_F": [
+     2.0067,
+     2.35,
+     2
+    ],
+    "building_G": [
+     2.0067,
+     2.9764,
+     2
+    ],
+    "building_H": [
+     2.0067,
+     3.05,
+     2
+    ]
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "a door leaf is found on all 8 buildings and they agree",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": [
+    {
+     "building": "A",
+     "width": 0.204,
+     "top": 0.5992,
+     "height": 0.4992
+    },
+    {
+     "building": "B",
+     "width": 0.164,
+     "top": 0.5992,
+     "height": 0.4992
+    },
+    {
+     "building": "C",
+     "width": 0.164,
+     "top": 0.5992,
+     "height": 0.4992
+    },
+    {
+     "building": "D",
+     "width": 0.164,
+     "top": 0.5992,
+     "height": 0.4992
+    },
+    {
+     "building": "E",
+     "width": 0.204,
+     "top": 0.5992,
+     "height": 0.4992
+    },
+    {
+     "building": "F",
+     "width": 0.164,
+     "top": 0.5992,
+     "height": 0.4992
+    },
+    {
+     "building": "G",
+     "width": 0.204,
+     "top": 0.5992,
+     "height": 0.4992
+    },
+    {
+     "building": "H",
+     "width": 0.164,
+     "top": 0.5992,
+     "height": 0.4992
+    }
+   ]
+  },
+  {
+   "tool": "kaykit",
+   "name": "city: a door is door-sized in meters as delivered (1.9 to 2.2 m)",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "doorUnits": 0.4992,
+    "factorPerCue": {
+     "door": 4.07,
+     "carLength": 4.8,
+     "benchSeat": 4.5,
+     "hydrant": 3.34,
+     "roadWidth": 3.61,
+     "storey": 4.43
+    },
+    "suggestedFactor": 4.25,
+    "spread": 1.44,
+    "streetlightAtThatFactor": 4.08
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "city: cars stand on their pivot",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "carLowestPoint": -0.061,
+    "atCityFactorMeters": -0.26
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "seat height: area histogram and a vertical ray agree",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "histogram": [
+     0.499,
+     0.499,
+     0.499
+    ],
+    "ray": [
+     0.5,
+     0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: chairSeat is plausible in meters as delivered (0.4 to 0.51 m)",
+   "kind": "property",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "units": 0.499,
+    "factorNeeded": 0.91
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: tableTop is plausible in meters as delivered (0.71 to 0.76 m)",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "units": 1,
+    "factorNeeded": 0.74
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: couchSeat is plausible in meters as delivered (0.38 to 0.5 m)",
+   "kind": "property",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "units": 0.499,
+    "factorNeeded": 0.88
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: bedLength is plausible in meters as delivered (1.9 to 2.15 m)",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "units": 3,
+    "factorNeeded": 0.68
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: bedWidth is plausible in meters as delivered (0.8 to 1.1 m)",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "units": 1.6,
+    "factorNeeded": 0.59
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: chairWidth is plausible in meters as delivered (0.4 to 0.58 m)",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "units": 0.75,
+    "factorNeeded": 0.65
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: floorLamp is plausible in meters as delivered (1.4 to 1.8 m)",
+   "kind": "property",
+   "status": "FAIL",
+   "pass": false,
+   "detail": {
+    "units": 2.52,
+    "factorNeeded": 0.63
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "furniture: coffeeTable is plausible in meters as delivered (0.35 to 0.5 m)",
+   "kind": "property",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "units": 0.5,
+    "factorNeeded": 0.85
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "a chair scaled by 1.5 is flagged by the seat check, and so is one in centimeters",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "asDelivered": 0.499,
+    "times1_5": 0.748,
+    "centimeters": 49.86
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "city block builds from the measured sockets with every placement drawn",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "roadTiles": 33,
+    "lots": 16,
+    "props": 62,
+    "models": 25
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "instances look like ordinary meshes (under 0.05% of pixels differ, at edges, from float rounding)",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "differingPixels": 124,
+    "maxDelta": 56,
+    "total": 1024000,
+    "tolerance": 512
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "one instance moved by 0.1 is outside that tolerance",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "differingPixels": 4452,
+    "maxDelta": 144,
+    "total": 1024000
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "instancing cuts draw calls and keeps the triangles",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "instanced": {
+     "calls": 47,
+     "triangles": 44576,
+     "geometries": 47,
+     "textures": 2
+    },
+    "sharedMaterialMeshes": {
+     "calls": 161,
+     "triangles": 44576,
+     "geometries": 49,
+     "textures": 2
+    },
+    "asLoadedMeshes": {
+     "calls": 161,
+     "triangles": 44576,
+     "geometries": 51,
+     "textures": 27
+    },
+    "instancedWithShadows": {
+     "calls": 93,
+     "triangles": 89088,
+     "geometries": 59,
+     "textures": 29
+    }
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "no seam: adjacent ground tiles touch within 1e-6 and share height and color",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "pairs": 84,
+    "samples": 6804,
+    "maxGap": -2.384185791015625e-7,
+    "maxStep": 1.2978925467699298e-7,
+    "colorMismatch": 0,
+    "worst": [],
+    "worstCount": 0
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "no seam in pixels: no background shows through, from above or at an angle",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "top": {
+     "inside": 541696,
+     "leak": 0
+    },
+    "oblique": {
+     "inside": 474810,
+     "leak": 0
+    }
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "a road tile shifted 0.05 is caught by the seam numbers and by pixels",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "gap": -0.05,
+    "leakPixels": 318,
+    "badPairs": 4
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "a road tile shifted 0.001 is caught by the seam numbers",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "gap": -0.001,
+    "leakPixels": 1
+   }
+  },
+  {
+   "tool": "kaykit",
+   "name": "a road tile raised 0.01 is caught by the seam numbers",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "step": 0.01,
+    "leakPixels": 0
+   }
+  },
+  {
+   "tool": "splat",
+   "name": "PlayCanvas engine 2.24.3 loads and matches its pinned SHA-256",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "engine": "2.24.3",
+    "device": "webgl2"
+   }
+  },
+  {
+   "tool": "splat",
+   "name": "our PLY reads with the same splat count and bounds as our own parser",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "splats": 48000,
+    "expected": 48000,
+    "min": [
+     -2.2498,
+     -0.35,
+     -1.25
+    ],
+    "max": [
+     2.25,
+     1.5,
+     1.2498
+    ]
+   }
+  },
+  {
+   "tool": "splat",
+   "name": "the three spheres render at their projected places in their own colors",
+   "kind": "gate",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "red": {
+     "expected": [
+      235,
+      20,
+      20
+     ],
+     "got": [
+      235,
+      20,
+      20
+     ]
+    },
+    "green": {
+     "expected": [
+      20,
+      217,
+      31
+     ],
+     "got": [
+      20,
+      217,
+      31
+     ]
+    },
+    "blue": {
+     "expected": [
+      26,
+      46,
+      242
+     ],
+     "got": [
+      25,
+      46,
+      242
+     ]
+    }
+   }
+  },
+  {
+   "tool": "splat",
+   "name": "an upside-down copy of the PLY is caught by the same color check",
+   "kind": "control",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "red": [
+     18,
+     18,
+     23
+    ]
+   }
+  },
+  {
+   "tool": "splat",
+   "name": "a mesh PLY (faces, no splat attributes) is refused, not drawn as splats",
+   "kind": "property",
+   "status": "PASS",
+   "pass": true,
+   "detail": {
+    "how": "error: Error: Unrecognized property data type 'list' in ply header"
+   }
+  }
+ ],
+ "not_run": [
+  {
+   "tool": "SuperSplat editor (163)",
+   "optional": true,
+   "reason": "The editor is a web application without a pinned CDN build, and building it needs npm installs. Only the PlayCanvas engine it pins (2.24.3) was run, on a PLY from kit/splatview."
+  },
+  {
+   "tool": "OpenSCAD WASM (161)",
+   "optional": true,
+   "reason": "No official pinned CDN build: the openscad organization publishes no npm package and its WebAssembly releases are zip files on GitHub. The npm copies are third-party repackages with no link to the pinned commit, so running one would be evidence about the repackage."
+  }
+ ],
+ "findings": [
+  "ez-tree: npm 1.1.0 always writes 16-bit indices. A dense oak (12 and 8 children, 120 leaves per twig) has 453024 leaf vertices but its indices stop at 65535, so most of the canopy is drawn from the wrong vertices, with no warning. All 16 presets fit.",
+  "ez-tree: npm 1.1.0 shares one texture object per bark type and writes the repeat onto it: making a second oak with another textureScale changed the first oak's repeat from [1,0.1] to [3,0.5].",
+  "ez-tree: npm 1.1.0: exporting after the tree has been rendered once puts 19 KB of GLSL into the GLB's material extras (material.userData.shader). Export before the first render, or delete userData.shader. The commit fixes this.",
+  "ez-tree: npm 1.1.0: the exported oak is 6.9 MB for 6806 triangles, because the five 1024 px maps are re-encoded as PNG and the Phong bark is converted (3 exporter warnings). The geometry itself is bit-exact.",
+  "ez-tree: npm 1.1.0: update(t) is silently ignored until the leaf shader has compiled, and again after every generate(). The first frame of an offline render is at t = 0, whatever t was asked for. Render once, call update(t), then render the frame you keep.",
+  "ez-tree: npm 1.1.0: wind noise is sampled in the tree's local space, so copies of one tree sway in perfect step wherever they stand (0 differing silhouette pixels at 3 times). Vary the seed, or add a world offset to the shader.",
+  "ez-tree: npm 1.1.0: the leaf material replaces three's project_vertex chunk and drops instanceMatrix, so every instanced canopy is drawn on top of the first (leaf pixels per slot [0,4654,0] against [4654,4654,4654] for meshes). Adding \"#ifdef USE_INSTANCING mvPosition = instanceMatrix * mvPosition; #endif\" before the modelViewMatrix line gives 0 differing pixels.",
+  "ez-tree: npm 1.1.0: Tree.clone() re-runs the constructor, so each clone has 4 children (2 empty meshes) and its leavesMesh points at an empty one: clone.update(t) does nothing.",
+  "ez-tree: commit dcf309b always writes 16-bit indices. A dense oak (12 and 8 children, 120 leaves per twig) has 453024 leaf vertices but its indices stop at 65535, so most of the canopy is drawn from the wrong vertices, with no warning. All 16 presets fit.",
+  "ez-tree: commit dcf309b bundles no textures (its CHANGELOG says so), and the CDN serves the repository's texture paths as Git LFS pointer text with an image content type (\"version https://git-lfs.github.com/spec/v1\"), so a page that loads them from the commit gets a broken image. Bring your own maps.",
+  "ez-tree: commit dcf309b: update(t) is silently ignored until the leaf shader has compiled, and again after every generate(). The first frame of an offline render is at t = 0, whatever t was asked for. Render once, call update(t), then render the frame you keep.",
+  "ez-tree: commit dcf309b: wind noise is sampled in the tree's local space, so copies of one tree sway in perfect step wherever they stand (0 differing silhouette pixels at 3 times). Vary the seed, or add a world offset to the shader.",
+  "ez-tree: commit dcf309b: the leaf material replaces three's project_vertex chunk and drops instanceMatrix, so every instanced canopy is drawn on top of the first (leaf pixels per slot [0,6074,0] against [6074,6074,6074] for meshes). Adding \"#ifdef USE_INSTANCING mvPosition = instanceMatrix * mvPosition; #endif\" before the modelViewMatrix line gives 0 differing pixels.",
+  "ez-tree: commit dcf309b: Tree.clone() re-runs the constructor, so each clone has 4 children (2 empty meshes) and its leavesMesh points at an empty one: clone.update(t) does nothing.",
+  "ez-tree: commit dcf309b: default LOD triangle ratios are {\"Oak Medium\":[1,0.485,0.274],\"Ash Large\":[1,0.417,0.202],\"Pine Medium\":[1,0.415,0.174],\"Aspen Small\":[1,0.358,0.164],\"Bush 1\":[1,0.395,0.198]}; the README says roughly 40% and 20%.",
+  "ez-tree: the registry's pin dcf309b is 10 commits after the v1.1.0 tag and is not on npm (npm latest is 1.1.0, gitHead 89083a0). The same preset and seed give different trees (Oak Small is 44.668 units tall in 1.1.0 and 50.866 at dcf309b), so a manifest must store preset JSON, seed and build together.",
+  "ez-tree: 200 Oak Small trees cost 2 draw calls as instances and 400 as clones, for the same 1361200 triangles; clones also add 402 geometries because of the empty meshes. The 2-call version needs the shader line above, or its leaves land on one spot.",
+  "ez-tree: one unit is not one meter: Oak Medium is 64.732 units tall. Scale by about 0.31 for a 20 m oak.",
+  "model-viewer: toBlob() called straight after \"currentTime = t\" returns the previous frame. Wait two animation frames first; after that, seeking is bit-exact in any order.",
+  "model-viewer: the camera frames the GLB's stored pose only. Skerry's \"hover\" clip holds the root 2.4 to 2.5 units up, so the default view is an empty canvas (0 pixels) with no error. Set camera-target and camera-orbit for clips that move the root. Blank frames also hash identically, so a determinism test must count drawn pixels.",
+  "model-viewer: by default the render scale drops when frames are slow: captures of a 1400 x 1000 element came out as 1400x1000, 1106x790, 868x620, 700x500. Set ModelViewerElement.minimumRenderScale = 1 (a static setter on the class; reading it back gives undefined in 4.4.0) before any capture.",
+  "model-viewer: the poster URL is put unquoted into a CSS url(), so an SVG data URI that contains quotes or spaces shows no poster and reports no error. Use a file or a base64 data URI.",
+  "model-viewer: camera-controls turns on the interaction prompt, which swings the camera after about 3 s even when the animation is paused: 6 captures of one time gave 6 different images. Set interaction-prompt=\"none\" for captures (every seek gate here does).",
+  "model-viewer: prefers-reduced-motion is not honored: with it set, auto-rotate turned 0.147 rad and the clip advanced 1.5 s in 1.5 s (without it: 0.149 rad and 1.52 s). The page has to leave out auto-rotate, autoplay and interaction-prompt itself.",
+  "model-viewer: npm 4.4.0 was built from commit adc877c (the v4.4.0 tag). The registry pin 5cc277a on master diverges from that tag (12 commits ahead, 1 behind) and is not published; this fixture tests the release.",
+  "kaykit: jsDelivr serves the packs' FBX files but leaves them out of its file listing (82 in city, 106 in furniture). Count from the GitHub tree. City has 41 glTF models (33 without the _withoutBase variants), 61 OBJ because the 20 wheels are separate files; furniture has 53 in every format.",
+  "kaykit: KayKit packs share one atlas file but not one texture object: loading 41 city files makes 41 textures in GLTFLoader. Reassign one material, or every file uploads its own 1024 px copy.",
+  "kaykit: buildings D, E, F, G, H reach past the 2 x 2 module (E to H are 2.007 wide, D is 2.02 deep), so two of them side by side overlap by 0.007 units at the cornice. The ground tiles themselves are exact.",
+  "kaykit: the city pack is about 4.25 times too small for meters: the door is 0.4992 units, the sedan 0.94 long, a storey 0.7. Per cue the factor is {\"door\":4.07,\"carLength\":4.8,\"benchSeat\":4.5,\"hydrant\":3.34,\"roadWidth\":3.61,\"storey\":4.43}. At 4.25 a road tile is 8.5 m, and the streetlight is only 4.1 m, a stylized toy height.",
+  "kaykit: car pivots are 0.061 units above the tires (0.26 m at city scale). Placing a car at road height sinks its wheels; add 0.061 and the road surface (0.07).",
+  "kaykit: furniture is at meter scale for seats (chair 0.5) but chunky everywhere else: table 1, single bed 1.6 x 3, chair 0.75 wide, floor lamp 2.52. Factors run from 0.59 to 0.91, so no single scale makes it human. Table top is 2.01 times the seat height (people use about 1.65), so a seated figure at 0.9 scale meets a 0.9 m table.",
+  "kaykit: the two packs are not on one scale: city wants about 4.25 and chairs 0.9, so furniture has to shrink to about 0.21 before it fits inside a city building.",
+  "kaykit: the toy block (49 tiles, 62 props, 44576 triangles) is 47 draw calls with InstancedMesh, 161 as separate meshes, and the files' own materials hold 27 textures against 2."
+ ],
+ "meaning": "pass = every gate and planted control passed for EZ-Tree, model-viewer and KayKit. A FAIL of kind property is a measured upstream limit, listed in findings."
+}

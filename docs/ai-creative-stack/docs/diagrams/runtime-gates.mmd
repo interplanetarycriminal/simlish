@@ -1,0 +1,32 @@
+%% render: auto
+%% title: Three gates, one build
+%% desc: Three questions about one hashed build. Passing the asset gate says nothing about play.
+%% rank: R 1
+flowchart TD
+    A["Spec and cases • frozen before the work"]:::purple
+    B["Tool discovery • version, schemas, hash"]:::slate
+    R["Smallest repair • bounded retries"]:::rose
+    C["Implementation • code, graph or data"]:::amber
+    D{"Build gate passes?"}:::slate
+    E{"Asset gate passes?"}:::slate
+    F{"Runtime gate passes?"}:::slate
+    G["Package smoke test • the thing that ships"]:::teal
+    H["Evidence • hashes, logs, unrun checks"]:::green
+    A --> B
+    B --> C
+    R -.->|rerun| C
+    C --> D
+    D -->|yes| E
+    D -->|no| R
+    E -->|yes| F
+    E -->|no| R
+    F -->|yes| G
+    F -->|no| R
+    G --> H
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

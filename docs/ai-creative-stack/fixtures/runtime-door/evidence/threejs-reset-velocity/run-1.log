@@ -1,0 +1,13 @@
+Chrome Chrome/158.0.8127.37, software WebGL, run run-1
+variant threejs-reset-velocity
+[log] scenario threejs-reset-velocity open_once: 133 samples, 3 events
+[log] scenario threejs-reset-velocity toggle_cycle: 241 samples, 6 events
+[log] scenario threejs-reset-velocity press_while_opening: 163 samples, 5 events
+[log] scenario threejs-reset-velocity press_while_closing: 223 samples, 8 events
+[log] scenario threejs-reset-velocity blocked_closing: 247 samples, 8 events
+[log] scenario threejs-reset-velocity blocked_opening: 163 samples, 5 events
+[log] scenario threejs-reset-velocity reset_while_moving: 205 samples, 6 events
+[log] scenario threejs-reset-velocity repeat_cycles: 571 samples, 18 events
+[log] scenario threejs-reset-velocity bounce: 241 samples, 9 events
+[log] scenario threejs-reset-velocity cadence: 145 samples, 6 events
+scenarios finished: 10 of 10

@@ -1,0 +1,864 @@
+{
+ "schema_version": "1.0",
+ "role": "rigger",
+ "blend": "handoff/rigger/rig.blend",
+ "blend_sha256": "88b32ab2796e27eb87f191cf99360e1dc804ce42873a2c801f0741c51cb1a715",
+ "input": {
+  "model_blend_sha256": "686e2543f695fe05d4e2bd8c84e211b69940ef908690f647c3e89c3008ebd7da"
+ },
+ "armature": "skerry_rig",
+ "bone_map": {
+  "root": {
+   "parent": null,
+   "head": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tail": [
+    0.0,
+    0.25,
+    0.0
+   ],
+   "export": true
+  },
+  "hips": {
+   "parent": "root",
+   "head": [
+    0.0,
+    0.0,
+    0.72
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    0.82
+   ],
+   "export": true
+  },
+  "spine": {
+   "parent": "hips",
+   "head": [
+    0.0,
+    0.0,
+    0.82
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    0.92
+   ],
+   "export": true
+  },
+  "chest": {
+   "parent": "spine",
+   "head": [
+    0.0,
+    0.0,
+    0.92
+   ],
+   "tail": [
+    0.0,
+    0.01,
+    1.275
+   ],
+   "export": true
+  },
+  "neck": {
+   "parent": "chest",
+   "head": [
+    0.0,
+    0.01,
+    1.275
+   ],
+   "tail": [
+    0.0,
+    0.01,
+    1.335
+   ],
+   "export": true
+  },
+  "head": {
+   "parent": "neck",
+   "head": [
+    0.0,
+    0.01,
+    1.335
+   ],
+   "tail": [
+    0.0,
+    0.01,
+    1.94
+   ],
+   "export": true
+  },
+  "shutter_L": {
+   "parent": "head",
+   "head": [
+    0.0,
+    0.01,
+    1.57
+   ],
+   "tail": [
+    0.0,
+    0.01,
+    1.65
+   ],
+   "export": true
+  },
+  "shutter_R": {
+   "parent": "head",
+   "head": [
+    0.0,
+    0.01,
+    1.57
+   ],
+   "tail": [
+    0.0,
+    0.01,
+    1.65
+   ],
+   "export": true
+  },
+  "vane_01": {
+   "parent": "head",
+   "head": [
+    0.0,
+    0.01,
+    2.002
+   ],
+   "tail": [
+    0.0,
+    0.12,
+    2.002
+   ],
+   "export": true
+  },
+  "vane_02": {
+   "parent": "vane_01",
+   "head": [
+    0.0,
+    0.12,
+    2.002
+   ],
+   "tail": [
+    0.0,
+    0.23,
+    2.002
+   ],
+   "export": true
+  },
+  "vane_03": {
+   "parent": "vane_02",
+   "head": [
+    0.0,
+    0.23,
+    2.002
+   ],
+   "tail": [
+    0.0,
+    0.34,
+    2.002
+   ],
+   "export": true
+  },
+  "vane_04": {
+   "parent": "vane_03",
+   "head": [
+    0.0,
+    0.34,
+    2.002
+   ],
+   "tail": [
+    0.0,
+    0.45,
+    2.002
+   ],
+   "export": true
+  },
+  "vane_05": {
+   "parent": "vane_04",
+   "head": [
+    0.0,
+    0.45,
+    2.002
+   ],
+   "tail": [
+    0.0,
+    0.56,
+    2.002
+   ],
+   "export": true
+  },
+  "vane_06": {
+   "parent": "vane_05",
+   "head": [
+    0.0,
+    0.56,
+    2.002
+   ],
+   "tail": [
+    0.0,
+    0.67,
+    2.002
+   ],
+   "export": true
+  },
+  "clavicle_L": {
+   "parent": "chest",
+   "head": [
+    0.12,
+    0.02,
+    1.16
+   ],
+   "tail": [
+    0.335,
+    0.02,
+    1.155
+   ],
+   "export": true
+  },
+  "upper_arm_L": {
+   "parent": "clavicle_L",
+   "head": [
+    0.335,
+    0.02,
+    1.155
+   ],
+   "tail": [
+    0.468,
+    0.03,
+    0.967
+   ],
+   "export": true
+  },
+  "forearm_L": {
+   "parent": "upper_arm_L",
+   "head": [
+    0.468,
+    0.03,
+    0.967
+   ],
+   "tail": [
+    0.584,
+    -0.008,
+    0.791
+   ],
+   "export": true
+  },
+  "hand_L": {
+   "parent": "forearm_L",
+   "head": [
+    0.584,
+    -0.008,
+    0.791
+   ],
+   "tail": [
+    0.634,
+    -0.024,
+    0.713
+   ],
+   "export": true
+  },
+  "fingers_L": {
+   "parent": "hand_L",
+   "head": [
+    0.634,
+    -0.024,
+    0.713
+   ],
+   "tail": [
+    0.678,
+    -0.037,
+    0.643
+   ],
+   "export": true
+  },
+  "thigh_L": {
+   "parent": "hips",
+   "head": [
+    0.135,
+    0.0,
+    0.7
+   ],
+   "tail": [
+    0.172,
+    -0.02,
+    0.445
+   ],
+   "export": true
+  },
+  "shin_L": {
+   "parent": "thigh_L",
+   "head": [
+    0.172,
+    -0.02,
+    0.445
+   ],
+   "tail": [
+    0.192,
+    0.015,
+    0.235
+   ],
+   "export": true
+  },
+  "foot_L": {
+   "parent": "shin_L",
+   "head": [
+    0.192,
+    0.015,
+    0.235
+   ],
+   "tail": [
+    0.192,
+    -0.18,
+    0.05
+   ],
+   "export": true
+  },
+  "clavicle_R": {
+   "parent": "chest",
+   "head": [
+    -0.12,
+    0.02,
+    1.16
+   ],
+   "tail": [
+    -0.335,
+    0.02,
+    1.155
+   ],
+   "export": true
+  },
+  "upper_arm_R": {
+   "parent": "clavicle_R",
+   "head": [
+    -0.335,
+    0.02,
+    1.155
+   ],
+   "tail": [
+    -0.468,
+    0.03,
+    0.967
+   ],
+   "export": true
+  },
+  "forearm_R": {
+   "parent": "upper_arm_R",
+   "head": [
+    -0.468,
+    0.03,
+    0.967
+   ],
+   "tail": [
+    -0.584,
+    -0.008,
+    0.791
+   ],
+   "export": true
+  },
+  "hand_R": {
+   "parent": "forearm_R",
+   "head": [
+    -0.584,
+    -0.008,
+    0.791
+   ],
+   "tail": [
+    -0.634,
+    -0.024,
+    0.713
+   ],
+   "export": true
+  },
+  "fingers_R": {
+   "parent": "hand_R",
+   "head": [
+    -0.634,
+    -0.024,
+    0.713
+   ],
+   "tail": [
+    -0.678,
+    -0.037,
+    0.643
+   ],
+   "export": true
+  },
+  "thigh_R": {
+   "parent": "hips",
+   "head": [
+    -0.135,
+    0.0,
+    0.7
+   ],
+   "tail": [
+    -0.172,
+    -0.02,
+    0.445
+   ],
+   "export": true
+  },
+  "shin_R": {
+   "parent": "thigh_R",
+   "head": [
+    -0.172,
+    -0.02,
+    0.445
+   ],
+   "tail": [
+    -0.192,
+    0.015,
+    0.235
+   ],
+   "export": true
+  },
+  "foot_R": {
+   "parent": "shin_R",
+   "head": [
+    -0.192,
+    0.015,
+    0.235
+   ],
+   "tail": [
+    -0.192,
+    -0.18,
+    0.05
+   ],
+   "export": true
+  },
+  "yoke_UL": {
+   "parent": "chest",
+   "head": [
+    0.12,
+    0.31,
+    1.19
+   ],
+   "tail": [
+    0.56,
+    0.415,
+    1.36
+   ],
+   "export": true
+  },
+  "pod_UL": {
+   "parent": "yoke_UL",
+   "head": [
+    0.56,
+    0.415,
+    1.36
+   ],
+   "tail": [
+    0.56,
+    0.415,
+    1.21
+   ],
+   "export": true
+  },
+  "yoke_UR": {
+   "parent": "chest",
+   "head": [
+    -0.12,
+    0.31,
+    1.19
+   ],
+   "tail": [
+    -0.56,
+    0.415,
+    1.36
+   ],
+   "export": true
+  },
+  "pod_UR": {
+   "parent": "yoke_UR",
+   "head": [
+    -0.56,
+    0.415,
+    1.36
+   ],
+   "tail": [
+    -0.56,
+    0.415,
+    1.21
+   ],
+   "export": true
+  },
+  "yoke_LL": {
+   "parent": "chest",
+   "head": [
+    0.12,
+    0.31,
+    0.97
+   ],
+   "tail": [
+    0.51,
+    0.425,
+    0.77
+   ],
+   "export": true
+  },
+  "pod_LL": {
+   "parent": "yoke_LL",
+   "head": [
+    0.51,
+    0.425,
+    0.77
+   ],
+   "tail": [
+    0.51,
+    0.425,
+    0.62
+   ],
+   "export": true
+  },
+  "yoke_LR": {
+   "parent": "chest",
+   "head": [
+    -0.12,
+    0.31,
+    0.97
+   ],
+   "tail": [
+    -0.51,
+    0.425,
+    0.77
+   ],
+   "export": true
+  },
+  "pod_LR": {
+   "parent": "yoke_LR",
+   "head": [
+    -0.51,
+    0.425,
+    0.77
+   ],
+   "tail": [
+    -0.51,
+    0.425,
+    0.62
+   ],
+   "export": true
+  },
+  "ctrl_foot_L": {
+   "parent": "root",
+   "head": [
+    0.192,
+    0.015,
+    0.235
+   ],
+   "tail": [
+    0.192,
+    -0.18,
+    0.05
+   ],
+   "export": false
+  },
+  "ctrl_knee_L": {
+   "parent": "root",
+   "head": [
+    0.272,
+    -0.57,
+    0.445
+   ],
+   "tail": [
+    0.272,
+    -0.57,
+    0.525
+   ],
+   "export": false
+  },
+  "ctrl_foot_R": {
+   "parent": "root",
+   "head": [
+    -0.192,
+    0.015,
+    0.235
+   ],
+   "tail": [
+    -0.192,
+    -0.18,
+    0.05
+   ],
+   "export": false
+  },
+  "ctrl_knee_R": {
+   "parent": "root",
+   "head": [
+    -0.272,
+    -0.57,
+    0.445
+   ],
+   "tail": [
+    -0.272,
+    -0.57,
+    0.525
+   ],
+   "export": false
+  },
+  "ctrl_gimbal_UL": {
+   "parent": "root",
+   "head": [
+    0.56,
+    0.415,
+    1.36
+   ],
+   "tail": [
+    0.56,
+    0.415,
+    1.21
+   ],
+   "export": false
+  },
+  "ctrl_gimbal_UR": {
+   "parent": "root",
+   "head": [
+    -0.56,
+    0.415,
+    1.36
+   ],
+   "tail": [
+    -0.56,
+    0.415,
+    1.21
+   ],
+   "export": false
+  },
+  "ctrl_gimbal_LL": {
+   "parent": "root",
+   "head": [
+    0.51,
+    0.425,
+    0.77
+   ],
+   "tail": [
+    0.51,
+    0.425,
+    0.62
+   ],
+   "export": false
+  },
+  "ctrl_gimbal_LR": {
+   "parent": "root",
+   "head": [
+    -0.51,
+    0.425,
+    0.77
+   ],
+   "tail": [
+    -0.51,
+    0.425,
+    0.62
+   ],
+   "export": false
+  }
+ },
+ "export_bones": [
+  "root",
+  "hips",
+  "spine",
+  "chest",
+  "neck",
+  "head",
+  "shutter_L",
+  "shutter_R",
+  "vane_01",
+  "vane_02",
+  "vane_03",
+  "vane_04",
+  "vane_05",
+  "vane_06",
+  "clavicle_L",
+  "upper_arm_L",
+  "forearm_L",
+  "hand_L",
+  "fingers_L",
+  "thigh_L",
+  "shin_L",
+  "foot_L",
+  "clavicle_R",
+  "upper_arm_R",
+  "forearm_R",
+  "hand_R",
+  "fingers_R",
+  "thigh_R",
+  "shin_R",
+  "foot_R",
+  "yoke_UL",
+  "pod_UL",
+  "yoke_UR",
+  "pod_UR",
+  "yoke_LL",
+  "pod_LL",
+  "yoke_LR",
+  "pod_LR"
+ ],
+ "control_bones": [
+  "ctrl_foot_L",
+  "ctrl_knee_L",
+  "ctrl_foot_R",
+  "ctrl_knee_R",
+  "ctrl_gimbal_UL",
+  "ctrl_gimbal_UR",
+  "ctrl_gimbal_LL",
+  "ctrl_gimbal_LR"
+ ],
+ "part_bone": {
+  "helm_dish": "head",
+  "helm_lens": "head",
+  "helm_bullseye": "head",
+  "helm_bullseye_ring": "head",
+  "helm_housing": "head",
+  "helm_astragals": "head",
+  "helm_roof": "head",
+  "shutter_L": "shutter_L",
+  "shutter_R": "shutter_R",
+  "neck_bellows": "neck",
+  "vane_pennant": "vane_01",
+  "chest_tower": "chest",
+  "chest_emblem": "chest",
+  "gallery": "chest",
+  "shoulder_stub_L": "chest",
+  "shoulder_stub_R": "chest",
+  "waist_bellows": "spine",
+  "pelvis": "hips",
+  "tasset_center": "hips",
+  "tasset_side": "hips",
+  "hip_ball_L": "thigh_L",
+  "hip_ball_R": "thigh_R",
+  "thigh_core_L": "thigh_L",
+  "thigh_core_R": "thigh_R",
+  "cuisse_L": "thigh_L",
+  "cuisse_R": "thigh_R",
+  "knee_ball_L": "shin_L",
+  "knee_ball_R": "shin_R",
+  "shin_core_L": "shin_L",
+  "shin_core_R": "shin_R",
+  "knee_cap_L": "shin_L",
+  "knee_cap_R": "shin_R",
+  "greave_L": "shin_L",
+  "greave_R": "shin_R",
+  "boot_L": "foot_L",
+  "boot_R": "foot_R",
+  "ankle_bellows_L": "shin_L",
+  "ankle_bellows_R": "shin_R",
+  "upper_core_L": "upper_arm_L",
+  "upper_core_R": "upper_arm_R",
+  "elbow_ball_L": "forearm_L",
+  "elbow_ball_R": "forearm_R",
+  "rerebrace_L": "upper_arm_L",
+  "rerebrace_R": "upper_arm_R",
+  "shoulder_bell_L": "clavicle_L",
+  "shoulder_bell_R": "clavicle_R",
+  "fore_core_L": "forearm_L",
+  "fore_core_R": "forearm_R",
+  "forearm_bell_L": "forearm_L",
+  "forearm_rope_R": "forearm_R",
+  "hand_L": "hand_L",
+  "hand_R": "hand_R",
+  "fingers_L": "fingers_L",
+  "fingers_R": "fingers_R",
+  "pack_body": "chest",
+  "pack_embers": "chest",
+  "pack_grille": "chest",
+  "yoke_knuckles": "chest",
+  "yoke_UL": "yoke_UL",
+  "yoke_UR": "yoke_UR",
+  "yoke_LL": "yoke_LL",
+  "yoke_LR": "yoke_LR",
+  "pod_UL": "pod_UL",
+  "pod_UR": "pod_UR",
+  "pod_LL": "pod_LL",
+  "pod_LR": "pod_LR"
+ },
+ "socket_bone": {
+  "socket_thruster_UL": "pod_UL",
+  "socket_thruster_UR": "pod_UR",
+  "socket_thruster_LL": "pod_LL",
+  "socket_thruster_LR": "pod_LR",
+  "socket_lens": "head",
+  "socket_contact_L": "foot_L",
+  "socket_contact_R": "foot_R",
+  "socket_ground": "root",
+  "socket_embers": "chest"
+ },
+ "skinned_parts": [
+  "vane_pennant"
+ ],
+ "constraints": [
+  {
+   "bone": "shin_L",
+   "type": "IK",
+   "target": "ctrl_foot_L",
+   "pole": "ctrl_knee_L",
+   "chain": 2,
+   "pole_angle_deg": 100.32
+  },
+  {
+   "bone": "foot_L",
+   "type": "COPY_ROTATION",
+   "target": "ctrl_foot_L"
+  },
+  {
+   "bone": "shin_R",
+   "type": "IK",
+   "target": "ctrl_foot_R",
+   "pole": "ctrl_knee_R",
+   "chain": 2,
+   "pole_angle_deg": 79.68
+  },
+  {
+   "bone": "foot_R",
+   "type": "COPY_ROTATION",
+   "target": "ctrl_foot_R"
+  },
+  {
+   "bone": "pod_UL",
+   "type": "COPY_ROTATION",
+   "target": "ctrl_gimbal_UL"
+  },
+  {
+   "bone": "pod_UR",
+   "type": "COPY_ROTATION",
+   "target": "ctrl_gimbal_UR"
+  },
+  {
+   "bone": "pod_LL",
+   "type": "COPY_ROTATION",
+   "target": "ctrl_gimbal_LL"
+  },
+  {
+   "bone": "pod_LR",
+   "type": "COPY_ROTATION",
+   "target": "ctrl_gimbal_LR"
+  }
+ ],
+ "constraint_policy": "Only constraints that bake to bone transforms. Controls are never exported.",
+ "measurements": {
+  "parts_moved_m": 8.29e-07,
+  "parts_turned": 4.3781e-05,
+  "rest_pose_deviation_m": 1e-06,
+  "weight_sum_error": 0.0,
+  "max_influences": 2,
+  "test_poses": {
+   "crouch": {
+    "ik_error_m": 2.7e-05,
+    "knee_symmetry_m": 0.0,
+    "min_determinant": 0.999979,
+    "knee_forward_m": 0.14473
+   },
+   "stride": {
+    "ik_error_m": 2.3e-05,
+    "knee_symmetry_m": 0.0,
+    "min_determinant": 0.999979,
+    "knee_forward_m": 0.17266
+   },
+   "tuck": {
+    "ik_error_m": 2.2e-05,
+    "knee_symmetry_m": 0.0,
+    "min_determinant": 0.999978,
+    "knee_forward_m": 0.08549
+   }
+  }
+ }
+}

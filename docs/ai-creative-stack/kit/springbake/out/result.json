@@ -1,0 +1,459 @@
+{
+ "tool": "springbake",
+ "pass": true,
+ "checks": [
+  {
+   "name": "pendulum_closed_form_light",
+   "pass": true,
+   "detail": "largest error 0.0132 percent of the release angle over 6 s"
+  },
+  {
+   "name": "pendulum_closed_form_heavy",
+   "pass": true,
+   "detail": "largest error 0.0065 percent of the release angle over 6 s"
+  },
+  {
+   "name": "pendulum_closed_form_tiny_angle",
+   "pass": true,
+   "detail": "largest error 0.0019 percent of the release angle over 6 s"
+  },
+  {
+   "name": "control_wrong_gravity_and_damping_are_seen",
+   "pass": true,
+   "detail": "errors 0.027 and 0.018 against a tolerance of 0.0003"
+  },
+  {
+   "name": "large_swing_period",
+   "pass": true,
+   "detail": "1.497532 s vs 1.497555 s"
+  },
+  {
+   "name": "second_order",
+   "pass": true,
+   "detail": "error ratio 4.00 for half the step"
+  },
+  {
+   "name": "three_bone_normal_modes",
+   "pass": true,
+   "detail": "4.087/4.087, 9.554/9.554, 17.730/17.730 rad/s measured/exact"
+  },
+  {
+   "name": "energy_conserved_three_bones_10s",
+   "pass": true,
+   "detail": "0.0002 percent of the potential range"
+  },
+  {
+   "name": "rod_lengths_exact_in_the_solver",
+   "pass": true,
+   "detail": "1.1e-16 m"
+  },
+  {
+   "name": "driven_base_amplitude",
+   "pass": true,
+   "detail": "0.004860 vs 0.004860 rad"
+  },
+  {
+   "name": "abrupt_stop_overshoot_and_settle",
+   "pass": true,
+   "detail": "{'overshoot': [0.591089695248343, 0.591509527988278], 'settle_s': [2.7270833333333333, 2.72732], 'peak_m': [0.009481501167603245, 0.009479594367066845]}"
+  },
+  {
+   "name": "rests_tangent_to_a_sphere",
+   "pass": true,
+   "detail": "40.7206 vs 40.7205 degrees"
+  },
+  {
+   "name": "deep_overlap_does_not_launch",
+   "pass": true,
+   "detail": "highest swing 23.8 degrees, tangent at 28.9"
+  },
+  {
+   "name": "segment_distance_against_brute_force",
+   "pass": true,
+   "detail": "largest gap 0.0003"
+  },
+  {
+   "name": "cloak_bake_passes_every_check",
+   "pass": true,
+   "detail": "{'sampling': 30.0, 'finite_unit_rotations': 2.98083e-08, 'bone_length_drift': 2.22045e-15, 'collider_penetration': 0.000882414, 'cone_limits': 0.0, 'jitter': 0.00231258, 'moves': 0.609759, 'settle_time': 1.96667, 'overshoot': 0.397988, 'seam_spread': 1.38049, 'seek_determinism': 1.8783e-05}"
+  },
+  {
+   "name": "chain_count",
+   "pass": true,
+   "detail": "9 chains, 41 bones, 109 keys"
+  },
+  {
+   "name": "file_reproduces_the_simulation",
+   "pass": true,
+   "detail": "largest difference 0.1 micrometers"
+  },
+  {
+   "name": "driver_channels_kept",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "byte_identical_in_a_fresh_process",
+   "pass": true,
+   "detail": "a87af72b79e48e9a"
+  },
+  {
+   "name": "frame_rate_independent",
+   "pass": true,
+   "detail": "{'shared_max_deg': 2.4148365394514667e-06, 'between_keys_vs_120fps': {'30': {'max_deg': 11.511349935729033, 'p99_deg': 1.9876077510167984}, '60': {'max_deg': 4.678068704023602, 'p99_deg': 0.4898408606504954}}, 'keys': {'30': 109, '60': 217, '120': 433}}"
+  },
+  {
+   "name": "higher_key_rate_tracks_better",
+   "pass": true,
+   "detail": "{'30': {'max_deg': 11.511349935729033, 'p99_deg': 1.9876077510167984}, '60': {'max_deg': 4.678068704023602, 'p99_deg': 0.4898408606504954}}"
+  },
+  {
+   "name": "control_substep_tied_to_fps_is_seen",
+   "pass": true,
+   "detail": "72.5 degrees apart, against 0.000002 at a fixed rate"
+  },
+  {
+   "name": "walk_cycle_with_root_motion_loops",
+   "pass": true,
+   "detail": "{'warmup_cycles': 6, 'warmup_change_m': 8.239017860611764e-05, 'pose_deg': 0.0375877, 'rate_jump_deg_s': 16.533, 'largest_rate_change_inside_deg_s': 409.177}"
+  },
+  {
+   "name": "defect_loop_not_closed",
+   "pass": true,
+   "detail": "{'pose_deg': 14.2262, 'rate_jump_deg_s': 83.1099}"
+  },
+  {
+   "name": "refuses_to_loop_a_clip_that_does_not_repeat",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "defect_no_collision",
+   "pass": true,
+   "detail": "189 mm deep, 0.88 mm with colliders"
+  },
+  {
+   "name": "defect_never_settles",
+   "pass": true,
+   "detail": "['still moving when the clip ends']"
+  },
+  {
+   "name": "defect_bone_stretched",
+   "pass": true,
+   "detail": "['bone_length_drift', 'channels']"
+  },
+  {
+   "name": "defect_pushed_into_the_leg",
+   "pass": true,
+   "detail": "['collider_penetration', 'jitter', 'seam_spread']"
+  },
+  {
+   "name": "defect_jitter",
+   "pass": true,
+   "detail": "['collider_penetration', 'jitter', 'settle_time']"
+  },
+  {
+   "name": "defect_late_by_three_frames",
+   "pass": true,
+   "detail": "['collider_penetration', 'overshoot', 'seek_determinism']"
+  },
+  {
+   "name": "defect_half_the_keys",
+   "pass": true,
+   "detail": "['collider_penetration', 'sampling', 'seek_determinism']"
+  },
+  {
+   "name": "defect_not_unit_rotations",
+   "pass": true,
+   "detail": "['finite_unit_rotations']"
+  },
+  {
+   "name": "defect_frozen",
+   "pass": true,
+   "detail": "['collider_penetration', 'moves']"
+  },
+  {
+   "name": "defect_missing_bone",
+   "pass": true,
+   "detail": "['channels', 'collider_penetration']"
+  },
+  {
+   "name": "defect_past_the_cone",
+   "pass": true,
+   "detail": "['cone_limits', 'jitter']"
+  },
+  {
+   "name": "defect_chain_torn_sideways",
+   "pass": true,
+   "detail": "['collider_penetration', 'jitter', 'seam_spread']"
+  },
+  {
+   "name": "defect_config_does_not_match_the_bake",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "defect_anchor_inside_a_collider",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "defect_settle_and_overshoot_limits",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "exit_codes",
+   "pass": true,
+   "detail": "{'unknown_without_source': 2, 'good_verify': 0, 'defect': 1, 'not_json': 3, 'no_clip': 3, 'odd_fps': 3, 'unstable': 3, 'two_owners': 3, 'overwrites_source': 3, 'no_file': 3}"
+  },
+  {
+   "name": "three_js_agrees",
+   "pass": true,
+   "detail": "15 random seeks, 3 bones, largest difference 0.005 mm (Chrome/158.0.8127.37)"
+  }
+ ],
+ "numbers": {
+  "pendulum_light_max_error_fraction": 0.000132093,
+  "pendulum_heavy_max_error_fraction": 6.49072e-05,
+  "pendulum_tiny_angle_max_error_fraction": 1.92366e-05,
+  "period_90deg": {
+   "measured": 1.49753,
+   "elliptic": 1.49755
+  },
+  "modes_rad_s": [
+   [
+    4.08711,
+    4.08711
+   ],
+   [
+    9.55372,
+    9.55374
+   ],
+   [
+    17.7295,
+    17.7297
+   ]
+  ],
+  "energy_drift_fraction_10s": 1.93003e-06,
+  "abrupt_stop": {
+   "overshoot": [
+    0.59109,
+    0.59151
+   ],
+   "settle_s": [
+    2.72708,
+    2.72732
+   ],
+   "peak_m": [
+    0.0094815,
+    0.00947959
+   ]
+  },
+  "bake": {
+   "substep_hz": 480,
+   "fps": 30,
+   "substeps": 1728,
+   "start_velocity": [
+    0.0438855,
+    -0.129825,
+    3.2002
+   ],
+   "out_clip": "run_stop__spring",
+   "chains": 9,
+   "bones": 41,
+   "keys": 109,
+   "channels_replaced": 0,
+   "duration_s": 3.6,
+   "sha256": "a87af72b79e48e9a6a4f424c1e589ac8d139db0ceffb57c10599dcfd2999cc2a"
+  },
+  "verify": {
+   "channels": [],
+   "sampling": 30.0,
+   "finite_unit_rotations": 2.98083e-08,
+   "bone_length_drift": 2.22045e-15,
+   "anchors_outside_colliders": {},
+   "collider_penetration": 0.000882414,
+   "mesh_penetration": {
+    "max_m": 0.0474688,
+    "max_vertices_inside": 17,
+    "driver_clip_max_m": 0.08062
+   },
+   "cone_limits": 0.0,
+   "jitter": 0.00231258,
+   "moves": 0.609759,
+   "settle_time": 1.96667,
+   "overshoot": 0.397988,
+   "seam_spread": 1.38049,
+   "loop_closure": null,
+   "seek_determinism": 1.8783e-05
+  },
+  "settle": {
+   "stop_s": 1.33333,
+   "chains": {
+    "cloak_0": {
+     "peak_m": 0.425046,
+     "peak_at_s": 0.233333,
+     "overshoot": 0.0604255,
+     "settle_s": 1.10833,
+     "settled": true
+    },
+    "cloak_1": {
+     "peak_m": 0.356168,
+     "peak_at_s": 0.2,
+     "overshoot": 0.0464259,
+     "settle_s": 0.891667,
+     "settled": true
+    },
+    "cloak_2": {
+     "peak_m": 0.243862,
+     "peak_at_s": 0.166667,
+     "overshoot": 0.0645717,
+     "settle_s": 1.65,
+     "settled": true
+    },
+    "cloak_3": {
+     "peak_m": 0.136069,
+     "peak_at_s": 0.00833326,
+     "overshoot": 0.113562,
+     "settle_s": 1.96667,
+     "settled": true
+    },
+    "cloak_4": {
+     "peak_m": 0.290565,
+     "peak_at_s": 0.266667,
+     "overshoot": 0.00828178,
+     "settle_s": 1.55,
+     "settled": true
+    },
+    "cloak_5": {
+     "peak_m": 0.350623,
+     "peak_at_s": 0.2,
+     "overshoot": 0.0244518,
+     "settle_s": 1.05833,
+     "settled": true
+    },
+    "cloak_6": {
+     "peak_m": 0.417735,
+     "peak_at_s": 0.2,
+     "overshoot": 0.116358,
+     "settle_s": 1.54167,
+     "settled": true
+    },
+    "plume_L": {
+     "peak_m": 0.177472,
+     "peak_at_s": 0.00833326,
+     "overshoot": 0.39316,
+     "settle_s": 0.975,
+     "settled": true
+    },
+    "plume_R": {
+     "peak_m": 0.172847,
+     "peak_at_s": 0.0333333,
+     "overshoot": 0.397988,
+     "settle_s": 0.983333,
+     "settled": true
+    }
+   }
+  },
+  "mesh_penetration": {
+   "max_m": 0.0474688,
+   "max_vertices_inside": 17,
+   "driver_clip_max_m": 0.08062
+  },
+  "rates_fixed_substep": {
+   "shared_max_deg": 2.41484e-06,
+   "between_keys_vs_120fps": {
+    "30": {
+     "max_deg": 11.5113,
+     "p99_deg": 1.98761
+    },
+    "60": {
+     "max_deg": 4.67807,
+     "p99_deg": 0.489841
+    }
+   },
+   "keys": {
+    "30": 109,
+    "60": 217,
+    "120": 433
+   }
+  },
+  "rates_substep_follows_fps": {
+   "shared_max_deg": 72.543,
+   "between_keys_vs_120fps": {
+    "30": {
+     "max_deg": 72.543,
+     "p99_deg": 61.8507
+    },
+    "60": {
+     "max_deg": 23.7576,
+     "p99_deg": 15.5578
+    }
+   },
+   "keys": {
+    "30": 109,
+    "60": 217,
+    "120": 433
+   }
+  },
+  "contact_convergence_480_vs_960_hz_deg": {
+   "max": 7.92289,
+   "median": 0.375295
+  },
+  "loop": {
+   "warmup_cycles": 6,
+   "warmup_change_m": 8.23902e-05,
+   "pose_deg": 0.0375877,
+   "rate_jump_deg_s": 16.533,
+   "largest_rate_change_inside_deg_s": 409.177
+  },
+  "three_js_max_difference_m": 4.99978e-06
+ },
+ "defects": {
+  "bone_stretched": [
+   "bone_length_drift",
+   "channels"
+  ],
+  "pushed_into_the_leg": [
+   "collider_penetration",
+   "jitter",
+   "seam_spread"
+  ],
+  "jitter": [
+   "collider_penetration",
+   "jitter",
+   "settle_time"
+  ],
+  "late_by_three_frames": [
+   "collider_penetration",
+   "overshoot",
+   "seek_determinism"
+  ],
+  "half_the_keys": [
+   "collider_penetration",
+   "sampling",
+   "seek_determinism"
+  ],
+  "not_unit_rotations": [
+   "finite_unit_rotations"
+  ],
+  "frozen": [
+   "collider_penetration",
+   "moves"
+  ],
+  "missing_bone": [
+   "channels",
+   "collider_penetration"
+  ],
+  "past_the_cone": [
+   "cone_limits",
+   "jitter"
+  ],
+  "chain_torn_sideways": [
+   "collider_penetration",
+   "jitter",
+   "seam_spread"
+  ]
+ }
+}

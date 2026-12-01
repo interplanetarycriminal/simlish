@@ -1,0 +1,1498 @@
+{
+ "schema_version": "1.0",
+ "world_id": "cove-cottage",
+ "title": "The cove cottage",
+ "units": "m",
+ "axes": "ENU",
+ "target": {
+  "runtime": "three.js",
+  "axes": "Y-up",
+  "transform": "(x,y,z)->(east,up,-north)"
+ },
+ "origin": {
+  "kind": "fictional",
+  "note": "An invented cove. Local frame only; sea level is z = 0."
+ },
+ "seed": 12,
+ "palette": {
+  "cream": "#f5eee2",
+  "clay": "#cc8468",
+  "oak": "#cbab82",
+  "walnut": "#9c765c",
+  "teal": "#3f7f83",
+  "mustard": "#dba63f",
+  "linen": "#efe3cf",
+  "grass": "#a6ae82",
+  "rock": "#b4a794",
+  "sand": "#ecdcb6",
+  "leaf": "#7f9b69",
+  "pine": "#62866f",
+  "sea": "#8fbcc0",
+  "slate": "#5b6770",
+  "rose": "#c98a8a",
+  "trim": "#fbf7ee",
+  "door": "#3f7f83",
+  "sky": "#eef0ea",
+  "glow": "#ffdf9e"
+ },
+ "materials": {
+  "cream": {
+   "color": "cream",
+   "roughness": 0.92
+  },
+  "clay": {
+   "color": "clay",
+   "roughness": 0.85
+  },
+  "oak": {
+   "color": "oak",
+   "roughness": 0.6
+  },
+  "walnut": {
+   "color": "walnut",
+   "roughness": 0.6
+  },
+  "teal": {
+   "color": "teal",
+   "roughness": 0.7
+  },
+  "mustard": {
+   "color": "mustard",
+   "roughness": 0.85
+  },
+  "linen": {
+   "color": "linen",
+   "roughness": 0.95
+  },
+  "grass": {
+   "color": "grass",
+   "roughness": 1.0
+  },
+  "rock": {
+   "color": "rock",
+   "roughness": 0.95
+  },
+  "sand": {
+   "color": "sand",
+   "roughness": 1.0
+  },
+  "leaf": {
+   "color": "leaf",
+   "roughness": 0.95
+  },
+  "pine": {
+   "color": "pine",
+   "roughness": 0.95
+  },
+  "slate": {
+   "color": "slate",
+   "roughness": 0.9
+  },
+  "rose": {
+   "color": "rose",
+   "roughness": 0.95
+  },
+  "stone": {
+   "color": "rock",
+   "roughness": 0.9
+  },
+  "sea": {
+   "color": "sea",
+   "roughness": 0.25,
+   "opacity": 0.72
+  }
+ },
+ "agent": {
+  "radius_m": 0.25,
+  "height_m": 1.75,
+  "max_step_m": 0.2,
+  "max_slope_deg": 35
+ },
+ "levels": [
+  {
+   "id": "house",
+   "elevation": 1.36
+  }
+ ],
+ "rooms": [
+  {
+   "id": "living",
+   "name": "Living room",
+   "level": "house",
+   "origin": [-5.4, -2.2],
+   "polygon": [
+    [0, 0],
+    [4.4, 0],
+    [4.4, 2.6],
+    [3.2, 3.8],
+    [0, 3.8]
+   ],
+   "wall_thickness": 0.18,
+   "height": 2.35,
+   "floor_thickness": 0.12,
+   "foundation_depth": 0.9,
+   "materials": {
+    "floor": "oak",
+    "wall": "cream",
+    "exterior": "cream"
+   },
+   "openings": [
+    {
+     "id": "front-door",
+     "kind": "door",
+     "edge": 1,
+     "offset": 0.75,
+     "width": 1.0,
+     "height": 2.05,
+     "hinge": "end",
+     "swing": "in",
+     "swing_deg": 95,
+     "open_deg": 88,
+     "min_clear_width": 0.85,
+     "min_clear_height": 2.0
+    },
+    {
+     "id": "south-window",
+     "kind": "window",
+     "edge": 0,
+     "offset": 1.35,
+     "width": 1.7,
+     "height": 1.15,
+     "sill": 0.85
+    },
+    {
+     "id": "bay-window",
+     "kind": "window",
+     "edge": 2,
+     "offset": 0.45,
+     "width": 0.8,
+     "height": 1.15,
+     "sill": 0.85
+    }
+   ]
+  },
+  {
+   "id": "bedroom",
+   "name": "Bedroom",
+   "level": "house",
+   "origin": [-8.53, -2.2],
+   "width": 2.95,
+   "depth": 3.8,
+   "wall_thickness": 0.18,
+   "height": 2.35,
+   "floor_thickness": 0.12,
+   "foundation_depth": 0.9,
+   "materials": {
+    "floor": "walnut",
+    "wall": "linen",
+    "exterior": "cream"
+   },
+   "openings": [
+    {
+     "id": "inner-door",
+     "kind": "door",
+     "wall": "east",
+     "offset": 1.2,
+     "width": 0.9,
+     "height": 2.05,
+     "hinge": "end",
+     "swing": "in",
+     "swing_deg": 90,
+     "open_deg": 86,
+     "min_clear_width": 0.8
+    },
+    {
+     "id": "west-window",
+     "kind": "window",
+     "wall": "west",
+     "offset": 0.95,
+     "width": 1.2,
+     "height": 1.15,
+     "sill": 0.85
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "living-outside",
+   "from": "living",
+   "to": "outside",
+   "via": "front-door",
+   "min_width": 0.85,
+   "min_height": 2.0
+  },
+  {
+   "id": "living-bedroom",
+   "from": "living",
+   "to": "bedroom",
+   "via": "inner-door",
+   "min_width": 0.8
+  }
+ ],
+ "terrain": {
+  "id": "headland",
+  "representation": "heightfield",
+  "tiles": [
+   {
+    "id": "west",
+    "origin": [-11.0, -9.0],
+    "spacing": [0.5, 0.5],
+    "size": [25, 37],
+    "row_order": "south_first",
+    "samples": {
+     "file": "terrain/west.npy",
+     "sha256": "2b6dc1744f347d6c2a1ea21b69557bbe71ca2de7306fd41b9c6a20703b984ab6",
+     "format": "npy"
+    }
+   },
+   {
+    "id": "east",
+    "origin": [1.0, -9.0],
+    "spacing": [0.5, 0.5],
+    "size": [25, 37],
+    "row_order": "south_first",
+    "samples": {
+     "file": "terrain/east.npy",
+     "sha256": "89ef414d475d519b2a33d224e468209ee8c2740598c8399997fd654cda28da02",
+     "format": "npy"
+    }
+   }
+  ],
+  "seams": [
+   {
+    "a": "west",
+    "b": "east",
+    "a_edge": "east",
+    "b_edge": "west",
+    "tolerance_m": 0.001
+   }
+  ],
+  "nodata": {
+   "policy": "fail",
+   "value": null
+  },
+  "vertical_exaggeration": 1.0,
+  "pads": [
+   {
+    "id": "house-pad",
+    "polygon": [
+     [-9.1, -2.8],
+     [-0.3, -2.8],
+     [-0.3, 2.0],
+     [-9.1, 2.0]
+    ],
+    "z": 1.26,
+    "blend_m": 3.0,
+    "reason": "level ground around the cottage"
+   }
+  ],
+  "materials": {
+   "ground": "grass",
+   "steep": "rock",
+   "path": "sand"
+  },
+  "skirt_m": 0.7,
+  "source": {
+   "kind": "procedural",
+   "name": "examples/cove/make.py",
+   "license": "original, same license as the catalogue",
+   "redistribution": true
+  }
+ },
+ "assets": [
+  {
+   "id": "a.table",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "table",
+    "params": {
+     "size": [1.25, 0.75, 0.74],
+     "material": "walnut"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.chair",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "chair",
+    "params": {
+     "size": [0.42, 0.44, 0.86],
+     "material": "teal"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.sofa",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "sofa",
+    "params": {
+     "size": [1.6, 0.78, 0.72],
+     "cloth": "mustard",
+     "accent": "linen",
+     "trim": "walnut"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.shelf",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "shelf",
+    "params": {
+     "size": [1.0, 0.28, 1.5],
+     "shelves": 4,
+     "material": "walnut",
+     "accent": "clay",
+     "cloth": "teal"
+    },
+    "seed": 4
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.rug",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "rug",
+    "params": {
+     "size": [2.0, 1.4],
+     "cloth": "rose"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.bed",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "bed",
+    "params": {
+     "size": [1.15, 2.0, 0.46],
+     "material": "walnut",
+     "cloth": "linen",
+     "accent": "teal"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.lamp",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "lamp",
+    "params": {
+     "height": 1.45,
+     "radius": 0.17,
+     "material": "slate",
+     "shade": "linen"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.stool",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "cylinder",
+    "params": {
+     "radius": 0.2,
+     "height": 0.42,
+     "material": "oak"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.plant",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "plant",
+    "params": {
+     "height": 0.75,
+     "radius": 0.15,
+     "pot": "clay",
+     "leaves": "leaf"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.books",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "books",
+    "params": {
+     "length": 0.36,
+     "material": "clay",
+     "accent": "teal",
+     "cloth": "mustard"
+    },
+    "seed": 3
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.picture",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "picture",
+    "params": {
+     "size": [0.7, 0.5],
+     "frame": "walnut",
+     "canvas": "teal"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.crate",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "crate",
+    "params": {
+     "size": [0.5, 0.42, 0.38],
+     "material": "oak",
+     "trim": "walnut"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.bench",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "bench",
+    "params": {
+     "size": [1.3, 0.38, 0.45],
+     "material": "walnut"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.fence",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "fence",
+    "params": {
+     "length": 2.4,
+     "height": 0.75,
+     "material": "cream"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.lantern",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "lantern",
+    "params": {
+     "height": 1.0,
+     "material": "slate",
+     "glass": "mustard"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.tree",
+   "representation": "procedural",
+   "role": "vegetation",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "tree",
+    "params": {
+     "height": 3.6,
+     "crown_radius": 1.25,
+     "trunk": "walnut",
+     "leaves": "leaf",
+     "blobs": 5
+    },
+    "seed": 8
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.tree-b",
+   "representation": "procedural",
+   "role": "vegetation",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "tree",
+    "params": {
+     "height": 2.9,
+     "crown_radius": 1.0,
+     "trunk": "walnut",
+     "leaves": "leaf"
+    },
+    "seed": 5
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.pine",
+   "representation": "procedural",
+   "role": "vegetation",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "conifer",
+    "params": {
+     "height": 4.2,
+     "radius": 1.0,
+     "trunk": "walnut",
+     "leaves": "pine",
+     "tiers": 5
+    },
+    "seed": 2
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.bush",
+   "representation": "procedural",
+   "role": "vegetation",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "bush",
+    "params": {
+     "radius": 0.45,
+     "leaves": "leaf"
+    },
+    "seed": 6
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.rock",
+   "representation": "procedural",
+   "role": "prop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "rock",
+    "params": {
+     "size": [1.1, 0.8, 0.6],
+     "material": "stone",
+     "subdivide": 2
+    },
+    "seed": 9
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.jetty",
+   "representation": "procedural",
+   "role": "architecture",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "table",
+    "params": {
+     "size": [1.3, 4.4, 1.3],
+     "top_thickness": 0.09,
+     "leg": 0.14,
+     "material": "oak"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "mesh"
+   }
+  },
+  {
+   "id": "a.sea",
+   "representation": "procedural",
+   "role": "backdrop",
+   "source": {
+    "kind": "procedural",
+    "name": "worldkit generator",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "procedural": {
+    "generator": "box",
+    "params": {
+     "size": [23.98, 17.98, 0.94],
+     "material": "sea"
+    },
+    "seed": 1
+   },
+   "collider": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "a.buoy",
+   "representation": "voxel",
+   "role": "prop",
+   "source": {
+    "kind": "original",
+    "name": "cove example",
+    "license": "original, same license as the catalogue",
+    "redistribution": true
+   },
+   "voxel": {
+    "spacing_m": 0.12,
+    "palette": [
+     "clay",
+     "trim"
+    ],
+    "cells": [
+     [0, 0, 0, 0],
+     [0, 1, 0, 0],
+     [0, 2, 0, 0],
+     [1, 0, 0, 0],
+     [1, 1, 0, 0],
+     [1, 2, 0, 0],
+     [2, 0, 0, 0],
+     [2, 1, 0, 0],
+     [2, 2, 0, 0],
+     [0, 0, 1, 0],
+     [0, 1, 1, 0],
+     [0, 2, 1, 0],
+     [1, 0, 1, 0],
+     [1, 1, 1, 0],
+     [1, 2, 1, 0],
+     [2, 0, 1, 0],
+     [2, 1, 1, 0],
+     [2, 2, 1, 0],
+     [0, 0, 2, 0],
+     [0, 1, 2, 0],
+     [0, 2, 2, 0],
+     [1, 0, 2, 0],
+     [1, 1, 2, 0],
+     [1, 2, 2, 0],
+     [2, 0, 2, 0],
+     [2, 1, 2, 0],
+     [2, 2, 2, 0],
+     [0, 1, 3, 1],
+     [1, 0, 3, 1],
+     [1, 1, 3, 1],
+     [1, 2, 3, 1],
+     [2, 1, 3, 1],
+     [1, 1, 4, 1]
+    ]
+   },
+   "pivot": "base_center",
+   "collider": {
+    "kind": "box"
+   }
+  }
+ ],
+ "placements": [
+  {
+   "id": "dining-table",
+   "asset": "a.table",
+   "parent": "living",
+   "position": [1.15, 3.05, 0.0],
+   "rotation_deg": 0,
+   "support": "floor"
+  },
+  {
+   "id": "chair-a",
+   "asset": "a.chair",
+   "parent": "living",
+   "position": [0.85, 2.42, 0.0],
+   "rotation_deg": 180,
+   "support": "floor",
+   "clearance_m": 0.01,
+   "allowed_contacts": [
+    "dining-table"
+   ]
+  },
+  {
+   "id": "chair-b",
+   "asset": "a.chair",
+   "parent": "living",
+   "position": [1.95, 3.0, 0.0],
+   "rotation_deg": -90,
+   "support": "floor",
+   "allowed_contacts": [
+    "dining-table"
+   ]
+  },
+  {
+   "id": "rug",
+   "asset": "a.rug",
+   "parent": "living",
+   "position": [2.3, 1.15, 0.0],
+   "rotation_deg": 0,
+   "support": "floor",
+   "allowed_contacts": [
+    "stool"
+   ]
+  },
+  {
+   "id": "sofa",
+   "asset": "a.sofa",
+   "parent": "living",
+   "position": [2.3, 0.42, 0.0],
+   "rotation_deg": 180,
+   "support": "floor",
+   "allowed_contacts": [
+    "rug"
+   ]
+  },
+  {
+   "id": "stool",
+   "asset": "a.stool",
+   "parent": "rug",
+   "position": [0.1, 0.3, 0.008],
+   "rotation_deg": 0,
+   "support": "surface"
+  },
+  {
+   "id": "stool-books",
+   "asset": "a.books",
+   "parent": "stool",
+   "position": [0.0, 0.0, 0.42],
+   "rotation_deg": 20,
+   "support": "surface"
+  },
+  {
+   "id": "book-shelf",
+   "asset": "a.shelf",
+   "parent": "living",
+   "position": [2.6, 3.66, 0.0],
+   "rotation_deg": 0,
+   "support": "floor"
+  },
+  {
+   "id": "floor-lamp",
+   "asset": "a.lamp",
+   "parent": "living",
+   "position": [3.4, 0.35, 0.0],
+   "rotation_deg": 0,
+   "support": "floor"
+  },
+  {
+   "id": "plant",
+   "asset": "a.plant",
+   "parent": "living",
+   "position": [4.1, 2.33, 0.0],
+   "rotation_deg": 0,
+   "support": "floor"
+  },
+  {
+   "id": "picture",
+   "asset": "a.picture",
+   "parent": "living",
+   "position": [1.1, 3.8, 1.55],
+   "rotation_deg": 0,
+   "support": "wall"
+  },
+  {
+   "id": "table-plant",
+   "asset": "a.plant",
+   "parent": "dining-table",
+   "position": [-0.35, 0.05, 0.74],
+   "rotation_deg": 0,
+   "support": "surface",
+   "scale": 0.5
+  },
+  {
+   "id": "bed",
+   "asset": "a.bed",
+   "parent": "bedroom",
+   "position": [0.68, 2.72, 0.0],
+   "rotation_deg": 0,
+   "support": "floor"
+  },
+  {
+   "id": "bed-stool",
+   "asset": "a.stool",
+   "parent": "bedroom",
+   "position": [1.55, 3.5, 0.0],
+   "rotation_deg": 0,
+   "support": "floor"
+  },
+  {
+   "id": "bed-lamp",
+   "asset": "a.lamp",
+   "parent": "bed-stool",
+   "position": [0.0, 0.0, 0.42],
+   "rotation_deg": 0,
+   "support": "surface",
+   "scale": 0.42
+  },
+  {
+   "id": "bed-rug",
+   "asset": "a.rug",
+   "parent": "bedroom",
+   "position": [1.6, 0.75, 0.0],
+   "rotation_deg": 0,
+   "support": "floor",
+   "scale": [0.8, 0.7, 1.0]
+  },
+  {
+   "id": "crate-in",
+   "asset": "a.crate",
+   "parent": "bedroom",
+   "position": [0.4, 0.35, 0.0],
+   "rotation_deg": 8,
+   "support": "floor"
+  },
+  {
+   "id": "tree-1",
+   "asset": "a.tree",
+   "parent": "world",
+   "position": [-9.6, 4.6, 0.0],
+   "rotation_deg": 0,
+   "support": "terrain",
+   "scale": 1.0,
+   "snap": true,
+   "embed_m": 0.2
+  },
+  {
+   "id": "tree-2",
+   "asset": "a.tree-b",
+   "parent": "world",
+   "position": [1.5, 4.6, 0.0],
+   "rotation_deg": 80,
+   "support": "terrain",
+   "scale": 1.0,
+   "snap": true,
+   "embed_m": 0.15
+  },
+  {
+   "id": "tree-3",
+   "asset": "a.tree-b",
+   "parent": "world",
+   "position": [-8.6, -5.4, 0.0],
+   "rotation_deg": 200,
+   "support": "terrain",
+   "scale": 1.15,
+   "snap": true,
+   "embed_m": 0.15
+  },
+  {
+   "id": "pine-1",
+   "asset": "a.pine",
+   "parent": "world",
+   "position": [-6.6, 6.6, 0.0],
+   "rotation_deg": 0,
+   "support": "terrain",
+   "scale": 1.0,
+   "snap": true,
+   "embed_m": 0.2
+  },
+  {
+   "id": "pine-2",
+   "asset": "a.pine",
+   "parent": "world",
+   "position": [-4.3, 5.4, 0.0],
+   "rotation_deg": 60,
+   "support": "terrain",
+   "scale": 0.78,
+   "snap": true,
+   "embed_m": 0.16
+  },
+  {
+   "id": "pine-3",
+   "asset": "a.pine",
+   "parent": "world",
+   "position": [-9.2, 7.4, 0.0],
+   "rotation_deg": 120,
+   "support": "terrain",
+   "scale": 1.12,
+   "snap": true,
+   "embed_m": 0.25
+  },
+  {
+   "id": "pine-4",
+   "asset": "a.pine",
+   "parent": "world",
+   "position": [-1.6, 7.3, 0.0],
+   "rotation_deg": 30,
+   "support": "terrain",
+   "scale": 0.9,
+   "snap": true,
+   "embed_m": 0.2
+  },
+  {
+   "id": "bush-1",
+   "asset": "a.bush",
+   "parent": "world",
+   "position": [-0.35, 2.4, 0.0],
+   "rotation_deg": 0,
+   "support": "terrain",
+   "scale": 1.0,
+   "snap": true,
+   "embed_m": 0.1
+  },
+  {
+   "id": "bush-2",
+   "asset": "a.bush",
+   "parent": "world",
+   "position": [-6.4, -3.1, 0.0],
+   "rotation_deg": 50,
+   "support": "terrain",
+   "scale": 0.9,
+   "snap": true,
+   "embed_m": 0.1
+  },
+  {
+   "id": "bush-3",
+   "asset": "a.bush",
+   "parent": "world",
+   "position": [-3.0, -3.0, 0.0],
+   "rotation_deg": 110,
+   "support": "terrain",
+   "scale": 0.75,
+   "snap": true,
+   "embed_m": 0.1
+  },
+  {
+   "id": "bush-4",
+   "asset": "a.bush",
+   "parent": "world",
+   "position": [3.2, 6.6, 0.0],
+   "rotation_deg": 110,
+   "support": "terrain",
+   "scale": 1.2,
+   "snap": true,
+   "embed_m": 0.12
+  },
+  {
+   "id": "rock-1",
+   "asset": "a.rock",
+   "parent": "world",
+   "position": [6.6, 4.0, 0.0],
+   "rotation_deg": 20,
+   "support": "terrain",
+   "scale": 1.0,
+   "snap": true,
+   "embed_m": 0.25
+  },
+  {
+   "id": "rock-2",
+   "asset": "a.rock",
+   "parent": "world",
+   "position": [7.6, 4.7, 0.0],
+   "rotation_deg": 100,
+   "support": "terrain",
+   "scale": 0.55,
+   "snap": true,
+   "embed_m": 0.15
+  },
+  {
+   "id": "rock-3",
+   "asset": "a.rock",
+   "parent": "world",
+   "position": [-1.2, -7.6, 0.0],
+   "rotation_deg": 60,
+   "support": "terrain",
+   "scale": 1.2,
+   "snap": true,
+   "embed_m": 0.3
+  },
+  {
+   "id": "rock-4",
+   "asset": "a.rock",
+   "parent": "world",
+   "position": [4.9, 5.8, 0.0],
+   "rotation_deg": 10,
+   "support": "terrain",
+   "scale": 0.7,
+   "snap": true,
+   "embed_m": 0.2
+  },
+  {
+   "id": "rock-5",
+   "asset": "a.rock",
+   "parent": "world",
+   "position": [-10.0, -7.3, 0.0],
+   "rotation_deg": 130,
+   "support": "terrain",
+   "scale": 0.8,
+   "snap": true,
+   "embed_m": 0.25
+  },
+  {
+   "id": "bench",
+   "asset": "a.bench",
+   "parent": "world",
+   "position": [-2.6, -3.75, 0.0],
+   "rotation_deg": 0,
+   "support": "terrain",
+   "scale": 1.0,
+   "snap": true,
+   "embed_m": 0.06
+  },
+  {
+   "id": "lantern-1",
+   "asset": "a.lantern",
+   "parent": "world",
+   "position": [1.25, 0.2, 0.0],
+   "rotation_deg": 0,
+   "support": "terrain",
+   "scale": 1.0,
+   "snap": true,
+   "embed_m": 0.08
+  },
+  {
+   "id": "lantern-2",
+   "asset": "a.lantern",
+   "parent": "world",
+   "position": [2.6, -2.9, 0.0],
+   "rotation_deg": 0,
+   "support": "terrain",
+   "scale": 1.0,
+   "snap": true,
+   "embed_m": 0.08
+  },
+  {
+   "id": "planter-1",
+   "asset": "a.plant",
+   "parent": "world",
+   "position": [-0.5, -1.8, 0.0],
+   "rotation_deg": 0,
+   "support": "terrain",
+   "scale": 1.15,
+   "snap": true,
+   "embed_m": 0.05
+  },
+  {
+   "id": "planter-2",
+   "asset": "a.plant",
+   "parent": "world",
+   "position": [-0.5, -0.1, 0.0],
+   "rotation_deg": 90,
+   "support": "terrain",
+   "scale": 1.15,
+   "snap": true,
+   "embed_m": 0.05
+  },
+  {
+   "id": "crate-out",
+   "asset": "a.crate",
+   "parent": "world",
+   "position": [-9.15, -0.4, 0.0],
+   "rotation_deg": 14,
+   "support": "terrain",
+   "scale": 1.0,
+   "snap": true,
+   "embed_m": 0.06
+  },
+  {
+   "id": "bush-5",
+   "asset": "a.bush",
+   "parent": "world",
+   "position": [-9.6, 1.4, 0.0],
+   "rotation_deg": 20,
+   "support": "terrain",
+   "scale": 1.0,
+   "snap": true,
+   "embed_m": 0.1
+  },
+  {
+   "id": "bush-6",
+   "asset": "a.bush",
+   "parent": "world",
+   "position": [-7.3, 2.6, 0.0],
+   "rotation_deg": 80,
+   "support": "terrain",
+   "scale": 0.8,
+   "snap": true,
+   "embed_m": 0.1
+  },
+  {
+   "id": "rock-6",
+   "asset": "a.rock",
+   "parent": "world",
+   "position": [2.4, -4.9, 0.0],
+   "rotation_deg": 40,
+   "support": "terrain",
+   "scale": 0.6,
+   "snap": true,
+   "embed_m": 0.15
+  },
+  {
+   "id": "rock-7",
+   "asset": "a.rock",
+   "parent": "world",
+   "position": [1.5, -5.5, 0.0],
+   "rotation_deg": 160,
+   "support": "terrain",
+   "scale": 0.9,
+   "snap": true,
+   "embed_m": 0.22
+  },
+  {
+   "id": "rock-8",
+   "asset": "a.rock",
+   "parent": "world",
+   "position": [3.4, 1.9, 0.0],
+   "rotation_deg": 70,
+   "support": "terrain",
+   "scale": 0.5,
+   "snap": true,
+   "embed_m": 0.12
+  },
+  {
+   "id": "fence-1",
+   "asset": "a.fence",
+   "parent": "world",
+   "position": [-7.9, -4.15, 0.0],
+   "rotation_deg": 0,
+   "support": "terrain",
+   "scale": 1.0,
+   "snap": true,
+   "embed_m": 0.16
+  },
+  {
+   "id": "fence-2",
+   "asset": "a.fence",
+   "parent": "world",
+   "position": [-5.45, -4.15, 0.0],
+   "rotation_deg": 0,
+   "support": "terrain",
+   "scale": 1.0,
+   "snap": true,
+   "embed_m": 0.16
+  },
+  {
+   "id": "jetty",
+   "asset": "a.jetty",
+   "parent": "world",
+   "position": [6.0, -4.6, -1.13],
+   "rotation_deg": 58,
+   "support": "terrain",
+   "embed_m": 1.25,
+   "allowed_contacts": [
+    "sea"
+   ]
+  },
+  {
+   "id": "jetty-crate",
+   "asset": "a.crate",
+   "parent": "jetty",
+   "position": [-0.3, -1.7, 1.3],
+   "rotation_deg": 12,
+   "support": "surface"
+  },
+  {
+   "id": "buoy",
+   "asset": "a.buoy",
+   "parent": "world",
+   "position": [9.3, 0.4, -0.18],
+   "rotation_deg": 0,
+   "support": "none",
+   "reason": "floats in the sea",
+   "allowed_contacts": [
+    "sea"
+   ]
+  },
+  {
+   "id": "sea",
+   "asset": "a.sea",
+   "parent": "world",
+   "position": [1.0, 0.0, -0.94],
+   "rotation_deg": 0,
+   "support": "none",
+   "reason": "the water surface at z = 0",
+   "collides": false
+  }
+ ],
+ "paths": [
+  {
+   "id": "shore-path",
+   "from": [5.2, -4.1, 0.17],
+   "to": "living",
+   "width": 0.8,
+   "max_slope_deg": 32,
+   "max_step": 0.2,
+   "points": [
+    [3.9, -3.2],
+    [3.2, -2.3],
+    [2.2, -1.0],
+    [0.9, -0.55],
+    [-0.75, -0.95]
+   ],
+   "through": [
+    "living-outside"
+   ]
+  },
+  {
+   "id": "jetty-walk",
+   "from": "jetty-crate",
+   "to": [1.5, -0.8, 1.2],
+   "width": 0.5,
+   "max_slope_deg": 35,
+   "max_step": 0.2
+  },
+  {
+   "id": "to-bed",
+   "from": "dining-table",
+   "to": "bedroom",
+   "width": 0.5,
+   "max_slope_deg": 5,
+   "max_step": 0.05,
+   "through": [
+    "living-bedroom"
+   ]
+  }
+ ],
+ "cameras": [
+  {
+   "id": "hero",
+   "kind": "perspective",
+   "position": [20.5, -27.5, 18.5],
+   "target": [0.9, -0.1, -0.2],
+   "fov_deg": 34,
+   "size": [1600, 1000],
+   "use": "cinematic",
+   "orbit": {
+    "center": [0.9, 0.2, -0.1],
+    "radius": 34.0,
+    "height": 18.5,
+    "frames": 180,
+    "start_deg": -53,
+    "sweep_deg": 360
+   }
+  },
+  {
+   "id": "doorway",
+   "kind": "perspective",
+   "position": [4.6, -3.0, 2.6],
+   "target": [-3.0, -0.2, 2.3],
+   "fov_deg": 44,
+   "size": [1280, 720],
+   "use": "inspection"
+  },
+  {
+   "id": "plan",
+   "kind": "orthographic",
+   "position": [1.0, 0.0, 30.0],
+   "target": [1.0, 0.0, 0.0],
+   "height_m": 20.0,
+   "size": [1200, 900],
+   "use": "inspection"
+  }
+ ],
+ "lights": [
+  {
+   "id": "sun",
+   "kind": "sun",
+   "direction": [-0.48, 0.62, -0.8],
+   "color": "#fff4e2",
+   "intensity": 2.6,
+   "casts_shadow": true
+  },
+  {
+   "id": "sky",
+   "kind": "sky",
+   "color": "#dbe7ee",
+   "ground_color": "#c7b79a",
+   "intensity": 1.7
+  }
+ ],
+ "budgets": {
+  "triangles": 60000,
+  "draw_calls": 160,
+  "materials": 40,
+  "nodes": 120,
+  "glb_bytes": 1500000,
+  "texture_bytes": 700000
+ },
+ "rights": {
+  "license": "original, same license as the catalogue",
+  "redistribution": true,
+  "attribution": [],
+  "private_data": false,
+  "notes": "Everything here is generated by worldkit and this script."
+ }
+}

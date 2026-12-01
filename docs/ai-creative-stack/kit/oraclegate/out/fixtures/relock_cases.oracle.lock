@@ -1,0 +1,14 @@
+{
+  "tool": "oraclegate",
+  "cases_file": "relock_cases.json",
+  "sha256": "8bd76b8f09bafd4c09973dd7a41e69abdb81aeccf71dde7b517b692a7283b451",
+  "locked": "2026-11-29T11:14:13+00:00",
+  "relock_history": [
+    {
+      "old_sha256": "1d8361213cd8fe858baeb429c023bbf6f140b76c28f477e83e56d53caa95b563",
+      "new_sha256": "8bd76b8f09bafd4c09973dd7a41e69abdb81aeccf71dde7b517b692a7283b451",
+      "reason": "spec section 2: 60 frames at 30000/1001 fps is 60*1001/30000 = 1001/500 s; the fixture had a typo",
+      "date": "2026-11-29T11:14:17+00:00"
+    }
+  ]
+}

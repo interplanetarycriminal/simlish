@@ -1,0 +1,11 @@
+{
+ "schema": "runtimegate.challenge/1",
+ "issued_at": "2026-11-30T04:28:27.880Z",
+ "build_id": "rg-3097ca846d3bd75be35438c0",
+ "lock_sha256": "f53eab703bf917ccdd227ce83c59f8ebbf08e427ddd79c3d4583d04a936ad64e",
+ "nonces": {
+  "run-1": "d1cca445830ee3c24eea9b9b57f935cd",
+  "run-2": "e1d2afe36f7f9f06c9c6215aa9c437e7",
+  "run-3": "e90baa20acde33c7e29e39a6859e903b"
+ }
+}

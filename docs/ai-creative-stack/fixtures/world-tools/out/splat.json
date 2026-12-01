@@ -1,0 +1,191 @@
+{
+ "tool": "splat",
+ "date": "2026-11-30",
+ "chrome": "Chrome/158.0.8127.37",
+ "evidence": {
+  "pin": {
+   "version": "2.24.3",
+   "note": "the engine version SuperSplat 3.9.2 pins in package.json at 70bbed7",
+   "url": "https://cdn.jsdelivr.net/npm/playcanvas@2.24.3/build/playcanvas.min.mjs",
+   "sha256": "ABONYqfHvhsC4XiL/pcADFY3TCeiWNalRvLRuhlbEBU="
+  },
+  "ply": {
+   "bytes": 3264448,
+   "splats": 48000,
+   "properties": [
+    "x",
+    "y",
+    "z",
+    "nx",
+    "ny",
+    "nz",
+    "f_dc_0",
+    "f_dc_1",
+    "f_dc_2",
+    "opacity",
+    "scale_0",
+    "scale_1",
+    "scale_2",
+    "rot_0",
+    "rot_1",
+    "rot_2",
+    "rot_3"
+   ]
+  },
+  "info": {
+   "file": {
+    "url": "https://cdn.jsdelivr.net/npm/playcanvas@2.24.3/build/playcanvas.min.mjs",
+    "bytes": 2895086,
+    "sha256": "ABONYqfHvhsC4XiL/pcADFY3TCeiWNalRvLRuhlbEBU=",
+    "hashMatchesPin": true
+   },
+   "engine": "2.24.3",
+   "revision": "2e89103",
+   "device": "webgl2",
+   "modules": [
+    "https://cdn.jsdelivr.net/npm/playcanvas@2.24.3/build/playcanvas.min.mjs"
+   ]
+  },
+  "clean": {
+   "loaded": {
+    "how": "ready",
+    "numSplats": 48000,
+    "min": [
+     -2.249788284301758,
+     -0.3499941825866699,
+     -1.2499576807022095
+    ],
+    "max": [
+     2.249985456466675,
+     1.499975562095642,
+     1.2497810125350952
+    ],
+    "properties": [
+     "x",
+     "y",
+     "z",
+     "nx",
+     "ny",
+     "nz",
+     "f_dc_0",
+     "f_dc_1",
+     "f_dc_2",
+     "opacity",
+     "scale_0",
+     "scale_1",
+     "scale_2",
+     "rot_0",
+     "rot_1",
+     "rot_2",
+     "rot_3"
+    ],
+    "meshFaces": "none"
+   },
+   "ink": 25407,
+   "at": {
+    "red": {
+     "px": 320,
+     "py": 155,
+     "mean": [
+      235,
+      20,
+      20
+     ],
+     "n": 502
+    },
+    "green": {
+     "px": 487,
+     "py": 257,
+     "mean": [
+      20,
+      217,
+      31
+     ],
+     "n": 472
+    },
+    "blue": {
+     "px": 153,
+     "py": 257,
+     "mean": [
+      25,
+      46,
+      242
+     ],
+     "n": 472
+    }
+   }
+  },
+  "flipped": {
+   "loaded": {
+    "how": "ready",
+    "numSplats": 48000,
+    "min": [
+     -2.249788284301758,
+     -1.499975562095642,
+     -1.2499576807022095
+    ],
+    "max": [
+     2.249985456466675,
+     0.3499941825866699,
+     1.2497810125350952
+    ],
+    "properties": [
+     "x",
+     "y",
+     "z",
+     "nx",
+     "ny",
+     "nz",
+     "f_dc_0",
+     "f_dc_1",
+     "f_dc_2",
+     "opacity",
+     "scale_0",
+     "scale_1",
+     "scale_2",
+     "rot_0",
+     "rot_1",
+     "rot_2",
+     "rot_3"
+    ],
+    "meshFaces": "none"
+   },
+   "ink": 27087,
+   "at": {
+    "red": {
+     "px": 320,
+     "py": 155,
+     "mean": [
+      18,
+      18,
+      23
+     ],
+     "n": 502
+    },
+    "green": {
+     "px": 487,
+     "py": 257,
+     "mean": [
+      20,
+      217,
+      31
+     ],
+     "n": 472
+    },
+    "blue": {
+     "px": 153,
+     "py": 257,
+     "mean": [
+      25,
+      46,
+      242
+     ],
+     "n": 472
+    }
+   }
+  },
+  "mesh": {
+   "how": "error: Error: Unrecognized property data type 'list' in ply header"
+  }
+ }
+}

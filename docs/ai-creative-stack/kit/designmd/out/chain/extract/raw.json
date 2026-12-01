@@ -1,0 +1,133 @@
+{
+ "source": "out/chain/page.html",
+ "width": 1280,
+ "chrome": "Chrome/158.0.8127.37",
+ "colors": {
+  "251,252,255,1": {
+   "rgba": [
+    251,
+    252,
+    255,
+    1
+   ],
+   "count": 1,
+   "area": 455680,
+   "chars": 0,
+   "roles": {
+    "background": 1
+   }
+  },
+  "21,33,55,1": {
+   "rgba": [
+    21,
+    33,
+    55,
+    1
+   ],
+   "count": 3,
+   "area": 0,
+   "chars": 35,
+   "roles": {
+    "text": 3
+   }
+  },
+  "255,255,255,1": {
+   "rgba": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "count": 4,
+   "area": 238336,
+   "chars": 7,
+   "roles": {
+    "background": 2,
+    "text": 2
+   }
+  },
+  "208,217,231,1": {
+   "rgba": [
+    208,
+    217,
+    231,
+    1
+   ],
+   "count": 8,
+   "area": 8,
+   "chars": 0,
+   "roles": {
+    "border": 8
+   }
+  },
+  "35,99,207,1": {
+   "rgba": [
+    35,
+    99,
+    207,
+    1
+   ],
+   "count": 2,
+   "area": 5246.25,
+   "chars": 0,
+   "roles": {
+    "background": 2
+   }
+  }
+ },
+ "pairs": {
+  "21,33,55|251,252,255": 1,
+  "21,33,55|255,255,255": 2,
+  "255,255,255|35,99,207": 2
+ },
+ "families": {
+  "Georgia, serif": 1,
+  "Verdana, sans-serif": 4
+ },
+ "sizes": {
+  "16": 4,
+  "32": 1
+ },
+ "weights": {
+  "400": 4,
+  "700": 1
+ },
+ "lineHeights": {
+  "1.25": 1,
+  "1.5": 4
+ },
+ "letterSpacings": {},
+ "styles": {
+  "[\"Georgia, serif\",32,\"700\",\"1.25\",\"normal\"]": 1,
+  "[\"Verdana, sans-serif\",16,\"400\",\"1.5\",\"normal\"]": 4
+ },
+ "spacing": {
+  "8": 4,
+  "16": 14,
+  "24": 1,
+  "32": 4
+ },
+ "radii": {
+  "8px": 8,
+  "4px": 8
+ },
+ "shadows": {},
+ "textShadows": {},
+ "durations": {
+  "200": 2
+ },
+ "easings": {
+  "ease-out": 2
+ },
+ "transitions": {
+  "[\"background-color\",200,0,\"ease-out\"]": 2
+ },
+ "maxWidths": {},
+ "breakpoints": {},
+ "keyframes": [],
+ "reducedMotion": true,
+ "unreadableSheets": 0,
+ "elements": 9,
+ "textElements": 5,
+ "title": "Chain"
+}

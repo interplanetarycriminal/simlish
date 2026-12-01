@@ -1,0 +1,26 @@
+{
+ "schema": "filmgate-contract/1",
+ "title": "Who looks back",
+ "intent": "Every round thing holds the next one: an eye opens to the sun, the sun is a flower, a floret holds an insect's eye, a facet holds a dying star, and the star is the light in the first eye.",
+ "notes": [
+  "One take, one direction, a loop. Studies: animal/01, volumes/29, plants/11, animal/02 and volumes/24 of GLSL Studies by Gokay Aydogan, MIT. The film has no words: the credit is in the gallery, in this contract and in the file's comment.",
+  "The boxes are places to look. They come from the closed form of the zoom in film.js, not from the pixels."
+ ],
+ "film": "../out/film-who-looks-back.mp4",
+ "media": { "fps": "24", "frames": 240, "size": [1280, 720], "duration": "10", "codec": "h264", "profile": "High", "pixFmt": "yuv420p" },
+ "subjects": {
+  "eye": { "kind": "character", "mask": { "boxes": [[0, [330, 40, 620, 640]], [40, [280, 40, 720, 640]]] } },
+  "flower": { "kind": "rigid", "mask": { "boxes": [[70, [590, 310, 100, 100]], [96, [330, 60, 630, 600]]] } },
+  "insect": { "kind": "rigid", "mask": { "boxes": [[126, [570, 290, 140, 140]], [146, [400, 120, 480, 480]]] } }
+ },
+ "shots": [
+  { "id": "eye", "start": 0, "end": 46, "subject": "eye", "action": "the pupil opens to the sky it looks at", "camera": "slow push in", "allow": { "clip": ["top", "bottom"], "why": "the eye comes toward the camera and leaves the frame" } },
+  { "id": "sun", "start": 46, "end": 70, "enter": "continuous", "noSubject": "the sun and its halo fill the sky, a place between two subjects", "action": "the halo opens around the camera", "camera": "push in" },
+  { "id": "flower", "start": 70, "end": 110, "enter": "continuous", "subject": "flower", "action": "a sunflower comes out of the sun", "camera": "push in", "allow": { "clip": ["top", "bottom", "left", "right"], "why": "the camera goes into the flower head" } },
+  { "id": "insect", "start": 110, "end": 168, "enter": "continuous", "subject": "insect", "action": "an insect's eye sits in one floret", "camera": "push in", "allow": { "clip": ["top", "bottom", "left", "right"], "why": "the camera goes into one facet" } },
+  { "id": "star", "start": 168, "end": 240, "enter": "continuous", "noSubject": "a nebula with no edge, until the first eye comes out of its star", "action": "the dust opens and the star becomes the light in the eye", "camera": "push in, slowing" }
+ ],
+ "events": [],
+ "audio": null,
+ "loop": "seamless"
+}

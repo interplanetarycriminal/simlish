@@ -1,0 +1,27 @@
+%% render: auto
+%% title: Style and loop contract
+%% desc: Sample frames are judged before the full render; a failed seam or style pass sends you to the source.
+flowchart TD
+    A["Style card • approved, versioned"]:::purple
+    B["Source and seed • one program"]:::amber
+    C["Frame table • index, fps, period"]:::blue
+    D["Sample frames • first, middle, last"]:::teal
+    E{"Seam and style pass?"}:::slate
+    F["Render deliverable • one clock"]:::teal
+    G["Probe the file • count, alpha, seek"]:::green
+    H["Fix the source • not the pixels"]:::rose
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -->|yes| F
+    E -->|no| H
+    F --> G
+    H -.->|new samples| B
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

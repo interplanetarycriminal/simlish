@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>The Ninth Light</title>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+<style>
+  html, body { margin: 0; background: #05070b; overflow: hidden; }
+  #c { display: block; width: 1280px; height: 720px; }
+  #cap, #title { position: absolute; color: #fbf1dd; font-family: Georgia, 'Times New Roman', serif; opacity: 0; text-shadow: 0 1px 14px rgba(0, 0, 0, .55); }
+  /* The caption sits on bright water, so it carries its own dusk: a soft shade behind the words, in the sky's own color. */
+  #cap { z-index: 1; left: 72px; bottom: 58px; font-size: 30px; font-style: italic; font-weight: 600; letter-spacing: .01em; text-shadow: 0 0 3px rgba(14, 10, 24, .95), 0 1px 12px rgba(14, 10, 24, .9); }
+  #cap::before { content: ''; position: absolute; inset: -46px -120px -46px -72px; z-index: -1; background: radial-gradient(closest-side, rgba(18, 13, 32, .78), rgba(18, 13, 32, .5) 45%, rgba(18, 13, 32, 0)); }
+  #title { right: 92px; top: 300px; text-align: left; font-size: 46px; letter-spacing: .3em; white-space: nowrap; }
+  #title span { display: block; margin-top: 16px; font-size: 24px; font-style: italic; font-weight: 600; letter-spacing: .05em; color: #f6d3a0; text-shadow: 0 0 3px rgba(14, 10, 24, .8), 0 1px 12px rgba(14, 10, 24, .7); }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<div id="cap">The Ninth Light is dark.</div>
+<div id="title">SKERRY VANE<span>Keeper of the Ninth Light</span></div>
+<script>window.__ready = false; window.__MODE = 'film';</script>
+<script type="module" src="web/main.js"></script>
+</body>
+</html>

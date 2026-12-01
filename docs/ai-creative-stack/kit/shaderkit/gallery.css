@@ -1,0 +1,178 @@
+/* The shader cabinet. A slide cabinet in enameled steel: the drawer fronts are a bar chart of the
+   collections with the colors inside on their edge, the slides lie edge to edge in foam trays, and the
+   paper slips under a slide are its third-party notices. Everything is on a 4 px grid. */
+
+:root {
+  --room: #dde3df;
+  --tray: #f5f7f3;
+  --ink: #15211d;
+  --soft: #475650;
+  --line: #bac5be;
+  --steel: #1f3d37;
+  --on-steel: #eaf2ec;
+  --pin: #a8321c;
+  --well: #0d1211;
+  --focus: #a8321c;
+  --paper: #fffdf3;
+  --din: Bahnschrift, "DIN Alternate", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --typed: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --room: #0f1513; --tray: #18201d; --ink: #e9efe9; --soft: #a9b8b0; --line: #34423c; --steel: #16302a;
+    --on-steel: #dcebe2; --pin: #f0876c; --well: #070a09; --focus: #f0a35c; --paper: #22241c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --room: #0f1513; --tray: #18201d; --ink: #e9efe9; --soft: #a9b8b0; --line: #34423c; --steel: #16302a;
+  --on-steel: #dcebe2; --pin: #f0876c; --well: #070a09; --focus: #f0a35c; --paper: #22241c;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; background: var(--room); color: var(--ink); font: 400 16px/1.5 var(--din); }
+h1, h2, h3, p, ol { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 9; padding: 8px 16px; background: var(--paper); color: var(--ink); }
+.skip:focus { top: 16px; }
+
+.room { display: grid; grid-template-columns: 244px minmax(0, 1fr); min-height: 100vh; }
+main { padding: 32px 32px 64px; min-width: 0; }
+
+/* ---- the cabinet: drawer height follows the number of slides inside ---- */
+.cabinet { background: var(--steel); color: var(--on-steel); }
+.drawers { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; scrollbar-width: thin; list-style: none; margin: 0; padding: 16px 12px 16px 16px; display: grid; gap: 4px; }
+.drawers button {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; width: 100%; min-height: 24px;
+  height: calc(20px + var(--n) * 0.5px); padding: 0 12px 4px; text-align: left; cursor: pointer; position: relative;
+  font-size: 15px; line-height: 1; background: var(--steel); color: var(--on-steel); border: 1px solid var(--on-steel); border-radius: 2px;
+  transition: transform 160ms ease-out;
+}
+.drawers button b { font-weight: 400; font-variant-numeric: tabular-nums; }
+.drawers .edge { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; }
+.drawers button:hover { transform: translateX(4px); }
+.drawers button[aria-pressed="true"] { background: var(--paper); color: var(--ink); transform: translateX(12px); }
+.cabinet :focus-visible { outline-color: var(--on-steel); }
+.cabinet-door { display: none; }
+
+/* ---- head and finder ---- */
+.head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: start; }
+h1 { font-size: 44px; line-height: 1; font-weight: 600; letter-spacing: -0.01em; }
+.credit { grid-column: 1; max-width: 68ch; font-size: 17px; color: var(--ink); }
+.credit a { font-weight: 600; }
+.head .plain { grid-row: 1; grid-column: 2; }
+.plain, .strong { min-height: 40px; padding: 4px 16px; border: 1px solid var(--soft); border-radius: 2px; background: var(--tray); color: var(--ink); cursor: pointer; white-space: nowrap; }
+.plain:hover { border-color: var(--ink); }
+.strong { background: var(--pin); border-color: var(--pin); color: var(--paper); font-weight: 600; }
+.plain:disabled, .strong:disabled { cursor: default; text-decoration: line-through; }
+
+.finder { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 24px 0 16px; }
+.field { display: grid; gap: 4px; font-size: 14px; color: var(--soft); flex: 1 1 132px; min-width: 0; }
+.field.wide { flex: 2 1 220px; }
+.field input, .field select { width: 100%; min-height: 40px; padding: 4px 8px; font-size: 16px; background: var(--tray); color: var(--ink); border: 1px solid var(--soft); border-radius: 2px; }
+.field input::placeholder { color: var(--soft); opacity: 1; }
+.count { font-size: 17px; font-weight: 600; }
+.keys { font-size: 14px; color: var(--soft); }
+kbd { font: 14px/1 var(--typed); padding: 0 4px; border: 1px solid var(--line); background: var(--tray); }
+.warn { margin: 12px 0; padding: 12px 16px; border-left: 4px solid var(--pin); background: var(--paper); color: var(--ink); }
+
+/* ---- trays: slides lie edge to edge, the partitions are shared ---- */
+.tray { margin-top: 24px; }
+.tray h2 { display: flex; align-items: baseline; gap: 12px; padding: 0 0 8px; font-size: 22px; line-height: 1.2; font-weight: 600; }
+.tray h2 span { font-size: 15px; font-weight: 400; color: var(--soft); }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); background: var(--tray); }
+.slide { display: grid; grid-template-rows: auto auto 1fr; padding: 8px; text-align: left; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; position: relative; min-width: 0; }
+.slide:hover { background: var(--paper); }
+.slide:focus-visible { outline-offset: -3px; z-index: 1; }
+.slide img, .slide .none { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: var(--well); }
+.slide .none { display: grid; align-content: center; padding: 8px; background: none; border: 1px dashed var(--soft); overflow: hidden; }
+.slide .none b { font: 600 21px/1.1 var(--din); overflow-wrap: anywhere; }
+.slide .none small { font: 12px/1.4 var(--typed); color: var(--soft); }
+.slide .tag { display: flex; align-items: center; gap: 8px; min-height: 24px; padding-top: 4px; font: 12px/1 var(--typed); color: var(--soft); }
+.slide .tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--pin); flex: none; }
+.slide[data-kind="scene"] .tag i { background: var(--soft); border-radius: 0; }
+.slide[data-kind="module"] .tag i { background: none; border: 2px solid var(--pin); }
+.slide .name { font-size: 15px; line-height: 1.25; }
+.paper { margin-left: auto; display: flex; }
+.paper u { width: 8px; height: 12px; margin-left: -4px; background: var(--paper); border: 1px solid var(--soft); }
+.compact .slots { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+.compact .slide { padding: 4px; }
+.compact .slide .tag, .compact .slide .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.compact .slide .none b { font-size: 13px; }
+.compact .slide .none small { display: none; }
+.under { display: none; }
+.compact ~ .under { display: block; position: sticky; bottom: 0; min-height: 40px; padding: 8px 12px; margin-top: 8px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+
+/* ---- the bench ---- */
+dialog { width: min(1200px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--tray); color: var(--ink); overflow-y: auto; overflow-x: hidden; }
+dialog::backdrop { background: var(--well); opacity: 0.72; }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) 420px; grid-template-rows: auto 1fr; min-height: 100%; }
+.bench-head { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 24px; padding: 16px 24px; border-bottom: 1px solid var(--line); align-items: center; }
+.bench-head .acc { font: 14px/1.5 var(--typed); color: var(--soft); }
+.bench-head h2 { grid-column: 1; font-size: 28px; line-height: 1.1; font-weight: 600; }
+.bench-nav { grid-column: 2; grid-row: 1 / 3; display: flex; gap: 8px; }
+.stage { padding: 24px; min-width: 0; }
+.field-of-view { position: relative; aspect-ratio: 4 / 3; max-height: 62vh; margin: 0 auto; background: var(--well); display: grid; place-items: center; overflow: hidden; }
+.field-of-view img, .field-of-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.field-of-view canvas { touch-action: pan-y; }
+.blank { position: relative; padding: 24px; max-width: 44ch; background: var(--tray); color: var(--ink); }
+.blank b { display: block; font-size: 22px; line-height: 1.2; overflow-wrap: anywhere; }
+progress { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 4px; appearance: none; border: 0; background: var(--well); accent-color: var(--pin); }
+progress::-webkit-progress-bar { background: var(--well); }
+progress::-webkit-progress-value { background: var(--pin); }
+.say { min-height: 48px; padding: 8px 0; color: var(--ink); }
+.say.bad { border-left: 4px solid var(--pin); padding-left: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.knobs { margin-top: 16px; display: grid; gap: 16px; }
+.knobs fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 24px; min-width: 0; }
+.knobs legend { padding: 0 8px 0 0; font-weight: 600; }
+.knob { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; font-size: 15px; min-width: 0; }
+.knob input[type="range"] { grid-column: 1 / -1; width: 100%; min-width: 0; height: 24px; margin: 0; accent-color: var(--pin); }
+.knob output { font: 14px/1.6 var(--typed); color: var(--soft); }
+.knob select { grid-column: 1 / -1; min-height: 40px; padding: 4px 8px; width: 100%; min-width: 0; background: var(--paper); color: var(--ink); border: 1px solid var(--soft); border-radius: 2px; }
+.knob input[type="checkbox"] { width: 24px; height: 24px; margin: 0; accent-color: var(--pin); }
+.knob.check { grid-template-columns: auto 1fr; align-items: center; }
+.slips { padding: 24px 24px 32px 0; min-width: 0; display: grid; gap: 12px; align-content: start; }
+.slip { padding: 12px 16px; background: var(--paper); border: 1px solid var(--line); overflow-wrap: anywhere; }
+.slip h3 { font-size: 17px; line-height: 1.3; font-weight: 600; }
+.slip p, .slip li { font-size: 15px; line-height: 1.45; }
+.slip .how { color: var(--soft); font-size: 14px; }
+.slip ul { margin: 4px 0 0; padding-left: 16px; }
+.slip pre { margin: 8px 0 0; max-height: 320px; overflow: auto; white-space: pre-wrap; font: 12px/1.5 var(--typed); }
+.slip pre.code { white-space: pre; }
+.slip summary { cursor: pointer; min-height: 24px; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+.slip .typed { font: 13px/1.5 var(--typed); }
+
+@media (max-width: 1023px) {
+  .bench { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; }
+  .slips { padding: 0 24px 32px; }
+}
+@media (max-width: 859px) {
+  .room { grid-template-columns: minmax(0, 1fr); }
+  .cabinet-door { display: block; width: 100%; min-height: 48px; padding: 8px 16px; text-align: left; border: 0; background: none; color: var(--on-steel); cursor: pointer; }
+  .drawers { display: none; position: static; max-height: none; padding-top: 4px; }
+  .cabinet.open .drawers { display: grid; }
+  main { padding: 24px 16px 48px; }
+  h1 { font-size: 36px; }
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .head .plain { grid-row: auto; grid-column: 1; justify-self: start; }
+  .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .compact .slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bench-head { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px; }
+  .bench-nav { grid-column: 1; grid-row: auto; order: -1; }
+  .stage { padding: 16px; }
+  .slips { padding: 0 16px 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .drawers button:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  .slide .tag i, .drawers .edge { forced-color-adjust: none; }
+}

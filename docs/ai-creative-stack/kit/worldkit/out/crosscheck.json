@@ -1,0 +1,568 @@
+{
+ "part_a": {
+  "defects": 30,
+  "starter": {
+   "caught": 24,
+   "missed": 4,
+   "crashed": 2
+  },
+  "worldkit": {
+   "caught": 30,
+   "missed": 0,
+   "crashed": 0
+  },
+  "clean_control": {
+   "starter": "missed",
+   "worldkit": "missed"
+  },
+  "rows": [
+   {
+    "defect": "none (clean control, must not be caught)",
+    "starter": [
+     "missed",
+     ""
+    ],
+    "worldkit": [
+     "missed",
+     ""
+    ]
+   },
+   {
+    "defect": "opening wider than its wall",
+    "starter": [
+     "caught",
+     "opening outside wall"
+    ],
+    "worldkit": [
+     "caught",
+     "OPENING_OUTSIDE: door-1: 1.000 to 11.000 m does not fit a 4.000 m wall"
+    ]
+   },
+   {
+    "defect": "opening taller than the room",
+    "starter": [
+     "caught",
+     "opening outside wall"
+    ],
+    "worldkit": [
+     "caught",
+     "OPENING_OUTSIDE: door-1: top at 3.000 m is above the 2.800 m wall"
+    ]
+   },
+   {
+    "defect": "negative offset",
+    "starter": [
+     "caught",
+     "opening outside wall"
+    ],
+    "worldkit": [
+     "caught",
+     "SCHEMA: must be at least 0, got -0.2"
+    ]
+   },
+   {
+    "defect": "opening on a wall called up",
+    "starter": [
+     "caught",
+     "invalid opening"
+    ],
+    "worldkit": [
+     "caught",
+     "SCHEMA: must be one of ['north', 'south', 'east', 'west'], got 'up'"
+    ]
+   },
+   {
+    "defect": "two openings overlap",
+    "starter": [
+     "missed",
+     ""
+    ],
+    "worldkit": [
+     "caught",
+     "OPENING_OVERLAP: door-2 overlaps door-1"
+    ]
+   },
+   {
+    "defect": "opening leaves no wall at the corner",
+    "starter": [
+     "missed",
+     ""
+    ],
+    "worldkit": [
+     "caught",
+     "OPENING_CORNER: door-1: an opening must leave some wall at both ends"
+    ]
+   },
+   {
+    "defect": "room width below zero",
+    "starter": [
+     "caught",
+     "invalid room dimensions"
+    ],
+    "worldkit": [
+     "caught",
+     "SCHEMA: must be more than 0, got -4"
+    ]
+   },
+   {
+    "defect": "room height is infinite",
+    "starter": [
+     "caught",
+     "invalid room dimensions"
+    ],
+    "worldkit": [
+     "caught",
+     "SCHEMA: must be number, got float inf"
+    ]
+   },
+   {
+    "defect": "room width is true",
+    "starter": [
+     "caught",
+     "invalid room dimensions"
+    ],
+    "worldkit": [
+     "caught",
+     "SCHEMA: must be number, got bool True"
+    ]
+   },
+   {
+    "defect": "asset in an unknown room",
+    "starter": [
+     "caught",
+     "unknown room"
+    ],
+    "worldkit": [
+     "caught",
+     "PLACEMENT_PARENT: chair-1: no parent 'missing'"
+    ]
+   },
+   {
+    "defect": "asset pivot outside the room",
+    "starter": [
+     "caught",
+     "asset pivot outside room"
+    ],
+    "worldkit": [
+     "caught",
+     "PLACEMENT_OUTSIDE: chair-1: its pivot is outside room-1 in plan"
+    ]
+   },
+   {
+    "defect": "asset pivot above the room",
+    "starter": [
+     "caught",
+     "asset pivot outside room"
+    ],
+    "worldkit": [
+     "caught",
+     "PLACEMENT_OUTSIDE: chair-1: its pivot is at height 3, outside room-1"
+    ]
+   },
+   {
+    "defect": "asset position is not a number",
+    "starter": [
+     "caught",
+     "invalid position"
+    ],
+    "worldkit": [
+     "caught",
+     "SCHEMA: must be number, got float nan"
+    ]
+   },
+   {
+    "defect": "asset position has two numbers",
+    "starter": [
+     "caught",
+     "invalid position"
+    ],
+    "worldkit": [
+     "caught",
+     "SCHEMA: needs at least 3 items, has 2"
+    ]
+   },
+   {
+    "defect": "asset id equals room id",
+    "starter": [
+     "caught",
+     "duplicate ID: room-1"
+    ],
+    "worldkit": [
+     "caught",
+     "ID_DUPLICATE: 'room-1' is already used at $.rooms[0]"
+    ]
+   },
+   {
+    "defect": "two openings share an id",
+    "starter": [
+     "caught",
+     "duplicate ID: door-1"
+    ],
+    "worldkit": [
+     "caught",
+     "ID_DUPLICATE: 'door-1' is already used at $.rooms[0].openings[0]"
+    ]
+   },
+   {
+    "defect": "unknown representation",
+    "starter": [
+     "missed",
+     ""
+    ],
+    "worldkit": [
+     "caught",
+     "SCHEMA: must be one of ['mesh', 'voxel', 'splat', 'solid', 'procedural'], got 'cloud'"
+    ]
+   },
+   {
+    "defect": "asset without a position",
+    "starter": [
+     "crashed",
+     "KeyError: 'position'"
+    ],
+    "worldkit": [
+     "caught",
+     "refused: $.assets[0]: missing ['position']"
+    ]
+   },
+   {
+    "defect": "wrong axes",
+    "starter": [
+     "caught",
+     "coordinate contract"
+    ],
+    "worldkit": [
+     "caught",
+     "SCHEMA: must be 'ENU', got 'NED'"
+    ]
+   },
+   {
+    "defect": "wrong units",
+    "starter": [
+     "caught",
+     "coordinate contract"
+    ],
+    "worldkit": [
+     "caught",
+     "SCHEMA: must be 'm', got 'cm'"
+    ]
+   },
+   {
+    "defect": "no units at all",
+    "starter": [
+     "crashed",
+     "KeyError: 'units'"
+    ],
+    "worldkit": [
+     "caught",
+     "refused: $: missing ['units']"
+    ]
+   },
+   {
+    "defect": "unknown extra key (a typo)",
+    "starter": [
+     "missed",
+     ""
+    ],
+    "worldkit": [
+     "caught",
+     "refused: $.rooms[0]: unknown ['heigth']"
+    ]
+   },
+   {
+    "defect": "seam heights 2 m apart",
+    "starter": [
+     "caught",
+     "terrain seam mismatch"
+    ],
+    "worldkit": [
+     "caught",
+     "SEAM_HEIGHT: seam a to b: heights differ by up to 2.0000 m, tolerance 0.001 m"
+    ]
+   },
+   {
+    "defect": "seam 5 mm apart, 1 mm allowed",
+    "starter": [
+     "caught",
+     "terrain seam mismatch"
+    ],
+    "worldkit": [
+     "caught",
+     "SEAM_HEIGHT: seam a to b: heights differ by up to 0.0050 m, tolerance 0.001 m"
+    ]
+   },
+   {
+    "defect": "seam sample counts differ",
+    "starter": [
+     "caught",
+     "terrain seam mismatch"
+    ],
+    "worldkit": [
+     "caught",
+     "SEAM_SAMPLES: seam a to b: 3 samples against 2"
+    ]
+   },
+   {
+    "defect": "seam of a tile with itself",
+    "starter": [
+     "caught",
+     "invalid seam"
+    ],
+    "worldkit": [
+     "caught",
+     "SEAM_TILE: seam a to a does not join two tiles"
+    ]
+   },
+   {
+    "defect": "seam to an unknown tile",
+    "starter": [
+     "caught",
+     "invalid seam"
+    ],
+    "worldkit": [
+     "caught",
+     "SEAM_TILE: seam a to zz does not join two tiles"
+    ]
+   },
+   {
+    "defect": "negative seam tolerance",
+    "starter": [
+     "caught",
+     "invalid seam"
+    ],
+    "worldkit": [
+     "caught",
+     "SCHEMA: must be at least 0, got -1"
+    ]
+   },
+   {
+    "defect": "edge sample is not a number",
+    "starter": [
+     "caught",
+     "invalid edge samples"
+    ],
+    "worldkit": [
+     "caught",
+     "SCHEMA: must be number, got float nan"
+    ]
+   },
+   {
+    "defect": "empty edge",
+    "starter": [
+     "caught",
+     "invalid edge samples"
+    ],
+    "worldkit": [
+     "caught",
+     "SCHEMA: needs at least 1 items, has 0"
+    ]
+   }
+  ]
+ },
+ "part_b": {
+  "defects": 28,
+  "starter": "0, no fields",
+  "worldkit": {
+   "caught": 28,
+   "missed": 0
+  },
+  "rows": [
+   {
+    "defect": "prop floats 3 cm",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "measure",
+    "why": "support x (floor): floats 30.0 mm above its support"
+   },
+   {
+    "defect": "prop sinks 20 cm into the ground",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "measure",
+    "why": "support x (terrain): sinks 200.0 mm into its support, 0 mm declared"
+   },
+   {
+    "defect": "two props overlap",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "measure",
+    "why": "no unintended intersections: {'a': 'y', 'b': 'x', 'depth_mm': 157.5, 'at': [0.6158, 0.85, 0.0529], 'triangle_pairs': 6}"
+   },
+   {
+    "defect": "prop stands in the wall",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "measure",
+    "why": "no unintended intersections: {'a': 'x', 'b': 'building:0', 'depth_mm': 100.0, 'at': [0.0, 1.3, 0.5], 'triangle_pairs': 6}"
+   },
+   {
+    "defect": "ground comes through the floor",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "measure",
+    "why": "room hall: sits on the ground: the ground comes 0.050 m through the floor"
+   },
+   {
+    "defect": "house hangs above the ground",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "measure",
+    "why": "room hall: sits on the ground: the walls end 0.300 m above the ground"
+   },
+   {
+    "defect": "built file mirrored",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "measure",
+    "why": "buildings: extent, scale and axes: axes or handedness are off"
+   },
+   {
+    "defect": "built file in centimeters",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "measure",
+    "why": "buildings: extent, scale and axes: scale is off"
+   },
+   {
+    "defect": "built file Z-up",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "measure",
+    "why": "buildings: extent, scale and axes: axes or handedness are off"
+   },
+   {
+    "defect": "built wall 5 cm thinner than declared",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "measure",
+    "why": "buildings: extent, scale and axes: measured against the manifest"
+   },
+   {
+    "defect": "crack between built terrain tiles",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "measure",
+    "why": "terrain te: post heights: measured against the manifest"
+   },
+   {
+    "defect": "over budget",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "measure",
+    "why": "budget triangles: measured against the manifest"
+   },
+   {
+    "defect": "doorway too narrow once the leaf is open",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "measure",
+    "why": "passage door: measured against the manifest"
+   },
+   {
+    "defect": "door swing blocked",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "walk",
+    "why": "connection way-in: too narrow: 0.246 m at [2.325, 0.125, 0.0] beside door door, 0.5 m needed"
+   },
+   {
+    "defect": "step at the door too high",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "walk",
+    "why": "connection way-in: a height change of 0.35 m near [1.875, -0.425], the largest allowed step is 0.2 m"
+   },
+   {
+    "defect": "doorway blocked by a prop",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "walk",
+    "why": "connection way-in: too narrow: 0.2 m at [2.3, -0.29, -0.1] beside x, 0.5 m needed"
+   },
+   {
+    "defect": "path steeper than allowed",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "walk",
+    "why": "path walkway: no route from start to way-in within 20 degrees and steps of 0.2 m (a steeper stretch is in the way)"
+   },
+   {
+    "defect": "doorway too low",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "walk",
+    "why": "connection way-in: there is no walkable surface in the opening (no floor, too steep, or too little head room)"
+   },
+   {
+    "defect": "splat offered as a collision mesh",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "validate",
+    "why": "REP_SPLAT_COLLISION: s: a splat is not a collision mesh; give a proxy asset"
+   },
+   {
+    "defect": "mesh offered as the semantic building",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "validate",
+    "why": "REP_MESH_AS_BUILDING: s: a mesh has no rooms, walls or openings; declare rooms, or call it a prop or backdrop"
+   },
+   {
+    "defect": "voxel model without grid spacing",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "validate",
+    "why": "REP_VOXEL_SPACING: v: a voxel model without grid spacing has no size"
+   },
+   {
+    "defect": "solid without units",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "validate",
+    "why": "REP_SOLID_UNITS: v: a solid must state its units; STL stores none"
+   },
+   {
+    "defect": "asset without a license",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "validate",
+    "why": "RIGHTS_LICENSE: table: license is 'unknown', and it is placed in the world"
+   },
+   {
+    "defect": "elevation data without attribution",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "validate",
+    "why": "RIGHTS_ATTRIBUTION: land: geographic data needs attribution"
+   },
+   {
+    "defect": "terrain spacing in degrees",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "validate",
+    "why": "TERRAIN_DEGREES: tw: spacing [0.0003, 0.0003] looks like degrees; manifest terrain is in local meters"
+   },
+   {
+    "defect": "nodata posts with no policy to cover them",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "validate",
+    "why": "NODATA: tw: 1 nodata posts (first at row 2, column 2) and the policy is fail"
+   },
+   {
+    "defect": "seam tiles apart in plan",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "validate",
+    "why": "SEAM_POSITION: seam tw to te: the edge posts are up to 0.500 m apart in plan"
+   },
+   {
+    "defect": "asset file does not match its hash",
+    "starter": "no field for it",
+    "worldkit": "caught",
+    "stage": "validate",
+    "why": "FILE_HASH: g: tri.obj does not match its sha256"
+   }
+  ]
+ }
+}

@@ -1,0 +1,287 @@
+{
+  "tool": "tunepanel",
+  "pass": true,
+  "checks": [
+    {
+      "name": "canonical JSON sorts keys and normalises numbers",
+      "ok": true,
+      "detail": "{\"a\":[0.3,0,1e+21,2.5],\"b\":1}"
+    },
+    {
+      "name": "canonical JSON refuses NaN",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pure-JS SHA-256 fallback matches node:crypto on 9 inputs (block edges, Unicode)",
+      "ok": true,
+      "detail": "backend in Node: node:crypto"
+    },
+    {
+      "name": "checkSpec refuses duplicate keys, unbounded numbers, log from 0, empty selects, bad defaults",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "spec hash ignores labels and units but not bounds",
+      "ok": true,
+      "detail": "a7a8bf6f353d2ec7"
+    },
+    {
+      "name": "CLI freeze A exits 0",
+      "ok": true,
+      "detail": "froze 10 values -> out/presets/a.json  sha256 d03ce2c5017b9e1740baf005a3a244fb58b7ac799d83fd3f8d1f82609f665a84"
+    },
+    {
+      "name": "CLI freeze B exits 0",
+      "ok": true,
+      "detail": "froze 10 values -> out/presets/b.json  sha256 3d8869b02ce5eb3b816a006dc5cbf093b651ac2f6755ade7695cf423c6305169"
+    },
+    {
+      "name": "frozen preset has the kit.tunepanel/1 shape",
+      "ok": true,
+      "detail": "d03ce2c5017b9e17"
+    },
+    {
+      "name": "freezing the same values twice is byte-identical",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CLI validate accepts the frozen preset (exit 0)",
+      "ok": true,
+      "detail": "valid: out/presets/a.json matches spec a7a8bf6f353d"
+    },
+    {
+      "name": "CLI diff reports exactly one changed value (angle 42.5 -> 43)",
+      "ok": true,
+      "detail": "[{\"key\":\"angle\",\"kind\":\"changed\",\"from\":42.5,\"to\":43}]"
+    },
+    {
+      "name": "freeze clamps, snaps, expands and truncates wild input",
+      "ok": true,
+      "detail": "{\"size\":80,\"angle\":12.5,\"count\":1,\"color\":\"#aabbcc\"}"
+    },
+    {
+      "name": "validate catches planted out-of-bounds",
+      "ok": true,
+      "detail": "out-of-bounds; CLI exit 1"
+    },
+    {
+      "name": "validate catches planted unknown-key",
+      "ok": true,
+      "detail": "unknown-key; CLI exit 1"
+    },
+    {
+      "name": "validate catches planted type",
+      "ok": true,
+      "detail": "type; CLI exit 1"
+    },
+    {
+      "name": "validate catches planted spec-hash",
+      "ok": true,
+      "detail": "spec-hash; CLI exit 1"
+    },
+    {
+      "name": "validate catches planted sha256",
+      "ok": true,
+      "detail": "sha256; CLI exit 1"
+    },
+    {
+      "name": "validate catches planted off-step",
+      "ok": true,
+      "detail": "off-step; CLI exit 1"
+    },
+    {
+      "name": "applyPreset in Node returns the frozen values",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "applyPreset with fallback returns defaults for a tampered preset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CLI panel writes a tuning page",
+      "ok": true,
+      "detail": "wrote scene.tune.html"
+    },
+    {
+      "name": "pane mounts with one labelled control per parameter (10)",
+      "ok": true,
+      "detail": "color=INPUT:color background=INPUT:color count=INPUT:range size=INPUT:range angle=INPUT:range spread=INPUT:range shape=SELECT:select-one outline=INPUT:checkbox offset=DIV:group caption=INPUT:text"
+    },
+    {
+      "name": "every form control in the pane has an accessible name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "parameters sit inside their folders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mouse click on the Size slider changes the bound value, the number field and the render",
+      "ok": true,
+      "detail": "size 77"
+    },
+    {
+      "name": "Tab reaches the Angle slider and shows a visible focus outline",
+      "ok": true,
+      "detail": "2 tabs, solid 2px rgb(29, 79, 184)"
+    },
+    {
+      "name": "arrow keys step the Angle slider by its 0.5 step",
+      "ok": true,
+      "detail": "30 -> 31.5 -> 31"
+    },
+    {
+      "name": "log slider: position 500 is 1, an arrow key never sticks under step snapping, positions follow the log scale",
+      "ok": true,
+      "detail": "pos 500; one arrow 1 -> 1.01 (naive snap 1); 100 arrows -> 2 at pos 651"
+    },
+    {
+      "name": "typed Count values clamp to [1, 40] and snap to whole numbers",
+      "ok": true,
+      "detail": "999->40, -5->1, 7.6->8"
+    },
+    {
+      "name": "vec2 axes clamp to their own bounds (x 100, y 50)",
+      "ok": true,
+      "detail": "{\"x\":100,\"y\":50}"
+    },
+    {
+      "name": "clicking the Outline checkbox toggles the boolean and the render",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "typed hex colour updates the value, swatch and render; bad text reverts; #ABC expands",
+      "ok": true,
+      "detail": "#1a7f5a, after bad #1a7f5a, background #aabbcc"
+    },
+    {
+      "name": "ArrowDown on the Shape select picks the next option",
+      "ok": true,
+      "detail": "circle -> square"
+    },
+    {
+      "name": "typing in the Caption field updates the text value",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pane.set clamps and snaps (1e6 -> 80, 12.34 -> 12.5) and refuses a wrong type",
+      "ok": true,
+      "detail": "{\"size\":80,\"angle\":12.5,\"refused\":\"PresetError:type\",\"shown\":\"80\"}"
+    },
+    {
+      "name": "monitors show the latest value and a sparkline",
+      "ok": true,
+      "detail": "renders shown 118 of 118; 13 graph points"
+    },
+    {
+      "name": "the Reset button emits its event and the handler restores defaults",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "light and dark themes follow prefers-color-scheme, text contrast at least 4.5:1 in both",
+      "ok": true,
+      "detail": "label 6.89 / 7.74; fields 16.70 / 11.96"
+    },
+    {
+      "name": "prefers-reduced-motion removes transitions",
+      "ok": true,
+      "detail": "0.15s -> 0s"
+    },
+    {
+      "name": "exportPreset in the browser (Web Crypto) and freeze in Node give byte-identical canonical JSON and sha256",
+      "ok": true,
+      "detail": "webcrypto vs node:crypto; sha256 d03ce2c5017b9e17"
+    },
+    {
+      "name": "importPreset in the browser refuses every planted preset with its own code",
+      "ok": true,
+      "detail": "{\"out-of-bounds\":\"out-of-bounds\",\"unknown-key\":\"unknown-key\",\"type\":\"type\",\"spec-hash\":\"spec-hash\",\"sha256\":\"sha256\",\"off-step\":\"off-step\"}"
+    },
+    {
+      "name": "importPreset applies a valid preset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dispose removes the pane DOM and its stylesheet",
+      "ok": true,
+      "detail": "{\"panes\":0,\"style\":false}"
+    },
+    {
+      "name": "after dispose, input events on old controls no longer reach onChange or the bound object",
+      "ok": true,
+      "detail": "{\"panes\":0,\"style\":false,\"changes\":0,\"fired\":0,\"sizeSame\":true,\"monitorSame\":true,\"threw\":true}"
+    },
+    {
+      "name": "after dispose, control listeners are gone and the monitor timer is stopped",
+      "ok": true,
+      "detail": "input listeners on the Size slider 1 -> 0"
+    },
+    {
+      "name": "applyPreset on a page with no pane yields the frozen values",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the no-pane render matches the pane render of the same values pixel for pixel",
+      "ok": true,
+      "detail": "4f1ac4f581d81f19"
+    },
+    {
+      "name": "determinism: two fresh loads of preset A give byte-identical screenshots",
+      "ok": true,
+      "detail": "11435 bytes, sha256 9a289ceace7dfd55"
+    },
+    {
+      "name": "a preset differing in one value (angle +0.5) gives a different image",
+      "ok": true,
+      "detail": "sha256 0bf4d626a7027c25"
+    },
+    {
+      "name": "a tampered preset is refused at runtime and the scene falls back to defaults",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the panel page binds the pane to the scene in its iframe and re-renders it",
+      "ok": true,
+      "detail": "{\"count\":5,\"renders\":3,\"tools\":3}"
+    }
+  ],
+  "metrics": {
+    "chrome": "Chrome/158.0.8127.37",
+    "size_after_click": 77,
+    "log_slider": {
+      "one_step": 1.01,
+      "after_100_steps": 2,
+      "position": 651
+    },
+    "contrast": {
+      "light": [
+        6.89,
+        16.7
+      ],
+      "dark": [
+        7.74,
+        11.96
+      ]
+    },
+    "preset_sha256": "d03ce2c5017b9e1740baf005a3a244fb58b7ac799d83fd3f8d1f82609f665a84",
+    "render_sha256": {
+      "a1": "9a289ceace7dfd550c90db61e082cbf891b69869a465e4730fd7bef6994a03c0",
+      "a2": "9a289ceace7dfd550c90db61e082cbf891b69869a465e4730fd7bef6994a03c0",
+      "b": "0bf4d626a7027c25a35271ee9e6cd858a7acaff8ca1e7b1b61491d0404a78544"
+    }
+  },
+  "outBytes": 138850
+}

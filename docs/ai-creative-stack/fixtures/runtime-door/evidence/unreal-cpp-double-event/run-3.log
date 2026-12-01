@@ -1,0 +1,146 @@
+Log file open, 11/30/26 14:32:48
+LogWindows: Failed to load 'aqProf.dll' (GetLastError=126)
+[... 47 lines cut ...]
+LogInit: Build: ++UE5+Release-5.7-CL-50162420
+[... 3 lines cut ...]
+LogInit: Engine Version: 5.7.3-50162420+++UE5+Release-5.7
+[... 2 lines cut ...]
+LogInit: OS: Windows 11 (25H2) [10.0.26200.9974] (), CPU: 12th Gen Intel(R) Core(TM) i9-12900KF, GPU: NVIDIA GeForce RTX 3090
+[... 628 lines cut ...]
+[2026.11.30-04.32.59:694][593]LogAutomationCommandLine: Display: Found 66 automation tests based on 'DoorLab'
+[... 86 lines cut ...]
+[2026.11.30-04.33.00:134][595]LogAutomationController: Display: Test Completed. Result={Success} Name={unreal-blueprint} Path={DoorLab.Asset.unreal-blueprint}
+[... 16 lines cut ...]
+[2026.11.30-04.33.00:312][597]LogAutomationController: Display: Test Completed. Result={Success} Name={unreal-blueprint-no-reverse} Path={DoorLab.Asset.unreal-blueprint-no-reverse}
+[... 14 lines cut ...]
+[2026.11.30-04.33.00:454][599]LogAutomationController: Display: Test Completed. Result={Success} Name={unreal-cpp} Path={DoorLab.Asset.unreal-cpp}
+[... 14 lines cut ...]
+[2026.11.30-04.33.00:573][601]LogAutomationController: Display: Test Completed. Result={Success} Name={unreal-cpp-double-event} Path={DoorLab.Asset.unreal-cpp-double-event}
+[... 14 lines cut ...]
+[2026.11.30-04.33.00:729][603]LogAutomationController: Display: Test Completed. Result={Success} Name={unreal-cpp-open85} Path={DoorLab.Asset.unreal-cpp-open85}
+[... 14 lines cut ...]
+[2026.11.30-04.33.00:843][606]LogAutomationController: Display: Test Completed. Result={Success} Name={unreal-cpp-reset-velocity} Path={DoorLab.Asset.unreal-cpp-reset-velocity}
+[... 36 lines cut ...]
+[2026.11.30-04.33.02:463][857]LogAutomationController: Display: Test Completed. Result={Success} Name={blocked_closing} Path={DoorLab.Contract.unreal-blueprint.blocked_closing}
+[... 35 lines cut ...]
+[2026.11.30-04.33.03:408][ 25]LogAutomationController: Display: Test Completed. Result={Success} Name={blocked_opening} Path={DoorLab.Contract.unreal-blueprint.blocked_opening}
+[... 35 lines cut ...]
+[2026.11.30-04.33.04:427][271]LogAutomationController: Display: Test Completed. Result={Success} Name={bounce} Path={DoorLab.Contract.unreal-blueprint.bounce}
+[... 35 lines cut ...]
+[2026.11.30-04.33.05:152][421]LogAutomationController: Display: Test Completed. Result={Success} Name={cadence} Path={DoorLab.Contract.unreal-blueprint.cadence}
+[... 35 lines cut ...]
+[2026.11.30-04.33.05:935][559]LogAutomationController: Display: Test Completed. Result={Success} Name={open_once} Path={DoorLab.Contract.unreal-blueprint.open_once}
+[... 35 lines cut ...]
+[2026.11.30-04.33.07:011][787]LogAutomationController: Display: Test Completed. Result={Success} Name={press_while_closing} Path={DoorLab.Contract.unreal-blueprint.press_while_closing}
+[... 35 lines cut ...]
+[2026.11.30-04.33.07:818][955]LogAutomationController: Display: Test Completed. Result={Success} Name={press_while_opening} Path={DoorLab.Contract.unreal-blueprint.press_while_opening}
+[... 35 lines cut ...]
+[2026.11.30-04.33.10:249][531]LogAutomationController: Display: Test Completed. Result={Success} Name={repeat_cycles} Path={DoorLab.Contract.unreal-blueprint.repeat_cycles}
+[... 35 lines cut ...]
+[2026.11.30-04.33.11:849][741]LogAutomationController: Display: Test Completed. Result={Success} Name={reset_while_moving} Path={DoorLab.Contract.unreal-blueprint.reset_while_moving}
+[... 35 lines cut ...]
+[2026.11.30-04.33.13:694][989]LogAutomationController: Display: Test Completed. Result={Success} Name={toggle_cycle} Path={DoorLab.Contract.unreal-blueprint.toggle_cycle}
+[... 35 lines cut ...]
+[2026.11.30-04.33.15:613][240]LogAutomationController: Display: Test Completed. Result={Success} Name={blocked_closing} Path={DoorLab.Contract.unreal-blueprint-no-reverse.blocked_closing}
+[... 35 lines cut ...]
+[2026.11.30-04.33.17:563][409]LogAutomationController: Display: Test Completed. Result={Success} Name={blocked_opening} Path={DoorLab.Contract.unreal-blueprint-no-reverse.blocked_opening}
+[... 35 lines cut ...]
+[2026.11.30-04.33.19:368][654]LogAutomationController: Display: Test Completed. Result={Success} Name={bounce} Path={DoorLab.Contract.unreal-blueprint-no-reverse.bounce}
+[... 35 lines cut ...]
+[2026.11.30-04.33.20:690][804]LogAutomationController: Display: Test Completed. Result={Success} Name={cadence} Path={DoorLab.Contract.unreal-blueprint-no-reverse.cadence}
+[... 35 lines cut ...]
+[2026.11.30-04.33.21:845][942]LogAutomationController: Display: Test Completed. Result={Success} Name={open_once} Path={DoorLab.Contract.unreal-blueprint-no-reverse.open_once}
+[... 35 lines cut ...]
+[2026.11.30-04.33.23:524][170]LogAutomationController: Display: Test Completed. Result={Success} Name={press_while_closing} Path={DoorLab.Contract.unreal-blueprint-no-reverse.press_while_closing}
+[... 35 lines cut ...]
+[2026.11.30-04.33.24:722][338]LogAutomationController: Display: Test Completed. Result={Success} Name={press_while_opening} Path={DoorLab.Contract.unreal-blueprint-no-reverse.press_while_opening}
+[... 35 lines cut ...]
+[2026.11.30-04.33.27:920][916]LogAutomationController: Display: Test Completed. Result={Success} Name={repeat_cycles} Path={DoorLab.Contract.unreal-blueprint-no-reverse.repeat_cycles}
+[... 35 lines cut ...]
+[2026.11.30-04.33.29:106][126]LogAutomationController: Display: Test Completed. Result={Success} Name={reset_while_moving} Path={DoorLab.Contract.unreal-blueprint-no-reverse.reset_while_moving}
+[... 35 lines cut ...]
+[2026.11.30-04.33.30:726][372]LogAutomationController: Display: Test Completed. Result={Success} Name={toggle_cycle} Path={DoorLab.Contract.unreal-blueprint-no-reverse.toggle_cycle}
+[... 35 lines cut ...]
+[2026.11.30-04.33.32:476][624]LogAutomationController: Display: Test Completed. Result={Success} Name={blocked_closing} Path={DoorLab.Contract.unreal-cpp.blocked_closing}
+[... 35 lines cut ...]
+[2026.11.30-04.33.33:530][792]LogAutomationController: Display: Test Completed. Result={Success} Name={blocked_opening} Path={DoorLab.Contract.unreal-cpp.blocked_opening}
+[... 35 lines cut ...]
+[2026.11.30-04.33.35:044][ 38]LogAutomationController: Display: Test Completed. Result={Success} Name={bounce} Path={DoorLab.Contract.unreal-cpp.bounce}
+[... 35 lines cut ...]
+[2026.11.30-04.33.36:113][188]LogAutomationController: Display: Test Completed. Result={Success} Name={cadence} Path={DoorLab.Contract.unreal-cpp.cadence}
+[... 35 lines cut ...]
+[2026.11.30-04.33.36:920][326]LogAutomationController: Display: Test Completed. Result={Success} Name={open_once} Path={DoorLab.Contract.unreal-cpp.open_once}
+[... 35 lines cut ...]
+[2026.11.30-04.33.38:738][556]LogAutomationController: Display: Test Completed. Result={Success} Name={press_while_closing} Path={DoorLab.Contract.unreal-cpp.press_while_closing}
+[... 35 lines cut ...]
+[2026.11.30-04.33.39:929][724]LogAutomationController: Display: Test Completed. Result={Success} Name={press_while_opening} Path={DoorLab.Contract.unreal-cpp.press_while_opening}
+[... 35 lines cut ...]
+[2026.11.30-04.33.43:619][300]LogAutomationController: Display: Test Completed. Result={Success} Name={repeat_cycles} Path={DoorLab.Contract.unreal-cpp.repeat_cycles}
+[... 35 lines cut ...]
+[2026.11.30-04.33.44:936][510]LogAutomationController: Display: Test Completed. Result={Success} Name={reset_while_moving} Path={DoorLab.Contract.unreal-cpp.reset_while_moving}
+[... 35 lines cut ...]
+[2026.11.30-04.33.45:893][757]LogAutomationController: Display: Test Completed. Result={Success} Name={toggle_cycle} Path={DoorLab.Contract.unreal-cpp.toggle_cycle}
+[... 35 lines cut ...]
+[2026.11.30-04.33.46:577][  9]LogAutomationController: Display: Test Completed. Result={Success} Name={blocked_closing} Path={DoorLab.Contract.unreal-cpp-double-event.blocked_closing}
+[... 35 lines cut ...]
+[2026.11.30-04.33.47:186][177]LogAutomationController: Display: Test Completed. Result={Success} Name={blocked_opening} Path={DoorLab.Contract.unreal-cpp-double-event.blocked_opening}
+[... 35 lines cut ...]
+[2026.11.30-04.33.48:044][423]LogAutomationController: Display: Test Completed. Result={Success} Name={bounce} Path={DoorLab.Contract.unreal-cpp-double-event.bounce}
+[... 35 lines cut ...]
+[2026.11.30-04.33.48:738][573]LogAutomationController: Display: Test Completed. Result={Success} Name={cadence} Path={DoorLab.Contract.unreal-cpp-double-event.cadence}
+[... 35 lines cut ...]
+[2026.11.30-04.33.49:259][711]LogAutomationController: Display: Test Completed. Result={Success} Name={open_once} Path={DoorLab.Contract.unreal-cpp-double-event.open_once}
+[... 35 lines cut ...]
+[2026.11.30-04.33.49:903][939]LogAutomationController: Display: Test Completed. Result={Success} Name={press_while_closing} Path={DoorLab.Contract.unreal-cpp-double-event.press_while_closing}
+[... 35 lines cut ...]
+[2026.11.30-04.33.50:650][107]LogAutomationController: Display: Test Completed. Result={Success} Name={press_while_opening} Path={DoorLab.Contract.unreal-cpp-double-event.press_while_opening}
+[... 35 lines cut ...]
+[2026.11.30-04.33.52:577][683]LogAutomationController: Display: Test Completed. Result={Success} Name={repeat_cycles} Path={DoorLab.Contract.unreal-cpp-double-event.repeat_cycles}
+[... 35 lines cut ...]
+[2026.11.30-04.33.53:319][893]LogAutomationController: Display: Test Completed. Result={Success} Name={reset_while_moving} Path={DoorLab.Contract.unreal-cpp-double-event.reset_while_moving}
+[... 35 lines cut ...]
+[2026.11.30-04.33.54:339][139]LogAutomationController: Display: Test Completed. Result={Success} Name={toggle_cycle} Path={DoorLab.Contract.unreal-cpp-double-event.toggle_cycle}
+[... 35 lines cut ...]
+[2026.11.30-04.33.55:307][391]LogAutomationController: Display: Test Completed. Result={Success} Name={blocked_closing} Path={DoorLab.Contract.unreal-cpp-open85.blocked_closing}
+[... 35 lines cut ...]
+[2026.11.30-04.33.55:968][559]LogAutomationController: Display: Test Completed. Result={Success} Name={blocked_opening} Path={DoorLab.Contract.unreal-cpp-open85.blocked_opening}
+[... 35 lines cut ...]
+[2026.11.30-04.33.56:866][805]LogAutomationController: Display: Test Completed. Result={Success} Name={bounce} Path={DoorLab.Contract.unreal-cpp-open85.bounce}
+[... 35 lines cut ...]
+[2026.11.30-04.33.57:602][955]LogAutomationController: Display: Test Completed. Result={Success} Name={cadence} Path={DoorLab.Contract.unreal-cpp-open85.cadence}
+[... 35 lines cut ...]
+[2026.11.30-04.33.58:043][ 93]LogAutomationController: Display: Test Completed. Result={Success} Name={open_once} Path={DoorLab.Contract.unreal-cpp-open85.open_once}
+[... 35 lines cut ...]
+[2026.11.30-04.33.58:695][321]LogAutomationController: Display: Test Completed. Result={Success} Name={press_while_closing} Path={DoorLab.Contract.unreal-cpp-open85.press_while_closing}
+[... 35 lines cut ...]
+[2026.11.30-04.33.59:191][489]LogAutomationController: Display: Test Completed. Result={Success} Name={press_while_opening} Path={DoorLab.Contract.unreal-cpp-open85.press_while_opening}
+[... 35 lines cut ...]
+[2026.11.30-04.34.01:128][ 65]LogAutomationController: Display: Test Completed. Result={Success} Name={repeat_cycles} Path={DoorLab.Contract.unreal-cpp-open85.repeat_cycles}
+[... 35 lines cut ...]
+[2026.11.30-04.34.02:091][275]LogAutomationController: Display: Test Completed. Result={Success} Name={reset_while_moving} Path={DoorLab.Contract.unreal-cpp-open85.reset_while_moving}
+[... 35 lines cut ...]
+[2026.11.30-04.34.03:142][521]LogAutomationController: Display: Test Completed. Result={Success} Name={toggle_cycle} Path={DoorLab.Contract.unreal-cpp-open85.toggle_cycle}
+[... 35 lines cut ...]
+[2026.11.30-04.34.04:305][773]LogAutomationController: Display: Test Completed. Result={Success} Name={blocked_closing} Path={DoorLab.Contract.unreal-cpp-reset-velocity.blocked_closing}
+[... 35 lines cut ...]
+[2026.11.30-04.34.05:122][941]LogAutomationController: Display: Test Completed. Result={Success} Name={blocked_opening} Path={DoorLab.Contract.unreal-cpp-reset-velocity.blocked_opening}
+[... 35 lines cut ...]
+[2026.11.30-04.34.06:199][187]LogAutomationController: Display: Test Completed. Result={Success} Name={bounce} Path={DoorLab.Contract.unreal-cpp-reset-velocity.bounce}
+[... 35 lines cut ...]
+[2026.11.30-04.34.06:814][337]LogAutomationController: Display: Test Completed. Result={Success} Name={cadence} Path={DoorLab.Contract.unreal-cpp-reset-velocity.cadence}
+[... 35 lines cut ...]
+[2026.11.30-04.34.07:446][475]LogAutomationController: Display: Test Completed. Result={Success} Name={open_once} Path={DoorLab.Contract.unreal-cpp-reset-velocity.open_once}
+[... 35 lines cut ...]
+[2026.11.30-04.34.08:870][703]LogAutomationController: Display: Test Completed. Result={Success} Name={press_while_closing} Path={DoorLab.Contract.unreal-cpp-reset-velocity.press_while_closing}
+[... 35 lines cut ...]
+[2026.11.30-04.34.09:564][871]LogAutomationController: Display: Test Completed. Result={Success} Name={press_while_opening} Path={DoorLab.Contract.unreal-cpp-reset-velocity.press_while_opening}
+[... 35 lines cut ...]
+[2026.11.30-04.34.10:979][447]LogAutomationController: Display: Test Completed. Result={Success} Name={repeat_cycles} Path={DoorLab.Contract.unreal-cpp-reset-velocity.repeat_cycles}
+[... 35 lines cut ...]
+[2026.11.30-04.34.11:760][657]LogAutomationController: Display: Test Completed. Result={Success} Name={reset_while_moving} Path={DoorLab.Contract.unreal-cpp-reset-velocity.reset_while_moving}
+[... 35 lines cut ...]
+[2026.11.30-04.34.13:038][903]LogAutomationController: Display: Test Completed. Result={Success} Name={toggle_cycle} Path={DoorLab.Contract.unreal-cpp-reset-velocity.toggle_cycle}
+[... 5 lines cut ...]
+[2026.11.30-04.34.13:042][904]LogAutomationCommandLine: Display: **** TEST COMPLETE. EXIT CODE: 0 ****
+[2026.11.30-04.34.13:042][904]LogWindows: FPlatformMisc::RequestExitWithStatus(1, 0, <NoCallSiteInfo>)
+[2026.11.30-04.34.13:042][904]LogCore: Engine exit requested (reason: Win RequestExit)

@@ -1,0 +1,68 @@
+{
+ "root": "ai-creative-stack",
+ "nodes": 6694,
+ "edges": 11186,
+ "node_kinds": {
+  "asset": 43,
+  "dir": 8,
+  "file": 842,
+  "heading": 2817,
+  "json_key": 2400,
+  "module": 70,
+  "symbol": 514
+ },
+ "edge_types": {
+  "contains": 5731,
+  "embeds": 143,
+  "imports": 477,
+  "links_to": 3336,
+  "mentions": 1499
+ },
+ "confidence": {
+  "EXTRACTED": 9687,
+  "INFERRED": 1499
+ },
+ "broken_links": 0,
+ "most_referenced": [
+  [
+   "file:README.md",
+   161
+  ],
+  [
+   "file:QUALITY_GATES.md",
+   77
+  ],
+  [
+   "file:DESIGN.md",
+   64
+  ],
+  [
+   "file:SECURITY.md",
+   60
+  ],
+  [
+   "file:docs/repositories/three-js.md",
+   56
+  ],
+  [
+   "file:fixtures/game-dev/package.json",
+   54
+  ],
+  [
+   "file:docs/repositories/ffmpeg.md",
+   53
+  ],
+  [
+   "file:docs/repositories/blender.md",
+   47
+  ],
+  [
+   "file:REPOSITORIES.md",
+   46
+  ],
+  [
+   "file:INSTALLATION.md",
+   45
+  ]
+ ]
+}

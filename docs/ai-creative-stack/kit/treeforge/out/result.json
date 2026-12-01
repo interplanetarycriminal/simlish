@@ -1,0 +1,1855 @@
+{
+ "pass": true,
+ "node": "v24.14.0",
+ "checks": [
+  {
+   "name": "same seed, two processes: same bytes",
+   "pass": true,
+   "detail": {
+    "sha": "534aa5435f7272e4",
+    "bytes": 941792
+   }
+  },
+  {
+   "name": "different seed: different tree",
+   "pass": true,
+   "detail": {
+    "sharedVertices": 0.007
+   }
+  },
+  {
+   "name": "bad input exits 3",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "name": "a budget that is too small exits 1",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "name": "hawthorn/1: file is sound (bounds, finite, unit normals, images)",
+   "pass": true,
+   "detail": {
+    "why": [],
+    "bytes": 1282732
+   }
+  },
+  {
+   "name": "hawthorn/1: wood is one closed outward surface at three levels",
+   "pass": true,
+   "detail": [
+    {
+     "vertices": 6182,
+     "faces": 12360,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 1411,
+     "faces": 2818,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 486,
+     "faces": 968,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    }
+   ]
+  },
+  {
+   "name": "hawthorn/1: no floating leaves at three levels",
+   "pass": true,
+   "detail": {
+    "max_mm": [
+     17.863,
+     19.779,
+     19.966
+    ],
+    "tolerance_mm": [
+     29.718,
+     37.718,
+     47.718
+    ]
+   }
+  },
+  {
+   "name": "hawthorn/1: radii follow the pipe model, trunk tapers, angles are in range",
+   "pass": true,
+   "detail": {
+    "pipeErr": 6.401205456304708e-16,
+    "radii": [
+     0.271,
+     0.229,
+     0.2,
+     0.19
+    ],
+    "median": 50.697,
+    "range": [
+     25,
+     85
+    ]
+   }
+  },
+  {
+   "name": "hawthorn/1: leaf normals leave the crown",
+   "pass": true,
+   "detail": {
+    "share": 0.979
+   }
+  },
+  {
+   "name": "hawthorn/1: budgets and silhouettes",
+   "pass": true,
+   "detail": {
+    "tri": {
+     "lod0": 18456,
+     "lod1": 3580,
+     "lod2": 1350
+    },
+    "cards": [
+     1524,
+     381,
+     191
+    ],
+    "overdraw": 4.622,
+    "shaded": 12.501,
+    "bytes": 1282732,
+    "leafGap_mm": [
+     17.863,
+     19.779,
+     19.966
+    ],
+    "angleMedian": 50.697,
+    "iou": [
+     0.751,
+     0.724,
+     0.958,
+     0.959,
+     0.67
+    ],
+    "trunkRadius_cm": [
+     27.105,
+     22.939,
+     19.984,
+     18.989
+    ]
+   }
+  },
+  {
+   "name": "hawthorn/2: file is sound (bounds, finite, unit normals, images)",
+   "pass": true,
+   "detail": {
+    "why": [],
+    "bytes": 1384196
+   }
+  },
+  {
+   "name": "hawthorn/2: wood is one closed outward surface at three levels",
+   "pass": true,
+   "detail": [
+    {
+     "vertices": 6801,
+     "faces": 13598,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 1686,
+     "faces": 3368,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 506,
+     "faces": 1008,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    }
+   ]
+  },
+  {
+   "name": "hawthorn/2: no floating leaves at three levels",
+   "pass": true,
+   "detail": {
+    "max_mm": [
+     19.635,
+     19.698,
+     19.888
+    ],
+    "tolerance_mm": [
+     28.718,
+     36.718,
+     46.718
+    ]
+   }
+  },
+  {
+   "name": "hawthorn/2: radii follow the pipe model, trunk tapers, angles are in range",
+   "pass": true,
+   "detail": {
+    "pipeErr": 8.524711205353734e-16,
+    "radii": [
+     0.271,
+     0.23,
+     0.201,
+     0.19
+    ],
+    "median": 51.157,
+    "range": [
+     25,
+     85
+    ]
+   }
+  },
+  {
+   "name": "hawthorn/2: leaf normals leave the crown",
+   "pass": true,
+   "detail": {
+    "share": 0.989
+   }
+  },
+  {
+   "name": "hawthorn/2: budgets and silhouettes",
+   "pass": true,
+   "detail": {
+    "tri": {
+     "lod0": 20358,
+     "lod1": 4214,
+     "lod2": 1432
+    },
+    "cards": [
+     1690,
+     423,
+     212
+    ],
+    "overdraw": 4.642,
+    "shaded": 12.851,
+    "bytes": 1384196,
+    "leafGap_mm": [
+     19.635,
+     19.698,
+     19.888
+    ],
+    "angleMedian": 51.157,
+    "iou": [
+     0.782,
+     0.748,
+     0.96,
+     0.965,
+     0.748
+    ],
+    "trunkRadius_cm": [
+     27.112,
+     23.046,
+     20.102,
+     18.983
+    ]
+   }
+  },
+  {
+   "name": "oak/1: file is sound (bounds, finite, unit normals, images)",
+   "pass": true,
+   "detail": {
+    "why": [],
+    "bytes": 1591200
+   }
+  },
+  {
+   "name": "oak/1: wood is one closed outward surface at three levels",
+   "pass": true,
+   "detail": [
+    {
+     "vertices": 9008,
+     "faces": 18012,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 2327,
+     "faces": 4650,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 474,
+     "faces": 944,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    }
+   ]
+  },
+  {
+   "name": "oak/1: no floating leaves at three levels",
+   "pass": true,
+   "detail": {
+    "max_mm": [
+     19.438,
+     19.723,
+     19.846
+    ],
+    "tolerance_mm": [
+     38.216,
+     46.216,
+     56.216
+    ]
+   }
+  },
+  {
+   "name": "oak/1: radii follow the pipe model, trunk tapers, angles are in range",
+   "pass": true,
+   "detail": {
+    "pipeErr": 4.925121131516572e-16,
+    "radii": [
+     0.427,
+     0.352,
+     0.31,
+     0.301
+    ],
+    "median": 51.38,
+    "range": [
+     25,
+     90
+    ]
+   }
+  },
+  {
+   "name": "oak/1: leaf normals leave the crown",
+   "pass": true,
+   "detail": {
+    "share": 0.966
+   }
+  },
+  {
+   "name": "oak/1: budgets and silhouettes",
+   "pass": true,
+   "detail": {
+    "tri": {
+     "lod0": 25436,
+     "lod1": 5578,
+     "lod2": 1408
+    },
+    "cards": [
+     1856,
+     464,
+     232
+    ],
+    "overdraw": 4.436,
+    "shaded": 12.398,
+    "bytes": 1591200,
+    "leafGap_mm": [
+     19.438,
+     19.723,
+     19.846
+    ],
+    "angleMedian": 51.38,
+    "iou": [
+     0.771,
+     0.753,
+     0.956,
+     0.955,
+     0.731
+    ],
+    "trunkRadius_cm": [
+     42.665,
+     35.195,
+     31.043,
+     30.101
+    ]
+   }
+  },
+  {
+   "name": "oak/2: file is sound (bounds, finite, unit normals, images)",
+   "pass": true,
+   "detail": {
+    "why": [],
+    "bytes": 1604064
+   }
+  },
+  {
+   "name": "oak/2: wood is one closed outward surface at three levels",
+   "pass": true,
+   "detail": [
+    {
+     "vertices": 8899,
+     "faces": 17794,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 2134,
+     "faces": 4264,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 575,
+     "faces": 1146,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    }
+   ]
+  },
+  {
+   "name": "oak/2: no floating leaves at three levels",
+   "pass": true,
+   "detail": {
+    "max_mm": [
+     19.848,
+     19.814,
+     19.978
+    ],
+    "tolerance_mm": [
+     38.235,
+     46.235,
+     56.235
+    ]
+   }
+  },
+  {
+   "name": "oak/2: radii follow the pipe model, trunk tapers, angles are in range",
+   "pass": true,
+   "detail": {
+    "pipeErr": 6.000517318802008e-16,
+    "radii": [
+     0.426,
+     0.353,
+     0.308,
+     0.3
+    ],
+    "median": 51.869,
+    "range": [
+     25,
+     90
+    ]
+   }
+  },
+  {
+   "name": "oak/2: leaf normals leave the crown",
+   "pass": true,
+   "detail": {
+    "share": 0.978
+   }
+  },
+  {
+   "name": "oak/2: budgets and silhouettes",
+   "pass": true,
+   "detail": {
+    "tri": {
+     "lod0": 25498,
+     "lod1": 5228,
+     "lod2": 1628
+    },
+    "cards": [
+     1926,
+     482,
+     241
+    ],
+    "overdraw": 4.531,
+    "shaded": 12.535,
+    "bytes": 1604064,
+    "leafGap_mm": [
+     19.848,
+     19.814,
+     19.978
+    ],
+    "angleMedian": 51.869,
+    "iou": [
+     0.757,
+     0.744,
+     0.95,
+     0.956,
+     0.649
+    ],
+    "trunkRadius_cm": [
+     42.64,
+     35.339,
+     30.77,
+     30.029
+    ]
+   }
+  },
+  {
+   "name": "birch/1: file is sound (bounds, finite, unit normals, images)",
+   "pass": true,
+   "detail": {
+    "why": [],
+    "bytes": 960760
+   }
+  },
+  {
+   "name": "birch/1: wood is one closed outward surface at three levels",
+   "pass": true,
+   "detail": [
+    {
+     "vertices": 4485,
+     "faces": 8966,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 1103,
+     "faces": 2202,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 112,
+     "faces": 220,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    }
+   ]
+  },
+  {
+   "name": "birch/1: no floating leaves at three levels",
+   "pass": true,
+   "detail": {
+    "max_mm": [
+     16.29,
+     19.64,
+     19.206
+    ],
+    "tolerance_mm": [
+     28.252,
+     36.252,
+     46.252
+    ]
+   }
+  },
+  {
+   "name": "birch/1: radii follow the pipe model, trunk tapers, angles are in range",
+   "pass": true,
+   "detail": {
+    "pipeErr": 6.336905774405004e-16,
+    "radii": [
+     0.133,
+     0.116,
+     0.109,
+     0.105
+    ],
+    "median": 54.467,
+    "range": [
+     20,
+     75
+    ]
+   }
+  },
+  {
+   "name": "birch/1: leaf normals leave the crown",
+   "pass": true,
+   "detail": {
+    "share": 0.969
+   }
+  },
+  {
+   "name": "birch/1: budgets and silhouettes",
+   "pass": true,
+   "detail": {
+    "tri": {
+     "lod0": 13902,
+     "lod1": 2820,
+     "lod2": 530
+    },
+    "cards": [
+     1234,
+     309,
+     155
+    ],
+    "overdraw": 3.638,
+    "shaded": 11.499,
+    "bytes": 960760,
+    "leafGap_mm": [
+     16.29,
+     19.64,
+     19.206
+    ],
+    "angleMedian": 54.467,
+    "iou": [
+     0.697,
+     0.624,
+     0.931,
+     0.927,
+     0.712
+    ],
+    "trunkRadius_cm": [
+     13.329,
+     11.627,
+     10.864,
+     10.496
+    ]
+   }
+  },
+  {
+   "name": "birch/2: file is sound (bounds, finite, unit normals, images)",
+   "pass": true,
+   "detail": {
+    "why": [],
+    "bytes": 1034352
+   }
+  },
+  {
+   "name": "birch/2: wood is one closed outward surface at three levels",
+   "pass": true,
+   "detail": [
+    {
+     "vertices": 5025,
+     "faces": 10046,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 1255,
+     "faces": 2506,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 87,
+     "faces": 170,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    }
+   ]
+  },
+  {
+   "name": "birch/2: no floating leaves at three levels",
+   "pass": true,
+   "detail": {
+    "max_mm": [
+     17.56,
+     19.816,
+     19.923
+    ],
+    "tolerance_mm": [
+     27.412,
+     35.412,
+     45.412
+    ]
+   }
+  },
+  {
+   "name": "birch/2: radii follow the pipe model, trunk tapers, angles are in range",
+   "pass": true,
+   "detail": {
+    "pipeErr": 5.879522422446002e-16,
+    "radii": [
+     0.133,
+     0.116,
+     0.107,
+     0.106
+    ],
+    "median": 55.404,
+    "range": [
+     20,
+     75
+    ]
+   }
+  },
+  {
+   "name": "birch/2: leaf normals leave the crown",
+   "pass": true,
+   "detail": {
+    "share": 0.974
+   }
+  },
+  {
+   "name": "birch/2: budgets and silhouettes",
+   "pass": true,
+   "detail": {
+    "tri": {
+     "lod0": 15318,
+     "lod1": 3166,
+     "lod2": 500
+    },
+    "cards": [
+     1318,
+     330,
+     165
+    ],
+    "overdraw": 4.184,
+    "shaded": 12.939,
+    "bytes": 1034352,
+    "leafGap_mm": [
+     17.56,
+     19.816,
+     19.923
+    ],
+    "angleMedian": 55.404,
+    "iou": [
+     0.698,
+     0.599,
+     0.933,
+     0.93,
+     0.619
+    ],
+    "trunkRadius_cm": [
+     13.336,
+     11.607,
+     10.747,
+     10.556
+    ]
+   }
+  },
+  {
+   "name": "poplar/1: file is sound (bounds, finite, unit normals, images)",
+   "pass": true,
+   "detail": {
+    "why": [],
+    "bytes": 903332
+   }
+  },
+  {
+   "name": "poplar/1: wood is one closed outward surface at three levels",
+   "pass": true,
+   "detail": [
+    {
+     "vertices": 4629,
+     "faces": 9254,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 1068,
+     "faces": 2132,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 105,
+     "faces": 206,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    }
+   ]
+  },
+  {
+   "name": "poplar/1: no floating leaves at three levels",
+   "pass": true,
+   "detail": {
+    "max_mm": [
+     19.316,
+     19.808,
+     17.485
+    ],
+    "tolerance_mm": [
+     34.358,
+     42.358,
+     52.358
+    ]
+   }
+  },
+  {
+   "name": "poplar/1: radii follow the pipe model, trunk tapers, angles are in range",
+   "pass": true,
+   "detail": {
+    "pipeErr": 7.916749392290689e-16,
+    "radii": [
+     0.226,
+     0.198,
+     0.178,
+     0.172
+    ],
+    "median": 46.005,
+    "range": [
+     12,
+     60
+    ]
+   }
+  },
+  {
+   "name": "poplar/1: leaf normals leave the crown",
+   "pass": true,
+   "detail": {
+    "share": 0.92
+   }
+  },
+  {
+   "name": "poplar/1: budgets and silhouettes",
+   "pass": true,
+   "detail": {
+    "tri": {
+     "lod0": 13838,
+     "lod1": 2706,
+     "lod2": 494
+    },
+    "cards": [
+     1146,
+     287,
+     144
+    ],
+    "overdraw": 3.756,
+    "shaded": 11.094,
+    "bytes": 903332,
+    "leafGap_mm": [
+     19.316,
+     19.808,
+     17.485
+    ],
+    "angleMedian": 46.005,
+    "iou": [
+     0.663,
+     0.665,
+     0.924,
+     0.912,
+     0.712
+    ],
+    "trunkRadius_cm": [
+     22.622,
+     19.823,
+     17.844,
+     17.204
+    ]
+   }
+  },
+  {
+   "name": "poplar/2: file is sound (bounds, finite, unit normals, images)",
+   "pass": true,
+   "detail": {
+    "why": [],
+    "bytes": 931796
+   }
+  },
+  {
+   "name": "poplar/2: wood is one closed outward surface at three levels",
+   "pass": true,
+   "detail": [
+    {
+     "vertices": 4968,
+     "faces": 9932,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 956,
+     "faces": 1908,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 80,
+     "faces": 156,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    }
+   ]
+  },
+  {
+   "name": "poplar/2: no floating leaves at three levels",
+   "pass": true,
+   "detail": {
+    "max_mm": [
+     19.951,
+     19.229,
+     19.979
+    ],
+    "tolerance_mm": [
+     33.569,
+     41.569,
+     51.569
+    ]
+   }
+  },
+  {
+   "name": "poplar/2: radii follow the pipe model, trunk tapers, angles are in range",
+   "pass": true,
+   "detail": {
+    "pipeErr": 6.388685135614421e-16,
+    "radii": [
+     0.226,
+     0.198,
+     0.178,
+     0.172
+    ],
+    "median": 47.125,
+    "range": [
+     12,
+     60
+    ]
+   }
+  },
+  {
+   "name": "poplar/2: leaf normals leave the crown",
+   "pass": true,
+   "detail": {
+    "share": 0.879
+   }
+  },
+  {
+   "name": "poplar/2: budgets and silhouettes",
+   "pass": true,
+   "detail": {
+    "tri": {
+     "lod0": 14756,
+     "lod1": 2512,
+     "lod2": 458
+    },
+    "cards": [
+     1206,
+     302,
+     151
+    ],
+    "overdraw": 4.191,
+    "shaded": 11.64,
+    "bytes": 931796,
+    "leafGap_mm": [
+     19.951,
+     19.229,
+     19.979
+    ],
+    "angleMedian": 47.125,
+    "iou": [
+     0.684,
+     0.652,
+     0.917,
+     0.935,
+     0.714
+    ],
+    "trunkRadius_cm": [
+     22.628,
+     19.815,
+     17.841,
+     17.235
+    ]
+   }
+  },
+  {
+   "name": "pine/1: file is sound (bounds, finite, unit normals, images)",
+   "pass": true,
+   "detail": {
+    "why": [],
+    "bytes": 1625940
+   }
+  },
+  {
+   "name": "pine/1: wood is one closed outward surface at three levels",
+   "pass": true,
+   "detail": [
+    {
+     "vertices": 8593,
+     "faces": 17182,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 1679,
+     "faces": 3354,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 641,
+     "faces": 1278,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    }
+   ]
+  },
+  {
+   "name": "pine/1: no floating leaves at three levels",
+   "pass": true,
+   "detail": {
+    "max_mm": [
+     19.944,
+     19.982,
+     19.883
+    ],
+    "tolerance_mm": [
+     31.319,
+     39.319,
+     49.319
+    ]
+   }
+  },
+  {
+   "name": "pine/1: radii follow the pipe model, trunk tapers, angles are in range",
+   "pass": true,
+   "detail": {
+    "pipeErr": 6.438443831433392e-16,
+    "radii": [
+     0.233,
+     0.2,
+     0.178,
+     0.171
+    ],
+    "median": 47.899,
+    "range": [
+     35,
+     110
+    ]
+   }
+  },
+  {
+   "name": "pine/1: leaf normals leave the crown",
+   "pass": true,
+   "detail": {
+    "share": 1
+   }
+  },
+  {
+   "name": "pine/1: budgets and silhouettes",
+   "pass": true,
+   "detail": {
+    "tri": {
+     "lod0": 25422,
+     "lod1": 4384,
+     "lod2": 1794
+    },
+    "cards": [
+     2060,
+     515,
+     258
+    ],
+    "overdraw": 7.221,
+    "shaded": 22.628,
+    "bytes": 1625940,
+    "leafGap_mm": [
+     19.944,
+     19.982,
+     19.883
+    ],
+    "angleMedian": 47.899,
+    "iou": [
+     0.812,
+     0.749,
+     0.939,
+     0.924,
+     0.734
+    ],
+    "trunkRadius_cm": [
+     23.266,
+     20.04,
+     17.764,
+     17.055
+    ]
+   }
+  },
+  {
+   "name": "pine/2: file is sound (bounds, finite, unit normals, images)",
+   "pass": true,
+   "detail": {
+    "why": [],
+    "bytes": 1654312
+   }
+  },
+  {
+   "name": "pine/2: wood is one closed outward surface at three levels",
+   "pass": true,
+   "detail": [
+    {
+     "vertices": 8733,
+     "faces": 17462,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 1712,
+     "faces": 3420,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    },
+    {
+     "vertices": 720,
+     "faces": 1436,
+     "euler": 2,
+     "boundary": 0,
+     "nonmanifold": 0,
+     "flipped": 0,
+     "components": 1,
+     "degenerate": 0
+    }
+   ]
+  },
+  {
+   "name": "pine/2: no floating leaves at three levels",
+   "pass": true,
+   "detail": {
+    "max_mm": [
+     19.973,
+     19.995,
+     19.829
+    ],
+    "tolerance_mm": [
+     31.142,
+     39.142,
+     49.142
+    ]
+   }
+  },
+  {
+   "name": "pine/2: radii follow the pipe model, trunk tapers, angles are in range",
+   "pass": true,
+   "detail": {
+    "pipeErr": 9.424481952656354e-16,
+    "radii": [
+     0.233,
+     0.201,
+     0.178,
+     0.17
+    ],
+    "median": 47.554,
+    "range": [
+     35,
+     110
+    ]
+   }
+  },
+  {
+   "name": "pine/2: leaf normals leave the crown",
+   "pass": true,
+   "detail": {
+    "share": 1
+   }
+  },
+  {
+   "name": "pine/2: budgets and silhouettes",
+   "pass": true,
+   "detail": {
+    "tri": {
+     "lod0": 25830,
+     "lod1": 4466,
+     "lod2": 1960
+    },
+    "cards": [
+     2092,
+     523,
+     262
+    ],
+    "overdraw": 7.075,
+    "shaded": 22.57,
+    "bytes": 1654312,
+    "leafGap_mm": [
+     19.973,
+     19.995,
+     19.829
+    ],
+    "angleMedian": 47.554,
+    "iou": [
+     0.78,
+     0.745,
+     0.931,
+     0.921,
+     0.737
+    ],
+    "trunkRadius_cm": [
+     23.262,
+     20.054,
+     17.758,
+     17.011
+    ]
+   }
+  },
+  {
+   "name": "trimesh agrees: watertight, one body, same volume",
+   "pass": true,
+   "detail": {
+    "watertight": true,
+    "winding": true,
+    "euler": 2,
+    "bodies": 1,
+    "volume": 0.5356643504113764,
+    "ours": 0.5356643504113746
+   }
+  },
+  {
+   "name": "seasons: summer is green, autumn is red over green, spring blooms, winter is bare",
+   "pass": true,
+   "detail": {
+    "spring": {
+     "cards": 1184,
+     "rgb": [
+      177,
+      194,
+      110
+     ],
+     "pink": 0.082
+    },
+    "summer": {
+     "cards": 1392,
+     "rgb": [
+      151,
+      170,
+      90
+     ],
+     "pink": 0
+    },
+    "autumn": {
+     "cards": 1276,
+     "rgb": [
+      228,
+      156,
+      67
+     ],
+     "pink": 0
+    },
+    "winter": {
+     "cards": 0,
+     "pink": 0
+    }
+   }
+  },
+  {
+   "name": "winter snow lies on faces that look up",
+   "pass": true,
+   "detail": {
+    "up": 1,
+    "down": 0.21
+   }
+  },
+  {
+   "name": "wind: shared vertices move together, the ground stays, leaves ride their twigs",
+   "pass": true,
+   "detail": {
+    "tear": 0,
+    "ground": 0,
+    "slip_mm": 15.579,
+    "peak_m": 0.497
+   }
+  },
+  {
+   "name": "wind: a pure function of time",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "name": "wind: a gust front crosses 24 m in distance over speed",
+   "pass": true,
+   "detail": {
+    "measured": 3,
+    "expected": 3
+   }
+  },
+  {
+   "name": "wind: a looped breeze closes exactly and is moving",
+   "pass": true,
+   "detail": {
+    "gap": 1.1651557912135881e-15,
+    "step": 0.019,
+    "cycles": {
+     "trunk": 3,
+     "trunk2": 5,
+     "limb": 4,
+     "limb2": 7,
+     "flutter": 14,
+     "flutter2": 19
+    }
+   }
+  },
+  {
+   "name": "planted: a limb with its own phase at the joint is seen as a tear",
+   "pass": true,
+   "detail": {
+    "torn_mm": 418.678
+   }
+  },
+  {
+   "name": "planted: a missing triangle opens the trunk",
+   "pass": true,
+   "detail": {
+    "boundary": 3
+   }
+  },
+  {
+   "name": "planted: a flipped triangle breaks the winding",
+   "pass": true,
+   "detail": {
+    "flipped": 3
+   }
+  },
+  {
+   "name": "planted: a torn limb no longer closes",
+   "pass": true,
+   "detail": {
+    "boundary": 72,
+    "components": 1
+   }
+  },
+  {
+   "name": "planted: one card lifted 30 cm floats, and only that one",
+   "pass": true,
+   "detail": {
+    "floating": 1,
+    "gap_mm": 61.846
+   }
+  },
+  {
+   "name": "planted: a NaN vertex is seen",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "name": "planted: too many triangles and too much overdraw fail their gates",
+   "pass": true,
+   "detail": [
+    "triangles lod0",
+    "canopy overdraw"
+   ]
+  },
+  {
+   "name": "a missing measurement is UNKNOWN, not a pass",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "name": "planted: an impostor 60 cm off fails the silhouette",
+   "pass": true,
+   "detail": {
+    "iou": 0.457
+   }
+  },
+  {
+   "name": "overdraw counter: five stacked cards are five layers",
+   "pass": true,
+   "detail": {
+    "mean": 5
+   }
+  },
+  {
+   "name": "forest: 120 trees, spaced, inside, repeatable",
+   "pass": true,
+   "detail": {
+    "nearest": 2.609
+   }
+  },
+  {
+   "name": "forest GLB: instancing carries the same places, one mesh",
+   "pass": true,
+   "detail": {
+    "primitives": 2,
+    "drawCallsInstanced": 2,
+    "drawCallsNaive": 240,
+    "bytes": 159112
+   }
+  },
+  {
+   "name": "Three.js GLTFLoader: four scenes, the same triangles, _WIND on every mesh",
+   "pass": true,
+   "detail": [
+    {
+     "name": "LOD0",
+     "meshes": 2,
+     "triangles": 18456,
+     "wind": true
+    },
+    {
+     "name": "LOD1",
+     "meshes": 2,
+     "triangles": 3580,
+     "wind": true
+    },
+    {
+     "name": "LOD2",
+     "meshes": 2,
+     "triangles": 1350,
+     "wind": true
+    },
+    {
+     "name": "IMPOSTOR",
+     "meshes": 1,
+     "triangles": 4,
+     "wind": true
+    }
+   ]
+  },
+  {
+   "name": "Chrome draws the same silhouettes as our rasterizer",
+   "pass": true,
+   "detail": {
+    "iou": [
+     0.978,
+     0.973,
+     0.963
+    ]
+   }
+  },
+  {
+   "name": "instancing: same triangles, far fewer draw calls",
+   "pass": true,
+   "detail": {
+    "instanced": {
+     "calls": 2,
+     "triangles": 199200
+    },
+    "naive": {
+     "calls": 240,
+     "triangles": 199200
+    }
+   }
+  },
+  {
+   "name": "the shader wind equals the JavaScript wind",
+   "pass": true,
+   "detail": {
+    "worst_m": 0.000044638780006933665,
+    "samples": 2000
+   }
+  },
+  {
+   "name": "species picture rendered",
+   "pass": true,
+   "detail": {
+    "file": "out/species.jpg"
+   }
+  }
+ ],
+ "measured": {
+  "hawthorn/1": {
+   "tri": {
+    "lod0": 18456,
+    "lod1": 3580,
+    "lod2": 1350
+   },
+   "cards": [
+    1524,
+    381,
+    191
+   ],
+   "overdraw": 4.622,
+   "shaded": 12.501,
+   "bytes": 1282732,
+   "leafGap_mm": [
+    17.863,
+    19.779,
+    19.966
+   ],
+   "angleMedian": 50.697,
+   "iou": [
+    0.751,
+    0.724,
+    0.958,
+    0.959,
+    0.67
+   ],
+   "trunkRadius_cm": [
+    27.105,
+    22.939,
+    19.984,
+    18.989
+   ]
+  },
+  "hawthorn/2": {
+   "tri": {
+    "lod0": 20358,
+    "lod1": 4214,
+    "lod2": 1432
+   },
+   "cards": [
+    1690,
+    423,
+    212
+   ],
+   "overdraw": 4.642,
+   "shaded": 12.851,
+   "bytes": 1384196,
+   "leafGap_mm": [
+    19.635,
+    19.698,
+    19.888
+   ],
+   "angleMedian": 51.157,
+   "iou": [
+    0.782,
+    0.748,
+    0.96,
+    0.965,
+    0.748
+   ],
+   "trunkRadius_cm": [
+    27.112,
+    23.046,
+    20.102,
+    18.983
+   ]
+  },
+  "oak/1": {
+   "tri": {
+    "lod0": 25436,
+    "lod1": 5578,
+    "lod2": 1408
+   },
+   "cards": [
+    1856,
+    464,
+    232
+   ],
+   "overdraw": 4.436,
+   "shaded": 12.398,
+   "bytes": 1591200,
+   "leafGap_mm": [
+    19.438,
+    19.723,
+    19.846
+   ],
+   "angleMedian": 51.38,
+   "iou": [
+    0.771,
+    0.753,
+    0.956,
+    0.955,
+    0.731
+   ],
+   "trunkRadius_cm": [
+    42.665,
+    35.195,
+    31.043,
+    30.101
+   ]
+  },
+  "oak/2": {
+   "tri": {
+    "lod0": 25498,
+    "lod1": 5228,
+    "lod2": 1628
+   },
+   "cards": [
+    1926,
+    482,
+    241
+   ],
+   "overdraw": 4.531,
+   "shaded": 12.535,
+   "bytes": 1604064,
+   "leafGap_mm": [
+    19.848,
+    19.814,
+    19.978
+   ],
+   "angleMedian": 51.869,
+   "iou": [
+    0.757,
+    0.744,
+    0.95,
+    0.956,
+    0.649
+   ],
+   "trunkRadius_cm": [
+    42.64,
+    35.339,
+    30.77,
+    30.029
+   ]
+  },
+  "birch/1": {
+   "tri": {
+    "lod0": 13902,
+    "lod1": 2820,
+    "lod2": 530
+   },
+   "cards": [
+    1234,
+    309,
+    155
+   ],
+   "overdraw": 3.638,
+   "shaded": 11.499,
+   "bytes": 960760,
+   "leafGap_mm": [
+    16.29,
+    19.64,
+    19.206
+   ],
+   "angleMedian": 54.467,
+   "iou": [
+    0.697,
+    0.624,
+    0.931,
+    0.927,
+    0.712
+   ],
+   "trunkRadius_cm": [
+    13.329,
+    11.627,
+    10.864,
+    10.496
+   ]
+  },
+  "birch/2": {
+   "tri": {
+    "lod0": 15318,
+    "lod1": 3166,
+    "lod2": 500
+   },
+   "cards": [
+    1318,
+    330,
+    165
+   ],
+   "overdraw": 4.184,
+   "shaded": 12.939,
+   "bytes": 1034352,
+   "leafGap_mm": [
+    17.56,
+    19.816,
+    19.923
+   ],
+   "angleMedian": 55.404,
+   "iou": [
+    0.698,
+    0.599,
+    0.933,
+    0.93,
+    0.619
+   ],
+   "trunkRadius_cm": [
+    13.336,
+    11.607,
+    10.747,
+    10.556
+   ]
+  },
+  "poplar/1": {
+   "tri": {
+    "lod0": 13838,
+    "lod1": 2706,
+    "lod2": 494
+   },
+   "cards": [
+    1146,
+    287,
+    144
+   ],
+   "overdraw": 3.756,
+   "shaded": 11.094,
+   "bytes": 903332,
+   "leafGap_mm": [
+    19.316,
+    19.808,
+    17.485
+   ],
+   "angleMedian": 46.005,
+   "iou": [
+    0.663,
+    0.665,
+    0.924,
+    0.912,
+    0.712
+   ],
+   "trunkRadius_cm": [
+    22.622,
+    19.823,
+    17.844,
+    17.204
+   ]
+  },
+  "poplar/2": {
+   "tri": {
+    "lod0": 14756,
+    "lod1": 2512,
+    "lod2": 458
+   },
+   "cards": [
+    1206,
+    302,
+    151
+   ],
+   "overdraw": 4.191,
+   "shaded": 11.64,
+   "bytes": 931796,
+   "leafGap_mm": [
+    19.951,
+    19.229,
+    19.979
+   ],
+   "angleMedian": 47.125,
+   "iou": [
+    0.684,
+    0.652,
+    0.917,
+    0.935,
+    0.714
+   ],
+   "trunkRadius_cm": [
+    22.628,
+    19.815,
+    17.841,
+    17.235
+   ]
+  },
+  "pine/1": {
+   "tri": {
+    "lod0": 25422,
+    "lod1": 4384,
+    "lod2": 1794
+   },
+   "cards": [
+    2060,
+    515,
+    258
+   ],
+   "overdraw": 7.221,
+   "shaded": 22.628,
+   "bytes": 1625940,
+   "leafGap_mm": [
+    19.944,
+    19.982,
+    19.883
+   ],
+   "angleMedian": 47.899,
+   "iou": [
+    0.812,
+    0.749,
+    0.939,
+    0.924,
+    0.734
+   ],
+   "trunkRadius_cm": [
+    23.266,
+    20.04,
+    17.764,
+    17.055
+   ]
+  },
+  "pine/2": {
+   "tri": {
+    "lod0": 25830,
+    "lod1": 4466,
+    "lod2": 1960
+   },
+   "cards": [
+    2092,
+    523,
+    262
+   ],
+   "overdraw": 7.075,
+   "shaded": 22.57,
+   "bytes": 1654312,
+   "leafGap_mm": [
+    19.973,
+    19.995,
+    19.829
+   ],
+   "angleMedian": 47.554,
+   "iou": [
+    0.78,
+    0.745,
+    0.931,
+    0.921,
+    0.737
+   ],
+   "trunkRadius_cm": [
+    23.262,
+    20.054,
+    17.758,
+    17.011
+   ]
+  }
+ }
+}

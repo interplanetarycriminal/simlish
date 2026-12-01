@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 908 1240" role="img" aria-labelledby="title desc">
+<title id="title">Tested gameplay feature</title><desc id="desc">Cases come first, wrong versions must fail, and every result is bound to one build.</desc>
+<style>
+svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:#152137} .sub{fill:#465773} .line{stroke:#62738d;fill:none;stroke-width:2} .dash{stroke-dasharray:6 5} .panel{fill:#fff;stroke:#d0d9e7} .lab{fill:#fbfcff} .arrow{fill:#62738d}
+@media(prefers-color-scheme:dark){.bg{fill:#101829} text{fill:#f2f5fb} .sub{fill:#c2cee1} .line{stroke:#a4b7d1} .panel{fill:#182439;stroke:#435570} .lab{fill:#101829} .arrow{fill:#a4b7d1}}
+</style>
+<defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path class="arrow" d="M0 0 7 3.5 0 7z"/></marker></defs>
+<rect width="908" height="1240" rx="22" class="bg"/>
+<text x="36" y="48" font-size="29" font-weight="750">Tested gameplay feature</text>
+<text x="37" y="75" font-size="15" font-weight="450" class="sub">Cases come first, wrong versions must fail, and every result is bound to one build.</text>
+<path d="M266 180 V212 H454 V242" class="line" marker-end="url(#end)"/>
+<path d="M642 180 V212 H454 V242" class="line" marker-end="url(#end)"/>
+<path d="M454 316 V378" class="line" marker-end="url(#end)"/>
+<path d="M454 452 V514" class="line" marker-end="url(#end)"/>
+<path d="M454 570 V632" class="line" marker-end="url(#end)"/>
+<path d="M604 543 H828 V416 H606" class="line" marker-end="url(#end)"/>
+<path d="M454 688 V750" class="line" marker-end="url(#end)"/>
+<path d="M604 661 H846 V416 H606" class="line" marker-end="url(#end)"/>
+<path d="M454 806 V868" class="line" marker-end="url(#end)"/>
+<path d="M604 779 H864 V416 H606" class="line" marker-end="url(#end)"/>
+<path d="M454 924 V986" class="line" marker-end="url(#end)"/>
+<path d="M604 897 H882 V280 H606" class="line" marker-end="url(#end)"/>
+<path d="M454 1060 V1122" class="line" marker-end="url(#end)"/>
+<rect x="460" y="593" width="33" height="20" rx="5" class="lab"/><text x="466" y="607" font-size="12.5" font-weight="560" class="sub">yes</text>
+<rect x="608" y="520" width="26" height="20" rx="5" class="lab"/><text x="614" y="534" font-size="12.5" font-weight="560" class="sub">no</text>
+<rect x="460" y="711" width="33" height="20" rx="5" class="lab"/><text x="466" y="725" font-size="12.5" font-weight="560" class="sub">yes</text>
+<rect x="608" y="638" width="26" height="20" rx="5" class="lab"/><text x="614" y="652" font-size="12.5" font-weight="560" class="sub">no</text>
+<rect x="460" y="829" width="33" height="20" rx="5" class="lab"/><text x="466" y="843" font-size="12.5" font-weight="560" class="sub">yes</text>
+<rect x="608" y="756" width="26" height="20" rx="5" class="lab"/><text x="614" y="770" font-size="12.5" font-weight="560" class="sub">no</text>
+<rect x="460" y="947" width="33" height="20" rx="5" class="lab"/><text x="466" y="961" font-size="12.5" font-weight="560" class="sub">yes</text>
+<rect x="608" y="874" width="26" height="20" rx="5" class="lab"/><text x="614" y="888" font-size="12.5" font-weight="560" class="sub">no</text>
+<rect x="116" y="108" width="300" height="72" rx="13" class="panel"/><rect x="128" y="132" width="7" height="24" rx="3.5" fill="#733ed0"/>
+<text x="144" y="140" font-size="16.5" font-weight="720">Feature spec</text><text x="144" y="160" font-size="13" font-weight="450" class="sub">what the player sees</text>
+<rect x="492" y="108" width="300" height="72" rx="13" class="panel"/><rect x="504" y="132" width="7" height="24" rx="3.5" fill="#596b84"/>
+<text x="520" y="140" font-size="16.5" font-weight="720">Version and tools</text><text x="520" y="160" font-size="13" font-weight="450" class="sub">recorded, discovered</text>
+<rect x="304" y="244" width="300" height="72" rx="13" class="panel"/><rect x="316" y="268" width="7" height="24" rx="3.5" fill="#733ed0"/>
+<text x="332" y="276" font-size="16.5" font-weight="720">Cases and wrong variants</text><text x="332" y="296" font-size="13" font-weight="450" class="sub">frozen first</text>
+<rect x="304" y="380" width="300" height="72" rx="13" class="panel"/><rect x="316" y="404" width="7" height="24" rx="3.5" fill="#a05212"/>
+<text x="332" y="412" font-size="16.5" font-weight="720">Implementation</text><text x="332" y="432" font-size="13" font-weight="450" class="sub">rules, then presentation</text>
+<rect x="304" y="516" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M320 534 L329 543 L320 552 L311 543Z" fill="#596b84"/>
+<text x="332" y="549" font-size="17" font-weight="720">Both targets build?</text>
+<rect x="304" y="634" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M320 652 L329 661 L320 670 L311 661Z" fill="#596b84"/>
+<text x="332" y="667" font-size="17" font-weight="720">Assets survive reopening?</text>
+<rect x="304" y="752" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M320 770 L329 779 L320 788 L311 779Z" fill="#596b84"/>
+<text x="332" y="785" font-size="17" font-weight="720">Cases pass at both rates?</text>
+<rect x="304" y="870" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M320 888 L329 897 L320 906 L311 897Z" fill="#596b84"/>
+<text x="332" y="903" font-size="16.9" font-weight="720">Wrong variants fail by name?</text>
+<rect x="304" y="988" width="300" height="72" rx="13" class="panel"/><rect x="316" y="1012" width="7" height="24" rx="3.5" fill="#087d73"/>
+<text x="332" y="1020" font-size="16.5" font-weight="720">Package smoke test</text><text x="332" y="1040" font-size="13" font-weight="450" class="sub">press it twice</text>
+<rect x="304" y="1124" width="300" height="72" rx="13" class="panel"/><rect x="316" y="1148" width="7" height="24" rx="3.5" fill="#198047"/>
+<text x="332" y="1156" font-size="16.5" font-weight="720">Evidence</text><text x="332" y="1176" font-size="13" font-weight="450" class="sub">bound to the build hash</text>
+</svg>

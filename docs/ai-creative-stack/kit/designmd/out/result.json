@@ -1,0 +1,847 @@
+{
+  "tool": "designmd",
+  "lint": {
+    "clean": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 6
+    },
+    "broken": {
+      "errors": 7,
+      "warnings": 8,
+      "infos": 5
+    },
+    "contrast": [
+      {
+        "path": "components.button-primary",
+        "ratio": 6.09,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor #FFFFFF on backgroundColor #1D6A84"
+      },
+      {
+        "path": "components.button-primary-hover",
+        "ratio": 8.14,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor #FFFFFF on backgroundColor #17566B"
+      },
+      {
+        "path": "components.button-tertiary",
+        "ratio": 5.23,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor white on backgroundColor hsl(18 65% 42%)"
+      },
+      {
+        "path": "components.card",
+        "ratio": 16.64,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor #17201E on backgroundColor #FFFFFF"
+      },
+      {
+        "path": "components.chip",
+        "ratio": 6.57,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor #17201E on backgroundColor oklch(70% 0.12 160)"
+      },
+      {
+        "path": "components.page",
+        "ratio": 15.05,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor #17201E on backgroundColor #F2F4F1"
+      },
+      {
+        "path": "colors.on-primary",
+        "ratio": 6.09,
+        "required": 4.5,
+        "pass": true,
+        "pair": "colors.on-primary (#FFFFFF) on colors.primary (#1D6A84)"
+      },
+      {
+        "path": "colors.on-secondary",
+        "ratio": 9.28,
+        "required": 4.5,
+        "pass": true,
+        "pair": "colors.on-secondary (#FFFFFF) on colors.secondary (rgb(60 74 71))"
+      },
+      {
+        "path": "colors.on-tertiary",
+        "ratio": 5.23,
+        "required": 4.5,
+        "pass": true,
+        "pair": "colors.on-tertiary (white) on colors.tertiary (hsl(18 65% 42%))"
+      }
+    ],
+    "brokenFindings": [
+      {
+        "severity": "error",
+        "rule": "circular-ref",
+        "path": "colors.loop-a"
+      },
+      {
+        "severity": "error",
+        "rule": "circular-ref",
+        "path": "colors.loop-b"
+      },
+      {
+        "severity": "error",
+        "rule": "broken-ref",
+        "path": "components.button-secondary.backgroundColor"
+      },
+      {
+        "severity": "error",
+        "rule": "invalid-color",
+        "path": "colors.ink"
+      },
+      {
+        "severity": "error",
+        "rule": "invalid-duration",
+        "path": "motion.quick.duration"
+      },
+      {
+        "severity": "error",
+        "rule": "invalid-material",
+        "path": "materials.primary.roughness"
+      },
+      {
+        "severity": "error",
+        "rule": "contrast-ratio",
+        "path": "components.button-caution",
+        "value": 4.48
+      },
+      {
+        "severity": "warning",
+        "rule": "near-duplicate-color",
+        "path": "colors.primary-alt",
+        "value": 0.356
+      },
+      {
+        "severity": "warning",
+        "rule": "off-scale-spacing",
+        "path": "spacing.odd",
+        "value": 13
+      },
+      {
+        "severity": "warning",
+        "rule": "type-scale",
+        "path": "typography.h3",
+        "value": 32
+      },
+      {
+        "severity": "warning",
+        "rule": "motion-duration-range",
+        "path": "motion.slow.duration",
+        "value": 2500
+      },
+      {
+        "severity": "warning",
+        "rule": "reduced-motion",
+        "path": "motion"
+      },
+      {
+        "severity": "warning",
+        "rule": "section-order",
+        "path": "sections.Layout"
+      },
+      {
+        "severity": "warning",
+        "rule": "missing-section",
+        "path": "sections.Typography"
+      },
+      {
+        "severity": "warning",
+        "rule": "unknown-key",
+        "path": "colours"
+      }
+    ]
+  },
+  "diff": {
+    "v2": {
+      "tokens": {
+        "colors": {
+          "added": [
+            "info"
+          ],
+          "removed": [],
+          "modified": []
+        },
+        "typography": {
+          "added": [],
+          "removed": [],
+          "modified": []
+        },
+        "rounded": {
+          "added": [],
+          "removed": [
+            "full"
+          ],
+          "modified": []
+        },
+        "spacing": {
+          "added": [],
+          "removed": [],
+          "modified": [
+            "2xl"
+          ]
+        },
+        "motion": {
+          "added": [],
+          "removed": [],
+          "modified": [
+            "standard"
+          ]
+        },
+        "components": {
+          "added": [],
+          "removed": [],
+          "modified": [
+            "card",
+            "chip"
+          ]
+        },
+        "materials": {
+          "added": [],
+          "removed": [],
+          "modified": []
+        },
+        "lighting": {
+          "added": [],
+          "removed": [],
+          "modified": []
+        }
+      },
+      "prose": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Overview"
+        ]
+      },
+      "regression": false
+    },
+    "broken": {
+      "before": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 6
+      },
+      "after": {
+        "errors": 7,
+        "warnings": 8,
+        "infos": 5
+      },
+      "delta": {
+        "errors": 7,
+        "warnings": 8
+      }
+    }
+  },
+  "chrome": "Chrome/158.0.8127.37",
+  "three": "187",
+  "measured": {
+    "maxEaseDiff": 0.000004420854870401669,
+    "contrastBrokenCaution": 4.48,
+    "blenderMaxBaseDiff": 2.6184082013713805e-8
+  },
+  "blender": {
+    "version": "5.2.2 LTS",
+    "materials": 12,
+    "lights": 3
+  },
+  "chain": {
+    "lint": {
+      "errors": 0,
+      "warnings": 1,
+      "infos": 3
+    },
+    "contrast": [
+      {
+        "path": "components.button-primary",
+        "ratio": 5.59,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor #ffffff on backgroundColor #2363cf"
+      },
+      {
+        "path": "components.page",
+        "ratio": 16.1,
+        "required": 4.5,
+        "pass": true,
+        "pair": "textColor #152137 on backgroundColor #ffffff"
+      },
+      {
+        "path": "colors.on-background",
+        "ratio": 16.1,
+        "required": 4.5,
+        "pass": true,
+        "pair": "colors.on-background (#152137) on colors.background (#ffffff)"
+      },
+      {
+        "path": "colors.on-primary",
+        "ratio": 5.59,
+        "required": 4.5,
+        "pass": true,
+        "pair": "colors.on-primary (#ffffff) on colors.primary (#2363cf)"
+      }
+    ]
+  },
+  "crossCheck": {
+    "date": "2026-11-28",
+    "package": "@google/design.md@0.4.0",
+    "command": "npx -y -p @google/design.md@0.4.0 designmd lint <file>",
+    "runs": {
+      "clean": {
+        "exit": 0,
+        "ours": {
+          "summary": {
+            "errors": 0,
+            "warnings": 0,
+            "infos": 6
+          },
+          "findings": []
+        },
+        "upstream": {
+          "summary": {
+            "errors": 0,
+            "warnings": 3,
+            "infos": 1
+          },
+          "findings": [
+            {
+              "severity": "warning",
+              "path": "colors.surface.sunken",
+              "message": "'surface.sunken' is defined but never referenced by any component."
+            },
+            {
+              "severity": "info",
+              "message": "Design system defines 11 colors, 8 typography scales, 4 rounding levels, 7 spacing tokens, 6 components."
+            },
+            {
+              "severity": "warning",
+              "path": "motion",
+              "message": "\"motion\" looks like a design-token map but is not a recognized schema key (colors, typography, spacing, rounded, components). It will be silently ignored by export commands. Rename it to a supported key or move its values under a recognized section."
+            },
+            {
+              "severity": "warning",
+              "path": "lighting",
+              "message": "\"lighting\" looks like a design-token map but is not a recognized schema key (colors, typography, spacing, rounded, components). It will be silently ignored by export commands. Rename it to a supported key or move its values under a recognized section."
+            }
+          ]
+        },
+        "comparison": {
+          "bothFlag": [],
+          "onlyOurs": [],
+          "onlyUpstream": [
+            "warning@colors.surface.sunken: 'surface.sunken' is defined but never referenced by any component.",
+            "warning@motion: \"motion\" looks like a design-token map but is not a recognized schema key (colors, typography, spacing, rounded, components). It will be silently ignored by export commands. Rename it to a supported key or move its values under a recognized section.",
+            "warning@lighting: \"lighting\" looks like a design-token map but is not a recognized schema key (colors, typography, spacing, rounded, components). It will be silently ignored by export commands. Rename it to a supported key or move its values under a recognized section."
+          ]
+        }
+      },
+      "broken": {
+        "exit": 1,
+        "ours": {
+          "summary": {
+            "errors": 7,
+            "warnings": 8,
+            "infos": 5
+          },
+          "findings": [
+            {
+              "severity": "error",
+              "rule": "circular-ref",
+              "path": "colors.loop-a"
+            },
+            {
+              "severity": "error",
+              "rule": "circular-ref",
+              "path": "colors.loop-b"
+            },
+            {
+              "severity": "error",
+              "rule": "broken-ref",
+              "path": "components.button-secondary.backgroundColor"
+            },
+            {
+              "severity": "error",
+              "rule": "invalid-color",
+              "path": "colors.ink"
+            },
+            {
+              "severity": "error",
+              "rule": "invalid-duration",
+              "path": "motion.quick.duration"
+            },
+            {
+              "severity": "error",
+              "rule": "invalid-material",
+              "path": "materials.primary.roughness"
+            },
+            {
+              "severity": "error",
+              "rule": "contrast-ratio",
+              "path": "components.button-caution"
+            },
+            {
+              "severity": "warning",
+              "rule": "near-duplicate-color",
+              "path": "colors.primary-alt"
+            },
+            {
+              "severity": "warning",
+              "rule": "off-scale-spacing",
+              "path": "spacing.odd"
+            },
+            {
+              "severity": "warning",
+              "rule": "type-scale",
+              "path": "typography.h3"
+            },
+            {
+              "severity": "warning",
+              "rule": "motion-duration-range",
+              "path": "motion.slow.duration"
+            },
+            {
+              "severity": "warning",
+              "rule": "reduced-motion",
+              "path": "motion"
+            },
+            {
+              "severity": "warning",
+              "rule": "section-order",
+              "path": "sections.Layout"
+            },
+            {
+              "severity": "warning",
+              "rule": "missing-section",
+              "path": "sections.Typography"
+            },
+            {
+              "severity": "warning",
+              "rule": "unknown-key",
+              "path": "colours"
+            }
+          ]
+        },
+        "upstream": {
+          "summary": {
+            "errors": 3,
+            "warnings": 6,
+            "infos": 1
+          },
+          "findings": [
+            {
+              "severity": "error",
+              "path": "colors.ink",
+              "message": "'null' is not a valid color. Expected a CSS color value (e.g., #ffffff, rgb(0 0 0), oklch(0.5 0.2 240))."
+            },
+            {
+              "severity": "error",
+              "path": "components.button-secondary",
+              "message": "Reference {colors.brand-blue} does not resolve to any defined token."
+            },
+            {
+              "severity": "error",
+              "path": "components.card",
+              "message": "Reference {colors.ink} does not resolve to any defined token."
+            },
+            {
+              "severity": "warning",
+              "path": "components.button-caution",
+              "message": "textColor (#ffffff) on backgroundColor (#777777) has contrast ratio 4.48:1, below WCAG AA minimum of 4.5:1."
+            },
+            {
+              "severity": "warning",
+              "path": "colors.primary-alt",
+              "message": "'primary-alt' is defined but never referenced by any component."
+            },
+            {
+              "severity": "info",
+              "message": "Design system defines 5 colors, 4 typography scales, 2 rounding levels, 6 spacing tokens, 4 components."
+            },
+            {
+              "severity": "warning",
+              "message": "Section 'Components' appears before 'Layout', which is out of order. Expected order: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, Do's and Don'ts"
+            },
+            {
+              "severity": "warning",
+              "path": "colours",
+              "message": "Unknown key \"colours\" — did you mean \"colors\"?"
+            },
+            {
+              "severity": "warning",
+              "path": "colours",
+              "message": "\"colours\" looks like a design-token map but is not a recognized schema key (colors, typography, spacing, rounded, components). It will be silently ignored by export commands. Rename it to a supported key or move its values under a recognized section."
+            },
+            {
+              "severity": "warning",
+              "path": "motion",
+              "message": "\"motion\" looks like a design-token map but is not a recognized schema key (colors, typography, spacing, rounded, components). It will be silently ignored by export commands. Rename it to a supported key or move its values under a recognized section."
+            }
+          ]
+        },
+        "comparison": {
+          "bothFlag": [
+            "broken-ref@components.button-secondary.backgroundColor (upstream error)",
+            "invalid-color@colors.ink (upstream error)",
+            "contrast-ratio@components.button-caution (upstream warning)",
+            "section-order@sections.Layout (upstream warning)",
+            "unknown-key@colours (upstream warning)"
+          ],
+          "onlyOurs": [
+            "circular-ref@colors.loop-a",
+            "circular-ref@colors.loop-b",
+            "invalid-duration@motion.quick.duration",
+            "invalid-material@materials.primary.roughness",
+            "near-duplicate-color@colors.primary-alt",
+            "off-scale-spacing@spacing.odd",
+            "type-scale@typography.h3",
+            "motion-duration-range@motion.slow.duration",
+            "reduced-motion@motion",
+            "missing-section@sections.Typography"
+          ],
+          "onlyUpstream": [
+            "error@components.card: Reference {colors.ink} does not resolve to any defined token.",
+            "warning@colors.primary-alt: 'primary-alt' is defined but never referenced by any component.",
+            "warning@colours: \"colours\" looks like a design-token map but is not a recognized schema key (colors, typography, spacing, rounded, components). It will be silently ignored by export commands. Rename it to a supported key or move its values under a recognized section.",
+            "warning@motion: \"motion\" looks like a design-token map but is not a recognized schema key (colors, typography, spacing, rounded, components). It will be silently ignored by export commands. Rename it to a supported key or move its values under a recognized section."
+          ]
+        }
+      }
+    }
+  },
+  "pass": true,
+  "checks": [
+    {
+      "name": "sRGB to linear: #808080 -> 0.2158605",
+      "ok": true,
+      "detail": "0.2158605"
+    },
+    {
+      "name": "sRGB to linear: 0 -> 0, 1 -> 1, and linear to sRGB inverts it (1e-7)",
+      "ok": true,
+      "detail": "max inverse error 2.96e-8"
+    },
+    {
+      "name": "CIEDE2000 matches published test pairs",
+      "ok": true,
+      "detail": "2.0425, 31.9030"
+    },
+    {
+      "name": "oklch red converts to sRGB (1, 0, 0)",
+      "ok": true,
+      "detail": "1.0000,0.0001,0.0000"
+    },
+    {
+      "name": "WCAG ratio: white on #777777 is 4.48:1",
+      "ok": true,
+      "detail": "4.4781"
+    },
+    {
+      "name": "colour temperature: 6500K near white, 3000K warm, 10000K cool",
+      "ok": true,
+      "detail": "6500K 1.000,0.943,0.992; 3000K 1.000,0.478,0.154"
+    },
+    {
+      "name": "YAML subset: comments, quotes, lists of maps, flow, block scalar, duplicate key",
+      "ok": true,
+      "detail": "{\"a\":1,\"b\":\"x # not a comment\",\"c\":[\"one\",{\"k\":\"v\",\"k2\":[1,\"two\",{\"x\":3}]}],\"d\":\"line 1\\nline 2\\n\",\"e\":\"it's\",\"f\":null}"
+    },
+    {
+      "name": "cubic Bezier evaluator: endpoints and CSS ease at 0.5",
+      "ok": true,
+      "detail": "0.8024034"
+    },
+    {
+      "name": "clean: zero errors and zero warnings",
+      "ok": true,
+      "detail": "{\"errors\":0,\"warnings\":0,\"infos\":6}"
+    },
+    {
+      "name": "clean: exit code 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "clean: all 6 component contrast pairs and 3 on-colour pairs measured and passing",
+      "ok": true,
+      "detail": "button-primary 6.09, button-primary-hover 8.14, button-tertiary 5.23, card 16.64, chip 6.57, page 15.05, on-primary 6.09, on-secondary 9.28, on-tertiary 5.23"
+    },
+    {
+      "name": "clean: spacing base unit inferred as 4px",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "broken: broken-ref at components.button-secondary.backgroundColor",
+      "ok": true,
+      "detail": "{colors.brand-blue} does not resolve to any token"
+    },
+    {
+      "name": "broken: circular-ref at colors.loop-a",
+      "ok": true,
+      "detail": "circular reference: colors.loop-a -> colors.loop-b -> colors.loop-a"
+    },
+    {
+      "name": "broken: circular-ref at colors.loop-b",
+      "ok": true,
+      "detail": "circular reference: colors.loop-b -> colors.loop-a -> colors.loop-b"
+    },
+    {
+      "name": "broken: contrast-ratio at components.button-caution",
+      "ok": true,
+      "detail": "textColor #FFFFFF on backgroundColor #777777 has contrast 4.48:1, below WCAG 2.2 AA 4.5:1"
+    },
+    {
+      "name": "broken: invalid-duration at motion.quick.duration",
+      "ok": true,
+      "detail": "motion.quick.duration: not a duration (number + ms): fast"
+    },
+    {
+      "name": "broken: invalid-color at colors.ink",
+      "ok": true,
+      "detail": "colors.ink: empty value (an unquoted #hex starts a YAML comment; quote it)"
+    },
+    {
+      "name": "broken: invalid-material at materials.primary.roughness",
+      "ok": true,
+      "detail": "materials.primary.roughness: must be a number from 0 to 1, got 1.4"
+    },
+    {
+      "name": "broken: off-scale-spacing at spacing.odd",
+      "ok": true,
+      "detail": "spacing.odd is 13px, not on the 8px scale"
+    },
+    {
+      "name": "broken: near-duplicate-color at colors.primary-alt",
+      "ok": true,
+      "detail": "colors.primary-alt (#1e6b85) is within CIEDE2000 0.36 of colors.primary (#1d6a84); merge them or make the difference deliberate"
+    },
+    {
+      "name": "broken: motion-duration-range at motion.slow.duration",
+      "ok": true,
+      "detail": "motion.slow.duration is 2500ms; interface motion reads best between 50 and 1000ms"
+    },
+    {
+      "name": "broken: type-scale at typography.h3",
+      "ok": true,
+      "detail": "typography.h3 (32px) is larger than typography.h2 (28px); heading sizes should fall with level"
+    },
+    {
+      "name": "broken: reduced-motion at motion",
+      "ok": true,
+      "detail": "motion tokens exist but no prose says what happens under prefers-reduced-motion"
+    },
+    {
+      "name": "broken: missing-section at sections.Typography",
+      "ok": true,
+      "detail": "typography tokens exist but there is no \"Typography\" section explaining them"
+    },
+    {
+      "name": "broken: unknown-key at colours",
+      "ok": true,
+      "detail": "top-level key \"colours\" is not read; did you mean \"colors\"?"
+    },
+    {
+      "name": "broken: section-order at sections.Layout",
+      "ok": true,
+      "detail": "\"Layout\" comes after \"Components\"; the spec order is Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Motion & Micro-interaction, Voice & Content Strategy, Components, Do's and Don'ts"
+    },
+    {
+      "name": "broken: no errors or warnings beyond the planted ones",
+      "ok": true,
+      "detail": "15 findings, all planted"
+    },
+    {
+      "name": "broken: contrast finding carries the ratio 4.48",
+      "ok": true,
+      "detail": "textColor #FFFFFF on backgroundColor #777777 has contrast 4.48:1, below WCAG 2.2 AA 4.5:1"
+    },
+    {
+      "name": "broken: exit code 1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "spec example (Heritage) lints with zero errors; 4 colours, 3 type styles read",
+      "ok": true,
+      "detail": "{\"errors\":0,\"warnings\":3,\"infos\":10}"
+    },
+    {
+      "name": "a top-level key defined in front matter and again in a yaml block is an error (spec rule)",
+      "ok": true,
+      "detail": "top-level key \"colors\" is defined twice (again in the yaml block under \"Colors\", line 10); each key may appear once per document"
+    },
+    {
+      "name": "diff v2: token changes are exactly the planted ones",
+      "ok": true,
+      "detail": "{\"colors\":{\"added\":[\"info\"],\"removed\":[],\"modified\":[]},\"typography\":{\"added\":[],\"removed\":[],\"modified\":[]},\"rounded\":{\"added\":[],\"removed\":[\"full\"],\"modified\":[]},\"spacing\":{\"added\":[],\"removed\":[],\"modified\":[\"2xl\"]},\"motion\":{\"added\":[],\"removed\":[],\"modified\":[\"standard\"]},\"components\":{\"added\":[],\"removed\":[],\"modified\":[\"card\",\"chip\"]},\"materials\":{\"added\":[],\"removed\":[],\"modified\":[]},\"lighting\":{\"added\":[],\"removed\":[],\"modified\":[]}}"
+    },
+    {
+      "name": "diff v2: prose change only in Overview",
+      "ok": true,
+      "detail": "{\"added\":[],\"removed\":[],\"changed\":[\"Overview\"]}"
+    },
+    {
+      "name": "diff v2: no regression, exit 0",
+      "ok": true,
+      "detail": "{\"errors\":0,\"warnings\":0}, exit 0"
+    },
+    {
+      "name": "diff clean -> broken: regression flagged, exit 1",
+      "ok": true,
+      "detail": "{\"errors\":7,\"warnings\":8}"
+    },
+    {
+      "name": "export: unknown format exits 1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "tailwind3: theme.extend has colours, nested surface, font sizes, spacing and easings",
+      "ok": true,
+      "detail": "colors, fontFamily, fontSize, borderRadius, spacing, transitionDuration, transitionTimingFunction, transitionDelay"
+    },
+    {
+      "name": "tailwind4: @theme block with v4 namespaces",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dtcg: every token has $value and a $type",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dtcg: tokenextract shape (colour objects, { value, unit } dimensions and durations, cubicBezier arrays)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "css: all 95 custom properties compute to the token values in Chrome",
+      "ok": true,
+      "detail": "95 properties"
+    },
+    {
+      "name": "css: spot values (primary, spacing, component references, easing, delay)",
+      "ok": true,
+      "detail": "--color-primary=#1D6A84 --spacing-lg=24px --rounded-full=9999px --component-button-primary-background-color=#1D6A84 --component-card-padding=24px --motion-standard-easing=cubic-bezier(0.2, 0, 0, 1) --motion-emphasised-delay=40ms --typography-display-letter-spacing=-0.02em"
+    },
+    {
+      "name": "colour parsing agrees with Chrome for all 11 colour tokens (hex, rgb, hsl, named, oklch) within 1/255",
+      "ok": true,
+      "detail": "#1D6A84, #FFFFFF, rgb(60 74 71), #FFFFFF, hsl(18 65% 42%), white, #F2F4F1, #17201E, oklch(70% 0.12 160), #FFFFFF, #DDE3DC"
+    },
+    {
+      "name": "all 148 CSS named colours match Chrome",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "css: reduced-motion media query sets durations to 0ms, colours unchanged",
+      "ok": true,
+      "detail": "{\"quick\":\"0ms\",\"pause\":\"0ms\",\"color\":\"#1D6A84\",\"prefers\":true,\"progress\":1}"
+    },
+    {
+      "name": "three: module imports in Chrome with Three.js r187",
+      "ok": true,
+      "detail": "187"
+    },
+    {
+      "name": "three: 12 materials have the expected linear colours (1e-6), roughness and metalness",
+      "ok": true,
+      "detail": "primary, on-primary, secondary, on-secondary, tertiary, on-tertiary, neutral, ink, accent, surface.raised, surface.sunken, glow"
+    },
+    {
+      "name": "three: material extension applied (primary physical with clearcoat 0.6, accent metal, glow emissive 2.5, others default 0.55 rough)",
+      "ok": true,
+      "detail": "primary MeshPhysicalMaterial, ink MeshStandardMaterial 0.55"
+    },
+    {
+      "name": "three: Three.js's own sRGB decode of each hex agrees with our transfer function (1e-6)",
+      "ok": true,
+      "detail": "11 colours"
+    },
+    {
+      "name": "three: light rig key/fill/rim with temperature colours, rim in the accent colour, positions on the azimuth/elevation sphere",
+      "ok": true,
+      "detail": "[[\"key\",3,[1,0.86,0.779]],[\"fill\",0.8,[0.828,0.842,1]],[\"rim\",2,[0.08,0.463,0.232]]]"
+    },
+    {
+      "name": "easing: our cubic Bezier matches Chrome's own (Web Animations) at 20 points, and gsap = three",
+      "ok": true,
+      "detail": "max difference 4.42e-6"
+    },
+    {
+      "name": "motion: progress() honours delay, duration and reduced motion",
+      "ok": true,
+      "detail": "0,1,1"
+    },
+    {
+      "name": "three: every material renders lit under the rig (software WebGL)",
+      "ok": true,
+      "detail": "primary:37,88,104 on-primary:221,209,203 secondary:61,66,63 on-secondary:211,201,197 tertiary:141,65,40 on-tertiary:195,186,186 neutral:224,213,203 ink:53,53,50 accent:31,74,50 surface.raised:225,213,209 surface.sunken:188,183,176 glow:255,138,76"
+    },
+    {
+      "name": "blender: export script runs headless and saves",
+      "ok": true,
+      "detail": "designmd: 12 materials, 3 lights"
+    },
+    {
+      "name": "blender: 12 Principled materials named by role read back from the saved .blend",
+      "ok": true,
+      "detail": "accent, glow, ink, neutral, on-primary, on-secondary, on-tertiary, primary, secondary, surface.raised, surface.sunken, tertiary"
+    },
+    {
+      "name": "blender: base colours are the linear values (1e-6), roughness and metallic match",
+      "ok": true,
+      "detail": "max base colour difference 2.62e-8"
+    },
+    {
+      "name": "blender: coat on primary 0.6, emission 2.5 on glow",
+      "ok": true,
+      "detail": "coat 0.6000000238418579, emission 2.5"
+    },
+    {
+      "name": "blender: three Sun lamps with rig intensities, each aimed at the origin",
+      "ok": true,
+      "detail": "fill 0.800000011920929 aim 1.00000, key 3 aim 1.00000, rim 2 aim 1.00000"
+    },
+    {
+      "name": "from-tokens: exits 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "from-tokens: the generated DESIGN.md lints with zero errors and zero warnings",
+      "ok": true,
+      "detail": "{\"errors\":0,\"warnings\":0,\"infos\":3}"
+    },
+    {
+      "name": "from-tokens round trip: tokens.json -> DESIGN.md -> dtcg gives back every colour, typography, space, radius, duration, easing and transition token at the same path",
+      "ok": true,
+      "detail": "all equal"
+    },
+    {
+      "name": "from-tokens: a second pass through dtcg is a fixed point (same token tree, aliases and components kept)",
+      "ok": true,
+      "detail": "1189 chars"
+    },
+    {
+      "name": "from-tokens: semantic aliases point at the measured colours",
+      "ok": true,
+      "detail": "primary {colors.brand.brand-1}, on-primary {colors.neutral.neutral-2}"
+    },
+    {
+      "name": "chain: page -> tokenextract -> from-tokens -> lint (0 errors) -> css, primary is the page's button blue",
+      "ok": true,
+      "detail": "lint {\"errors\":0,\"warnings\":1,\"infos\":3}; warnings: near-duplicate-color@colors.neutral.neutral-4"
+    }
+  ],
+  "outBytes": 157435
+}

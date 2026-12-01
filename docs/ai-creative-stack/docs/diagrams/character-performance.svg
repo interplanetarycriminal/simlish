@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1284 1022" role="img" aria-labelledby="title desc">
+<title id="title">Character performance</title><desc id="desc">Body and face tracks reach a validated rig through one bone map, are tested, then baked as versioned actions.</desc>
+<style>
+svg{font-family:system-ui,-apple-system,sans-serif} .bg{fill:#fbfcff} text{fill:#152137} .sub{fill:#465773} .line{stroke:#62738d;fill:none;stroke-width:2} .dash{stroke-dasharray:6 5} .panel{fill:#fff;stroke:#d0d9e7} .lab{fill:#fbfcff} .arrow{fill:#62738d}
+@media(prefers-color-scheme:dark){.bg{fill:#101829} text{fill:#f2f5fb} .sub{fill:#c2cee1} .line{stroke:#a4b7d1} .panel{fill:#182439;stroke:#435570} .lab{fill:#101829} .arrow{fill:#a4b7d1}}
+</style>
+<defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path class="arrow" d="M0 0 7 3.5 0 7z"/></marker></defs>
+<rect width="1284" height="1022" rx="22" class="bg"/>
+<text x="36" y="48" font-size="29" font-weight="750">Character performance</text>
+<text x="37" y="75" font-size="15" font-weight="450" class="sub">Body and face tracks reach a validated rig through one bone map, are tested, then baked as versioned actions.</text>
+<path d="M642 180 V212 H266 V242" class="line" marker-end="url(#end)"/>
+<path d="M642 180 V242" class="line" marker-end="url(#end)"/>
+<path d="M642 180 V212 H1018 V242" class="line" marker-end="url(#end)"/>
+<path d="M266 316 V348 H642 V378" class="line" marker-end="url(#end)"/>
+<path d="M642 316 V378" class="line" marker-end="url(#end)"/>
+<path d="M642 452 V514" class="line" marker-end="url(#end)"/>
+<path d="M642 570 V632" class="line" marker-end="url(#end)"/>
+<path d="M792 543 H1204 V416 H794" class="line dash" marker-end="url(#end)"/>
+<path d="M642 706 V768" class="line" marker-end="url(#end)"/>
+<path d="M1018 316 V738 H642 V768" class="line" marker-end="url(#end)"/>
+<path d="M642 842 V904" class="line" marker-end="url(#end)"/>
+<rect x="272" y="219" width="76" height="20" rx="5" class="lab"/><text x="278" y="233" font-size="12.5" font-weight="560" class="sub">direction</text>
+<rect x="648" y="218" width="140" height="20" rx="5" class="lab"/><text x="654" y="232" font-size="12.5" font-weight="560" class="sub">character manifest</text>
+<rect x="1024" y="219" width="111" height="20" rx="5" class="lab"/><text x="1030" y="233" font-size="12.5" font-weight="560" class="sub">approved audio</text>
+<rect x="272" y="326" width="69" height="20" rx="5" class="lab"/><text x="278" y="340" font-size="12.5" font-weight="560" class="sub">raw take</text>
+<rect x="648" y="322" width="69" height="20" rx="5" class="lab"/><text x="654" y="336" font-size="12.5" font-weight="560" class="sub">bone map</text>
+<rect x="648" y="475" width="90" height="20" rx="5" class="lab"/><text x="654" y="489" font-size="12.5" font-weight="560" class="sub">baked draft</text>
+<rect x="648" y="593" width="33" height="20" rx="5" class="lab"/><text x="654" y="607" font-size="12.5" font-weight="560" class="sub">yes</text>
+<rect x="796" y="520" width="133" height="20" rx="5" class="lab"/><text x="802" y="534" font-size="12.5" font-weight="560" class="sub">no: fix map or IK</text>
+<rect x="648" y="712" width="76" height="20" rx="5" class="lab"/><text x="654" y="726" font-size="12.5" font-weight="560" class="sub">action v1</text>
+<rect x="890" y="716" width="118" height="20" rx="5" class="lab"/><text x="896" y="730" font-size="12.5" font-weight="560" class="sub">facial channels</text>
+<rect x="648" y="865" width="104" height="20" rx="5" class="lab"/><text x="654" y="879" font-size="12.5" font-weight="560" class="sub">low-res shots</text>
+<rect x="492" y="108" width="300" height="72" rx="13" class="panel"/><rect x="504" y="132" width="7" height="24" rx="3.5" fill="#733ed0"/>
+<text x="520" y="140" font-size="16.5" font-weight="720">Performance brief</text><text x="520" y="160" font-size="13" font-weight="450" class="sub">intent, consent, shot use</text>
+<rect x="116" y="244" width="300" height="72" rx="13" class="panel"/><rect x="128" y="268" width="7" height="24" rx="3.5" fill="#2363cf"/>
+<text x="144" y="276" font-size="16.5" font-weight="720">Body motion take</text><text x="144" y="296" font-size="13" font-weight="450" class="sub">one source per action</text>
+<rect x="492" y="244" width="300" height="72" rx="13" class="panel"/><rect x="504" y="268" width="7" height="24" rx="3.5" fill="#a05212"/>
+<text x="520" y="276" font-size="16.5" font-weight="720">Validated target rig</text><text x="520" y="296" font-size="13" font-weight="450" class="sub">character manifest</text>
+<rect x="868" y="244" width="300" height="72" rx="13" class="panel"/><rect x="880" y="268" width="7" height="24" rx="3.5" fill="#2363cf"/>
+<text x="896" y="276" font-size="16.5" font-weight="720">Face track</text><text x="896" y="296" font-size="13" font-weight="450" class="sub">approved audio, channel map</text>
+<rect x="492" y="380" width="300" height="72" rx="13" class="panel"/><rect x="504" y="404" width="7" height="24" rx="3.5" fill="#a05212"/>
+<text x="520" y="412" font-size="16.5" font-weight="720">Normalize and map</text><text x="520" y="432" font-size="13" font-weight="450" class="sub">rest pose, axes, fps</text>
+<rect x="492" y="516" width="300" height="54" rx="13" class="panel" style="stroke-dasharray:4 3"/><path d="M508 534 L517 543 L508 552 L499 543Z" fill="#596b84"/>
+<text x="520" y="549" font-size="17" font-weight="720">Contact and limits pass?</text>
+<rect x="492" y="634" width="300" height="72" rx="13" class="panel"/><rect x="504" y="658" width="7" height="24" rx="3.5" fill="#087d73"/>
+<text x="520" y="666" font-size="16.5" font-weight="720">Baked action</text><text x="520" y="686" font-size="13" font-weight="450" class="sub">raw take kept, versioned</text>
+<rect x="492" y="770" width="300" height="72" rx="13" class="panel"/><rect x="504" y="794" width="7" height="24" rx="3.5" fill="#087d73"/>
+<text x="520" y="802" font-size="16.5" font-weight="720">Shot assembly</text><text x="520" y="822" font-size="13" font-weight="450" class="sub">Blender, shot manifest</text>
+<rect x="492" y="906" width="300" height="72" rx="13" class="panel"/><rect x="504" y="930" width="7" height="24" rx="3.5" fill="#198047"/>
+<text x="520" y="938" font-size="16.5" font-weight="720">Playback review</text><text x="520" y="958" font-size="13" font-weight="450" class="sub">body, face, voice</text>
+</svg>

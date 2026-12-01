@@ -1,0 +1,7 @@
+{
+  "tool": "oraclegate",
+  "cases_file": "cases.example.json",
+  "sha256": "8089c92c03dbee7e93119324a811437185fc3bbecf4ac9979b3422cb1fbc22d9",
+  "locked": "2026-11-29T11:02:57+00:00",
+  "relock_history": []
+}

@@ -1,0 +1,33 @@
+%% render: auto
+%% title: Draw to post
+%% desc: One brief and one clock carry drawn, paper or raster assets to a master reviewed on the device.
+flowchart TD
+    A["Brief and identity • one style card"]:::purple
+    B["Board • Excalidraw or tldraw"]:::slate
+    C{"Which representation?"}:::slate
+    D["Drawn marks • anidoodle"]:::amber
+    E["Paper scene • papercraft"]:::amber
+    F["Existing raster • rembg if needed"]:::teal
+    G["One motion clock • frame table"]:::blue
+    H["Render • loop, film or Lottie"]:::teal
+    I["Review • frames on the device"]:::green
+    J["Post • one master per target"]:::green
+    A -->|approved identity| B
+    B -->|shot IDs| C
+    C -->|drawn| D
+    C -->|spatial| E
+    C -->|raster| F
+    D --> G
+    E --> G
+    F --> G
+    G -->|rational fps| H
+    H -->|files| I
+    I -->|approved| J
+    I -.->|fix the clock| G
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

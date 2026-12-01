@@ -1,0 +1,28 @@
+%% render: auto
+%% title: One model, two outputs
+%% desc: Lesson and film sample the same state. The film adds a timeline, never a second animation.
+flowchart TD
+    M["Versioned model • hash recorded"]:::amber
+    U["Interactive lesson • a live clock drives t"]:::blue
+    F["Frame sampler • t is frame over fps"]:::blue
+    A["Lesson checks • keyboard, reset, stills"]:::slate
+    C["Film • one compositor, event marks"]:::teal
+    K["Film checks • seek, jumps, stream"]:::slate
+    X{"Same state at every beat?"}:::slate
+    P["Delivery • page, master, linked times"]:::green
+    M --> U
+    M --> F
+    U --> A
+    F --> C
+    C --> K
+    A --> X
+    K --> X
+    X -->|yes| P
+    X -->|no| M
+    classDef slate fill:#edf2f7,stroke:#596b84,color:#142137
+    classDef purple fill:#f0e8fc,stroke:#733ed0,color:#142137
+    classDef blue fill:#e7effe,stroke:#2363cf,color:#142137
+    classDef amber fill:#fff0da,stroke:#a05212,color:#142137
+    classDef teal fill:#dff6f0,stroke:#087d73,color:#142137
+    classDef rose fill:#fee8ed,stroke:#bf315c,color:#142137
+    classDef green fill:#e1f4e7,stroke:#198047,color:#142137

@@ -1,0 +1,15 @@
+{
+ "output": "out/a-good-wind.mp4",
+ "size": "1920x1080",
+ "fps": 30,
+ "frames": 360,
+ "framesCaptured": 60,
+ "captureProcesses": 6,
+ "captureSeconds": 124,
+ "bytes": 2572529,
+ "score": {
+  "lufs": -15,
+  "peak_db": -3.2,
+  "samples": 576000
+ }
+}

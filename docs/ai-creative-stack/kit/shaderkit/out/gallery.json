@@ -1,0 +1,125 @@
+{
+ "pass": true,
+ "checks": [
+  {
+   "name": "all studies in all drawers",
+   "pass": true,
+   "detail": "327 of 327, 22 drawers"
+  },
+  {
+   "name": "the author is credited on the page",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "drawer filter",
+   "pass": true,
+   "detail": "14, expected 14"
+  },
+  {
+   "name": "kind filter",
+   "pass": true,
+   "detail": "230, expected 230"
+  },
+  {
+   "name": "control filter",
+   "pass": true,
+   "detail": "34, expected 34"
+  },
+  {
+   "name": "search",
+   "pass": true,
+   "detail": "1 of 327 studies."
+  },
+  {
+   "name": "an empty search says so",
+   "pass": true,
+   "detail": "No study matches. Clear the search to see all of them."
+  },
+  {
+   "name": "Tab reaches search, filters and slides",
+   "pass": true,
+   "detail": "33 stops, missing "
+  },
+  {
+   "name": "arrows walk the slides",
+   "pass": true,
+   "detail": "animal/08_sea_urchin_spine_sockets"
+  },
+  {
+   "name": "focus is visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Enter opens the bench",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Escape closes it and returns focus",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "no context before it is asked for",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "planted: an unlit stage is not taken for a picture",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "the notice slips match the index",
+   "pass": true,
+   "detail": "David Hoskins, Hash without Sine (MIT)"
+  },
+  {
+   "name": "the stage settles",
+   "pass": true,
+   "detail": "732 by 550, drawn in 252 ms, compiled in 131 ms."
+  },
+  {
+   "name": "the live canvas draws",
+   "pass": true,
+   "detail": "21557 colors, 732 by 550"
+  },
+  {
+   "name": "the time scrubber changes the picture",
+   "pass": true,
+   "detail": "13994 colors"
+  },
+  {
+   "name": "scrubbing back gives the first picture again",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "one context at a time",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "closing ends the context",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "no overflow at 390 and 1280",
+   "pass": true,
+   "detail": "390, 1280"
+  },
+  {
+   "name": "planted: a 900 px block is caught at 390",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "no console errors",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}
